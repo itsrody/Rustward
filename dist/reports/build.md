@@ -1,11 +1,11 @@
 # Rustward build
 
-- build id: `fa886cfbcaabf14d13d922fdacedc68be0c08e4f1432ec228ada32e33cdb869c`
-- emitted rules: `678996`
-- parse errors: `1630`
+- build id: `7a0832aa02283ccf038adadd0d360ebe8d155aef7d7ca7edc615afe2dc9c891f`
+- emitted rules: `679053`
+- parse errors: `1627`
 - hosts skips: `23`
-- rewrites: `56549`
+- rewrites: `56506`
 - mismatches: `0`
-- verification cases: `480544` (network rules `247920`/`707532`, receipts `55556`/`56549`, cosmetic hosts `62007`/`74280`)
-- flatbuffer bytes: admitted `43699485`, candidate `39048125`
-- engine build ms: admitted `486`, candidate `419`
+- verification cases: `480404` (network rules `247969`/`707749`, receipts `55518`/`56506`, cosmetic hosts `61943`/`74139`)
+- flatbuffer bytes: admitted `43683989`, candidate `39029509`
+- engine build ms: admitted `473`, candidate `404`

@@ -1,15 +1,15 @@
 {
   "required": true,
   "mismatches": [],
-  "cases_checked": 478968,
+  "cases_checked": 478600,
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 743142,
-    "network_rules_probed": 249850,
-    "rewrite_receipts_total": 56157,
-    "rewrite_receipts_exercised": 55160,
-    "cosmetic_hosts_total": 74297,
-    "cosmetic_hosts_checked": 62090
+    "network_rules_total": 743106,
+    "network_rules_probed": 249831,
+    "rewrite_receipts_total": 56071,
+    "rewrite_receipts_exercised": 55069,
+    "cosmetic_hosts_total": 74437,
+    "cosmetic_hosts_checked": 62290
   }
 }

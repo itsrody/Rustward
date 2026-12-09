@@ -1463,6 +1463,83 @@
     "reason": null
   },
   {
+    "name": "set-constant",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "no-setTimeout-if",
+    "canonical_name": "prevent-setTimeout.js",
+    "grade": "standard",
+    "digest": "7b017d98bb75373ad85231b4bcdc71703cf3a6ba8cb3cbf10509c5f88f8b4050",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "abort-on-property-write",
+    "canonical_name": "abort-on-property-write.js",
+    "grade": "standard",
+    "digest": "f054c0cff4494b162683d795d9ed251d80b7af304efcab71833ce4e21f5ffd0b",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set-constant",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set-constant",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set-constant",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "prevent-fetch",
+    "canonical_name": "prevent-fetch.js",
+    "grade": "standard",
+    "digest": "8ac54657a5f0b0defea92d7ecc1b667bbb98436b996406703cdabfe101aadeb9",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "abort-current-script",
     "canonical_name": "abort-current-script.js",
     "grade": "standard",
@@ -1665,17 +1742,6 @@
     "canonical_name": "prevent-setTimeout.js",
     "grade": "standard",
     "digest": "7b017d98bb75373ad85231b4bcdc71703cf3a6ba8cb3cbf10509c5f88f8b4050",
-    "permission": 0,
-    "source_id": "ag-base-easylist",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "set-constant",
-    "canonical_name": "set-constant.js",
-    "grade": "standard",
-    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
     "permission": 0,
     "source_id": "ag-base-easylist",
     "source_permissions": 0,
@@ -7931,17 +7997,6 @@
     "reason": null
   },
   {
-    "name": "abort-on-stack-trace",
-    "canonical_name": "abort-on-stack-trace.js",
-    "grade": "standard",
-    "digest": "8b2d0e385aabfe8be341630be0c0e48ae09b9442474460fcf65c14a4b3c6d9a7",
-    "permission": 0,
-    "source_id": "ag-base-easylist",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
     "name": "set-constant",
     "canonical_name": "set-constant.js",
     "grade": "standard",
@@ -9904,6 +9959,17 @@
     "canonical_name": "abort-current-script.js",
     "grade": "standard",
     "digest": "eefe5f17802a2b0826c5b40c02dba5b4c156e905e4cce9eecf693f05a9957c5e",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "prevent-fetch",
+    "canonical_name": "prevent-fetch.js",
+    "grade": "standard",
+    "digest": "8ac54657a5f0b0defea92d7ecc1b667bbb98436b996406703cdabfe101aadeb9",
     "permission": 0,
     "source_id": "ag-base-easylist",
     "source_permissions": 0,
@@ -19965,6 +20031,17 @@
     "reason": null
   },
   {
+    "name": "abort-current-script",
+    "canonical_name": "abort-current-script.js",
+    "grade": "standard",
+    "digest": "eefe5f17802a2b0826c5b40c02dba5b4c156e905e4cce9eecf693f05a9957c5e",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "no-window-open-if",
     "canonical_name": "prevent-window-open.js",
     "grade": "standard",
@@ -20189,17 +20266,6 @@
     "canonical_name": "prevent-fetch.js",
     "grade": "standard",
     "digest": "8ac54657a5f0b0defea92d7ecc1b667bbb98436b996406703cdabfe101aadeb9",
-    "permission": 0,
-    "source_id": "ag-base-easylist",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "addEventListener-defuser",
-    "canonical_name": "prevent-addEventListener.js",
-    "grade": "standard",
-    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
     "permission": 0,
     "source_id": "ag-base-easylist",
     "source_permissions": 0,
@@ -21869,6 +21935,17 @@
   },
   {
     "name": "google-ima",
+    "canonical_name": "google-ima.js",
+    "grade": "standard",
+    "digest": "07337c867c40965ee6daedc0ad1adea6aef69a140ba43635124929be2af2fd22",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "google-ima.js",
     "canonical_name": "google-ima.js",
     "grade": "standard",
     "digest": "07337c867c40965ee6daedc0ad1adea6aef69a140ba43635124929be2af2fd22",
@@ -41536,6 +41613,17 @@
     "reason": null
   },
   {
+    "name": "set-constant",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "no-setTimeout-if",
     "canonical_name": "prevent-setTimeout.js",
     "grade": "standard",
@@ -43311,6 +43399,17 @@
     "canonical_name": "prevent-addEventListener.js",
     "grade": "standard",
     "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "abort-current-script",
+    "canonical_name": "abort-current-script.js",
+    "grade": "standard",
+    "digest": "eefe5f17802a2b0826c5b40c02dba5b4c156e905e4cce9eecf693f05a9957c5e",
     "permission": 0,
     "source_id": "ag-base-easylist",
     "source_permissions": 0,
@@ -49335,6 +49434,17 @@
     "reason": null
   },
   {
+    "name": "google-ima",
+    "canonical_name": "google-ima.js",
+    "grade": "standard",
+    "digest": "07337c867c40965ee6daedc0ad1adea6aef69a140ba43635124929be2af2fd22",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "aost",
     "canonical_name": "abort-on-stack-trace.js",
     "grade": "standard",
@@ -49922,6 +50032,17 @@
     "canonical_name": "remove-node-text.js",
     "grade": "standard",
     "digest": "0d37ecc290c6b82cd54146f8f17bf9349cab907a67f4c69946b98b2f013a276d",
+    "permission": 0,
+    "source_id": "ag-base-easylist",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "noop-1s.mp4",
+    "canonical_name": "noop-1s.mp4",
+    "grade": "standard",
+    "digest": "57aa7b7861f305f75f49d819148c4e2155bbc89b191964a35770fde22edff986",
     "permission": 0,
     "source_id": "ag-base-easylist",
     "source_permissions": 0,
@@ -56683,6 +56804,17 @@
     "reason": null
   },
   {
+    "name": "acs",
+    "canonical_name": "abort-current-script.js",
+    "grade": "standard",
+    "digest": "eefe5f17802a2b0826c5b40c02dba5b4c156e905e4cce9eecf693f05a9957c5e",
+    "permission": 0,
+    "source_id": "ag-tracking",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "aeld",
     "canonical_name": "prevent-addEventListener.js",
     "grade": "standard",
@@ -57314,6 +57446,17 @@
     "canonical_name": "set-local-storage-item.js",
     "grade": "standard",
     "digest": "918076ed32c91ef1bf99e664ded5a937b10e3aa9923af728fa163b41070b7c69",
+    "permission": 0,
+    "source_id": "ag-annoyances",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set-cookie",
+    "canonical_name": "set-cookie.js",
+    "grade": "standard",
+    "digest": "0602ce7b452819993f479893a98ef42b1aecd2f72c73107a0b3a8717c59adf76",
     "permission": 0,
     "source_id": "ag-annoyances",
     "source_permissions": 0,
@@ -76373,6 +76516,17 @@
     "reason": null
   },
   {
+    "name": "googlesyndication_adsbygoogle.js",
+    "canonical_name": "googlesyndication_adsbygoogle.js",
+    "grade": "standard",
+    "digest": "b7789a92c04d7cdc596b3d7f940bec01a7d8382479aac6f0eebdbcc4d72b7c2e",
+    "permission": 0,
+    "source_id": "ag-annoyances",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "noop.js",
     "canonical_name": "noop.js",
     "grade": "standard",
@@ -76410,6 +76564,17 @@
     "canonical_name": "set-constant.js",
     "grade": "standard",
     "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ag-annoyances",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set-cookie",
+    "canonical_name": "set-cookie.js",
+    "grade": "standard",
+    "digest": "0602ce7b452819993f479893a98ef42b1aecd2f72c73107a0b3a8717c59adf76",
     "permission": 0,
     "source_id": "ag-annoyances",
     "source_permissions": 0,
@@ -92235,17 +92400,6 @@
     "reason": null
   },
   {
-    "name": "adjust-setTimeout",
-    "canonical_name": "adjust-setTimeout.js",
-    "grade": "standard",
-    "digest": "a44ec65eb196f63b7522a74f6ecba3c76487a6add483b62064f911fe3484f0e6",
-    "permission": 0,
-    "source_id": "ag-annoyances",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
     "name": "remove-attr",
     "canonical_name": "remove-attr.js",
     "grade": "standard",
@@ -95117,6 +95271,28 @@
     "reason": null
   },
   {
+    "name": "addEventListener-defuser",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ag-annoyances",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "addEventListener-defuser",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ag-annoyances",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "remove-node-text",
     "canonical_name": "remove-node-text.js",
     "grade": "standard",
@@ -95517,17 +95693,6 @@
     "canonical_name": "remove-attr.js",
     "grade": "standard",
     "digest": "ae285f084ec6df53708f53501c1f149f25f22418e1a0122b2f25fbf44990f40d",
-    "permission": 0,
-    "source_id": "ag-annoyances",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "addEventListener-defuser",
-    "canonical_name": "prevent-addEventListener.js",
-    "grade": "standard",
-    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
     "permission": 0,
     "source_id": "ag-annoyances",
     "source_permissions": 0,
@@ -97230,6 +97395,17 @@
   },
   {
     "name": "acis",
+    "canonical_name": "abort-current-script.js",
+    "grade": "standard",
+    "digest": "eefe5f17802a2b0826c5b40c02dba5b4c156e905e4cce9eecf693f05a9957c5e",
+    "permission": 0,
+    "source_id": "easyprivacy",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "acs",
     "canonical_name": "abort-current-script.js",
     "grade": "standard",
     "digest": "eefe5f17802a2b0826c5b40c02dba5b4c156e905e4cce9eecf693f05a9957c5e",
@@ -192775,6 +192951,39 @@
     "reason": null
   },
   {
+    "name": "rmnt",
+    "canonical_name": "remove-node-text.js",
+    "grade": "standard",
+    "digest": "0d37ecc290c6b82cd54146f8f17bf9349cab907a67f4c69946b98b2f013a276d",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "aeld",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "set",
     "canonical_name": "set-constant.js",
     "grade": "standard",
@@ -192808,6 +193017,17 @@
     "reason": null
   },
   {
+    "name": "aeld",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "trusted-prevent-dom-bypass",
     "canonical_name": "trusted-prevent-dom-bypass.js",
     "grade": "trusted",
@@ -192830,17 +193050,6 @@
     "reason": "ENGINE_TRUST: scriptlet trusted-override-element-method.js grade trusted is not allowed for source ubo-filters-min"
   },
   {
-    "name": "aeld",
-    "canonical_name": "prevent-addEventListener.js",
-    "grade": "standard",
-    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
-    "permission": 0,
-    "source_id": "ubo-filters-min",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
     "name": "aopw",
     "canonical_name": "abort-on-property-write.js",
     "grade": "standard",
@@ -192878,28 +193087,6 @@
     "canonical_name": "prevent-addEventListener.js",
     "grade": "standard",
     "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
-    "permission": 0,
-    "source_id": "ubo-filters-min",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "aopw",
-    "canonical_name": "abort-on-property-write.js",
-    "grade": "standard",
-    "digest": "f054c0cff4494b162683d795d9ed251d80b7af304efcab71833ce4e21f5ffd0b",
-    "permission": 0,
-    "source_id": "ubo-filters-min",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "aopw",
-    "canonical_name": "abort-on-property-write.js",
-    "grade": "standard",
-    "digest": "f054c0cff4494b162683d795d9ed251d80b7af304efcab71833ce4e21f5ffd0b",
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
@@ -192929,6 +193116,61 @@
     "reason": "ENGINE_TRUST: scriptlet trusted-suppress-native-method.js grade trusted is not allowed for source ubo-filters-min"
   },
   {
+    "name": "set",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "set",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "trusted-override-element-method",
+    "canonical_name": "trusted-override-element-method.js",
+    "grade": "trusted",
+    "digest": "5c9e0ac3e4ee8485abd071b5761697590b44ba1f13225c94a589406bd6261765",
+    "permission": 1,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-override-element-method.js grade trusted is not allowed for source ubo-filters-min"
+  },
+  {
+    "name": "trusted-override-element-method",
+    "canonical_name": "trusted-override-element-method.js",
+    "grade": "trusted",
+    "digest": "5c9e0ac3e4ee8485abd071b5761697590b44ba1f13225c94a589406bd6261765",
+    "permission": 1,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-override-element-method.js grade trusted is not allowed for source ubo-filters-min"
+  },
+  {
+    "name": "nowoif",
+    "canonical_name": "prevent-window-open.js",
+    "grade": "standard",
+    "digest": "d2b05007a2ce02a5f81d0fe07e60cb5e19b87269135d2a5d7fc4d06b01679acc",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "trusted-prevent-dom-bypass",
     "canonical_name": "trusted-prevent-dom-bypass.js",
     "grade": "trusted",
@@ -192940,10 +193182,10 @@
     "reason": "ENGINE_TRUST: scriptlet trusted-prevent-dom-bypass.js grade trusted is not allowed for source ubo-filters-min"
   },
   {
-    "name": "set",
-    "canonical_name": "set-constant.js",
+    "name": "aeld",
+    "canonical_name": "prevent-addEventListener.js",
     "grade": "standard",
-    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
@@ -192951,10 +193193,10 @@
     "reason": null
   },
   {
-    "name": "set",
-    "canonical_name": "set-constant.js",
+    "name": "rmnt",
+    "canonical_name": "remove-node-text.js",
     "grade": "standard",
-    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "digest": "0d37ecc290c6b82cd54146f8f17bf9349cab907a67f4c69946b98b2f013a276d",
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
@@ -192962,10 +193204,43 @@
     "reason": null
   },
   {
-    "name": "set",
-    "canonical_name": "set-constant.js",
+    "name": "trusted-suppress-native-method",
+    "canonical_name": "trusted-suppress-native-method.js",
+    "grade": "trusted",
+    "digest": "b44ee3e0ffb2d4f7a50cb1fe81c788d15adcd142af00642ac111b5a79919eec0",
+    "permission": 1,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-suppress-native-method.js grade trusted is not allowed for source ubo-filters-min"
+  },
+  {
+    "name": "aopr",
+    "canonical_name": "abort-on-property-read.js",
     "grade": "standard",
-    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "digest": "74c20c08de7d38f74d5118efda3061a6de62a2741fec42940747960a31d2e273",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "aopr",
+    "canonical_name": "abort-on-property-read.js",
+    "grade": "standard",
+    "digest": "74c20c08de7d38f74d5118efda3061a6de62a2741fec42940747960a31d2e273",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "aeld",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
@@ -199142,6 +199417,17 @@
     "source_permissions": 0,
     "decision": "admitted",
     "reason": null
+  },
+  {
+    "name": "rpnt",
+    "canonical_name": "trusted-replace-node-text.js",
+    "grade": "trusted",
+    "digest": "e28dc506508bd0ee849e76d951aefe9650d6b6159c7b37566b5bdb7592863631",
+    "permission": 1,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-replace-node-text.js grade trusted is not allowed for source ubo-filters-min"
   },
   {
     "name": "set",
@@ -220086,6 +220372,28 @@
     "source_permissions": 0,
     "decision": "admitted",
     "reason": null
+  },
+  {
+    "name": "trusted-replace-outbound-text",
+    "canonical_name": "trusted-replace-outbound-text.js",
+    "grade": "trusted",
+    "digest": "e096207cc0a1bc93927eab10c3fe41b3b86181b62a94bc7107281e4caaaf65f6",
+    "permission": 1,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-replace-outbound-text.js grade trusted is not allowed for source ubo-filters-min"
+  },
+  {
+    "name": "trusted-replace-outbound-text",
+    "canonical_name": "trusted-replace-outbound-text.js",
+    "grade": "trusted",
+    "digest": "e096207cc0a1bc93927eab10c3fe41b3b86181b62a94bc7107281e4caaaf65f6",
+    "permission": 1,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-replace-outbound-text.js grade trusted is not allowed for source ubo-filters-min"
   },
   {
     "name": "aopw",
@@ -268906,6 +269214,17 @@
     "reason": null
   },
   {
+    "name": "set",
+    "canonical_name": "set-constant.js",
+    "grade": "standard",
+    "digest": "6483d84d8211ee1b84ab64a8a4d2687270ce789a486ce6efc3ba56a059e10746",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "nosiif",
     "canonical_name": "prevent-setInterval.js",
     "grade": "standard",
@@ -269273,6 +269592,17 @@
     "canonical_name": "prevent-window-open.js",
     "grade": "standard",
     "digest": "d2b05007a2ce02a5f81d0fe07e60cb5e19b87269135d2a5d7fc4d06b01679acc",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "rmnt",
+    "canonical_name": "remove-node-text.js",
+    "grade": "standard",
+    "digest": "0d37ecc290c6b82cd54146f8f17bf9349cab907a67f4c69946b98b2f013a276d",
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
@@ -280823,6 +281153,39 @@
     "canonical_name": "prevent-addEventListener.js",
     "grade": "standard",
     "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ubo-annoyances-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "aeld",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ubo-annoyances-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "aeld",
+    "canonical_name": "prevent-addEventListener.js",
+    "grade": "standard",
+    "digest": "2f407e598df497e3d513ce23b4b5d76e523879708ae0accae5ea56c1d638292e",
+    "permission": 0,
+    "source_id": "ubo-annoyances-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "nosiif",
+    "canonical_name": "prevent-setInterval.js",
+    "grade": "standard",
+    "digest": "b043224095ce7dd020799976f3817993daf4bb5e6faeb1649feebba54caae470",
     "permission": 0,
     "source_id": "ubo-annoyances-min",
     "source_permissions": 0,
@@ -319911,6 +320274,28 @@
     "source_permissions": 0,
     "decision": "excluded",
     "reason": "ENGINE_TRUST: scriptlet trusted-click-element.js grade trusted is not allowed for source ubo-annoyances-cookies"
+  },
+  {
+    "name": "trusted-set-cookie",
+    "canonical_name": "trusted-set-cookie.js",
+    "grade": "trusted",
+    "digest": "a91396e7f0282ca64c0f9858e890aad6cfa491a8e1b20397455669ee6b527054",
+    "permission": 1,
+    "source_id": "ubo-annoyances-cookies",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-set-cookie.js grade trusted is not allowed for source ubo-annoyances-cookies"
+  },
+  {
+    "name": "trusted-set-cookie",
+    "canonical_name": "trusted-set-cookie.js",
+    "grade": "trusted",
+    "digest": "a91396e7f0282ca64c0f9858e890aad6cfa491a8e1b20397455669ee6b527054",
+    "permission": 1,
+    "source_id": "ubo-annoyances-cookies",
+    "source_permissions": 0,
+    "decision": "excluded",
+    "reason": "ENGINE_TRUST: scriptlet trusted-set-cookie.js grade trusted is not allowed for source ubo-annoyances-cookies"
   },
   {
     "name": "trusted-click-element",

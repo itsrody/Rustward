@@ -124,7 +124,7 @@ regex_fusion = false
 [[source]]
 id = "ag-tracking"
 url = "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt"
-sha256 = "218f0922c47722f92be13a92834c92b45ef1a77257391a1bad71063598caaf2a"
+sha256 = "f48f4cd670775df4c1ade0630570630878ece4fb75aa4e26885913ed975285a3"
 dialect = "ubo"
 format = "standard"
 priority = 98
@@ -137,7 +137,7 @@ license = "AdGuard Tracking Protection; see upstream ! Title/! Description metad
 [[source]]
 id = "ag-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt"
-sha256 = "4b76375cb917a2f34a2ac89bace31df0a796c9cbf320341f8eb9750cf88759a5"
+sha256 = "c96a1e0de0cc328b59b490473ec9179d750036d0333c1a90fc7dd6b5ff054956"
 dialect = "ubo"
 format = "standard"
 priority = 96
@@ -350,7 +350,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "peter-lowe-hosts"
 url = "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext"
-sha256 = "8f269d91a15c0fe13c2232d33f4300f8b5b9eae59300327be4a30708b9371b84"
+sha256 = "6b7df7fa2785a7927c9f77fdc30abc3dc294a00e6d233cebdf7fe6fc11e3858b"
 dialect = "hosts"
 format = "hosts"
 priority = 66

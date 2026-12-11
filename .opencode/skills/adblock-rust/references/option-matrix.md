@@ -133,8 +133,8 @@ Anti-adblock bait detection is handled only by explicit Warden's Addons (`config
 An addon exclusion matches exact upstream or parsed canonical rule text, optionally scoped by source
 id, and drops it between PARSE and ADMIT as `ADDON_EXCLUDED`. A required exclusion that matches
 nothing fails the build, and the patch never widens to another host or selector. There is no
-selector heuristic. Addons may also inject native rules, parsed as synthetic source `addon:<id>`,
-which must pass the normal admission gates or the build fails.
+selector heuristic. An addon's `rules` text is a normal filter list parsed as synthetic source
+`addon:<id>`; its rules must pass the normal admission gates or the build fails.
 
 These names are diagnostic labels from the current parser, not a compatibility target.
 

@@ -178,15 +178,15 @@ rewrite change lets such a rule reach EMIT. `Config::load` also refuses a
 
 **Warden's Addons.** A page can build a synthetic element with an ad-slot shape and check whether a
 filter list hides it. That is not a syntax-level property, so Rustward does not guess. Instead, a
-reviewable addon under `config/addons/*.toml` can exclude exact upstream or parsed canonical rule
-text and inject native rules. Exclusions run between PARSE and ADMIT, are optionally scoped by
-source id, and are recorded as `ADDON_EXCLUDED` with the addon id and reason. A required exclusion
-that matches nothing fails the build, so an upstream rename cannot silently restore a detectable
-selector. Injected rules are parsed as synthetic source `addon:<id>` (`trusted = false`,
-`permissions = 0`) and must pass the same ADMIT/dedup/rewrite/emit/VERIFY gates; a rejected
-injection fails the build. Addons never add a selector heuristic, widen a rule to another host, or
-change engine semantics. `rustward addons` lists the loaded patches and
-`dist/reports/addons.json` records per-exclusion match counts and injection admission.
+reviewable addon under `config/addons/*.toml` is a normal filter list (`rules`) plus optional exact
+upstream/canonical exclusions. Addon rules are parsed as one synthetic source, `addon:<id>`
+(`trusted = false`, `permissions = 0`), and must pass the same ADMIT/dedup/rewrite/emit/VERIFY
+gates; a rejected addon rule fails the build. Exclusions run between PARSE and ADMIT, are optionally
+scoped by source id, and are recorded as `ADDON_EXCLUDED` with the addon id and reason. A required
+exclusion that matches nothing fails the build, so an upstream rename cannot silently restore a
+detectable selector. Addons never add a selector heuristic, widen a rule to another host, or change
+engine semantics. `rustward addons` lists the loaded patches and `dist/reports/addons.json` records
+per-exclusion match counts and addon-rule admission.
 
 Before admission, Rustward also drops two cosmetic forms that adblock-rust parses but uBO's own
 parser rejects: host lists containing an empty token, and procedural operators nested inside
@@ -1146,8 +1146,8 @@ allow_vetted_scriptlets = false     # in-page JS is fingerprintable
 allow_css_injection = false         # #$#
 allow_js_injection = false          # #%#
 [addons]
-# Declarative patches, relative to this config file. Each `*.toml` is validated and applied between
-# PARSE and ADMIT: exact rule text can be excluded and native rules injected. See config/addons/.
+# Normal addon filter lists with exact exclusions, relative to this config file. Each `*.toml` is
+# validated and applied between PARSE and ADMIT. See config/addons/.
 dir = "addons"
 
 [rewrite]

@@ -165,8 +165,9 @@ source-pin conflict keep the newly intended source entry and `git rebase --conti
    procedural shape outside the allowlist, folded `:has`/`:not`/`:is`/`:where` procedural selector,
    unparsable cosmetic line, or scriptlet. Exact rules that an anti-adblock page probes are dropped
    through a Warden's Addon (`config/addons/*.toml`): the addon names the exact upstream or
-   canonical text, records `ADDON_EXCLUDED`, and never widens to another host. Addons can also
-   inject native rules, which must pass the same admission gates.
+   canonical text, records `ADDON_EXCLUDED`, and never widens to another host. Addon `rules` are a
+   normal filter list parsed as synthetic source `addon:<id>`; they must pass the same admission
+   gates.
 
 ## Option support — short version
 

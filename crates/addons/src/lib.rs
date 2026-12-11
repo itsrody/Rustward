@@ -1,14 +1,15 @@
-//! Warden's Addons: apply declarative patches between PARSE and ADMIT.
+//! Warden's Addons: normal filter lists plus exact upstream exclusions.
 //!
-//! Exclusions remove rules by exact upstream or canonical text. Injections are re-parsed as a
-//! synthetic source, so they pass the same admission, dedup, rewrite, emit, and verification gates
-//! as every upstream rule. This crate deliberately has no private rule semantics.
+//! An addon's `rules` text is parsed as one synthetic source (`addon:<id>`), so it goes through the
+//! same admission, dedup, rewrite, emit, and verification gates as every upstream rule. Exclusions
+//! remove upstream rules by exact upstream or canonical text before ADMIT. This crate deliberately
+//! has no private rule semantics.
 
 use anyhow::{Result, bail};
 use fetch::FetchedSource;
 use model::{
-    Addon, AddonExclusion, AddonInjection, AdmissionResult, Config, ExclusionReason, ParsedOutcome,
-    ParsedRecord, SourceConfig, SourceFormat,
+    Addon, AddonExclusion, AdmissionResult, Config, ExclusionReason, ParsedOutcome, ParsedRecord,
+    SourceConfig, SourceFormat,
 };
 use serde::Serialize;
 use std::{collections::BTreeMap, path::Path};
@@ -18,7 +19,8 @@ pub struct AddonReport {
     pub loaded: usize,
     pub enabled: usize,
     pub exclusions_applied: usize,
-    pub injections: usize,
+    pub rules: usize,
+    pub admitted_rules: usize,
     pub addons: Vec<AddonReportEntry>,
 }
 
@@ -32,8 +34,11 @@ pub struct AddonReportEntry {
     pub sha256: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
+    pub rules: usize,
+    pub admitted_rules: usize,
     pub exclusions: Vec<AddonExclusionReport>,
-    pub injections: Vec<AddonInjectionReport>,
+    #[serde(skip)]
+    rule_texts: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -44,16 +49,6 @@ pub struct AddonExclusionReport {
     pub reason: Option<String>,
     pub require_match: bool,
     pub matched: usize,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct AddonInjectionReport {
-    pub rule: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub reason: Option<String>,
-    pub admitted: Option<bool>,
-    #[serde(skip)]
-    pub canonical_text: Option<String>,
 }
 
 impl AddonReport {
@@ -73,6 +68,8 @@ impl AddonReport {
                     .source_path
                     .as_ref()
                     .map(|path| path.to_string_lossy().into_owned()),
+                rules: 0,
+                admitted_rules: 0,
                 exclusions: addon
                     .exclude
                     .iter()
@@ -84,41 +81,24 @@ impl AddonReport {
                         matched: 0,
                     })
                     .collect(),
-                injections: addon
-                    .inject
-                    .iter()
-                    .map(|injection| AddonInjectionReport {
-                        rule: injection.rule.clone(),
-                        reason: injection.reason.clone(),
-                        admitted: None,
-                        canonical_text: None,
-                    })
-                    .collect(),
+                rule_texts: Vec::new(),
             })
             .collect();
         Self {
             loaded: addons.len(),
             enabled: addons.iter().filter(|addon| addon.enabled).count(),
             exclusions_applied: 0,
-            injections: 0,
+            rules: 0,
+            admitted_rules: 0,
             addons,
         }
     }
 
-    fn injection_report_mut(&mut self, addon_id: &str, index: usize) -> &mut AddonInjectionReport {
+    fn entry_mut(&mut self, addon_id: &str) -> &mut AddonReportEntry {
         self.addons
             .iter_mut()
             .find(|entry| entry.id == addon_id)
-            .and_then(|entry| entry.injections.get_mut(index))
-            .expect("addon injection report exists")
-    }
-
-    fn exclusion_report_mut(&mut self, addon_id: &str, index: usize) -> &mut AddonExclusionReport {
-        self.addons
-            .iter_mut()
-            .find(|entry| entry.id == addon_id)
-            .and_then(|entry| entry.exclusions.get_mut(index))
-            .expect("addon exclusion report exists")
+            .expect("addon report entry exists")
     }
 }
 
@@ -126,7 +106,8 @@ impl AddonReport {
 ///
 /// Exclusions run first and may not overlap: two entries matching the same record is a config
 /// error, not a silent last-writer-wins. A required exclusion that matches nothing fails the build
-/// so an upstream refresh cannot make a patch inert without review.
+/// so an upstream refresh cannot make a patch inert without review. Addon rules are then parsed as
+/// one normal synthetic source.
 pub fn apply(
     mut records: Vec<ParsedRecord>,
     config: &Config,
@@ -178,9 +159,7 @@ pub fn apply(
             reason: ExclusionReason::AddonExcluded(exclusion_detail(addon, exclusion)),
             gap: None,
         };
-        report
-            .exclusion_report_mut(&addon_id, exclusion_index)
-            .matched += 1;
+        report.entry_mut(addon_id).exclusions[exclusion_index].matched += 1;
         report.exclusions_applied += 1;
     }
 
@@ -201,63 +180,84 @@ pub fn apply(
     }
 
     for addon in config.addons.enabled() {
-        for (index, injection) in addon.inject.iter().enumerate() {
-            let source = synthetic_source(addon, injection);
-            let parsed = parse::parse_sources(&[source], root, config)?;
-            let [record] = parsed.as_slice() else {
-                bail!(
-                    "addon `{}` injection `{}` did not produce exactly one parsed record",
-                    addon.id,
-                    injection.rule
-                );
-            };
-            let canonical_text = match &record.outcome {
-                ParsedOutcome::Network(rule) => Some(rule.text.clone()),
-                ParsedOutcome::Cosmetic(rule) => Some(rule.text.clone()),
-                _ => {
-                    bail!(
-                        "addon `{}` injection `{}` is not a native network or cosmetic rule",
-                        addon.id,
-                        injection.rule
-                    )
-                }
-            };
-            let mut record = record.clone();
-            // One synthetic source per addon, so number injections in file order to keep report
-            // rows distinguishable.
-            record.line_no = index + 1;
-            report.injection_report_mut(&addon.id, index).canonical_text = canonical_text;
-            records.push(record);
-            report.injections += 1;
+        if addon.rules.trim().is_empty() {
+            continue;
         }
+        let parsed = parse::parse_sources(&[synthetic_source(addon)], root, config)?;
+        let mut native_rules = 0;
+        for record in parsed {
+            match &record.outcome {
+                ParsedOutcome::Network(rule) => {
+                    report
+                        .entry_mut(&addon.id)
+                        .rule_texts
+                        .push(rule.text.clone());
+                    native_rules += 1;
+                }
+                ParsedOutcome::Cosmetic(rule) => {
+                    report
+                        .entry_mut(&addon.id)
+                        .rule_texts
+                        .push(rule.text.clone());
+                    native_rules += 1;
+                }
+                ParsedOutcome::Unsupported { reason, .. } => bail!(
+                    "addon `{}` rule `{}` is not a native rule ({}: {})",
+                    addon.id,
+                    record.raw_text,
+                    reason.code(),
+                    reason.detail()
+                ),
+                ParsedOutcome::Skipped { reason } => bail!(
+                    "addon `{}` rule `{}` did not produce a filter rule ({reason})",
+                    addon.id,
+                    record.raw_text
+                ),
+                ParsedOutcome::Comment
+                | ParsedOutcome::Metadata
+                | ParsedOutcome::Directive
+                | ParsedOutcome::Empty => {}
+            }
+            records.push(record);
+        }
+        let entry = report.entry_mut(&addon.id);
+        entry.rules += native_rules;
+        report.rules += native_rules;
     }
 
     Ok((records, report))
 }
 
-/// Confirm every injected rule survived admission. A patch that parses but is then excluded is a
-/// broken patch, so publication fails instead of silently dropping the author's intent.
-pub fn finalize_injections(report: &mut AddonReport, admission: &AdmissionResult) -> Result<()> {
+/// Confirm every addon-provided rule survived admission. An addon is reviewed, authored content, so
+/// a rule that parses but is then excluded is a broken patch; publication fails instead of silently
+/// dropping the author's intent. Upstream rules removed by an addon exclusion are not counted here.
+pub fn finalize_rules(report: &mut AddonReport, admission: &AdmissionResult) -> Result<()> {
     for entry in report.addons.iter_mut().filter(|entry| entry.enabled) {
+        if entry.rule_texts.is_empty() {
+            continue;
+        }
         let source_id = format!("addon:{}", entry.id);
-        for injection in &mut entry.injections {
-            let admitted = match injection.canonical_text.as_deref() {
-                Some(text) => admission
-                    .accepted
-                    .iter()
-                    .any(|rule| rule.source_id() == source_id && rule.text() == text),
-                None => false,
-            };
-            injection.admitted = Some(admitted);
-            if !admitted {
-                bail!(
-                    "addon `{}` injection `{}` was not admitted; fix the rule or remove the addon",
-                    entry.id,
-                    injection.rule
-                );
+        let mut rejected = Vec::new();
+        for text in &entry.rule_texts {
+            if !admission
+                .accepted
+                .iter()
+                .any(|rule| rule.source_id() == source_id && rule.text() == text)
+            {
+                rejected.push(text.clone());
             }
         }
+        if !rejected.is_empty() {
+            bail!(
+                "addon `{}` rule(s) were not admitted; fix the addon or remove them from `rules`:\n  \
+                 {}",
+                entry.id,
+                rejected.join("\n  ")
+            );
+        }
+        entry.admitted_rules = entry.rule_texts.len();
     }
+    report.admitted_rules = report.addons.iter().map(|entry| entry.admitted_rules).sum();
     Ok(())
 }
 
@@ -293,7 +293,7 @@ fn exclusion_detail(addon: &Addon, exclusion: &AddonExclusion) -> String {
     }
 }
 
-fn synthetic_source(addon: &Addon, injection: &AddonInjection) -> FetchedSource {
+fn synthetic_source(addon: &Addon) -> FetchedSource {
     let id = format!("addon:{}", addon.id);
     FetchedSource {
         config: SourceConfig {
@@ -302,7 +302,7 @@ fn synthetic_source(addon: &Addon, injection: &AddonInjection) -> FetchedSource 
             path: None,
             sha256: None,
             include_sha256: BTreeMap::new(),
-            dialect: injection.dialect,
+            dialect: addon.dialect,
             format: SourceFormat::Standard,
             priority: 0,
             enabled: true,
@@ -311,7 +311,7 @@ fn synthetic_source(addon: &Addon, injection: &AddonInjection) -> FetchedSource 
             license: "Rustward addon".to_string(),
             last_modified: None,
         },
-        text: injection.rule.clone(),
+        text: addon.rules.clone(),
         sha256: String::new(),
         final_url: String::new(),
         includes: BTreeMap::new(),
@@ -396,18 +396,21 @@ license = "test"
     }
 
     #[test]
-    fn excludes_exact_text_with_source_scope_and_injects_native_rule() {
+    fn excludes_exact_text_with_source_scope_and_parses_addon_rules_as_one_source() {
         let root = root("apply");
         addon(
             &root,
             r#"
 id = "patch"
+rules = """
+! addon list
+||injected.example^$script
+||injected-two.example^$script
+"""
 [[exclude]]
 text = "bait.example##div[data-bait]"
 sources = ["local"]
 reason = "test bait"
-[[inject]]
-rule = "||injected.example^$script"
 "#,
         );
         let config = Config::load(&root.join("sources.toml")).expect("load config");
@@ -422,7 +425,7 @@ rule = "||injected.example^$script"
 
         let (records, report) = apply(records, &config, &root).expect("apply addons");
         assert_eq!(report.exclusions_applied, 1);
-        assert_eq!(report.injections, 1);
+        assert_eq!(report.rules, 2);
         assert!(matches!(
             records[0].outcome,
             ParsedOutcome::Unsupported {
@@ -431,10 +434,21 @@ rule = "||injected.example^$script"
             }
         ));
         assert!(matches!(records[1].outcome, ParsedOutcome::Cosmetic(_)));
-        assert!(records.iter().any(|record| {
-            record.source_id == "addon:patch"
-                && matches!(&record.outcome, ParsedOutcome::Network(rule) if rule.text == "||injected.example^$script")
-        }));
+        let addon_rules: Vec<_> = records
+            .iter()
+            .filter(|record| record.source_id == "addon:patch")
+            .filter_map(|record| match &record.outcome {
+                ParsedOutcome::Network(rule) => Some(rule.text.as_str()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            addon_rules,
+            [
+                "||injected.example^$script",
+                "||injected-two.example^$script"
+            ]
+        );
         fs::remove_dir_all(&root).ok();
     }
 
@@ -454,6 +468,19 @@ text = "missing.example##.ad"
             .expect("parse source");
         let error = apply(records, &config, &root).expect_err("stale patch must fail");
         assert!(error.to_string().contains("stale addon exclusion"));
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn unsupported_addon_rule_fails_before_admission() {
+        let root = root("bad-rule");
+        addon(
+            &root,
+            "id = \"patch\"\nrules = \"||bad.example^$denyallow=first-party.example\"\n",
+        );
+        let config = Config::load(&root.join("sources.toml")).expect("load config");
+        let error = apply(Vec::new(), &config, &root).expect_err("bad addon rule must fail");
+        assert!(error.to_string().contains("addon `patch` rule"));
         fs::remove_dir_all(&root).ok();
     }
 }

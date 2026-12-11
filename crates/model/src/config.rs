@@ -495,7 +495,6 @@ impl Config {
             .collect();
         let mut addon_ids = BTreeSet::new();
         let mut exclusion_texts: BTreeMap<String, String> = BTreeMap::new();
-        let mut injection_rules: BTreeMap<String, String> = BTreeMap::new();
 
         for addon in &self.addons.loaded {
             if !valid_addon_id(&addon.id) {
@@ -564,44 +563,6 @@ impl Config {
                         "addons `{other}` and `{}` both exclude `{}`",
                         addon.id,
                         exclusion.text
-                    );
-                }
-            }
-
-            let mut addon_injections = BTreeSet::new();
-            for injection in &addon.inject {
-                if injection.rule.trim() != injection.rule
-                    || injection.rule.is_empty()
-                    || injection.rule.contains(['\n', '\r'])
-                    || injection.rule.starts_with('!')
-                    || injection.rule.starts_with('#')
-                    || injection.rule.starts_with("[Adblock")
-                {
-                    anyhow::bail!(
-                        "addon `{}` injection must be one native rule line; got {:?}",
-                        addon.id,
-                        injection.rule
-                    );
-                }
-                if let Some(reason) = &injection.reason {
-                    if reason.contains(['\n', '\r']) {
-                        anyhow::bail!("addon `{}` injection reason must be one line", addon.id);
-                    }
-                }
-                if !addon_injections.insert(injection.rule.clone()) {
-                    anyhow::bail!(
-                        "addon `{}` repeats injection rule `{}`",
-                        addon.id,
-                        injection.rule
-                    );
-                }
-                if let Some(other) =
-                    injection_rules.insert(injection.rule.clone(), addon.id.clone())
-                {
-                    anyhow::bail!(
-                        "addons `{other}` and `{}` both inject `{}`",
-                        addon.id,
-                        injection.rule
                     );
                 }
             }
@@ -725,8 +686,7 @@ sources = ["local"]
             r#"
 id = "a"
 title = "A"
-[[inject]]
-rule = "||a.example^"
+rules = "||a.example^"
 "#,
         );
 
@@ -752,7 +712,7 @@ rule = "||a.example^"
             .expect("hash config");
         fs::write(
             root.join("addons/a.toml"),
-            "id = \"a\"\ntitle = \"A\"\n# reviewed change\n[[inject]]\nrule = \"||a.example^\"\n",
+            "id = \"a\"\ntitle = \"A\"\n# reviewed change\nrules = \"||a.example^\"\n",
         )
         .expect("rewrite addon");
         let after = load(&root)
@@ -796,14 +756,8 @@ rule = "||a.example^"
                 "duplicate-exclusion",
                 "id = \"x\"\n[[exclude]]\ntext = \"a##.ad\"\n[[exclude]]\ntext = \"a##.ad\"\n",
             ),
-            (
-                "duplicate-injection",
-                "id = \"x\"\n[[inject]]\nrule = \"||a^\"\n[[inject]]\nrule = \"||a^\"\n",
-            ),
-            (
-                "comment-injection",
-                "id = \"x\"\n[[inject]]\nrule = \"! comment\"\n",
-            ),
+            ("invalid-rules", "id = \"x\"\nrules = 1\n"),
+            ("unknown-dialect", "id = \"x\"\ndialect = \"nope\"\n"),
             ("unknown-field", "id = \"x\"\nnot_a_field = true\n"),
         ] {
             let root = temp_root(name);

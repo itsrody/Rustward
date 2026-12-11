@@ -109,7 +109,7 @@ impl Pipeline {
         timing("addons", started.elapsed());
         let started = Instant::now();
         let admission = admit::admit(&records, &config, &root)?;
-        addons::finalize_injections(&mut addon_report, &admission)?;
+        addons::finalize_rules(&mut addon_report, &admission)?;
         timing("admit", started.elapsed());
         let started = Instant::now();
         let dedup = dedup::dedup(admission.accepted.clone())?;
@@ -452,7 +452,7 @@ fn addons_command(config_path: &Path, json: bool) -> Result<()> {
         );
         return Ok(());
     }
-    println!("id\tversion\tenabled\texcludes\tinjects\ttitle");
+    println!("id\tversion\tenabled\texcludes\trule_lines\ttitle");
     for addon in &config.addons.loaded {
         println!(
             "{}\t{}\t{}\t{}\t{}\t{}",
@@ -460,7 +460,11 @@ fn addons_command(config_path: &Path, json: bool) -> Result<()> {
             addon.version,
             addon.enabled,
             addon.exclude.len(),
-            addon.inject.len(),
+            addon
+                .rules
+                .lines()
+                .filter(|line| !line.trim().is_empty())
+                .count(),
             addon.title
         );
     }
@@ -689,7 +693,8 @@ fn build_report(
         "addon_exclusions_applied",
         pipeline.addon_report.exclusions_applied,
     );
-    report.metric("addon_injections", pipeline.addon_report.injections);
+    report.metric("addon_rules", pipeline.addon_report.rules);
+    report.metric("addon_rules_admitted", pipeline.addon_report.admitted_rules);
     report.metric(
         "golden_rule_violations",
         verification.golden_rule_violations,
@@ -805,7 +810,7 @@ fn build_markdown(
             .unwrap_or_default()
     ));
     output.push_str(&format!(
-        "- addons: `{}` enabled of `{}`; exclusions `{}`, injections `{}`\n",
+        "- addons: `{}` enabled of `{}`; exclusions `{}`, rules `{}/{}` admitted\n",
         report
             .metrics
             .get("addons_enabled")
@@ -823,7 +828,12 @@ fn build_markdown(
             .unwrap_or_default(),
         report
             .metrics
-            .get("addon_injections")
+            .get("addon_rules")
+            .map(serialize_value)
+            .unwrap_or_default(),
+        report
+            .metrics
+            .get("addon_rules_admitted")
             .map(serialize_value)
             .unwrap_or_default(),
     ));

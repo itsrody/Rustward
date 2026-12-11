@@ -1,9 +1,9 @@
-//! Warden's Addons: declarative, reviewable patches applied between PARSE and ADMIT.
+//! Warden's Addons: normal filter lists plus exact upstream exclusions.
 //!
-//! An addon is a small TOML file under the configured `addons.dir`. It can do exactly two things:
-//! exclude upstream rules by exact canonical/upstream text, and inject native rules that then pass
-//! the same parse/admit/verify pipeline as every other rule. The engine remains the oracle; an
-//! addon never gets a private matching or rewriting path.
+//! An addon is a small TOML file under the configured `addons.dir`. Its `rules` text is parsed as
+//! one ordinary synthetic source (`addon:<id>`), so it passes the same parse/admit/verify pipeline
+//! as every other list. It may also exclude upstream rules by exact canonical/upstream text before
+//! ADMIT. The engine remains the oracle; an addon never gets a private matching or rewriting path.
 
 use crate::config::Dialect;
 use serde::{Deserialize, Serialize};
@@ -22,10 +22,13 @@ pub struct Addon {
     pub version: u32,
     #[serde(default = "default_true")]
     pub enabled: bool,
+    /// Ordinary filter-list text, parsed as one synthetic source under `addon:<id>`.
+    #[serde(default)]
+    pub rules: String,
+    #[serde(default = "default_addon_dialect")]
+    pub dialect: Dialect,
     #[serde(default)]
     pub exclude: Vec<AddonExclusion>,
-    #[serde(default)]
-    pub inject: Vec<AddonInjection>,
     /// SHA-256 of the addon file bytes. Filled by `Config::load`; part of the build ID.
     #[serde(skip)]
     pub source_sha256: String,
@@ -59,19 +62,6 @@ pub struct AddonExclusion {
     /// patch must be reviewed instead of silently doing nothing after an upstream refresh.
     #[serde(default = "default_true")]
     pub require_match: bool,
-}
-
-/// A native rule authored by the addon. It is parsed and admitted exactly like a source rule, under
-/// a synthetic source id (`addon:<id>`), so golden-rule, dedup, rewrite, and verification gates all
-/// apply.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct AddonInjection {
-    pub rule: String,
-    #[serde(default)]
-    pub reason: Option<String>,
-    #[serde(default = "default_addon_dialect")]
-    pub dialect: Dialect,
 }
 
 /// Addon settings and the files loaded from `dir` (relative to the config file's directory).

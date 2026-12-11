@@ -157,11 +157,13 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert_eq!(addons_report["loaded"], 1);
     assert_eq!(addons_report["enabled"], 1);
     assert_eq!(addons_report["exclusions_applied"], 1);
-    assert_eq!(addons_report["injections"], 1);
+    assert_eq!(addons_report["rules"], 1);
+    assert_eq!(addons_report["admitted_rules"], 1);
     let addon = &addons_report["addons"][0];
     assert_eq!(addon["id"], "fixture-patches");
+    assert_eq!(addon["rules"], 1);
+    assert_eq!(addon["admitted_rules"], 1);
     assert_eq!(addon["exclusions"][0]["matched"], 1);
-    assert_eq!(addon["injections"][0]["admitted"], true);
 
     let analysis: Value = serde_json::from_slice(
         &fs::read(root.join("reports/analysis.json")).expect("read analysis"),
@@ -242,7 +244,8 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert_eq!(build["metrics"]["addons_loaded"], 1);
     assert_eq!(build["metrics"]["addons_enabled"], 1);
     assert_eq!(build["metrics"]["addon_exclusions_applied"], 1);
-    assert_eq!(build["metrics"]["addon_injections"], 1);
+    assert_eq!(build["metrics"]["addon_rules"], 1);
+    assert_eq!(build["metrics"]["addon_rules_admitted"], 1);
     assert_eq!(build["metrics"]["badfilter_resolved"], 2);
     assert_eq!(build["metrics"]["badfilter_targets_pruned"], 2);
     assert_eq!(

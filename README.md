@@ -56,12 +56,12 @@ and path wildcards remain excluded. Literal `:contains(...)` selectors are norma
 re-parses the emitted list and requires every rule to be native CSS or one literal
 `:has-text`/`:matches-attr`; scriptlet injection is excluded as `DETECTABLE_FORMAT` because in-page
 JavaScript is fingerprintable. `cosmetic.violations` must be zero. Warden's Addons
-(`config/addons/*.toml`) can drop exact upstream rules and inject native rules that pass the same
-gates. This is how the list removes selectors that a page probes as an anti-adblock bait: an addon
-names the exact rule text (optionally scoped to sources) and records it as `ADDON_EXCLUDED`, so a
-patch never widens to another host. Required exclusions fail the build when upstream renames a rule,
-and every injected rule must survive admission. `rustward addons` lists the loaded patches and
-`dist/reports/addons.json` receipts record what matched.
+(`config/addons/*.toml`) are normal filter lists with their own rules plus exact upstream
+exclusions. Addon rules are parsed as synthetic source `addon:<id>` and pass the same gates; an
+exclusion names the exact rule text (optionally scoped to sources) and records it as
+`ADDON_EXCLUDED`, so a patch never widens to another host. Required exclusions fail the build when
+upstream renames a rule, and every addon-provided rule must survive admission. `rustward addons`
+lists the loaded patches and `dist/reports/addons.json` receipts record what matched.
 
 ## GitHub Actions
 

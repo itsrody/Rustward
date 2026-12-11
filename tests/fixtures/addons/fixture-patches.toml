@@ -1,0 +1,17 @@
+# Fixture addon: exercises exact-text exclusion, source scoping, and native-rule injection.
+
+id = "fixture-patches"
+title = "Fixture patches"
+description = "One excluded bait selector and one injected network rule for the end-to-end build."
+version = 1
+enabled = true
+
+[[exclude]]
+text = "bait.example##div[data-bait-spot]"
+sources = ["local-basic"]
+reason = "fixture anti-detection bait"
+require_match = true
+
+[[inject]]
+rule = "||addon-injected.example^$script"
+reason = "fixture addon injection"

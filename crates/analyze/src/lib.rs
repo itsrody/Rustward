@@ -102,6 +102,11 @@ pub fn analyze(
                 bump(&mut metrics, "hosts_skips");
                 bump(&mut metrics, &format!("hosts_skips_{reason}"));
             }
+            // An addon exclusion removes an otherwise valid rule; it is not a parse failure.
+            ParsedOutcome::Unsupported {
+                reason: ExclusionReason::AddonExcluded(_),
+                ..
+            } => bump(&mut metrics, "addon_excluded"),
             ParsedOutcome::Unsupported { .. } => bump(&mut metrics, "parse_errors"),
         }
     }

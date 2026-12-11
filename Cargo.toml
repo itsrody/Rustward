@@ -6,6 +6,7 @@ members = [
   "crates/parse",
   "crates/analyze",
   "crates/admit",
+  "crates/addons",
   "crates/dedup",
   "crates/rewrite",
   "crates/emit",
@@ -39,6 +40,7 @@ fetch = { path = "crates/fetch" }
 parse = { path = "crates/parse" }
 analyze = { path = "crates/analyze" }
 admit = { path = "crates/admit" }
+addons = { path = "crates/addons" }
 dedup = { path = "crates/dedup" }
 rewrite = { path = "crates/rewrite" }
 emit = { path = "crates/emit" }

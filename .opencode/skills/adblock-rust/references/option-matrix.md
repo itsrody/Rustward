@@ -129,10 +129,12 @@ resource increments `cosmetic.violations` and blocks publication. `Config::load`
 `light_procedural_allowlist` entry, `allow_action_operators = true`, or
 `allow_vetted_scriptlets = true`.
 
-Anti-adblock bait detection is handled only by explicit policy: `cosmetic.detectable_exclusions`
-lists exact hosts and a native CSS selector. ADMIT drops a matching non-generic hide rule as
-`DETECTABLE_FORMAT`; the entry must cover the rule's complete host set, and procedural/scriptlet
-payloads are never matched. There is no selector heuristic.
+Anti-adblock bait detection is handled only by explicit Warden's Addons (`config/addons/*.toml`).
+An addon exclusion matches exact upstream or parsed canonical rule text, optionally scoped by source
+id, and drops it between PARSE and ADMIT as `ADDON_EXCLUDED`. A required exclusion that matches
+nothing fails the build, and the patch never widens to another host or selector. There is no
+selector heuristic. Addons may also inject native rules, parsed as synthetic source `addon:<id>`,
+which must pass the normal admission gates or the build fails.
 
 These names are diagnostic labels from the current parser, not a compatibility target.
 

@@ -52,6 +52,10 @@ enum Command {
         candidate: Option<PathBuf>,
     },
     Resources,
+    Addons {
+        #[arg(long)]
+        json: bool,
+    },
     UpdatePins,
 }
 
@@ -65,6 +69,7 @@ struct Pipeline {
     build_id: String,
     last_modified: String,
     records: Vec<model::ParsedRecord>,
+    addon_report: addons::AddonReport,
     admission: AdmissionResultImpl,
     dedup: DedupResultImpl,
     rewrite: RewriteResultImpl,
@@ -100,7 +105,11 @@ impl Pipeline {
             .collect();
         timing("parse", started.elapsed());
         let started = Instant::now();
+        let (records, mut addon_report) = addons::apply(records, &config, &root)?;
+        timing("addons", started.elapsed());
+        let started = Instant::now();
         let admission = admit::admit(&records, &config, &root)?;
+        addons::finalize_injections(&mut addon_report, &admission)?;
         timing("admit", started.elapsed());
         let started = Instant::now();
         let dedup = dedup::dedup(admission.accepted.clone())?;
@@ -135,6 +144,7 @@ impl Pipeline {
             build_id,
             last_modified,
             records,
+            addon_report,
             admission,
             dedup,
             rewrite,
@@ -205,6 +215,7 @@ fn main() -> Result<()> {
         Command::Verify { candidate } => verify_command(&root, &config_path, candidate),
         Command::Bench { candidate } => bench_command(&root, &config_path, candidate),
         Command::Resources => resources_command(&root, &config_path),
+        Command::Addons { json } => addons_command(&config_path, json),
         Command::UpdatePins => update_pins(&config_path),
     }
 }
@@ -266,6 +277,7 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
         &staging.join("reports/admitted_resources.json"),
         &pipeline.admission.resource_decisions,
     )?;
+    write_json(&staging.join("reports/addons.json"), &pipeline.addon_report)?;
     write_json(&staging.join("reports/verify.json"), &verification)?;
     write_json(&staging.join("reports/bench.json"), &bench)?;
     write_tsv(
@@ -423,6 +435,38 @@ fn resources_command(root: &Path, config_path: &Path) -> Result<()> {
     Ok(())
 }
 
+fn addons_command(config_path: &Path, json: bool) -> Result<()> {
+    let config = Config::load(config_path)?;
+    if json {
+        #[derive(Serialize)]
+        struct AddonsView<'a> {
+            dir: &'a Path,
+            addons: &'a [model::Addon],
+        }
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&AddonsView {
+                dir: &config.addons.dir,
+                addons: &config.addons.loaded,
+            })?
+        );
+        return Ok(());
+    }
+    println!("id\tversion\tenabled\texcludes\tinjects\ttitle");
+    for addon in &config.addons.loaded {
+        println!(
+            "{}\t{}\t{}\t{}\t{}\t{}",
+            addon.id,
+            addon.version,
+            addon.enabled,
+            addon.exclude.len(),
+            addon.inject.len(),
+            addon.title
+        );
+    }
+    Ok(())
+}
+
 fn update_pins(config_path: &Path) -> Result<()> {
     let config = Config::load(config_path)?;
     let text = fs::read_to_string(config_path)?;
@@ -504,6 +548,7 @@ struct Manifest {
     emit_order: String,
     last_modified: String,
     sources: Vec<String>,
+    addons: Vec<String>,
 }
 
 fn manifest(pipeline: &Pipeline) -> Manifest {
@@ -521,6 +566,7 @@ fn manifest(pipeline: &Pipeline) -> Manifest {
             .iter()
             .map(|source| source.config.id.clone())
             .collect(),
+        addons: pipeline.config.addons.enabled_ids(),
     }
 }
 
@@ -637,6 +683,13 @@ fn build_report(
     report.metric("rewrites_applied", pipeline.rewrite.receipts.len());
     report.metric("output_lines", pipeline.emit.rules.len());
     report.metric("excluded_by_gate", pipeline.admission.excluded.len());
+    report.metric("addons_loaded", pipeline.addon_report.loaded);
+    report.metric("addons_enabled", pipeline.addon_report.enabled);
+    report.metric(
+        "addon_exclusions_applied",
+        pipeline.addon_report.exclusions_applied,
+    );
+    report.metric("addon_injections", pipeline.addon_report.injections);
     report.metric(
         "golden_rule_violations",
         verification.golden_rule_violations,
@@ -750,6 +803,29 @@ fn build_markdown(
             .get("output_lines")
             .map(serialize_value)
             .unwrap_or_default()
+    ));
+    output.push_str(&format!(
+        "- addons: `{}` enabled of `{}`; exclusions `{}`, injections `{}`\n",
+        report
+            .metrics
+            .get("addons_enabled")
+            .map(serialize_value)
+            .unwrap_or_default(),
+        report
+            .metrics
+            .get("addons_loaded")
+            .map(serialize_value)
+            .unwrap_or_default(),
+        report
+            .metrics
+            .get("addon_exclusions_applied")
+            .map(serialize_value)
+            .unwrap_or_default(),
+        report
+            .metrics
+            .get("addon_injections")
+            .map(serialize_value)
+            .unwrap_or_default(),
     ));
     output.push_str(&format!(
         "- parse errors: `{}`\n",

@@ -176,12 +176,17 @@ rewrite change lets such a rule reach EMIT. `Config::load` also refuses a
 `light_procedural_allowlist` entry outside `FastOperator::performance_confirmed`,
 `allow_action_operators = true`, and `allow_vetted_scriptlets = true`.
 
-**Explicit anti-detection exclusions.** A page can build a synthetic element with an ad-slot shape
-and check whether a filter list hides it. That is not a syntax-level property, so ADMIT does not
-guess: `cosmetic.detectable_exclusions` is an explicit, reviewable list of exact host/selector
-pairs. A rule is dropped as `DETECTABLE_FORMAT` only when it is a non-generic native CSS hide with
-no negated or entity hosts, its full host set is listed, and its selector matches exactly. Entries
-never widen a selector to unrelated hosts, and procedural or scriptlet payloads are never matched.
+**Warden's Addons.** A page can build a synthetic element with an ad-slot shape and check whether a
+filter list hides it. That is not a syntax-level property, so Rustward does not guess. Instead, a
+reviewable addon under `config/addons/*.toml` can exclude exact upstream or parsed canonical rule
+text and inject native rules. Exclusions run between PARSE and ADMIT, are optionally scoped by
+source id, and are recorded as `ADDON_EXCLUDED` with the addon id and reason. A required exclusion
+that matches nothing fails the build, so an upstream rename cannot silently restore a detectable
+selector. Injected rules are parsed as synthetic source `addon:<id>` (`trusted = false`,
+`permissions = 0`) and must pass the same ADMIT/dedup/rewrite/emit/VERIFY gates; a rejected
+injection fails the build. Addons never add a selector heuristic, widen a rule to another host, or
+change engine semantics. `rustward addons` lists the loaded patches and
+`dist/reports/addons.json` records per-exclusion match counts and injection admission.
 
 Before admission, Rustward also drops two cosmetic forms that adblock-rust parses but uBO's own
 parser rejects: host lists containing an empty token, and procedural operators nested inside
@@ -1140,12 +1145,10 @@ allow_action_operators = false      # style/remove/remove-attr/remove-class
 allow_vetted_scriptlets = false     # in-page JS is fingerprintable
 allow_css_injection = false         # #$#
 allow_js_injection = false          # #%#
-# Optional: exact host/selector pairs dropped as DETECTABLE_FORMAT anti-detection bait.
-# The host list must cover the rule's complete host set; entries never widen the selector.
-# [[cosmetic.detectable_exclusions]]
-# hosts = ["example.com"]
-# selector = "div[data-ad-bait]"
-# reason = "page checks computed style on a synthetic ad slot"
+[addons]
+# Declarative patches, relative to this config file. Each `*.toml` is validated and applied between
+# PARSE and ADMIT: exact rule text can be excluded and native rules injected. See config/addons/.
+dir = "addons"
 
 [rewrite]
 # Only engine-equivalent, reparse-verified families are enabled.

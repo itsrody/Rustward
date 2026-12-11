@@ -9,6 +9,7 @@ use std::{
 };
 
 use crate::{
+    addon::{Addon, AddonsConfig},
     model::{FastOperator, RuleFamily},
     util::sha256_hex,
 };
@@ -244,21 +245,6 @@ fn default_trust_bit() -> u8 {
     1
 }
 
-/// A host-qualified cosmetic hide selector that ADMIT rejects as `DETECTABLE_FORMAT`.
-///
-/// Anti-adblock scripts build synthetic elements in the page and check whether a filter list hides
-/// them. There is no generic syntax-level predicate for that; this is an explicit, reviewable
-/// policy list. A rule is excluded only when it is a native CSS hide, is not generic, has no
-/// negated/entity hosts, and its complete host set is listed here. Entries name exact hosts, so a
-/// selector shared with an unrelated site is not widened into an exclusion.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DetectableCosmeticExclusion {
-    pub hosts: Vec<String>,
-    pub selector: String,
-    #[serde(default)]
-    pub reason: Option<String>,
-}
-
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CosmeticConfig {
     #[serde(default = "default_true")]
@@ -277,9 +263,6 @@ pub struct CosmeticConfig {
     pub allow_css_injection: bool,
     #[serde(default)]
     pub allow_js_injection: bool,
-    /// Exact host/selector pairs dropped before admission as anti-detection bait.
-    #[serde(default)]
-    pub detectable_exclusions: Vec<DetectableCosmeticExclusion>,
 }
 
 fn default_light_operators() -> Vec<String> {
@@ -297,7 +280,6 @@ impl Default for CosmeticConfig {
             allow_vetted_scriptlets: true,
             allow_css_injection: false,
             allow_js_injection: false,
-            detectable_exclusions: Vec::new(),
         }
     }
 }
@@ -419,6 +401,8 @@ pub struct Config {
     #[serde(default)]
     pub admit: AdmitConfig,
     #[serde(default)]
+    pub addons: AddonsConfig,
+    #[serde(default)]
     pub source: Vec<SourceConfig>,
 }
 
@@ -428,9 +412,10 @@ impl Config {
             fs::read(path).with_context(|| format!("failed to read config {}", path.display()))?;
         let text = String::from_utf8(bytes)
             .with_context(|| format!("config {} is not UTF-8", path.display()))?;
-        let config: Self = toml::from_str(&text)
+        let mut config: Self = toml::from_str(&text)
             .with_context(|| format!("failed to parse config {}", path.display()))?;
         config.validate()?;
+        config.load_addons(path)?;
         Ok(config)
     }
 
@@ -460,37 +445,163 @@ impl Config {
                  page context, is fingerprintable, and is excluded as DETECTABLE_FORMAT"
             );
         }
-        let mut exclusions: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
-        for exclusion in &self.cosmetic.detectable_exclusions {
-            if exclusion.selector.trim().is_empty() || exclusion.selector.contains(['\n', '\r']) {
+        Ok(())
+    }
+
+    /// Load every `*.toml` under `addons.dir`, relative to the config file. The files are sorted by
+    /// id so reports and build ids are deterministic regardless of directory iteration order.
+    fn load_addons(&mut self, config_path: &Path) -> Result<()> {
+        let config_dir = config_path.parent().unwrap_or_else(|| Path::new("."));
+        let addon_dir = config_dir.join(&self.addons.dir);
+        if !addon_dir.is_dir() {
+            anyhow::bail!(
+                "addons.dir `{}` does not exist or is not a directory",
+                addon_dir.display()
+            );
+        }
+        let mut paths: Vec<PathBuf> = fs::read_dir(&addon_dir)
+            .with_context(|| format!("failed to read addons dir {}", addon_dir.display()))?
+            .filter_map(|entry| entry.ok())
+            .map(|entry| entry.path())
+            .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("toml"))
+            .collect();
+        paths.sort();
+        let mut loaded = Vec::new();
+        for path in paths {
+            let bytes = fs::read(&path)
+                .with_context(|| format!("failed to read addon {}", path.display()))?;
+            let text = String::from_utf8(bytes.clone())
+                .with_context(|| format!("addon {} is not UTF-8", path.display()))?;
+            let mut addon: Addon = toml::from_str(&text)
+                .with_context(|| format!("failed to parse addon {}", path.display()))?;
+            addon.source_sha256 = sha256_hex(&bytes);
+            // Keep the report path independent of the checkout location so `addons.json` is
+            // byte-identical across machines and CI workspaces.
+            addon.source_path = Some(PathBuf::from(
+                path.strip_prefix(config_dir).unwrap_or(&path),
+            ));
+            loaded.push(addon);
+        }
+        loaded.sort_by(|a, b| a.id.cmp(&b.id));
+        self.addons.loaded = loaded;
+        self.validate_addons()
+    }
+
+    fn validate_addons(&self) -> Result<()> {
+        let source_ids: BTreeSet<&str> = self
+            .source
+            .iter()
+            .map(|source| source.id.as_str())
+            .collect();
+        let mut addon_ids = BTreeSet::new();
+        let mut exclusion_texts: BTreeMap<String, String> = BTreeMap::new();
+        let mut injection_rules: BTreeMap<String, String> = BTreeMap::new();
+
+        for addon in &self.addons.loaded {
+            if !valid_addon_id(&addon.id) {
                 anyhow::bail!(
-                    "cosmetic.detectable_exclusions selector must be one non-empty line; got {:?}",
-                    exclusion.selector
+                    "addon id `{}` must be lowercase ASCII letters, digits, `.`, `_`, or `-`",
+                    addon.id
                 );
             }
-            if exclusion.hosts.is_empty() {
-                anyhow::bail!(
-                    "cosmetic.detectable_exclusions for `{}` must list at least one host",
-                    exclusion.selector
-                );
+            if addon.version == 0 {
+                anyhow::bail!("addon `{}` version must be at least 1", addon.id);
             }
-            let seen_hosts = exclusions.entry(exclusion.selector.clone()).or_default();
-            for host in &exclusion.hosts {
-                if host.is_empty()
-                    || !host.chars().all(|c| {
-                        c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '.' | '-' | '_')
-                    })
+            if addon.title.contains(['\n', '\r']) || addon.description.contains(['\n', '\r']) {
+                anyhow::bail!("addon `{}` title/description must be one line", addon.id);
+            }
+            if !addon_ids.insert(addon.id.clone()) {
+                anyhow::bail!("duplicate addon id `{}`", addon.id);
+            }
+
+            let mut addon_exclusions = BTreeSet::new();
+            for exclusion in &addon.exclude {
+                if exclusion.text.trim() != exclusion.text
+                    || exclusion.text.is_empty()
+                    || exclusion.text.contains(['\n', '\r'])
                 {
                     anyhow::bail!(
-                        "cosmetic.detectable_exclusions host `{host}` for `{}` must be a \
-                         lowercase ASCII hostname",
-                        exclusion.selector
+                        "addon `{}` exclusion text must be one exact non-empty line; got {:?}",
+                        addon.id,
+                        exclusion.text
                     );
                 }
-                if !seen_hosts.insert(host.clone()) {
+                if let Some(reason) = &exclusion.reason {
+                    if reason.contains(['\n', '\r']) {
+                        anyhow::bail!("addon `{}` exclusion reason must be one line", addon.id);
+                    }
+                }
+                if !addon_exclusions.insert(exclusion.text.clone()) {
                     anyhow::bail!(
-                        "cosmetic.detectable_exclusions repeats host `{host}` for selector `{}`",
-                        exclusion.selector
+                        "addon `{}` repeats exclusion text `{}`",
+                        addon.id,
+                        exclusion.text
+                    );
+                }
+                let mut seen_sources = BTreeSet::new();
+                for source in &exclusion.sources {
+                    if source.is_empty() || !source_ids.contains(source.as_str()) {
+                        anyhow::bail!(
+                            "addon `{}` exclusion `{}` names unknown source `{}`",
+                            addon.id,
+                            exclusion.text,
+                            source
+                        );
+                    }
+                    if !seen_sources.insert(source) {
+                        anyhow::bail!(
+                            "addon `{}` exclusion `{}` repeats source `{}`",
+                            addon.id,
+                            exclusion.text,
+                            source
+                        );
+                    }
+                }
+                if let Some(other) =
+                    exclusion_texts.insert(exclusion.text.clone(), addon.id.clone())
+                {
+                    anyhow::bail!(
+                        "addons `{other}` and `{}` both exclude `{}`",
+                        addon.id,
+                        exclusion.text
+                    );
+                }
+            }
+
+            let mut addon_injections = BTreeSet::new();
+            for injection in &addon.inject {
+                if injection.rule.trim() != injection.rule
+                    || injection.rule.is_empty()
+                    || injection.rule.contains(['\n', '\r'])
+                    || injection.rule.starts_with('!')
+                    || injection.rule.starts_with('#')
+                    || injection.rule.starts_with("[Adblock")
+                {
+                    anyhow::bail!(
+                        "addon `{}` injection must be one native rule line; got {:?}",
+                        addon.id,
+                        injection.rule
+                    );
+                }
+                if let Some(reason) = &injection.reason {
+                    if reason.contains(['\n', '\r']) {
+                        anyhow::bail!("addon `{}` injection reason must be one line", addon.id);
+                    }
+                }
+                if !addon_injections.insert(injection.rule.clone()) {
+                    anyhow::bail!(
+                        "addon `{}` repeats injection rule `{}`",
+                        addon.id,
+                        injection.rule
+                    );
+                }
+                if let Some(other) =
+                    injection_rules.insert(injection.rule.clone(), addon.id.clone())
+                {
+                    anyhow::bail!(
+                        "addons `{other}` and `{}` both inject `{}`",
+                        addon.id,
+                        injection.rule
                     );
                 }
             }
@@ -503,6 +614,10 @@ impl Config {
         let mut material = bytes;
         material.extend_from_slice(self.engine.adblock_version.as_bytes());
         material.extend_from_slice(self.output.emit_order.as_bytes());
+        for addon in &self.addons.loaded {
+            material.extend_from_slice(addon.id.as_bytes());
+            material.extend_from_slice(addon.source_sha256.as_bytes());
+        }
         Ok(sha256_hex(&material))
     }
 
@@ -524,13 +639,22 @@ impl Config {
     }
 }
 
+fn valid_addon_id(id: &str) -> bool {
+    let mut chars = id.chars();
+    let Some(first) = chars.next() else {
+        return false;
+    };
+    (first.is_ascii_lowercase() || first.is_ascii_digit())
+        && chars
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '.' | '_' | '-'))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
 
-    fn config(cosmetic_extra: &str) -> std::result::Result<Config, toml::de::Error> {
-        let text = format!(
-            r#"
+    const BASE: &str = r#"
 [engine]
 profile = "desktop"
 adblock_version = "=0.13.7"
@@ -540,45 +664,169 @@ path = "Rustward.txt"
 
 [cosmetic]
 allow_vetted_scriptlets = false
-{cosmetic_extra}
-"#
-        );
-        toml::from_str(&text)
+
+[addons]
+dir = "addons"
+
+[[source]]
+id = "local"
+url = "file://local.txt"
+path = "local.txt"
+dialect = "ubo"
+format = "standard"
+priority = 100
+enabled = true
+trusted = false
+permissions = 0
+license = "test"
+"#;
+
+    fn temp_root(name: &str) -> PathBuf {
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .expect("clock")
+            .as_nanos();
+        let root = std::env::temp_dir().join(format!(
+            "rustward-addon-config-{name}-{}-{unique}",
+            std::process::id()
+        ));
+        fs::create_dir_all(&root).expect("create temp root");
+        fs::write(root.join("sources.toml"), BASE).expect("write config");
+        root
+    }
+
+    fn write_addon(root: &Path, name: &str, body: &str) {
+        let dir = root.join("addons");
+        fs::create_dir_all(&dir).expect("create addons dir");
+        fs::write(dir.join(name), body).expect("write addon");
+    }
+
+    fn load(root: &Path) -> Result<Config> {
+        Config::load(&root.join("sources.toml"))
     }
 
     #[test]
-    fn accepts_complete_host_selector_exclusion() {
-        let config = config(
+    fn loads_addons_sorted_and_hashes_file_bytes() {
+        let root = temp_root("sorted");
+        write_addon(
+            &root,
+            "b.toml",
             r#"
-[[cosmetic.detectable_exclusions]]
-hosts = ["sextb.net"]
-selector = "div[data-spots]"
+id = "b"
+title = "B"
+[[exclude]]
+text = "b.example##.ad"
+sources = ["local"]
 "#,
-        )
-        .expect("parse config");
-        config.validate().expect("valid exclusion");
-    }
-
-    #[test]
-    fn rejects_missing_hosts_at_parse() {
-        assert!(
-            config("[[cosmetic.detectable_exclusions]]\nselector = \"div\"").is_err(),
-            "hosts must be required"
         );
+        write_addon(
+            &root,
+            "a.toml",
+            r#"
+id = "a"
+title = "A"
+[[inject]]
+rule = "||a.example^"
+"#,
+        );
+
+        let config = load(&root).expect("load config");
+        let ids: Vec<_> = config
+            .addons
+            .loaded
+            .iter()
+            .map(|addon| addon.id.as_str())
+            .collect();
+        assert_eq!(ids, ["a", "b"]);
+        assert_eq!(
+            config.addons.loaded[0].source_path,
+            Some(PathBuf::from("addons/a.toml")),
+            "report paths must be checkout-relative"
+        );
+        assert_eq!(
+            config.addons.loaded[0].source_sha256,
+            sha256_hex(&fs::read(root.join("addons/a.toml")).expect("read addon"))
+        );
+        let before = config
+            .config_hash(&root.join("sources.toml"))
+            .expect("hash config");
+        fs::write(
+            root.join("addons/a.toml"),
+            "id = \"a\"\ntitle = \"A\"\n# reviewed change\n[[inject]]\nrule = \"||a.example^\"\n",
+        )
+        .expect("rewrite addon");
+        let after = load(&root)
+            .expect("reload config")
+            .config_hash(&root.join("sources.toml"))
+            .expect("hash changed config");
+        assert_ne!(before, after, "addon bytes must affect the build id");
+        fs::remove_dir_all(&root).ok();
     }
 
     #[test]
-    fn rejects_incomplete_or_ambiguous_exclusions() {
-        for extra in [
-            "[[cosmetic.detectable_exclusions]]\nhosts = []\nselector = \"div\"",
-            "[[cosmetic.detectable_exclusions]]\nhosts = [\"Sextb.net\"]\nselector = \"div\"",
-            "[[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\", \"a.com\"]\nselector = \"div\"",
-            "[[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\"]\nselector = \"div\"\n\
-             [[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\"]\nselector = \"div\"",
-            "[[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\"]\nselector = \"div\\nspan\"",
+    fn rejects_missing_addons_dir() {
+        let root = temp_root("missing-dir");
+        assert!(
+            load(&root).is_err(),
+            "a configured addons.dir must exist so a typo cannot silently disable patches"
+        );
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn rejects_duplicate_addon_ids() {
+        let root = temp_root("duplicate-id");
+        write_addon(&root, "a.toml", "id = \"same\"\n");
+        write_addon(&root, "b.toml", "id = \"same\"\n");
+        assert!(load(&root).is_err(), "duplicate ids must be rejected");
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn rejects_malformed_addon_fields() {
+        for (name, body) in [
+            ("uppercase", "id = \"Bad\"\n"),
+            ("zero-version", "id = \"x\"\nversion = 0\n"),
+            ("empty-text", "id = \"x\"\n[[exclude]]\ntext = \"\"\n"),
+            (
+                "unknown-source",
+                "id = \"x\"\n[[exclude]]\ntext = \"a##.ad\"\nsources = [\"missing\"]\n",
+            ),
+            (
+                "duplicate-exclusion",
+                "id = \"x\"\n[[exclude]]\ntext = \"a##.ad\"\n[[exclude]]\ntext = \"a##.ad\"\n",
+            ),
+            (
+                "duplicate-injection",
+                "id = \"x\"\n[[inject]]\nrule = \"||a^\"\n[[inject]]\nrule = \"||a^\"\n",
+            ),
+            (
+                "comment-injection",
+                "id = \"x\"\n[[inject]]\nrule = \"! comment\"\n",
+            ),
+            ("unknown-field", "id = \"x\"\nnot_a_field = true\n"),
         ] {
-            let config = config(extra).expect("parse config");
-            config.validate().expect_err("must reject");
+            let root = temp_root(name);
+            write_addon(&root, "addon.toml", body);
+            assert!(load(&root).is_err(), "case `{name}` must be rejected");
+            fs::remove_dir_all(&root).ok();
         }
+    }
+
+    #[test]
+    fn rejects_cross_addon_overlap() {
+        let root = temp_root("overlap");
+        write_addon(
+            &root,
+            "a.toml",
+            "id = \"a\"\n[[exclude]]\ntext = \"a##.ad\"\n",
+        );
+        write_addon(
+            &root,
+            "b.toml",
+            "id = \"b\"\n[[exclude]]\ntext = \"a##.ad\"\n",
+        );
+        assert!(load(&root).is_err(), "overlapping patches must be rejected");
+        fs::remove_dir_all(&root).ok();
     }
 }

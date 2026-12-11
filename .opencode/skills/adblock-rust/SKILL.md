@@ -163,9 +163,10 @@ source-pin conflict keep the newly intended source entry and `git rebase --conti
    emitted; scriptlets are excluded as `DETECTABLE_FORMAT` because in-page JavaScript is
    fingerprintable. VERIFY re-parses the emitted list and blocks publication on any action operator,
    procedural shape outside the allowlist, folded `:has`/`:not`/`:is`/`:where` procedural selector,
-   unparsable cosmetic line, or scriptlet. Exact host/selector pairs that an anti-adblock page
-   probes can be dropped through `cosmetic.detectable_exclusions`; an entry must list the rule's
-   complete host set and only matches a non-generic native CSS hide.
+   unparsable cosmetic line, or scriptlet. Exact rules that an anti-adblock page probes are dropped
+   through a Warden's Addon (`config/addons/*.toml`): the addon names the exact upstream or
+   canonical text, records `ADDON_EXCLUDED`, and never widens to another host. Addons can also
+   inject native rules, which must pass the same admission gates.
 
 ## Option support — short version
 

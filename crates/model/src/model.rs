@@ -60,6 +60,8 @@ pub enum ExclusionReason {
     /// A rule format that is intentionally excluded because it is easy for a page to fingerprint
     /// and use for anti-adblock detection (for example in-page scriptlet injection).
     Detectable(String),
+    /// A rule removed by an explicit Warden's Addon patch before admission.
+    AddonExcluded(String),
     UnknownResource(String),
     Trust(String),
     BadfilterResolved,
@@ -80,6 +82,7 @@ impl ExclusionReason {
             Self::SlowCosmetic(_) => "SLOW_COSMETIC_OPERATOR",
             Self::ActionOperator => "ACTION_OPERATOR",
             Self::Detectable(_) => "DETECTABLE_FORMAT",
+            Self::AddonExcluded(_) => "ADDON_EXCLUDED",
             Self::UnknownResource(_) => "UNKNOWN_RESOURCE",
             Self::Trust(_) => "ENGINE_TRUST",
             Self::BadfilterResolved => "BADFILTER_RESOLVED",
@@ -97,6 +100,7 @@ impl ExclusionReason {
             | Self::UnsupportedSyntax(s)
             | Self::SlowCosmetic(s)
             | Self::Detectable(s)
+            | Self::AddonExcluded(s)
             | Self::UnknownResource(s)
             | Self::Trust(s)
             | Self::Policy(s)

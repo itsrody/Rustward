@@ -29,6 +29,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "addons"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "fetch",
+ "model",
+ "parse",
+ "serde",
+]
+
+[[package]]
 name = "addr"
 version = "0.15.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1244,6 +1255,7 @@ name = "rustward"
 version = "0.1.0"
 dependencies = [
  "adblock",
+ "addons",
  "admit",
  "analyze",
  "anyhow",

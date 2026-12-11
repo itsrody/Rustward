@@ -15,7 +15,7 @@ engine source and the differential verification corpus are the only semantic ora
 | Agent constraints and workflow | this file |
 | Engine-facing behavior and change recipes | `.opencode/skills/adblock-rust/SKILL.md` and its `references/` |
 | Engine ground truth | `~/.cargo/registry/src/index.crates.io-*/adblock-0.13.7/` |
-| Current config and pins | `config/sources.toml`, `config/profiles.toml` |
+| Current config and pins | `config/sources.toml`, `config/profiles.toml`, `config/addons/` |
 | Long-form design | `docs/ARCHITECTURE.md` |
 | Open quality work | `docs/QUALITY_BACKLOG.md` |
 | Published truth | `dist/` and `dist/reports/` |
@@ -57,8 +57,8 @@ Do not implement from it without checking the code and the skill.
 ## Pipeline and repo map
 
 ```
-fetch -> parse -> admit -> dedup -> rewrite -> emit -> verify + bench -> publish
-                              \-> analyze (metrics/classification)
+fetch -> parse -> addons -> admit -> dedup -> rewrite -> emit -> verify + bench -> publish
+                                \-> analyze (metrics/classification)
 ```
 
 | Path | Responsibility |
@@ -66,6 +66,7 @@ fetch -> parse -> admit -> dedup -> rewrite -> emit -> verify + bench -> publish
 | `crates/model` | Config, canonical IR, resource catalog, shared hashing/report types |
 | `crates/fetch` | Pinned HTTP/local loading, includes, cache blobs, `lists.lock` |
 | `crates/parse` | Directive evaluation and engine-backed parsing into the canonical IR |
+| `crates/addons` | Warden's Addons: exact exclusions plus synthetic-source injections |
 | `crates/analyze` | Eligibility labels, rule families, metrics |
 | `crates/admit` | Golden-rule D-gates, resource trust/realization, `$badfilter` resolution |
 | `crates/dedup` | Exact/semantic dedup, source-priority retention, badfilter barriers |
@@ -74,6 +75,7 @@ fetch -> parse -> admit -> dedup -> rewrite -> emit -> verify + bench -> publish
 | `crates/verify` | Two-engine differential harness, corpus generation, benchmarks |
 | `crates/cli` | `rustward` binary, staged publishing, exit codes |
 | `config/sources.toml` | Engine pin/profile, 19 sources, verification and rewrite policy |
+| `config/addons/*.toml` | SHA-hashed declarative patches applied between PARSE and ADMIT |
 | `config/resources/*.json` | SHA-pinned official uBO/Brave executable resources |
 | `.opencode/skills/adblock-rust/` | Expert engine/filter knowledge; read before engine-facing work |
 | `crates/*/tests`, `tests/fixtures` | Unit, equivalence, resource-coverage, and end-to-end fixture tests |
@@ -97,6 +99,8 @@ cargo run -- verify --candidate path/to/list.txt
 cargo run -- bench
 cargo run -- bench --candidate path/to/list.txt
 cargo run -- resources
+cargo run -- addons
+cargo run -- addons --json
 cargo run -- analyze
 
 # Refresh source pins after reviewing upstream changes
@@ -124,6 +128,7 @@ All `references/...` paths below live under `.opencode/skills/adblock-rust/`.
 | Output ordering or performance | `references/performance-and-indexing.md` | `emit`, `verify` | Canonical order, zero emit-order violations, bench deltas, unchanged decisions |
 | Scriptlet/redirect/resource support | `references/resources-and-trust.md` | `config/resources`, `admit`, resource tests | Snapshot digest, permission/dependency closure, engine realization, official name |
 | Add/remove/update a source | `config/sources.toml`, README sources | `config/sources.toml`, `tests/fixtures/sources.toml` | SHA-256 pin, license, recalculated build ID, reviewed output delta |
+| Addon patch or injection | this file, `docs/ARCHITECTURE.md` §Warden's Addons | `config/addons/`, `addons`, `model` | Exact-text match or lookalike non-match, typed `ADDON_EXCLUDED`, required exclusion hit, injection admitted and verified, addon receipt |
 | Engine version bump | `references/pin-upgrade.md` | `Cargo.toml`, lockfile, config, fixtures, docs | Full checklist, every output/verify/bench delta explained, DAT compatibility checked |
 
 When an upstream rule has no native equivalent, **exclude it and record why**. Do not add a new
@@ -160,10 +165,13 @@ scriptlet, and unparsable cosmetic lines. Any value above zero adds a mismatch a
 publication. PARSE carries unsupported procedural shapes as `CosmeticPayload::SlowProcedural` so
 they are rejected at ADMIT with `SLOW_COSMETIC_OPERATOR` rather than masquerading as native CSS.
 Scriptlet injection is excluded at ADMIT as `DETECTABLE_FORMAT` because in-page JavaScript is easy
-to fingerprint; `Config::load` refuses `allow_vetted_scriptlets = true`. Explicit
-`cosmetic.detectable_exclusions` entries also drop exact native CSS hide selectors that a page
-probes as an anti-adblock bait; an entry must list the rule's complete host set, so it never widens
-to another host.
+to fingerprint; `Config::load` refuses `allow_vetted_scriptlets = true`. **Warden's Addons** live in
+`config/addons/*.toml` and apply between PARSE and ADMIT. An addon may exclude exact upstream or
+canonical rule text (optionally scoped by source) and inject native rules. Exclusions are recorded
+as `ADDON_EXCLUDED`, required exclusions fail the build when they match nothing, and injected rules
+(`addon:<id>`) must survive the normal admission gates. This is the only way to drop a selector that
+a page probes as an anti-adblock bait; there is no selector heuristic and no host widening.
+`rustward addons` lists patches; `dist/reports/addons.json` carries the per-patch receipt.
 
 ## Performance contract
 
@@ -212,7 +220,8 @@ Audit the published result instead of trusting the green check:
 ```sh
 jq '{required, mismatch_count: (.mismatches | length), golden_rule_violations,
      emit_order_violations, cases_checked, index, coverage}' dist/reports/verify.json
-jq '{adblock_version, sources: (.sources | length)}' dist/reports/manifest.json
+jq '{adblock_version, sources: (.sources | length), addons}' dist/reports/manifest.json
+jq '{loaded, enabled, exclusions_applied, injections}' dist/reports/addons.json
 cat dist/reports/bench.json
 grep -m1 '^! Rustward: rules=' dist/Rustward.txt
 ```
@@ -260,6 +269,8 @@ source-pin conflict, keep the newly intended source entry and `git rebase --cont
 - [ ] `index.fallback_violations` is zero; any allowlisted fallback is inherently tokenless.
 - [ ] `cosmetic.violations` is zero; emitted cosmetics stay native CSS or confirmed procedural
       (`has-text`/`matches-attr`, literal), and no scriptlets are emitted (`DETECTABLE_FORMAT`).
+- [ ] Every enabled addon exclusion matched or is explicitly `require_match = false`, and every
+      injected rule was admitted and appears in `reports/addons.json`.
 - [ ] Coverage did not collapse; every exclusion has a typed reason.
 - [ ] Bench explains its deltas; candidate bytes/build/QPS do not regress.
 - [ ] Emitted rules remain native and indexable; no dialect widening or off-engine emulation.

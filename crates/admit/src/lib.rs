@@ -9,9 +9,8 @@ use adblock::{
 use anyhow::{Context, Result};
 use model::{
     AdmissionResult, Config, CosmeticPayload, DialectGap, Eligibility, ExclusionReason,
-    ExclusionRecord, GapClass, HideOrUnhide, NetworkRule, ParsedOutcome, ParsedRecord,
-    ResourceCatalog, ResourceDecision, Rule, RuleState, ScriptletGrade, model::CosmeticRule,
-    util::is_literal_arg,
+    ExclusionRecord, GapClass, NetworkRule, ParsedOutcome, ParsedRecord, ResourceCatalog,
+    ResourceDecision, Rule, RuleState, ScriptletGrade, model::CosmeticRule, util::is_literal_arg,
 };
 use std::{collections::BTreeSet, path::Path};
 
@@ -261,18 +260,6 @@ fn admit_cosmetic(
         ));
     }
 
-    if let Some(exclusion) = detectable_cosmetic_exclusion(&rule, config) {
-        let detail = exclusion
-            .reason
-            .as_deref()
-            .unwrap_or("host-qualified selector is used as an anti-adblock bait");
-        return Err(ExclusionReason::Detectable(format!(
-            "anti-detection selector `{}` for {}: {detail}",
-            exclusion.selector,
-            rule.hosts.join(",")
-        )));
-    }
-
     if rule.script_inject {
         if !config.cosmetic.allow_vetted_scriptlets {
             // Scriptlets execute in page context and define or mutate globals, property
@@ -352,34 +339,6 @@ fn admit_cosmetic(
         CosmeticPayload::VettedScriptlet { .. } => unreachable!(),
     }
     Ok(rule)
-}
-
-/// Match the explicit anti-detection policy. Only a non-generic native CSS hide whose complete
-/// host set is named by one entry qualifies; negated/entity hosts and procedural payloads are
-/// never widened into an exclusion.
-fn detectable_cosmetic_exclusion<'a>(
-    rule: &CosmeticRule,
-    config: &'a Config,
-) -> Option<&'a model::DetectableCosmeticExclusion> {
-    if rule.action != HideOrUnhide::Hide
-        || rule.generic
-        || rule.hosts.is_empty()
-        || !rule.not_hosts.is_empty()
-        || !rule.entities.is_empty()
-        || !rule.not_entities.is_empty()
-    {
-        return None;
-    }
-    let CosmeticPayload::NativeCss(selector) = &rule.payload else {
-        return None;
-    };
-    config.cosmetic.detectable_exclusions.iter().find(|entry| {
-        entry.selector == *selector
-            && rule
-                .hosts
-                .iter()
-                .all(|host| entry.hosts.iter().any(|listed| listed == host))
-    })
 }
 
 fn has_unsupported_gap(gaps: &[DialectGap]) -> bool {

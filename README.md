@@ -55,10 +55,13 @@ and path wildcards remain excluded. Literal `:contains(...)` selectors are norma
 `:has-text(...)` with receipts and an ABP-extended verification baseline. A cosmetic tier gate
 re-parses the emitted list and requires every rule to be native CSS or one literal
 `:has-text`/`:matches-attr`; scriptlet injection is excluded as `DETECTABLE_FORMAT` because in-page
-JavaScript is fingerprintable. `cosmetic.violations` must be zero. An explicit
-`cosmetic.detectable_exclusions` policy can also drop exact host/selector pairs that a page probes as
-an anti-adblock bait; an entry must name the rule's complete host set and never widens to another
-host.
+JavaScript is fingerprintable. `cosmetic.violations` must be zero. Warden's Addons
+(`config/addons/*.toml`) can drop exact upstream rules and inject native rules that pass the same
+gates. This is how the list removes selectors that a page probes as an anti-adblock bait: an addon
+names the exact rule text (optionally scoped to sources) and records it as `ADDON_EXCLUDED`, so a
+patch never widens to another host. Required exclusions fail the build when upstream renames a rule,
+and every injected rule must survive admission. `rustward addons` lists the loaded patches and
+`dist/reports/addons.json` receipts record what matched.
 
 ## GitHub Actions
 

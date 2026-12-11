@@ -557,6 +557,20 @@ pub struct ExclusionRecord {
     pub reason: ExclusionReason,
 }
 
+/// Escapes tab and newline characters for TSV output in a single pass, avoiding
+/// intermediate allocations from chained `.replace()` calls.
+fn escape_tsv(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for ch in s.chars() {
+        match ch {
+            '\t' => out.push(' '),
+            '\n' => out.push(' '),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
 impl ExclusionRecord {
     pub fn tsv_row(&self) -> String {
         format!(
@@ -565,8 +579,8 @@ impl ExclusionRecord {
             self.line_no,
             self.dialect.as_str(),
             self.reason.code(),
-            self.reason.detail().replace('\t', " ").replace('\n', " "),
-            self.text.replace('\t', " ").replace('\n', " ")
+            escape_tsv(self.reason.detail()),
+            escape_tsv(&self.text),
         )
     }
 }
@@ -589,9 +603,9 @@ impl DroppedRecord {
             self.source_id,
             self.line_no,
             self.dialect.as_str(),
-            self.reason.replace('\t', " ").replace('\n', " "),
-            self.detail.replace('\t', " ").replace('\n', " "),
-            self.text.replace('\t', " ").replace('\n', " ")
+            escape_tsv(&self.reason),
+            escape_tsv(&self.detail),
+            escape_tsv(&self.text),
         )
     }
 }
@@ -757,7 +771,7 @@ pub struct CosmeticCoverage {
     pub samples: Vec<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct VerifyReport {
     pub required: bool,
     pub mismatches: Vec<Mismatch>,
@@ -772,22 +786,7 @@ pub struct VerifyReport {
     pub cosmetic: CosmeticCoverage,
 }
 
-impl Default for VerifyReport {
-    fn default() -> Self {
-        Self {
-            required: false,
-            mismatches: Vec::new(),
-            cases_checked: 0,
-            golden_rule_violations: 0,
-            emit_order_violations: 0,
-            coverage: VerifyCoverage::default(),
-            index: IndexCoverage::default(),
-            cosmetic: CosmeticCoverage::default(),
-        }
-    }
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct BenchReport {
     pub admitted_opt_bytes: usize,
     pub candidate_opt_bytes: usize,
@@ -798,22 +797,6 @@ pub struct BenchReport {
     pub admitted_qps: f64,
     pub candidate_qps: f64,
     pub emit_order: String,
-}
-
-impl Default for BenchReport {
-    fn default() -> Self {
-        Self {
-            admitted_opt_bytes: 0,
-            candidate_opt_bytes: 0,
-            admitted_noopt_bytes: 0,
-            candidate_noopt_bytes: 0,
-            admitted_build_ms: 0,
-            candidate_build_ms: 0,
-            admitted_qps: 0.0,
-            candidate_qps: 0.0,
-            emit_order: String::new(),
-        }
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -867,21 +850,10 @@ impl BuildReport {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct AnalysisReport {
     pub metrics: BTreeMap<String, Value>,
     pub dialects: BTreeMap<String, usize>,
     pub gaps: BTreeMap<String, usize>,
     pub eligibility: BTreeMap<String, usize>,
-}
-
-impl Default for AnalysisReport {
-    fn default() -> Self {
-        Self {
-            metrics: BTreeMap::new(),
-            dialects: BTreeMap::new(),
-            gaps: BTreeMap::new(),
-            eligibility: BTreeMap::new(),
-        }
-    }
 }

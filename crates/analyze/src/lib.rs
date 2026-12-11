@@ -68,10 +68,8 @@ pub fn analyze(
         let gap_sources: &[model::DialectGap] = match &record.outcome {
             ParsedOutcome::Network(rule) => &rule.dialect_gaps,
             ParsedOutcome::Cosmetic(rule) => &rule.dialect_gaps,
-            ParsedOutcome::Unsupported { gap, .. } => match gap {
-                Some(gap) => std::slice::from_ref(gap),
-                None => &[],
-            },
+            ParsedOutcome::Unsupported { gap: Some(gap), .. } => std::slice::from_ref(gap),
+            ParsedOutcome::Unsupported { gap: None, .. } => &[],
             _ => &[],
         };
         for gap in gap_sources {
@@ -88,7 +86,7 @@ pub fn analyze(
                     "semantic_gaps_unresolved"
                 };
                 bump(&mut metrics, key);
-                bump(&mut metrics, &format!("{key}_{}", gap.kind));
+                bump(&mut metrics, format!("{key}_{}", gap.kind));
             }
         }
         match &record.outcome {
@@ -100,7 +98,7 @@ pub fn analyze(
             ParsedOutcome::Empty => bump(&mut metrics, "empty_lines"),
             ParsedOutcome::Skipped { reason } => {
                 bump(&mut metrics, "hosts_skips");
-                bump(&mut metrics, &format!("hosts_skips_{reason}"));
+                bump(&mut metrics, format!("hosts_skips_{reason}"));
             }
             // An addon exclusion removes an otherwise valid rule; it is not a parse failure.
             ParsedOutcome::Unsupported {
@@ -136,11 +134,11 @@ pub fn analyze(
     for exclusion in &admission.excluded {
         match &exclusion.reason {
             ExclusionReason::BatchExcluded(family) => {
-                bump(&mut metrics, &format!("batch_excluded_{family}"));
+                bump(&mut metrics, format!("batch_excluded_{family}"));
             }
             ExclusionReason::SemanticGap(kind) => {
                 bump(&mut metrics, "semantic_gaps_excluded");
-                bump(&mut metrics, &format!("semantic_gaps_excluded_{kind}"));
+                bump(&mut metrics, format!("semantic_gaps_excluded_{kind}"));
             }
             _ => {}
         }

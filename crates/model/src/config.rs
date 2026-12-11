@@ -14,20 +14,15 @@ use crate::{
     util::sha256_hex,
 };
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum Dialect {
     Abp,
     Adguard,
     Ubo,
     Hosts,
+    #[default]
     Auto,
-}
-
-impl Default for Dialect {
-    fn default() -> Self {
-        Self::Auto
-    }
 }
 
 impl Dialect {
@@ -42,17 +37,12 @@ impl Dialect {
     }
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum SourceFormat {
+    #[default]
     Standard,
     Hosts,
-}
-
-impl Default for SourceFormat {
-    fn default() -> Self {
-        Self::Standard
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -144,7 +134,7 @@ impl Default for VerifyConfig {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct DirectivesConfig {
     #[serde(default)]
     pub enabled: bool,
@@ -152,16 +142,6 @@ pub struct DirectivesConfig {
     pub env: Vec<String>,
     #[serde(default)]
     pub include_root: Option<PathBuf>,
-}
-
-impl Default for DirectivesConfig {
-    fn default() -> Self {
-        Self {
-            enabled: false,
-            env: Vec::new(),
-            include_root: None,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -284,21 +264,12 @@ impl Default for CosmeticConfig {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct RewriteConfig {
     #[serde(default)]
     pub enabled: Vec<String>,
     #[serde(default)]
     pub regex_fusion: bool,
-}
-
-impl Default for RewriteConfig {
-    fn default() -> Self {
-        Self {
-            enabled: Vec::new(),
-            regex_fusion: false,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

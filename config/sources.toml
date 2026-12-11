@@ -119,7 +119,7 @@ regex_fusion = false
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
-sha256 = "c6c556f9c7f78186c4c107ff8079ff194749c87a7c3ede7ab3aaa3b5e7c96f83"
+sha256 = "ce2eb276a9f818a4f577e948808eec9b666f484b16a3cc2e3daebaeefa1257d0"
 dialect = "ubo"
 format = "standard"
 priority = 100
@@ -132,7 +132,7 @@ license = "AdGuard Base filter (without EasyList); see upstream ! Title/! Descri
 [[source]]
 id = "ag-tracking"
 url = "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt"
-sha256 = "bc66f7035eb1ca5ddf58fc46b71fa3ef45f7c0ad8a8ccc2c988623d6d68420e3"
+sha256 = "4b0b402f777db428c90d8540371ce0a3ab1949101d09251a0ed5f621aa931f4f"
 dialect = "ubo"
 format = "standard"
 priority = 98
@@ -145,7 +145,7 @@ license = "AdGuard Tracking Protection; see upstream ! Title/! Description metad
 [[source]]
 id = "ag-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt"
-sha256 = "453d21e3db1e4ee127b07762731411082e82f1b3a067fa50fda1e3e750cdf294"
+sha256 = "b4eb4cc03790ec03c0d06b80bc109454caaee91911d31540e09455711bb97904"
 dialect = "ubo"
 format = "standard"
 priority = 96
@@ -158,7 +158,7 @@ license = "AdGuard Annoyances; see upstream ! Title/! Description metadata"
 [[source]]
 id = "easyprivacy"
 url = "https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt"
-sha256 = "b6177c8f4a6cbc1a66ff50067e749e7d11b197187d0fffdb15eee939c87d98a1"
+sha256 = "85a6482944d9c85da1c93678442128cff2d1453305c9dbf922b9abe7ba6a0128"
 dialect = "ubo"
 format = "standard"
 priority = 94
@@ -184,7 +184,7 @@ license = "Fanboy's Annoyances; see upstream ! Title/! Description metadata"
 [[source]]
 id = "fanboy-social"
 url = "https://filters.adtidy.org/extension/ublock/filters/123_optimized.txt"
-sha256 = "0018a82e31a61bc7da65e770d1f73bdc597a8a259871e5e3a66b6f0374880d43"
+sha256 = "3fb6ead2a342eedaaec291e7d6adb35915d5f456464577bcb479b6bb50f7e9dd"
 dialect = "ubo"
 format = "standard"
 priority = 90
@@ -210,7 +210,7 @@ license = "Web Annoyances Ultralist; see upstream ! Title/! Description metadata
 [[source]]
 id = "warning-removal"
 url = "https://filters.adtidy.org/extension/ublock/filters/207_optimized.txt"
-sha256 = "5921dc5f165e176e221a2ee7d1a9d7b324d1efa86c5c935e9c7382d36b21c71e"
+sha256 = "6afdb4855030b2cde590645163582c25d4afbb7097281b58302d1336c2effdd1"
 dialect = "ubo"
 format = "standard"
 priority = 86
@@ -249,7 +249,7 @@ license = "Phishing URL Blocklist; see upstream ! Title/! Description metadata"
 [[source]]
 id = "scam-blocklist"
 url = "https://filters.adtidy.org/extension/ublock/filters/256_optimized.txt"
-sha256 = "4477c663e037ec8c687e924f819a45fbd727a010054ed2ebd59ceff1ffd524d9"
+sha256 = "ff9cd1a0b80a14399c03df0e18070ef272f224ab1f279853c7ce2530d8c20ba6"
 dialect = "ubo"
 format = "standard"
 priority = 78

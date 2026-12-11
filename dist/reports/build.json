@@ -1,78 +1,82 @@
 {
-  "build_id": "11f0f7eb9d83716a1286752efff4e4465ed1bf21c18ce1ff5fc3390ae56578d0",
-  "config_hash": "11dd55730b51dccefacf80488f85f515de4332c90f85eb70f3149d2f102daa04",
+  "build_id": "140dac6e2e495682e2ab82b9002f3d3277e366f24d4ee61f35923bd5afdc3727",
+  "config_hash": "f09ddb864cab0da8c244cbddbc5b4f55cad503a73618df2cbe93dc93c0d5b1ae",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "09ae30a42366d765957fed292bf27f739a7dc9bf2b7422a7b2ddf902914d1984",
+  "lists_lock_hash": "13056f8f15b0bfffbf153a6415f49e00a9de605b6e532a5f49d4609adaeded9a",
   "adblock_version": "=0.13.7",
   "emit_order": "compiler-friendly-v1",
   "metrics": {
     "badfilter_resolved": 115,
     "badfilter_targets_pruned": 16,
-    "batch_excluded_nested_procedural": 680,
-    "comments": 73074,
-    "cosmetic_fast_native": 69310,
-    "cosmetic_hosts_checked": 63281,
-    "cosmetic_hosts_total": 78585,
+    "batch_excluded_nested_procedural": 638,
+    "comments": 73076,
+    "cosmetic_fast_native": 68725,
+    "cosmetic_hosts_checked": 63186,
+    "cosmetic_hosts_total": 78489,
     "cosmetic_light_procedural": 415,
-    "cosmetic_rules": 81035,
+    "cosmetic_rules": 80450,
+    "cosmetic_tier_native_css": 57596,
+    "cosmetic_tier_procedural": 391,
+    "cosmetic_tier_rules": 80450,
+    "cosmetic_tier_scriptlets": 22463,
+    "cosmetic_tier_violations": 0,
     "cosmetic_vetted_scriptlet": 25386,
     "decision_mismatches": 0,
     "directives": 101,
     "duplicates_exact": 57576,
     "duplicates_semantic": 2950,
-    "effective_cosmetic_rules": 107172,
-    "effective_network_rules": 790804,
-    "eligible": 875993,
+    "effective_cosmetic_rules": 106531,
+    "effective_network_rules": 790807,
+    "eligible": 875411,
     "empty_lines": 4072,
-    "excluded_by_gate": 23772,
+    "excluded_by_gate": 24360,
     "golden_rule_violations": 0,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "index_builder_dropped": 0,
-    "index_distinct_token_buckets": 541397,
+    "index_distinct_token_buckets": 541401,
     "index_fallback": 3,
     "index_fallback_allowlisted": 3,
     "index_fallback_violations": 0,
     "index_max_token_bucket": 71,
     "index_multi_domain": 22,
     "index_optimizer_fused": 11,
-    "index_pattern_token": 676784,
+    "index_pattern_token": 676787,
     "index_remove_param": 426,
-    "index_rules": 680754,
+    "index_rules": 680757,
     "index_single_domain": 3507,
     "index_to_domain": 1,
-    "last_modified": "Fri, 11 Dec 2026 08:57:36 +0000",
+    "last_modified": "Fri, 11 Dec 2026 09:53:45 +0000",
     "metadata": 42,
-    "network_rules": 680754,
-    "network_rules_probed": 246084,
-    "network_rules_total": 781013,
-    "output_fast_native_css": 58181,
+    "network_rules": 680757,
+    "network_rules_probed": 245918,
+    "network_rules_total": 781016,
+    "output_fast_native_css": 57596,
     "output_light_procedural": 391,
-    "output_lines": 761789,
+    "output_lines": 761207,
     "output_vetted_scriptlet": 22463,
-    "parse_errors": 1789,
-    "raw_lines": 977077,
+    "parse_errors": 2433,
+    "raw_lines": 977085,
     "receipts_exercised": 57424,
     "rewrites_applied": 59068,
-    "semantic_gaps_accepted": 68805,
-    "semantic_gaps_accepted_all": 68805,
-    "semantic_gaps_excluded": 511,
+    "semantic_gaps_accepted": 68807,
+    "semantic_gaps_accepted_all": 68807,
+    "semantic_gaps_excluded": 509,
     "semantic_gaps_excluded_entity_domain": 367,
     "semantic_gaps_excluded_match-case": 99,
     "semantic_gaps_excluded_matches-css": 8,
-    "semantic_gaps_excluded_matches-path": 18,
+    "semantic_gaps_excluded_matches-path": 17,
     "semantic_gaps_excluded_ubo_bare_hostname": 2,
-    "semantic_gaps_excluded_upward": 17,
-    "semantic_gaps_unresolved": 1284,
+    "semantic_gaps_excluded_upward": 16,
+    "semantic_gaps_unresolved": 1252,
     "semantic_gaps_unresolved_entity_domain": 390,
-    "semantic_gaps_unresolved_extended-css": 1,
     "semantic_gaps_unresolved_match-case": 107,
-    "semantic_gaps_unresolved_matches-css": 83,
-    "semantic_gaps_unresolved_matches-path": 101,
+    "semantic_gaps_unresolved_matches-css": 66,
+    "semantic_gaps_unresolved_matches-path": 90,
     "semantic_gaps_unresolved_ubo_bare_hostname": 2,
-    "semantic_gaps_unresolved_upward": 572,
-    "semantic_gaps_unresolved_xpath": 28,
+    "semantic_gaps_unresolved_upward": 570,
+    "semantic_gaps_unresolved_xpath": 27,
     "verify_cases": 488660
   },
   "receipts": [
@@ -359,13 +363,31 @@
       }
     },
     {
-      "id": "cosmetic_host_union-f4b129db429a",
+      "id": "cosmetic_host_union-6fe31a1318d3",
       "family": "cosmetic_host_union",
       "before": [
-        "livestreams.click,mylivestream.pro###openLinks",
-        "mediacast.click,playcast.click###openLinks"
+        "hotspotshield.com,zendesk.com,4900.co.jp,wowjp.net,k-yoga.ru,disasterscans.com,mcgrp.ru,boehms-dax-strategie.de,lifeistravel.com.ua,inettools.net,thehackernews.com###ouibounce-modal",
+        "lohnsteuer-kompakt.de###ouibounce-modal",
+        "185.217.95.30###ouibounce-modal",
+        "breakingbelizenews.com,bitdegree.org###ouibounce-modal",
+        "arti-definisi-pengertian.info###ouibounce-modal"
       ],
-      "after": "livestreams.click,mediacast.click,mylivestream.pro,playcast.click###openLinks",
+      "after": "185.217.95.30,4900.co.jp,arti-definisi-pengertian.info,bitdegree.org,boehms-dax-strategie.de,breakingbelizenews.com,disasterscans.com,hotspotshield.com,inettools.net,k-yoga.ru,lifeistravel.com.ua,lohnsteuer-kompakt.de,mcgrp.ru,thehackernews.com,wowjp.net,zendesk.com###ouibounce-modal",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-7c042f2c2b54",
+      "family": "cosmetic_host_union",
+      "before": [
+        "fullvideosporn.com###s-suggesters",
+        "pornhits.com###s-suggesters"
+      ],
+      "after": "fullvideosporn.com,pornhits.com###s-suggesters",
       "source_id": "ag-base",
       "checks": [
         "selector-equality",
@@ -374,13 +396,355 @@
       ]
     },
     {
-      "id": "cosmetic_host_union-7e2005d75f55",
+      "id": "cosmetic_host_union-75c028a32f22",
       "family": "cosmetic_host_union",
       "before": [
-        "its.porn###rock-widget-host",
-        "rock.porn###rock-widget-host"
+        "bordoklavyeli.net###text-5",
+        "te4h.ru,ruled.me,chugaku-juken.com,testandmeasurementtips.com,investmentwatchblog.com###text-5",
+        "androidiani.com###text-5",
+        "rlsbb.ru,rlsbb.cc,rlsbb.to,rlsbb.in,watchcartoononline.bz,etherealgames.com,vivahentai4u.net,windowsnoticias.com,alitajran.com,mojobb.com,freecoursesites.net,javhoho.com###text-5",
+        "nekomeowmeow.com###text-5",
+        "javhoho.com###text-5"
       ],
-      "after": "its.porn,rock.porn###rock-widget-host",
+      "after": "alitajran.com,androidiani.com,bordoklavyeli.net,chugaku-juken.com,etherealgames.com,freecoursesites.net,investmentwatchblog.com,javhoho.com,mojobb.com,nekomeowmeow.com,rlsbb.cc,rlsbb.in,rlsbb.ru,rlsbb.to,ruled.me,te4h.ru,testandmeasurementtips.com,vivahentai4u.net,watchcartoononline.bz,windowsnoticias.com###text-5",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-b231cf670939",
+      "family": "cosmetic_host_union",
+      "before": [
+        "blogtruyen.vn##.BT-Ads",
+        "blogtruyen.com##.BT-Ads"
+      ],
+      "after": "blogtruyen.com,blogtruyen.vn##.BT-Ads",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-40a4c677c944",
+      "family": "cosmetic_host_union",
+      "before": [
+        "aniagotuje.pl##.ad1",
+        "russian.fansshare.com,navbharattimes.indiatimes.com,88files.net,gadgetsnow.com##.ad1",
+        "maharashtratimes.com##.ad1",
+        "economictimes.com,eisamay.com,indiatimes.com,samayam.com,vijaykarnataka.com##.ad1"
+      ],
+      "after": "88files.net,aniagotuje.pl,economictimes.com,eisamay.com,gadgetsnow.com,indiatimes.com,maharashtratimes.com,navbharattimes.indiatimes.com,russian.fansshare.com,samayam.com,vijaykarnataka.com##.ad1",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-afd18139f6ca",
+      "family": "cosmetic_host_union",
+      "before": [
+        "ranker.com,androidcentral.com,imore.com##.adunit",
+        "whathifi.com##.adunit",
+        "timesnownews.com,timesnowhindi.com,timesnowmarathi.com,zoomtventertainment.com##.adunit"
+      ],
+      "after": "androidcentral.com,imore.com,ranker.com,timesnowhindi.com,timesnowmarathi.com,timesnownews.com,whathifi.com,zoomtventertainment.com##.adunit",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-68173a588e09",
+      "family": "cosmetic_host_union",
+      "before": [
+        "encyclopedia.com,qz.com##.article-content-ad",
+        "qz.com##.article-content-ad"
+      ],
+      "after": "encyclopedia.com,qz.com##.article-content-ad",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-12cee73c5a7c",
+      "family": "cosmetic_host_union",
+      "before": [
+        "hanime.tv##.banner_iframe",
+        "planhub.ca##.banner_iframe"
+      ],
+      "after": "hanime.tv,planhub.ca##.banner_iframe",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-4c22cdf22b42",
+      "family": "cosmetic_host_union",
+      "before": [
+        "japan-design.jp,gaystarnews.com,rauchmeldungen.de##.boxzilla-container",
+        "hydrogenfuelnews.com,marijuanamoment.net,beverlypress.com,kdnuggets.com,edtimes.in,rossiniartsite.com,tip-berlin.de,stoodnt.com,zimamagazine.com##.boxzilla-container",
+        "smartydns.com##.boxzilla-container",
+        "libreshot.com,jav1080.com,sex-leaks.com,gay1080.com,javsister.com##.boxzilla-container"
+      ],
+      "after": "beverlypress.com,edtimes.in,gay1080.com,gaystarnews.com,hydrogenfuelnews.com,japan-design.jp,jav1080.com,javsister.com,kdnuggets.com,libreshot.com,marijuanamoment.net,rauchmeldungen.de,rossiniartsite.com,sex-leaks.com,smartydns.com,stoodnt.com,tip-berlin.de,zimamagazine.com##.boxzilla-container",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-7b9a172fef63",
+      "family": "cosmetic_host_union",
+      "before": [
+        "substack.com##.container-jsOc9L",
+        "substack.com,theshortcut.com##.container-jsOc9L"
+      ],
+      "after": "substack.com,theshortcut.com##.container-jsOc9L",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-ed0ced531d29",
+      "family": "cosmetic_host_union",
+      "before": [
+        "goforporn.com##.direction",
+        "mdpi.com##.direction"
+      ],
+      "after": "goforporn.com,mdpi.com##.direction",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-a3dbd9b8d4c4",
+      "family": "cosmetic_host_union",
+      "before": [
+        "tranny.one,tubous.com##.flirt-footer",
+        "sunporno.com##.flirt-footer"
+      ],
+      "after": "sunporno.com,tranny.one,tubous.com##.flirt-footer",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-0aeaddc66313",
+      "family": "cosmetic_host_union",
+      "before": [
+        "gazzetta.gr##.google-add",
+        "takvim.com.tr##.google-add"
+      ],
+      "after": "gazzetta.gr,takvim.com.tr##.google-add",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-6233abfec2db",
+      "family": "cosmetic_host_union",
+      "before": [
+        "laprovence.com,foxnews.com##.item-newsletter",
+        "commonwealmagazine.org,foxnews.com,outkick.com##.item-newsletter"
+      ],
+      "after": "commonwealmagazine.org,foxnews.com,laprovence.com,outkick.com##.item-newsletter",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-76ce3731f40e",
+      "family": "cosmetic_host_union",
+      "before": [
+        "az##.makerekframe",
+        "sonxeber.az##.makerekframe"
+      ],
+      "after": "az,sonxeber.az##.makerekframe",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-7c9c1646f37f",
+      "family": "cosmetic_host_union",
+      "before": [
+        "ibtimes.com##.newsletter-in-article",
+        "ibtimes.co.uk,ibtimes.com,latintimes.com,musictimes.com##.newsletter-in-article"
+      ],
+      "after": "ibtimes.co.uk,ibtimes.com,latintimes.com,musictimes.com##.newsletter-in-article",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-80c92311349b",
+      "family": "cosmetic_host_union",
+      "before": [
+        "biznesalert.pl##.partners",
+        "smashingmagazine.com##.partners",
+        "patched.to,foxnews.com##.partners"
+      ],
+      "after": "biznesalert.pl,foxnews.com,patched.to,smashingmagazine.com##.partners",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-d3b2dbf6d78b",
+      "family": "cosmetic_host_union",
+      "before": [
+        "ssstc.com,teamgroupinc.com##.privacyArea",
+        "silicon-power.com,teamgroupinc.com##.privacyArea"
+      ],
+      "after": "silicon-power.com,ssstc.com,teamgroupinc.com##.privacyArea",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-4970c4206477",
+      "family": "cosmetic_host_union",
+      "before": [
+        "saby.ru##.sbis_ru-CookieAgreement",
+        "sbis.ru##.sbis_ru-CookieAgreement"
+      ],
+      "after": "saby.ru,sbis.ru##.sbis_ru-CookieAgreement",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-792ef16a4834",
+      "family": "cosmetic_host_union",
+      "before": [
+        "porner.tv,pornmonde.com##.sources",
+        "givemeaporn.com,pornborne.com##.sources",
+        "porner.tv##.sources"
+      ],
+      "after": "givemeaporn.com,pornborne.com,porner.tv,pornmonde.com##.sources",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-0cb6abfe847d",
+      "family": "cosmetic_host_union",
+      "before": [
+        "kv.by##.telegramim_button",
+        "pln-pskov.ru##.telegramim_button"
+      ],
+      "after": "kv.by,pln-pskov.ru##.telegramim_button",
+      "source_id": "ag-annoyances",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-1b7265dcbc28",
+      "family": "cosmetic_host_union",
+      "before": [
+        "pornj.com,see.xxx,pornl.com##.vda-item",
+        "pornj.com##.vda-item",
+        "pornforrelax.com##.vda-item"
+      ],
+      "after": "pornforrelax.com,pornj.com,pornl.com,see.xxx##.vda-item",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-2e0198c82b3a",
+      "family": "cosmetic_host_union",
+      "before": [
+        "next.gazeta.pl##[class^=\"ban\"]",
+        "fullassia.com##[class^=\"ban\"]"
+      ],
+      "after": "fullassia.com,next.gazeta.pl##[class^=\"ban\"]",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-9467fe2b8523",
+      "family": "cosmetic_host_union",
+      "before": [
+        "pl.ign.com##a[href^=\"https://bit.ly/\"][target=\"_blank\"] > img",
+        "motphimzz.net##a[href^=\"https://bit.ly/\"][target=\"_blank\"] > img"
+      ],
+      "after": "motphimzz.net,pl.ign.com##a[href^=\"https://bit.ly/\"][target=\"_blank\"] > img",
+      "source_id": "ag-base",
+      "checks": [
+        "selector-equality",
+        "reparse-equal",
+        "engine-differential"
+      ]
+    },
+    {
+      "id": "cosmetic_host_union-ca1803850d0c",
+      "family": "cosmetic_host_union",
+      "before": [
+        "babia.to##body > div[id][style=\"display: block;\"]",
+        "portfel.info##body > div[id][style=\"display: block;\"]"
+      ],
+      "after": "babia.to,portfel.info##body > div[id][style=\"display: block;\"]",
       "source_id": "ubo-filters-min",
       "checks": [
         "selector-equality",
@@ -389,366 +753,13 @@
       ]
     },
     {
-      "id": "cosmetic_host_union-948835984e45",
+      "id": "cosmetic_host_union-3847802fbf0a",
       "family": "cosmetic_host_union",
       "before": [
-        "linoxide.com###text-40",
-        "tennisthis.com###text-40"
+        "fotbolltransfers.com##div[class^=\"ad\"]",
+        "thesurfersview.com##div[class^=\"ad\"]"
       ],
-      "after": "linoxide.com,tennisthis.com###text-40",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-aa875db70402",
-      "family": "cosmetic_host_union",
-      "before": [
-        "linkvegastheme.com##.AdBlocker",
-        "vinstartheme.com##.AdBlocker"
-      ],
-      "after": "linkvegastheme.com,vinstartheme.com##.AdBlocker",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-9cfe12004b7a",
-      "family": "cosmetic_host_union",
-      "before": [
-        "veporn.com##.ad-zone",
-        "bgmiconfig.ink##.ad-zone"
-      ],
-      "after": "bgmiconfig.ink,veporn.com##.ad-zone",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-c0d6065ac56d",
-      "family": "cosmetic_host_union",
-      "before": [
-        "iphoneincanada.ca##.adthrive-ad",
-        "mediaite.com##.adthrive-ad",
-        "get-digital-help.com##.adthrive-ad"
-      ],
-      "after": "get-digital-help.com,iphoneincanada.ca,mediaite.com##.adthrive-ad",
-      "source_id": "ubo-annoyances-min",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-aecab8b8fbc1",
-      "family": "cosmetic_host_union",
-      "before": [
-        "theschooloflife.com##.article-banner",
-        "abw.by##.article-banner",
-        "blog.eva.ua##.article-banner",
-        "dietaesfitnesz.hu##.article-banner"
-      ],
-      "after": "abw.by,blog.eva.ua,dietaesfitnesz.hu,theschooloflife.com##.article-banner",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-06c3d1502c47",
-      "family": "cosmetic_host_union",
-      "before": [
-        "nektony.com##.banner__container",
-        "delmagyar.hu##.banner__container",
-        "11hentai.com,abebony.com,ablesbian.com,abbdsm.com,abmilf.com,abtranny.com##.banner__container"
-      ],
-      "after": "11hentai.com,abbdsm.com,abebony.com,ablesbian.com,abmilf.com,abtranny.com,delmagyar.hu,nektony.com##.banner__container",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-6cb36bf17681",
-      "family": "cosmetic_host_union",
-      "before": [
-        "lublin112.pl##.boxa",
-        "ctrl.blog##.boxa"
-      ],
-      "after": "ctrl.blog,lublin112.pl##.boxa",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-444d3ee8a3f4",
-      "family": "cosmetic_host_union",
-      "before": [
-        "slobodnadalmacija.hr##.container--break",
-        "sadnowoczesny.pl,warzywaiowoce.pl,elita-magazyn.pl,profitechnika.pl##.container--break"
-      ],
-      "after": "elita-magazyn.pl,profitechnika.pl,sadnowoczesny.pl,slobodnadalmacija.hr,warzywaiowoce.pl##.container--break",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-3455a256a8fa",
-      "family": "cosmetic_host_union",
-      "before": [
-        "habr.com,newslab.ru##.digest-subscription",
-        "habr.com##.digest-subscription"
-      ],
-      "after": "habr.com,newslab.ru##.digest-subscription",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-786fecae61c3",
-      "family": "cosmetic_host_union",
-      "before": [
-        "cumhuriyet.com.tr##.flex:has(> a[href^=\"https://news.google.com/publications/\"])",
-        "sondakika23.com##.flex:has(> a[href^=\"https://news.google.com/publications/\"])"
-      ],
-      "after": "cumhuriyet.com.tr,sondakika23.com##.flex:has(> a[href^=\"https://news.google.com/publications/\"])",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-9116219be66a",
-      "family": "cosmetic_host_union",
-      "before": [
-        "vergi.az##.gofollow > img",
-        "techfinancials.co.za##.gofollow > img"
-      ],
-      "after": "techfinancials.co.za,vergi.az##.gofollow > img",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-2108c634729a",
-      "family": "cosmetic_host_union",
-      "before": [
-        "gaypornwave.com##.it-sponsor-site",
-        "proporn.com,winporn.com##.it-sponsor-site"
-      ],
-      "after": "gaypornwave.com,proporn.com,winporn.com##.it-sponsor-site",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-2da55abdd072",
-      "family": "cosmetic_host_union",
-      "before": [
-        "doubledodgers.com,nuggetroyale.io##.mainMenuAdBox",
-        "nuggetroyale.io##.mainMenuAdBox"
-      ],
-      "after": "doubledodgers.com,nuggetroyale.io##.mainMenuAdBox",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-53d7d2438ba3",
-      "family": "cosmetic_host_union",
-      "before": [
-        "globo.com##.newsletter-g1",
-        "g1.globo.com##.newsletter-g1"
-      ],
-      "after": "g1.globo.com,globo.com##.newsletter-g1",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-23a470c51793",
-      "family": "cosmetic_host_union",
-      "before": [
-        "subiektywnieofinansach.pl##.partner-box",
-        "pexels.com##.partner-box"
-      ],
-      "after": "pexels.com,subiektywnieofinansach.pl##.partner-box",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-9ab2b5f0e27a",
-      "family": "cosmetic_host_union",
-      "before": [
-        "msecure.com,utas.edu.au,totalizator.pl,traseo.pl,wakanim.tv,novavax.com,serumshop.ru,kartoteka.by,bigo.tv##.privacy-popup",
-        "aoc.com,bigolive.tv,huaweicloud.com##.privacy-popup"
-      ],
-      "after": "aoc.com,bigo.tv,bigolive.tv,huaweicloud.com,kartoteka.by,msecure.com,novavax.com,serumshop.ru,totalizator.pl,traseo.pl,utas.edu.au,wakanim.tv##.privacy-popup",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-aa0a71f6d1fe",
-      "family": "cosmetic_host_union",
-      "before": [
-        "germancarforum.com##.samCodeUnit",
-        "slateforums.com,macanevowners.com,taycanforum.com,tacoma4g.com,4runner6g.com,f150gen14.com,mavericktruckclub.com,cotilleando.com,babia.to,anime-sharing.com,macheforum.com,cybertruckownersclub.com,tdpri.com,xbunker.nu,broncosportforum.com,jeepgladiatorforum.com,titsintops.com,nudostar.com,satelliteguys.us,forums.macrumors.com,androidrepublic.org##.samCodeUnit"
-      ],
-      "after": "4runner6g.com,androidrepublic.org,anime-sharing.com,babia.to,broncosportforum.com,cotilleando.com,cybertruckownersclub.com,f150gen14.com,forums.macrumors.com,germancarforum.com,jeepgladiatorforum.com,macanevowners.com,macheforum.com,mavericktruckclub.com,nudostar.com,satelliteguys.us,slateforums.com,tacoma4g.com,taycanforum.com,tdpri.com,titsintops.com,xbunker.nu##.samCodeUnit",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-aea3f140412c",
-      "family": "cosmetic_host_union",
-      "before": [
-        "clickhelp.com,downloadsource.net,firstthings.com,milanofinanza.it,mothership.sg,overclock3d.net,techtimes.com##.socials",
-        "50statesoflie.media,addictivetips.com,ambito.com,anews.com.tr,antenneac.de,antenneduesseldorf.de,antennemuenster.de,antenneniederrhein.de,antenneunna.de,archivebate.com,az.nl,bazar.it,bildderfrau.de,brocabrac.fr,candidat.news,carscoops.com,cracked.com,dacast.com,donna-magazin.de,ecodibergamo.it,einbecker-morgenpost.de,fastweb.it,forward.com,hellwegradio.de,hirtv.hu,hot.co.uk,hot.com,hpdetijd.nl,instant-gaming.com,intellinews.com,ipwatchdog.com,iranpress.com,isrotel.com,jagranjosh.com,kyivpost.com,laprovinciadicomo.it,laprovinciaunicatv.it,letterboxd.com,liferadio.at,lippewelle.de,mechanisatiemarkt.nl,mob.org,news894.de,newsbit.nl,ots.at,ouest-france.fr,pleno.news,polskikompas.com,primagames.com,prinspetfoods.nl,radio901.de,radioberg.de,radiobochum.de,radiobonn.de,radioduisburg.de,radioemscherlippe.de,radioenneperuhr.de,radioerft.de,radioessen.de,radioeuskirchen.de,radiohagen.de,radioherne.de,radiokiepenkerl.de,radiokoeln.de,radiokw.de,radioleverkusen.de,radiolina.it,radiomk.de,radiomuelheim.de,radioneandertal.de,radiooberhausen.de,radiorsg.de,radiorst.de,radiorur.de,radiosauerland.de,radiosiegen.de,radiovest.de,radiowmw.de,radiowuppertal.de,recyclingproductnews.com,rt.com,salon.com,scamadviser.com,screenweek.it,secoloditalia.it,sportwebsicilia.it,thejc.com,thetruthaboutcars.com,truthgate.us,tuttotech.net,u24.gov.ua,webcafe.bg,welleniederrhein.de,wng.org##.socials"
-      ],
-      "after": "50statesoflie.media,addictivetips.com,ambito.com,anews.com.tr,antenneac.de,antenneduesseldorf.de,antennemuenster.de,antenneniederrhein.de,antenneunna.de,archivebate.com,az.nl,bazar.it,bildderfrau.de,brocabrac.fr,candidat.news,carscoops.com,clickhelp.com,cracked.com,dacast.com,donna-magazin.de,downloadsource.net,ecodibergamo.it,einbecker-morgenpost.de,fastweb.it,firstthings.com,forward.com,hellwegradio.de,hirtv.hu,hot.co.uk,hot.com,hpdetijd.nl,instant-gaming.com,intellinews.com,ipwatchdog.com,iranpress.com,isrotel.com,jagranjosh.com,kyivpost.com,laprovinciadicomo.it,laprovinciaunicatv.it,letterboxd.com,liferadio.at,lippewelle.de,mechanisatiemarkt.nl,milanofinanza.it,mob.org,mothership.sg,news894.de,newsbit.nl,ots.at,ouest-france.fr,overclock3d.net,pleno.news,polskikompas.com,primagames.com,prinspetfoods.nl,radio901.de,radioberg.de,radiobochum.de,radiobonn.de,radioduisburg.de,radioemscherlippe.de,radioenneperuhr.de,radioerft.de,radioessen.de,radioeuskirchen.de,radiohagen.de,radioherne.de,radiokiepenkerl.de,radiokoeln.de,radiokw.de,radioleverkusen.de,radiolina.it,radiomk.de,radiomuelheim.de,radioneandertal.de,radiooberhausen.de,radiorsg.de,radiorst.de,radiorur.de,radiosauerland.de,radiosiegen.de,radiovest.de,radiowmw.de,radiowuppertal.de,recyclingproductnews.com,rt.com,salon.com,scamadviser.com,screenweek.it,secoloditalia.it,sportwebsicilia.it,techtimes.com,thejc.com,thetruthaboutcars.com,truthgate.us,tuttotech.net,u24.gov.ua,webcafe.bg,welleniederrhein.de,wng.org##.socials",
-      "source_id": "fanboy-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-5544d5080979",
-      "family": "cosmetic_host_union",
-      "before": [
-        "devby.io,dev.ua,inform.zp.ua,kaper.pro##.telegram-widget",
-        "gemotest.ru,bbbl.dev##.telegram-widget"
-      ],
-      "after": "bbbl.dev,dev.ua,devby.io,gemotest.ru,inform.zp.ua,kaper.pro##.telegram-widget",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-3e4884cf3b5c",
-      "family": "cosmetic_host_union",
-      "before": [
-        "mazury-invest.pl,amiunique.org,juniper.bot,test.amiunique.org,borsa.bitci.com,stellarium-web.org##.v-snack--bottom",
-        "dlive.tv##.v-snack--bottom"
-      ],
-      "after": "amiunique.org,borsa.bitci.com,dlive.tv,juniper.bot,mazury-invest.pl,stellarium-web.org,test.amiunique.org##.v-snack--bottom",
-      "source_id": "ag-annoyances",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-649ef2ffd91d",
-      "family": "cosmetic_host_union",
-      "before": [
-        "games4king.com##[class^=\"ads\"]",
-        "megawarez.org##[class^=\"ads\"]"
-      ],
-      "after": "games4king.com,megawarez.org##[class^=\"ads\"]",
-      "source_id": "ubo-filters-min",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-d5bc630e588c",
-      "family": "cosmetic_host_union",
-      "before": [
-        "moviesroom.pl##a[href^=\"https://bit.ly/\"]",
-        "thuvienhd.com##a[href^=\"https://bit.ly/\"]",
-        "mangabats.com,mangakakalot.gg,mangakakalove.com,manganato.gg,natomanga.com,nelomanga.net##a[href^=\"https://bit.ly/\"]",
-        "fakazavibes.com,zamusic.org,javhdo.net,movies.meetdownload.com##a[href^=\"https://bit.ly/\"]",
-        "sysnettechsolutions.com##a[href^=\"https://bit.ly/\"]",
-        "gizguide.com##a[href^=\"https://bit.ly/\"]"
-      ],
-      "after": "fakazavibes.com,gizguide.com,javhdo.net,mangabats.com,mangakakalot.gg,mangakakalove.com,manganato.gg,movies.meetdownload.com,moviesroom.pl,natomanga.com,nelomanga.net,sysnettechsolutions.com,thuvienhd.com,zamusic.org##a[href^=\"https://bit.ly/\"]",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-7cde9c00b81f",
-      "family": "cosmetic_host_union",
-      "before": [
-        "luluvido.com,upbolt.to,bestbondagevideos.com,up4fun.top,luluvid.com,luluvdoo.com,savefiles.com,rubyvidhub.com,streamruby.com,lulustream.com,luluvdo.com##body > div[class][oncontextmenu][style=\"display: block;\"]",
-        "savefiles.com##body > div[class][oncontextmenu][style=\"display: block;\"]"
-      ],
-      "after": "bestbondagevideos.com,lulustream.com,luluvdo.com,luluvdoo.com,luluvid.com,luluvido.com,rubyvidhub.com,savefiles.com,streamruby.com,up4fun.top,upbolt.to##body > div[class][oncontextmenu][style=\"display: block;\"]",
-      "source_id": "ag-base",
-      "checks": [
-        "selector-equality",
-        "reparse-equal",
-        "engine-differential"
-      ]
-    },
-    {
-      "id": "cosmetic_host_union-f9ba42631dac",
-      "family": "cosmetic_host_union",
-      "before": [
-        "livemint.com##div[class^=\"adHeight\"]",
-        "hindustantimes.com##div[class^=\"adHeight\"]"
-      ],
-      "after": "hindustantimes.com,livemint.com##div[class^=\"adHeight\"]",
+      "after": "fotbolltransfers.com,thesurfersview.com##div[class^=\"ad\"]",
       "source_id": "ag-base",
       "checks": [
         "selector-equality",
@@ -14985,7 +14996,7 @@
     }
   ],
   "receipts_total": 59068,
-  "receipts_sha256": "f7845650a5d81e3a1943ec008601fc9b426525292f526aa0d314a2a3a896df89",
+  "receipts_sha256": "6e1fe480322f30f4cc6a48acc2b3f72305ff5b4f1474f4d808860daaa9a13614",
   "receipts_truncated": true,
   "verification": {
     "required": true,
@@ -14994,17 +15005,17 @@
     "golden_rule_violations": 0,
     "emit_order_violations": 0,
     "coverage": {
-      "network_rules_total": 781013,
-      "network_rules_probed": 246084,
+      "network_rules_total": 781016,
+      "network_rules_probed": 245918,
       "rewrite_receipts_total": 59068,
       "rewrite_receipts_exercised": 57424,
-      "cosmetic_hosts_total": 78585,
-      "cosmetic_hosts_checked": 63281
+      "cosmetic_hosts_total": 78489,
+      "cosmetic_hosts_checked": 63186
     },
     "index": {
-      "rules": 680754,
+      "rules": 680757,
       "single_domain": 3507,
-      "pattern_token": 676784,
+      "pattern_token": 676787,
       "remove_param": 426,
       "multi_domain": 22,
       "to_domain": 1,
@@ -15013,24 +15024,41 @@
       "fallback_allowlisted": 3,
       "fallback_violations": 0,
       "builder_dropped": 0,
-      "distinct_token_buckets": 541397,
+      "distinct_token_buckets": 541401,
       "max_token_bucket": 71,
-      "buckets_size_1": 477253,
+      "buckets_size_1": 477257,
       "buckets_size_2_4": 54130,
       "buckets_size_5_16": 9727,
       "buckets_size_17_plus": 287,
       "fallback_samples": []
+    },
+    "cosmetic": {
+      "rules": 80450,
+      "native_css": 57596,
+      "native_css_unhide": 3402,
+      "trusted_procedural": 391,
+      "trusted_scriptlet": 22463,
+      "by_operator": {
+        "has-text": 391
+      },
+      "action_operators": 0,
+      "untrusted_procedural": 0,
+      "untrusted_scriptlet": 0,
+      "folded_procedural": 0,
+      "unparsed": 0,
+      "violations": 0,
+      "samples": []
     }
   },
   "bench": {
-    "admitted_opt_bytes": 48952997,
-    "candidate_opt_bytes": 44049725,
-    "admitted_noopt_bytes": 48953061,
-    "candidate_noopt_bytes": 44049797,
-    "admitted_build_ms": 547,
-    "candidate_build_ms": 473,
-    "admitted_qps": 229698.80043446025,
-    "candidate_qps": 233927.33661861843,
+    "admitted_opt_bytes": 48882101,
+    "candidate_opt_bytes": 43978917,
+    "admitted_noopt_bytes": 48882165,
+    "candidate_noopt_bytes": 43978981,
+    "admitted_build_ms": 540,
+    "candidate_build_ms": 472,
+    "admitted_qps": 304489.90670828347,
+    "candidate_qps": 310379.16481180454,
     "emit_order": "compiler-friendly-v1"
   }
 }

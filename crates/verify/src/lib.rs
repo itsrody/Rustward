@@ -291,8 +291,20 @@ fn decision(engine: &Engine, request: &Request) -> Decision {
         exception: result.exception.is_some(),
         redirect: result.redirect.clone(),
         rewritten_url: result.rewritten_url.clone(),
-        csp: engine.get_csp_directives(request),
+        csp: normalize_csp(engine.get_csp_directives(request)),
     }
+}
+
+/// The engine collects matching CSP filters in a `HashSet` and joins its iteration order with
+/// commas, so the same engine can return the same policy set in a different order on every call.
+/// CSP policies are comma-separated and all enforced, so compare the sorted multiset instead of
+/// the engine's arbitrary concatenation order.
+fn normalize_csp(csp: Option<String>) -> Option<String> {
+    csp.map(|value| {
+        let mut policies: Vec<&str> = value.split(',').collect();
+        policies.sort_unstable();
+        policies.join(",")
+    })
 }
 
 const NEGATIVE_TYPES: [&str; 10] = [
@@ -1099,11 +1111,27 @@ fn unused_reason(_: ExclusionReason) {}
 
 #[cfg(test)]
 mod tests {
-    use super::mask_types;
+    use super::{mask_types, normalize_csp};
 
     #[test]
     fn broad_rules_probe_subdocument() {
         let types = mask_types(0);
         assert!(types.contains(&"subdocument"));
+    }
+
+    #[test]
+    fn csp_directive_order_is_not_significant() {
+        let first = normalize_csp(Some(
+            "sandbox allow-forms,script-src * 'unsafe-inline'".to_string(),
+        ));
+        let second = normalize_csp(Some(
+            "script-src * 'unsafe-inline',sandbox allow-forms".to_string(),
+        ));
+        assert_eq!(first, second);
+        assert_eq!(
+            first.as_deref(),
+            Some("sandbox allow-forms,script-src * 'unsafe-inline'")
+        );
+        assert_eq!(normalize_csp(None), None);
     }
 }

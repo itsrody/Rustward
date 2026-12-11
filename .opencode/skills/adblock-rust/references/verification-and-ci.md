@@ -50,11 +50,14 @@ important
 exception.is_some()     // via check_network_request_subset(..., force_check_exceptions = true)
 redirect
 rewritten_url
-get_csp_directives()
+get_csp_directives()   // sorted comma-separated policies
 ```
 
 Do **not** compare `filter` / `exception` raw debug text: rewrites intentionally change which rule
 matches. Do compare the presence/absence of a block/exception, not the rule identity.
+
+`get_csp_directives()` joins matching filters from a `HashSet`, so the engine returns the same
+policy set in arbitrary order; compare the sorted comma-separated multiset, not the raw string.
 
 A rule-only boolean check is insufficient. It misses regressions in `$important`, `$domain`/`$to`
 targeting, `$removeparam`, `$csp`, request-type narrowing, and redirects.

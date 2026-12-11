@@ -135,8 +135,8 @@ interpretation layer to recover it.
   the **admitted baseline** (golden-rule-clean rules before dedup/rewrite) and the **candidate**
   (emitted list).
 - It compares `should_block`, `important`, exception presence, `redirect`, `rewritten_url`, and CSP
-  directives. Do not compare `filter`/`exception` debug text; rewrites intentionally change which
-  rule matches.
+  policies as a sorted multiset (the engine joins them from a `HashSet`, so its order is arbitrary).
+  Do not compare `filter`/`exception` debug text; rewrites intentionally change which rule matches.
 - Cosmetics compare sorted hide selectors, procedural actions, `generichide`, and normalized
   injected script. Scriptlet blocks compare as a sorted multiset.
 - Coverage (`network_rules_probed`, `rewrite_receipts_exercised`, `cosmetic_hosts_checked`) must stay

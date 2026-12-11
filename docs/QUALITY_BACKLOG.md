@@ -102,3 +102,8 @@ not lost.
     re-enable, but production config keeps `allow_vetted_scriptlets = false` and `Config::load`
     rejects `true`. Remaining detectability is inherent to CSS hiding and network blocking: a site
     can still test computed style on a bait element or observe a failed resource load.
+22. **Deterministic CSP comparison** — done. The engine builds `get_csp_directives()` by joining a
+    `HashSet` of matching directives, so policy order is arbitrary per call; VERIFY compared the
+    raw string and could report an order-only mismatch. It now compares the sorted comma-separated
+    policy multiset. The scriptlet removal shifted stride sampling onto a host with two matching
+    `$csp` rules, which is how the flake surfaced; no rule semantics changed.

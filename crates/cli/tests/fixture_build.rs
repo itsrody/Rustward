@@ -78,6 +78,9 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(first_list.contains("example.com,other.example##.ad"));
     assert!(first_list.contains("contains.example##.promo:has-text(Legacy Ad)"));
     assert!(first_list.contains("example.com##.ad:matches-attr(data-ad)"));
+    assert!(first_list.contains("lookalike.example##div[data-bait-spot]"));
+    assert!(first_list.contains("bait.example##div[data-bait-other]"));
+    assert!(!first_list.contains("bait.example##div[data-bait-spot]"));
     assert!(first_list.contains("extended-unhide.example#@?#.ad:has(> span)"));
     assert!(!first_list.contains("contains-regex.example"));
     assert!(!first_list.contains("has-text(/Sponsored/)"));
@@ -111,6 +114,8 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(excluded.contains("BATCH_EXCLUDED"));
     assert!(excluded.contains("redirect resource unknown-redirect"));
     assert!(excluded.contains("DETECTABLE_FORMAT"));
+    assert!(excluded.contains("bait.example##div[data-bait-spot]"));
+    assert!(excluded.contains("anti-detection selector `div[data-bait-spot]`"));
     assert!(excluded.contains("example.com##+js(abort-on-property-read, adblockWasFound)"));
     assert!(excluded.contains("example.com##+js(brave-fix)"));
     assert!(excluded.contains("example.com##.ad:matches-css(display: none)"));

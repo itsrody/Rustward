@@ -58,6 +58,11 @@ allow_vetted_scriptlets = false
 allow_css_injection = false
 allow_js_injection = false
 
+[[cosmetic.detectable_exclusions]]
+hosts = ["bait.example"]
+selector = "div[data-bait-spot]"
+reason = "fixture anti-detection bait"
+
 [rewrite]
 enabled = [
     "type_union",

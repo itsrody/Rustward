@@ -102,6 +102,20 @@ allow_vetted_scriptlets = false
 allow_css_injection = false
 allow_js_injection = false
 
+# Anti-detection exclusions are explicit host/selector pairs, not a heuristic. The site builds a
+# synthetic element with the same shape as its ad slot and checks whether the list hides it; each
+# entry must name the complete host set of the upstream rule and its exact native CSS selector.
+# ADMIT records the dropped rule as DETECTABLE_FORMAT. See docs/ARCHITECTURE.md §cosmetic tiers.
+[[cosmetic.detectable_exclusions]]
+hosts = ["sextb.cc", "sextb.date", "sextb.net"]
+selector = "div[data-spots]"
+reason = "sextb.js checks a synthetic div[data-spots] bait for computed display:none"
+
+[[cosmetic.detectable_exclusions]]
+hosts = ["sextb.cc", "sextb.date", "sextb.net"]
+selector = ".right div[data-asg-ins]"
+reason = "sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none"
+
 [rewrite]
 enabled = [
     "network_canonicalization",

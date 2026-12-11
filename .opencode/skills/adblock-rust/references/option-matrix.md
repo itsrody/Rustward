@@ -129,6 +129,11 @@ resource increments `cosmetic.violations` and blocks publication. `Config::load`
 `light_procedural_allowlist` entry, `allow_action_operators = true`, or
 `allow_vetted_scriptlets = true`.
 
+Anti-adblock bait detection is handled only by explicit policy: `cosmetic.detectable_exclusions`
+lists exact hosts and a native CSS selector. ADMIT drops a matching non-generic hide rule as
+`DETECTABLE_FORMAT`; the entry must cover the rule's complete host set, and procedural/scriptlet
+payloads are never matched. There is no selector heuristic.
+
 These names are diagnostic labels from the current parser, not a compatibility target.
 
 ## Dialect intent is not a target

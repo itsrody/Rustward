@@ -3,7 +3,7 @@
 use anyhow::{Context, Result};
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
 };
@@ -244,6 +244,21 @@ fn default_trust_bit() -> u8 {
     1
 }
 
+/// A host-qualified cosmetic hide selector that ADMIT rejects as `DETECTABLE_FORMAT`.
+///
+/// Anti-adblock scripts build synthetic elements in the page and check whether a filter list hides
+/// them. There is no generic syntax-level predicate for that; this is an explicit, reviewable
+/// policy list. A rule is excluded only when it is a native CSS hide, is not generic, has no
+/// negated/entity hosts, and its complete host set is listed here. Entries name exact hosts, so a
+/// selector shared with an unrelated site is not widened into an exclusion.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DetectableCosmeticExclusion {
+    pub hosts: Vec<String>,
+    pub selector: String,
+    #[serde(default)]
+    pub reason: Option<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CosmeticConfig {
     #[serde(default = "default_true")]
@@ -262,6 +277,9 @@ pub struct CosmeticConfig {
     pub allow_css_injection: bool,
     #[serde(default)]
     pub allow_js_injection: bool,
+    /// Exact host/selector pairs dropped before admission as anti-detection bait.
+    #[serde(default)]
+    pub detectable_exclusions: Vec<DetectableCosmeticExclusion>,
 }
 
 fn default_light_operators() -> Vec<String> {
@@ -279,6 +297,7 @@ impl Default for CosmeticConfig {
             allow_vetted_scriptlets: true,
             allow_css_injection: false,
             allow_js_injection: false,
+            detectable_exclusions: Vec::new(),
         }
     }
 }
@@ -441,6 +460,41 @@ impl Config {
                  page context, is fingerprintable, and is excluded as DETECTABLE_FORMAT"
             );
         }
+        let mut exclusions: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        for exclusion in &self.cosmetic.detectable_exclusions {
+            if exclusion.selector.trim().is_empty() || exclusion.selector.contains(['\n', '\r']) {
+                anyhow::bail!(
+                    "cosmetic.detectable_exclusions selector must be one non-empty line; got {:?}",
+                    exclusion.selector
+                );
+            }
+            if exclusion.hosts.is_empty() {
+                anyhow::bail!(
+                    "cosmetic.detectable_exclusions for `{}` must list at least one host",
+                    exclusion.selector
+                );
+            }
+            let seen_hosts = exclusions.entry(exclusion.selector.clone()).or_default();
+            for host in &exclusion.hosts {
+                if host.is_empty()
+                    || !host.chars().all(|c| {
+                        c.is_ascii_lowercase() || c.is_ascii_digit() || matches!(c, '.' | '-' | '_')
+                    })
+                {
+                    anyhow::bail!(
+                        "cosmetic.detectable_exclusions host `{host}` for `{}` must be a \
+                         lowercase ASCII hostname",
+                        exclusion.selector
+                    );
+                }
+                if !seen_hosts.insert(host.clone()) {
+                    anyhow::bail!(
+                        "cosmetic.detectable_exclusions repeats host `{host}` for selector `{}`",
+                        exclusion.selector
+                    );
+                }
+            }
+        }
         Ok(())
     }
 
@@ -467,5 +521,64 @@ impl Config {
 
     pub fn rewrite_enabled(&self, family: &str) -> bool {
         self.rewrite.enabled.iter().any(|item| item == family)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn config(cosmetic_extra: &str) -> std::result::Result<Config, toml::de::Error> {
+        let text = format!(
+            r#"
+[engine]
+profile = "desktop"
+adblock_version = "=0.13.7"
+
+[output]
+path = "Rustward.txt"
+
+[cosmetic]
+allow_vetted_scriptlets = false
+{cosmetic_extra}
+"#
+        );
+        toml::from_str(&text)
+    }
+
+    #[test]
+    fn accepts_complete_host_selector_exclusion() {
+        let config = config(
+            r#"
+[[cosmetic.detectable_exclusions]]
+hosts = ["sextb.net"]
+selector = "div[data-spots]"
+"#,
+        )
+        .expect("parse config");
+        config.validate().expect("valid exclusion");
+    }
+
+    #[test]
+    fn rejects_missing_hosts_at_parse() {
+        assert!(
+            config("[[cosmetic.detectable_exclusions]]\nselector = \"div\"").is_err(),
+            "hosts must be required"
+        );
+    }
+
+    #[test]
+    fn rejects_incomplete_or_ambiguous_exclusions() {
+        for extra in [
+            "[[cosmetic.detectable_exclusions]]\nhosts = []\nselector = \"div\"",
+            "[[cosmetic.detectable_exclusions]]\nhosts = [\"Sextb.net\"]\nselector = \"div\"",
+            "[[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\", \"a.com\"]\nselector = \"div\"",
+            "[[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\"]\nselector = \"div\"\n\
+             [[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\"]\nselector = \"div\"",
+            "[[cosmetic.detectable_exclusions]]\nhosts = [\"a.com\"]\nselector = \"div\\nspan\"",
+        ] {
+            let config = config(extra).expect("parse config");
+            config.validate().expect_err("must reject");
+        }
     }
 }

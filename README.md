@@ -55,7 +55,10 @@ and path wildcards remain excluded. Literal `:contains(...)` selectors are norma
 `:has-text(...)` with receipts and an ABP-extended verification baseline. A cosmetic tier gate
 re-parses the emitted list and requires every rule to be native CSS or one literal
 `:has-text`/`:matches-attr`; scriptlet injection is excluded as `DETECTABLE_FORMAT` because in-page
-JavaScript is fingerprintable. `cosmetic.violations` must be zero.
+JavaScript is fingerprintable. `cosmetic.violations` must be zero. An explicit
+`cosmetic.detectable_exclusions` policy can also drop exact host/selector pairs that a page probes as
+an anti-adblock bait; an entry must name the rule's complete host set and never widens to another
+host.
 
 ## GitHub Actions
 

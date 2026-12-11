@@ -30,6 +30,9 @@ example.com##.ad:upward(1)
 example.com##.ad:remove()
 example.com##div:is(.ad:has-text(Sponsored))
 nested-has.example##.ad:has(> h2:contains(Ad))
+bait.example##div[data-bait-spot]
+lookalike.example##div[data-bait-spot]
+bait.example##div[data-bait-other]
 extended-unhide.example#@?#.ad:has(> span)
 example.com##+js(abort-on-property-read, adblockWasFound)
 example.com##+js(no-setTimeout-if, adblockNotif)

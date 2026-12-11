@@ -160,7 +160,10 @@ scriptlet, and unparsable cosmetic lines. Any value above zero adds a mismatch a
 publication. PARSE carries unsupported procedural shapes as `CosmeticPayload::SlowProcedural` so
 they are rejected at ADMIT with `SLOW_COSMETIC_OPERATOR` rather than masquerading as native CSS.
 Scriptlet injection is excluded at ADMIT as `DETECTABLE_FORMAT` because in-page JavaScript is easy
-to fingerprint; `Config::load` refuses `allow_vetted_scriptlets = true`.
+to fingerprint; `Config::load` refuses `allow_vetted_scriptlets = true`. Explicit
+`cosmetic.detectable_exclusions` entries also drop exact native CSS hide selectors that a page
+probes as an anti-adblock bait; an entry must list the rule's complete host set, so it never widens
+to another host.
 
 ## Performance contract
 

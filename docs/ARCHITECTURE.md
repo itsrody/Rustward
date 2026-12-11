@@ -176,6 +176,13 @@ rewrite change lets such a rule reach EMIT. `Config::load` also refuses a
 `light_procedural_allowlist` entry outside `FastOperator::performance_confirmed`,
 `allow_action_operators = true`, and `allow_vetted_scriptlets = true`.
 
+**Explicit anti-detection exclusions.** A page can build a synthetic element with an ad-slot shape
+and check whether a filter list hides it. That is not a syntax-level property, so ADMIT does not
+guess: `cosmetic.detectable_exclusions` is an explicit, reviewable list of exact host/selector
+pairs. A rule is dropped as `DETECTABLE_FORMAT` only when it is a non-generic native CSS hide with
+no negated or entity hosts, its full host set is listed, and its selector matches exactly. Entries
+never widen a selector to unrelated hosts, and procedural or scriptlet payloads are never matched.
+
 Before admission, Rustward also drops two cosmetic forms that adblock-rust parses but uBO's own
 parser rejects: host lists containing an empty token, and procedural operators nested inside
 another functional pseudo-class (the engine folds them into one `CssSelector`). They are recorded
@@ -1133,6 +1140,12 @@ allow_action_operators = false      # style/remove/remove-attr/remove-class
 allow_vetted_scriptlets = false     # in-page JS is fingerprintable
 allow_css_injection = false         # #$#
 allow_js_injection = false          # #%#
+# Optional: exact host/selector pairs dropped as DETECTABLE_FORMAT anti-detection bait.
+# The host list must cover the rule's complete host set; entries never widen the selector.
+# [[cosmetic.detectable_exclusions]]
+# hosts = ["example.com"]
+# selector = "div[data-ad-bait]"
+# reason = "page checks computed style on a synthetic ad slot"
 
 [rewrite]
 # Only engine-equivalent, reparse-verified families are enabled.

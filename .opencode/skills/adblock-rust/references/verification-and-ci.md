@@ -131,19 +131,40 @@ semantic gaps, network regex/match-case/gap constraints, and cosmetic payload/di
     "rewrite_receipts_exercised": 57424,
     "cosmetic_hosts_total": 78582,
     "cosmetic_hosts_checked": 63278
+  },
+  "index": {
+    "rules": 680749,
+    "single_domain": 3507,
+    "pattern_token": 676779,
+    "remove_param": 426,
+    "multi_domain": 22,
+    "to_domain": 1,
+    "optimizer_fused": 11,
+    "fallback": 3,
+    "fallback_allowlisted": 3,
+    "fallback_violations": 0,
+    "builder_dropped": 0,
+    "distinct_token_buckets": 541392,
+    "max_token_bucket": 71
   }
 }
 ```
 
 Numbers drift with the corpus and upstream lists. The invariants are `required: true`,
-`mismatches: []`, `golden_rule_violations: 0`, `emit_order_violations: 0`, and stable-or-improving
-coverage.
+`mismatches: []`, `golden_rule_violations: 0`, `emit_order_violations: 0`,
+`index.fallback_violations: 0`, and stable-or-improving coverage.
+
+The `index` object mirrors `NetworkFilter::get_tokens`, the per-list `TokenSelector`, the builder's
+broad/negated `$to` drops, and list routing over the emitted text. A rule counted in
+`fallback_violations` would be scanned from the token-0 fallback for every request and blocks
+publication; `fallback_allowlisted` is limited to inherently tokenless short/numeric patterns listed
+in `verify.index_fallback_allowlist`. Never extend that allowlist to mask a failed rewrite.
 
 Audit with:
 
 ```sh
 jq '{required, mismatches, golden_rule_violations, emit_order_violations,
-     cases_checked, coverage}' dist/reports/verify.json
+     cases_checked, index, coverage}' dist/reports/verify.json
 jq '.sources | length' dist/reports/manifest.json   # source count (currently 21)
 jq '.adblock_version' dist/reports/manifest.json
 wc -l dist/Rustward.txt
@@ -154,6 +175,7 @@ Interpretation:
 
 - `mismatches` must be `[]`. A non-empty list is never “noise”.
 - `golden_rule_violations` and `emit_order_violations` must be `0`.
+- `index.fallback_violations` must be `0`; inspect `index.fallback_samples` if it is not.
 - `cases_checked` dropping sharply means corpus generation or admission collapsed.
 - `network_rules_probed` / `rewrite_receipts_exercised` / `cosmetic_hosts_checked` should stay a
   meaningful fraction of totals. A drop means stride/selection changed.
@@ -194,7 +216,7 @@ cargo fmt --all --check
 cargo check --all
 cargo test --all
 cargo run -- build
-jq '.mismatches, .golden_rule_violations, .emit_order_violations' dist/reports/verify.json
+jq '.mismatches, .golden_rule_violations, .emit_order_violations, .index.fallback_violations' dist/reports/verify.json
 
 # 2. commit + push
 git add <files>
@@ -227,7 +249,7 @@ Rules:
 ```sh
 git log --oneline -5
 jq '{mismatches, golden_rule_violations, emit_order_violations, cases_checked,
-     coverage}' dist/reports/verify.json
+     index, coverage}' dist/reports/verify.json
 jq '.sources | length' dist/reports/manifest.json
 rg -n 'adblock_version' dist/reports/manifest.json dist/reports/build.md
 git status --short
@@ -243,6 +265,7 @@ root `Rustward.txt*`).
 | `mismatches` non-empty | Mismatch case label/detail, rewrite receipts, `RUSTWARD_DEBUG_REWRITE`, family bisect |
 | `golden_rule_violations > 0` | A rule bypassed ADMIT or a rewrite produced ineligible text; reparse candidate |
 | `emit_order_violations > 0` | Emit comparator or section ordering changed; do not regenerate expectations |
+| `index.fallback_violations > 0` | A tokenless rule escaped the allowlist or a rewrite lost its token; inspect `index.fallback_samples`, fix the rule/rewrite, do not extend the allowlist |
 | Cosmetic scriptlet missing | Permission bits, dependency closure, kind, `injected_script` realization |
 | Redirect missing | Resource name/`:N` stripping, permission 0, MimeType redirect support, probe URL |
 | `cases_checked` collapse | Corpus generation or `max_cases`, receipt budget, parse failures |

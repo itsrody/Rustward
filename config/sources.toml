@@ -20,6 +20,14 @@ max_mismatches = 0
 max_cases = 250000
 max_cosmetic_hosts = 2048
 bench_iterations = 3
+# Inherently tokenless rules in the pinned engine. These are short/numeric patterns whose only
+# usable tokens are single characters or would change matching semantics if rewritten. Every other
+# emitted network rule must land in a real token bucket or an optimizer group.
+index_fallback_allowlist = [
+    "/dataunlocker$domain=~dataunlocker.com,first-party,script",
+    "||0.0.0.0^$domain=~0.0.0.0|~127.0.0.1|~[::1]|~[::]|~local|~localhost,third-party",
+    "||0.0.0.0^",
+]
 
 [admit]
 # `^`-anchored URL patterns are flagged as regex by adblock but compile to bounded literal

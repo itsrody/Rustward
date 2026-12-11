@@ -878,7 +878,11 @@ flatbuffer_bytes_baseline_opt, flatbuffer_bytes_candidate_opt,
 flatbuffer_bytes_baseline_noopt, flatbuffer_bytes_candidate_noopt,
 engine_build_ms_baseline, engine_build_ms_candidate,
 match_qps_baseline, match_qps_candidate,
-decision_mismatches, cosmetic_mismatches, golden_rule_violations
+decision_mismatches, cosmetic_mismatches, golden_rule_violations,
+index_rules, index_pattern_token, index_single_domain, index_multi_domain,
+index_to_domain, index_remove_param, index_optimizer_fused, index_fallback,
+index_fallback_allowlisted, index_fallback_violations, index_builder_dropped,
+index_distinct_token_buckets, index_max_token_bucket
 ```
 
 ---
@@ -972,6 +976,16 @@ the full host set instead of taking the first `max_cosmetic_hosts` entries.
 representative slice of every family; raise it when new large rule families are admitted.
 `verify.max_mismatches` is **0** in production and cannot be relaxed: any mismatch blocks publication
 with exit code 2.
+
+The same report contains an `index` object produced by mirroring the pinned engine's
+`NetworkFilter::get_tokens`, per-list `TokenSelector`, builder drops, and list routing over the
+emitted text. `index.pattern_token`, `single_domain`, `multi_domain`, `to_domain`, `remove_param`,
+and `optimizer_fused` explain where every rule is indexed. `index.fallback_violations` counts rules
+that would be scanned from the token-0 fallback and are not listed in
+`verify.index_fallback_allowlist`; a positive count adds a mismatch and blocks publication.
+The allowlist is only for inherently tokenless patterns (short or numeric strings whose only usable
+tokens are single characters or whose text cannot change without changing semantics), never for a
+rewrite that failed to produce a token.
 
 For cosmetic filters, for each host in the union of cosmetic host sets:
 

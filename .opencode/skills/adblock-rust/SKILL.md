@@ -56,6 +56,8 @@ specific to the pinned 0.13.7 source; re-verify against the crate source when th
    - `mismatches: 0`
    - `golden_rule_violations: 0`
    - `emit_order_violations: 0`
+   - `index.fallback_violations: 0` (every emitted network rule is token-indexed, optimizer-fused,
+     or explicitly allowlisted as inherently tokenless)
    - `verify.max_mismatches = 0` (never relax it)
 3. **Never loosen admission to make a rule fit.** Rewrite only to a provably engine-equivalent
    form; otherwise exclude with a typed reason. `$cname`, `$denyallow`, regex domains, action
@@ -136,7 +138,7 @@ Then audit, not just trust the green check:
 
 ```sh
 jq '{required, mismatches, golden_rule_violations, emit_order_violations,
-     cases_checked, coverage}' dist/reports/verify.json
+     cases_checked, index, coverage}' dist/reports/verify.json
 jq '.adblock_version, (.sources | length)' dist/reports/manifest.json
 wc -l dist/Rustward.txt
 ```
@@ -304,7 +306,8 @@ Detailed checklist, including feature/DAT compatibility and rollback: `reference
 - [ ] No new excluded family was silently admitted.
 - [ ] Resources are from pinned snapshots; permission + dependency + realization proven.
 - [ ] `cargo fmt --all --check`, `cargo check --all`, `cargo test --all` pass.
-- [ ] Full build: `mismatches`, `golden_rule_violations`, `emit_order_violations` all `0`.
+- [ ] Full build: `mismatches`, `golden_rule_violations`, `emit_order_violations`,
+      `index.fallback_violations` all `0`.
 - [ ] `cases_checked` and probe coverage did not collapse.
 - [ ] Bench: candidate QPS not below admitted baseline; bytes/build time not worse (or the trade is
       explained and accepted).

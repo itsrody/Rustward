@@ -176,6 +176,12 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(coverage["rewrite_receipts_exercised"].as_u64().unwrap_or(0) > 0);
     assert!(coverage["cosmetic_hosts_total"].as_u64().unwrap_or(0) > 0);
     assert!(coverage["cosmetic_hosts_checked"].as_u64().unwrap_or(0) > 0);
+    let index = &verify["index"];
+    assert_eq!(index["fallback_violations"], 0);
+    assert_eq!(index["builder_dropped"], 0);
+    assert!(index["rules"].as_u64().unwrap_or(0) > 0);
+    assert_eq!(index["pattern_token"], index["rules"]);
+    assert!(index["distinct_token_buckets"].as_u64().unwrap_or(0) > 0);
 
     let build: Value =
         serde_json::from_slice(&fs::read(root.join("reports/build.json")).expect("read build"))

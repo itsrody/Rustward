@@ -14,6 +14,8 @@ use model::{
 use serde::Serialize;
 use std::{collections::BTreeSet, time::Instant};
 
+pub mod index;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Decision {
     pub blocked: bool,
@@ -170,6 +172,17 @@ pub fn verify(
             detail: "candidate text is not in canonical compiler-friendly-v1 order".to_string(),
         });
     }
+    let index = index::coverage(candidate_text, &config.verify.index_fallback_allowlist);
+    if index.fallback_violations > 0 {
+        mismatches.push(Mismatch {
+            case: "index-fallback".to_string(),
+            detail: format!(
+                "{} emitted network rule(s) have no engine token and are not allowlisted: {}",
+                index.fallback_violations,
+                index.fallback_samples.join(" | ")
+            ),
+        });
+    }
 
     Ok(VerifyReport {
         required: config.verify.required,
@@ -185,6 +198,7 @@ pub fn verify(
             cosmetic_hosts_total,
             cosmetic_hosts_checked,
         },
+        index,
     })
 }
 

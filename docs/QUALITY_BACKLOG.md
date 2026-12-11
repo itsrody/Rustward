@@ -78,3 +78,10 @@ not lost.
     uBO redirect aliases, and all 25 Brave scriptlets. `click2load.html` is intentionally absent
     because the engine skips mapping entries with `params`. No trust, permission, dependency,
     realization, or admission gate changed; output is unaffected.
+19. **Engine index-coverage gate** — done. `verify` now mirrors the pinned engine's
+    `NetworkFilter::get_tokens`, per-list `TokenSelector`, builder drops, and list routing over the
+    emitted text, and publishes the classification in `verify.json` (`index.*`). Any network rule
+    that would land in the token-0 fallback and is not in `verify.index_fallback_allowlist` adds a
+    mismatch and blocks publication. The allowlist currently holds three inherently tokenless
+    short/numeric patterns; the remaining emitted rules all receive a native token bucket or an
+    optimizer group.

@@ -656,6 +656,31 @@ fn build_report(
         "cosmetic_hosts_total",
         verification.coverage.cosmetic_hosts_total,
     );
+    report.metric("index_rules", verification.index.rules);
+    report.metric("index_pattern_token", verification.index.pattern_token);
+    report.metric("index_single_domain", verification.index.single_domain);
+    report.metric("index_multi_domain", verification.index.multi_domain);
+    report.metric("index_to_domain", verification.index.to_domain);
+    report.metric("index_remove_param", verification.index.remove_param);
+    report.metric("index_optimizer_fused", verification.index.optimizer_fused);
+    report.metric("index_fallback", verification.index.fallback);
+    report.metric(
+        "index_fallback_allowlisted",
+        verification.index.fallback_allowlisted,
+    );
+    report.metric(
+        "index_fallback_violations",
+        verification.index.fallback_violations,
+    );
+    report.metric("index_builder_dropped", verification.index.builder_dropped);
+    report.metric(
+        "index_distinct_token_buckets",
+        verification.index.distinct_token_buckets,
+    );
+    report.metric(
+        "index_max_token_bucket",
+        verification.index.max_token_bucket,
+    );
     report.receipts = capped.records;
     report.receipts_total = capped.total;
     report.receipts_sha256 = sha256_hex(&serde_json::to_vec(&pipeline.rewrite.receipts)?);
@@ -738,6 +763,16 @@ fn build_markdown(
         verification.coverage.rewrite_receipts_total,
         verification.coverage.cosmetic_hosts_checked,
         verification.coverage.cosmetic_hosts_total,
+    ));
+    output.push_str(&format!(
+        "- index buckets: `{}` distinct, largest `{}`; fallback `{}` (`{}` allowlisted, `{}` violations), optimizer-fused `{}`, builder-dropped `{}`\n",
+        verification.index.distinct_token_buckets,
+        verification.index.max_token_bucket,
+        verification.index.fallback,
+        verification.index.fallback_allowlisted,
+        verification.index.fallback_violations,
+        verification.index.optimizer_fused,
+        verification.index.builder_dropped,
     ));
     output.push_str(&format!(
         "- flatbuffer bytes: admitted `{}`, candidate `{}`\n",

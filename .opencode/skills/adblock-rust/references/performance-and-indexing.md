@@ -40,9 +40,10 @@ The engine drops some filters at build time:
 - all positive `$to` values are broad single-label destinations (e.g. `com`) with no other key;
 - only negated `$to` values exist and the filter has no other key.
 
-They still parse and Rustward may still emit them, but they never enter a token map. The current
-output contains a few (`$to=com`, `$to=live`); treat them as bytes to remove, not as semantic
-coverage.
+They still parse, and Rustward may still emit them when another token key keeps them indexed, but a
+filter whose only key is broad or negated `$to` is dropped and never enters a token map. The
+`index.builder_dropped` field in `verify.json` counts such emitted rules; `$to=com` or `$to=live`
+with a pattern/hostname token is indexable and is not dropped.
 
 ## What the optimizer fuses
 
@@ -150,14 +151,15 @@ cargo run --release --quiet -- build
 # focused benchmark (still runs the pipeline)
 cargo run --release --quiet -- bench
 
-jq '.mismatches, .golden_rule_violations, .emit_order_violations' dist/reports/verify.json
+jq '.mismatches, .golden_rule_violations, .emit_order_violations, .index.fallback_violations' dist/reports/verify.json
 cat dist/reports/bench.json
 wc -l dist/Rustward.txt
 ```
 
 Accept a performance change only when:
 
-1. the three verification invariants stay at zero;
+1. the four verification invariants (`mismatches`, `golden_rule_violations`,
+   `emit_order_violations`, `index.fallback_violations`) stay at zero;
 2. candidate QPS is not below the admitted baseline;
 3. candidate bytes and build time are not worse, unless a larger rule set is an explicit,
    measured trade;

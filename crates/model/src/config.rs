@@ -108,6 +108,10 @@ pub struct VerifyConfig {
     pub max_cosmetic_hosts: usize,
     #[serde(default = "default_bench_iterations")]
     pub bench_iterations: usize,
+    /// Exact emitted rules that are inherently tokenless in the pinned engine. Any other emitted
+    /// network rule without a token bucket blocks publication.
+    #[serde(default)]
+    pub index_fallback_allowlist: Vec<String>,
 }
 
 fn default_max_cases() -> usize {
@@ -131,6 +135,7 @@ impl Default for VerifyConfig {
             max_cases: default_max_cases(),
             max_cosmetic_hosts: default_max_cosmetic_hosts(),
             bench_iterations: default_bench_iterations(),
+            index_fallback_allowlist: Vec::new(),
         }
     }
 }

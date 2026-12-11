@@ -645,6 +645,51 @@ pub struct VerifyCoverage {
     pub cosmetic_hosts_checked: usize,
 }
 
+/// Engine index coverage for the emitted list.
+///
+/// Mirrors `NetworkFilter::get_tokens` and the per-list `TokenSelector` from adblock 0.13.7.
+/// Token buckets are engine-side load-time structures; the emitted text itself is not tokenized.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct IndexCoverage {
+    /// Emitted network rules classified, including rules the engine builder drops.
+    pub rules: usize,
+    /// Indexed by a single positive `$domain=`/`$from=` (most selective).
+    pub single_domain: usize,
+    /// Indexed by a pattern or hostname token.
+    pub pattern_token: usize,
+    /// Indexed by a `$removeparam=` name because the filter part has no token.
+    pub remove_param: usize,
+    /// Indexed by each domain in a multi-domain `$domain=` list.
+    pub multi_domain: usize,
+    /// Indexed by each destination in a `$to=` list.
+    pub to_domain: usize,
+    /// No token, but the engine optimizer fuses the rule into a token-0 pattern group.
+    pub optimizer_fused: usize,
+    /// No token and not optimizable: scanned from the token-0 fallback for every request.
+    pub fallback: usize,
+    /// Fallback rules explicitly allowed by `verify.index_fallback_allowlist`.
+    pub fallback_allowlisted: usize,
+    /// Fallback rules not allowlisted; any value above zero blocks publication.
+    pub fallback_violations: usize,
+    /// Rules the engine builder drops because their only index key is a broad or negated `$to=`.
+    pub builder_dropped: usize,
+    /// Distinct non-empty token buckets across the engine's network filter lists.
+    pub distinct_token_buckets: usize,
+    /// Largest number of filters filed under one token bucket.
+    pub max_token_bucket: usize,
+    /// Bucket-size histogram: exactly one filter.
+    pub buckets_size_1: usize,
+    /// Bucket-size histogram: 2-4 filters.
+    pub buckets_size_2_4: usize,
+    /// Bucket-size histogram: 5-16 filters.
+    pub buckets_size_5_16: usize,
+    /// Bucket-size histogram: 17 or more filters.
+    pub buckets_size_17_plus: usize,
+    /// First few non-allowlisted fallback rules, for auditability.
+    #[serde(default)]
+    pub fallback_samples: Vec<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VerifyReport {
     pub required: bool,
@@ -654,6 +699,8 @@ pub struct VerifyReport {
     pub emit_order_violations: usize,
     #[serde(default)]
     pub coverage: VerifyCoverage,
+    #[serde(default)]
+    pub index: IndexCoverage,
 }
 
 impl Default for VerifyReport {
@@ -665,6 +712,7 @@ impl Default for VerifyReport {
             golden_rule_violations: 0,
             emit_order_violations: 0,
             coverage: VerifyCoverage::default(),
+            index: IndexCoverage::default(),
         }
     }
 }

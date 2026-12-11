@@ -34,6 +34,8 @@ Do not implement from it without checking the code and the skill.
    - `mismatches: 0`
    - `golden_rule_violations: 0`
    - `emit_order_violations: 0`
+   - `index.fallback_violations: 0` — every emitted network rule has an engine token, an
+     allowlisted inherently-tokenless rule, or an optimizer group.
    - `verify.max_mismatches = 0` — never raise it, delete a failing probe, or skip the assertion.
 3. **Never loosen admission to make a rule fit.** Rewrite only to a provably engine-equivalent form;
    otherwise exclude it with a typed reason. Do not add intent bridges, dialect emulation, or
@@ -142,6 +144,13 @@ interpretation layer to recover it.
 - On a mismatch: capture a minimal request tuple and rule ids, bisect the rewrite family, fix the
   transform, and add a regression probe. Never “fix” it by raising `max_mismatches`.
 
+**Index gate.** `verify` also mirrors the engine's `get_tokens` plus per-list `TokenSelector` over
+the emitted text. `index.fallback_violations` counts network rules that would be scanned from the
+token-0 fallback and are not listed in `verify.index_fallback_allowlist`; any value above zero adds a
+mismatch and blocks publication. `index.fallback_allowlisted` is reserved for rules whose only
+tokens are single characters or whose text cannot change without changing matching semantics
+(currently three short/numeric patterns). Do not grow the allowlist to hide a rewrite bug.
+
 ## Performance contract
 
 `verify::bench` reports optimized/no-optimize flatbuffer bytes, engine build time, and match QPS on
@@ -188,7 +197,7 @@ Audit the published result instead of trusting the green check:
 
 ```sh
 jq '{required, mismatch_count: (.mismatches | length), golden_rule_violations,
-     emit_order_violations, cases_checked, coverage}' dist/reports/verify.json
+     emit_order_violations, cases_checked, index, coverage}' dist/reports/verify.json
 jq '{adblock_version, sources: (.sources | length)}' dist/reports/manifest.json
 cat dist/reports/bench.json
 grep -m1 '^! Rustward: rules=' dist/Rustward.txt
@@ -197,8 +206,8 @@ grep -m1 '^! Rustward: rules=' dist/Rustward.txt
 Docs-only changes (including this file) do not need a CI dispatch; one is only needed when code,
 config, source pins, or generated output changes.
 
-Expected: `required: true`, zero mismatches and violations, `adblock_version: "=0.13.7"`, currently
-21 sources. If the scheduled run publishes while you work, rebase rather than force-pushing. For a
+Expected: `required: true`, zero mismatches and violations, `index.fallback_violations: 0`,
+`adblock_version: "=0.13.7"`, currently 21 sources. If the scheduled run publishes while you work, rebase rather than force-pushing. For a
 source-pin conflict, keep the newly intended source entry and `git rebase --continue`.
 
 ## Code and documentation conventions
@@ -234,6 +243,7 @@ source-pin conflict, keep the newly intended source entry and `git rebase --cont
 - [ ] Regression probes added for positive, negative, and lookalike cases.
 - [ ] `cargo fmt --all --check`, `cargo check --all`, `cargo test --all` pass.
 - [ ] Full build has zero mismatches, zero golden-rule violations, zero emit-order violations.
+- [ ] `index.fallback_violations` is zero; any allowlisted fallback is inherently tokenless.
 - [ ] Coverage did not collapse; every exclusion has a typed reason.
 - [ ] Bench explains its deltas; candidate bytes/build/QPS do not regress.
 - [ ] Emitted rules remain native and indexable; no dialect widening or off-engine emulation.

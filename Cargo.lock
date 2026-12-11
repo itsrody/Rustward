@@ -881,7 +881,6 @@ dependencies = [
  "fetch",
  "model",
  "sha2",
- "verify",
 ]
 
 [[package]]
@@ -1177,7 +1176,6 @@ dependencies = [
  "model",
  "serde",
  "serde_json",
- "verify",
 ]
 
 [[package]]

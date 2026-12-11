@@ -267,7 +267,7 @@ pub fn network_semantic_key(rule: &NetworkRule) -> String {
     // them here to avoid collapsing rules that behave differently in the engine.
     let tag = rule.tag.as_deref().unwrap_or("");
     let mut data = Vec::with_capacity(8 + 1 + tag.len() + 4);
-    data.extend_from_slice(&rule.engine_id.to_be_bytes());
+    data.extend_from_slice(&rule.engine_id.as_u64().to_be_bytes());
     data.push(0);
     data.extend_from_slice(tag.as_bytes());
     data.push(0);

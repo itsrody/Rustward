@@ -7,9 +7,12 @@ use adblock::{
     resources::{PermissionMask, Resource},
 };
 use anyhow::Result;
+pub use model::equivalence::{
+    cosmetic_equivalence, literal_contains_equivalence, network_equivalence,
+};
 use model::{
-    BenchReport, Config, CosmeticPayload, Eligibility, ExclusionReason, Mismatch, RewriteReceipt,
-    Rule, VerifyCoverage, VerifyReport,
+    BenchReport, Config, CosmeticPayload, Eligibility, EngineId, ExclusionReason, Mismatch,
+    RewriteReceipt, Rule, VerifyCoverage, VerifyReport,
 };
 use serde::Serialize;
 use std::{collections::BTreeSet, time::Instant};
@@ -342,7 +345,7 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
     let max_cases = max_cases.max(1);
     let mut cases = Vec::new();
     let mut seen = BTreeSet::new();
-    let mut probed_rules = BTreeSet::new();
+    let mut probed_rules: BTreeSet<EngineId> = BTreeSet::new();
 
     fn push(
         cases: &mut Vec<CorpusCase>,
@@ -934,150 +937,6 @@ fn passes_golden_rule(rule: &Rule, config: &Config) -> bool {
     }
 }
 
-/// Verifies a local rewrite group against the real engine before it is applied.
-pub fn network_equivalence(before: &[String], after: &str, permissions: u8) -> Result<bool> {
-    let before_lists: Vec<(String, u8)> = before
-        .iter()
-        .map(|text| (text.clone(), permissions))
-        .collect();
-    let before_engine = build_engine(&before_lists, &[], true);
-    let after_engine = build_engine(&candidate_lists(after, permissions), &[], true);
-    let corpus = corpus_for_texts(std::iter::once(after).chain(before.iter().map(String::as_str)));
-    for case in &corpus {
-        let Ok(request) = Request::new(&case.url, &case.source_url, case.request_type, case.method)
-        else {
-            continue;
-        };
-        if decision(&before_engine, &request) != decision(&after_engine, &request) {
-            return Ok(false);
-        }
-    }
-    Ok(true)
-}
-
-pub fn cosmetic_equivalence(before: &[String], after: &str, permissions: u8) -> Result<bool> {
-    let before_lists: Vec<(String, u8)> = before
-        .iter()
-        .map(|text| (text.clone(), permissions))
-        .collect();
-    let before_engine = build_engine(&before_lists, &[], true);
-    let after_engine = build_engine(&candidate_lists(after, permissions), &[], true);
-    let hosts = {
-        let mut hosts = BTreeSet::new();
-        for text in std::iter::once(after).chain(before.iter().map(String::as_str)) {
-            if let Some((left, _, _)) = split_cosmetic(text) {
-                for host in left.split(',') {
-                    if !host.is_empty() && !host.starts_with('~') {
-                        hosts.insert(host.trim().to_string());
-                    }
-                }
-            }
-        }
-        hosts
-    };
-    for host in hosts {
-        let url = format!("https://{host}/");
-        if cosmetic_snapshot(&before_engine.url_cosmetic_resources(&url))
-            != cosmetic_snapshot(&after_engine.url_cosmetic_resources(&url))
-        {
-            return Ok(false);
-        }
-    }
-    Ok(true)
-}
-
-/// Extracts literal domain values from named `$` options in raw rule text. Entity
-/// domains (`.*`) and negations (`~`) are normalized; the engine remains authoritative
-/// for semantics, this only supplies initiator/target hosts for differential probes.
-fn option_domain_values(text: &str, keys: &[&str]) -> Vec<String> {
-    let Some((_, options)) = text.rsplit_once('$') else {
-        return Vec::new();
-    };
-    let mut out = Vec::new();
-    for option in options.split(',') {
-        let option = option.trim().trim_start_matches('~');
-        for key in keys {
-            let Some(value) = option
-                .strip_prefix(*key)
-                .and_then(|rest| rest.strip_prefix('='))
-            else {
-                continue;
-            };
-            for domain in value.split('|') {
-                let domain = domain.trim().trim_start_matches('~').trim_end_matches(".*");
-                if domain.contains('.') && !domain.contains('*') {
-                    out.push(domain.to_string());
-                }
-            }
-        }
-    }
-    out
-}
-
-fn corpus_for_texts<'a>(texts: impl Iterator<Item = &'a str>) -> Vec<CorpusCase> {
-    let mut cases = Vec::new();
-    for text in texts {
-        let Ok(parsed) = parse_filter(text, false, ParseOptions::default()) else {
-            continue;
-        };
-        let ParsedLine::Network(filter) = parsed else {
-            continue;
-        };
-        let mut urls = Vec::new();
-        if let Some(host) = filter.hostname.as_deref() {
-            urls.push(format!("https://{host}/rs-probe.js"));
-            urls.push(format!("http://{host}/path"));
-        }
-        if let Some(body) = filter.filter.string_view() {
-            let body = body.trim_matches(|c: char| c == '|' || c == '^');
-            if !body.is_empty() {
-                urls.push(format!("https://neutral.example/path/{body}"));
-                urls.push(format!("https://neutral.example/path?{body}=1&keep=1"));
-            }
-        }
-        // Include `$to=` domains as target hosts and `$domain=`/`$from=` domains as
-        // initiators. Without these, a domain-restricted rule never fires in the
-        // differential corpus and an unsafe rewrite could pass trivially.
-        for domain in option_domain_values(text, &["to"]) {
-            urls.push(format!("https://{domain}/rs-probe.js"));
-        }
-        let mut sources: Vec<String> = vec![
-            "https://site-a.example/".to_string(),
-            "https://site-b.example/".to_string(),
-        ];
-        for domain in option_domain_values(text, &["domain", "from"]) {
-            sources.push(format!("https://{domain}/"));
-        }
-        for (index, url) in urls.into_iter().enumerate() {
-            for source in &sources {
-                for kind in mask_types(filter.mask.bits()) {
-                    for method in mask_methods(filter.mask.bits()) {
-                        cases.push(CorpusCase {
-                            url: url.clone(),
-                            source_url: source.clone(),
-                            request_type: kind,
-                            method,
-                            label: format!("rewrite:{index}:{source}:{kind}:{method}:{text}"),
-                        });
-                    }
-                }
-            }
-        }
-    }
-    if cases.is_empty() {
-        for url in ["https://ads.example/x.js", "https://neutral.example/x.js"] {
-            cases.push(CorpusCase {
-                url: url.to_string(),
-                source_url: "https://site-a.example/".to_string(),
-                request_type: "script",
-                method: "GET",
-                label: format!("rewrite-default:{url}"),
-            });
-        }
-    }
-    cases
-}
-
 fn split_cosmetic(text: &str) -> Option<(&str, &str, &str)> {
     for separator in ["##", "#@#", "#@?#", "#?#"] {
         if let Some(index) = text.find(separator) {
@@ -1088,7 +947,7 @@ fn split_cosmetic(text: &str) -> Option<(&str, &str, &str)> {
 }
 
 /// adblock accepts `:contains(...)` only in ABP extended form. Re-express the original `##` rule
-/// as `#?#` so the differential check compares against the engine's canonical `has-text` result.
+/// as `#?#` so the differential check compares against the engine's canonical result.
 fn extended_cosmetic_probe(text: &str) -> Option<String> {
     let trimmed = text.trim();
     let (host, separator, selector) = split_cosmetic(trimmed)?;
@@ -1096,14 +955,6 @@ fn extended_cosmetic_probe(text: &str) -> Option<String> {
         return None;
     }
     Some(format!("{host}#?#{selector}"))
-}
-
-/// D6 gate: original `:contains(...)` (ABP extended form) versus normalized `:has-text(...)`.
-pub fn literal_contains_equivalence(before: &str, after: &str, permissions: u8) -> Result<bool> {
-    let Some(probe) = extended_cosmetic_probe(before) else {
-        return Ok(false);
-    };
-    cosmetic_equivalence(&[probe], after, permissions)
 }
 
 #[allow(dead_code)]

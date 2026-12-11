@@ -6,8 +6,10 @@ use adblock::{
     resources::PermissionMask,
 };
 use anyhow::Result;
+use model::equivalence::{cosmetic_equivalence, network_equivalence};
 use model::{
-    Config, CosmeticPayload, Eligibility, NetworkRule, Origin, RewriteReceipt, Rule, RuleState,
+    Config, CosmeticPayload, Eligibility, EngineId, NetworkRule, Origin, RewriteId, RewriteReceipt,
+    Rule, RuleState,
     util::{canonical_network_text, sha256_hex, unescape_literal_body},
 };
 use std::collections::{BTreeMap, HashSet};
@@ -21,7 +23,7 @@ pub struct RewriteResult {
 pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
     let mut rules = rules;
     let mut receipts = Vec::new();
-    let badfilter_targets: HashSet<u64> = rules
+    let badfilter_targets: HashSet<EngineId> = rules
         .iter()
         .filter_map(|rule| match rule {
             Rule::Network(network) if network.is_badfilter => Some(network.engine_id),
@@ -100,7 +102,7 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
 /// reparse equality and engine differential equivalence, and badfilter rules remain barriers.
 fn canonicalize_network(
     rules: &mut [Rule],
-    badfilter_targets: &HashSet<u64>,
+    badfilter_targets: &HashSet<EngineId>,
     receipts: &mut Vec<RewriteReceipt>,
 ) -> Result<()> {
     let mut planned: Vec<(usize, String, String)> = Vec::new();
@@ -129,7 +131,7 @@ fn canonicalize_network(
             Rule::Network(network) => network.source_permissions,
             Rule::Cosmetic(_) => unreachable!(),
         };
-        if !verify::network_equivalence(std::slice::from_ref(&before), &candidate, permissions)? {
+        if !network_equivalence(std::slice::from_ref(&before), &candidate, permissions)? {
             continue;
         }
         let id = format!(
@@ -139,7 +141,7 @@ fn canonicalize_network(
         let source_id = match &mut rules[index] {
             Rule::Network(network) => {
                 network.text = candidate.clone();
-                network.state = RuleState::Rewritten(id.clone());
+                network.state = RuleState::Rewritten(RewriteId(id.clone()));
                 network.source_id.clone()
             }
             Rule::Cosmetic(_) => unreachable!(),
@@ -255,7 +257,7 @@ fn rewrite_network(
     rules: &mut Vec<Rule>,
     config: &Config,
     family: &str,
-    badfilter_targets: &HashSet<u64>,
+    badfilter_targets: &HashSet<EngineId>,
     receipts: &mut Vec<RewriteReceipt>,
 ) -> Result<()> {
     let mut groups: BTreeMap<(String, String), Vec<NetworkRule>> = BTreeMap::new();
@@ -386,7 +388,7 @@ fn rewrite_network(
             continue;
         }
         let before: Vec<String> = group.iter().map(|rule| rule.text.clone()).collect();
-        if !verify::network_equivalence(&before, &candidate, group[0].source_permissions)? {
+        if !network_equivalence(&before, &candidate, group[0].source_permissions)? {
             if debug {
                 eprintln!("[{family_name}] engine equivalence failed");
             }
@@ -412,7 +414,7 @@ fn rewrite_network(
                 .cmp(&b.source_id)
                 .then(a.line_no.cmp(&b.line_no))
         });
-        merged.state = RuleState::Rewritten(id.clone());
+        merged.state = RuleState::Rewritten(RewriteId(id.clone()));
 
         let before_texts: HashSet<&str> = group.iter().map(|rule| rule.text.as_str()).collect();
         rules.retain(|rule| match rule {
@@ -443,7 +445,7 @@ fn rewrite_network(
 fn rewrite_subsumption(
     rules: &mut Vec<Rule>,
     family: &str,
-    badfilter_targets: &HashSet<u64>,
+    badfilter_targets: &HashSet<EngineId>,
     receipts: &mut Vec<RewriteReceipt>,
 ) -> Result<()> {
     let mut groups: BTreeMap<String, Vec<usize>> = BTreeMap::new();
@@ -607,7 +609,7 @@ fn rewrite_subsumption(
         ];
         let after = network_at(rules, subsumer).text.clone();
         let permissions = network_at(rules, subsumer).source_permissions;
-        if !verify::network_equivalence(&before, &after, permissions)? {
+        if !network_equivalence(&before, &after, permissions)? {
             continue;
         }
         let id = format!(
@@ -1049,7 +1051,7 @@ fn rewrite_cosmetic(
             continue;
         }
         let before: Vec<String> = group.iter().map(|rule| rule.text.clone()).collect();
-        if !verify::cosmetic_equivalence(&before, &candidate, group[0].source_permissions)? {
+        if !cosmetic_equivalence(&before, &candidate, group[0].source_permissions)? {
             continue;
         }
         let id = format!(
@@ -1068,7 +1070,7 @@ fn rewrite_cosmetic(
             .iter()
             .flat_map(|rule| rule.provenance.iter().cloned())
             .collect();
-        merged.state = RuleState::Rewritten(id.clone());
+        merged.state = RuleState::Rewritten(RewriteId(id.clone()));
 
         let before_texts: HashSet<&str> = group.iter().map(|rule| rule.text.as_str()).collect();
         rules.retain(|rule| match rule {

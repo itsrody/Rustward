@@ -1,6 +1,6 @@
 use model::{
-    AdmitConfig, CosmeticPayload, Dialect, Eligibility, GapClass, HideOrUnhide, Rule, RuleFamily,
-    RuleState,
+    AdmitConfig, CosmeticPayload, Dialect, Eligibility, EngineId, GapClass, HideOrUnhide, Rule,
+    RuleFamily, RuleState,
     model::{CosmeticRule, DialectGap, NetworkRule},
 };
 
@@ -33,7 +33,7 @@ fn cosmetic(text: &str) -> Rule {
 
 fn network() -> Rule {
     Rule::Network(NetworkRule {
-        engine_id: 1,
+        engine_id: EngineId(1),
         mask: 0,
         features: 0,
         hostname: Some("example.com".into()),

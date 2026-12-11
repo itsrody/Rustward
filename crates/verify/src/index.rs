@@ -430,6 +430,20 @@ fn is_single_domain(filter: &NetworkFilter<'_>) -> bool {
 
 #[cfg(test)]
 mod tests {
+    use super::{
+        CSP, EXCEPTIONS, GENERIC_HIDE, IMPORTANTS, REDIRECTS, REMOVEPARAM, Tokens, builder_drops,
+        optimizer_eligible, placements, tokens_for,
+    };
+    use adblock::lists::{ParseOptions, ParsedLine, parse_filter};
+
+    fn parse_network(text: &str) -> adblock::filters::network::NetworkFilter<'_> {
+        match parse_filter(text, false, ParseOptions::default()) {
+            Ok(ParsedLine::Network(filter)) => filter,
+            Ok(ParsedLine::Cosmetic(_)) => panic!("expected network filter, got cosmetic"),
+            Err(e) => panic!("expected network filter, got parse error: {e}"),
+        }
+    }
+
     use super::coverage;
 
     #[test]
@@ -514,5 +528,131 @@ mod tests {
         let report = coverage("*$to=com\n*$to=~site-a.example\n", &[]);
         assert_eq!(report.builder_dropped, 2);
         assert_eq!(report.fallback_violations, 0);
+    }
+
+    // --- Mirror function unit tests ---
+
+    #[test]
+    fn tokens_for_single_domain_returns_opt_domains() {
+        let filter = parse_network("*$domain=site-a.example");
+        let (kind, tokens) = tokens_for(&filter);
+        assert_eq!(kind, Tokens::OptDomains);
+        assert_eq!(tokens.len(), 1);
+    }
+
+    #[test]
+    fn tokens_for_hostname_returns_other() {
+        let filter = parse_network("||ads.example^");
+        let (kind, tokens) = tokens_for(&filter);
+        assert_eq!(kind, Tokens::Other);
+        assert!(!tokens.is_empty());
+    }
+
+    #[test]
+    fn tokens_for_removeparam_returns_remove_param() {
+        let filter = parse_network("*$removeparam=utm_source");
+        let (kind, tokens) = tokens_for(&filter);
+        assert_eq!(kind, Tokens::RemoveParam);
+        assert!(!tokens.is_empty());
+    }
+
+    #[test]
+    fn tokens_for_no_tokens_returns_empty() {
+        let filter = parse_network("||0.0.0.0^");
+        let (kind, _tokens) = tokens_for(&filter);
+        assert_eq!(kind, Tokens::Empty);
+    }
+
+    #[test]
+    fn placements_redirect_routes_to_redirects() {
+        let text = "||ads.example^$script,redirect=noopjs";
+        let filter = parse_network(text);
+        let placements = placements(&filter, text);
+        assert!(placements.contains(&REDIRECTS));
+    }
+
+    #[test]
+    fn placements_csp_routes_to_csp() {
+        let text = "*$csp";
+        let filter = parse_network(text);
+        let placements = placements(&filter, text);
+        assert!(placements.contains(&CSP));
+    }
+
+    #[test]
+    fn placements_removeparam_routes_to_removeparam() {
+        let text = "*$removeparam=utm_source";
+        let filter = parse_network(text);
+        let placements = placements(&filter, text);
+        assert!(placements.contains(&REMOVEPARAM));
+    }
+
+    #[test]
+    fn placements_exception_routes_to_exceptions() {
+        let text = "@@||ads.example^$script";
+        let filter = parse_network(text);
+        let placements = placements(&filter, text);
+        assert!(placements.contains(&EXCEPTIONS));
+    }
+
+    #[test]
+    fn placements_important_routes_to_importants() {
+        let text = "||ads.example^$important,script";
+        let filter = parse_network(text);
+        let placements = placements(&filter, text);
+        assert!(placements.contains(&IMPORTANTS));
+    }
+
+    #[test]
+    fn placements_generic_hide_routes_to_generic_hide() {
+        let text = "@@||ads.example^$generichide,script";
+        let filter = parse_network(text);
+        let placements = placements(&filter, text);
+        assert!(placements.contains(&GENERIC_HIDE));
+    }
+
+    #[test]
+    fn builder_drops_broad_to_only_domain() {
+        let text = "*$to=com";
+        let filter = parse_network(text);
+        assert!(builder_drops(&filter, text, Tokens::OptToDomains));
+    }
+
+    #[test]
+    fn builder_drops_negated_to_only_domain() {
+        let text = "*$to=~site-a.example";
+        let filter = parse_network(text);
+        assert!(builder_drops(&filter, text, Tokens::Empty));
+    }
+
+    #[test]
+    fn builder_drops_keeps_specific_to_domain() {
+        let text = "*$to=site-a.example";
+        let filter = parse_network(text);
+        assert!(!builder_drops(&filter, text, Tokens::OptToDomains));
+    }
+
+    #[test]
+    fn optimizer_eligible_plain_rule_is_eligible() {
+        let filter = parse_network("/plain$script");
+        assert!(optimizer_eligible(&filter));
+    }
+
+    #[test]
+    fn optimizer_eligible_rule_with_domains_is_not() {
+        let filter = parse_network("*$domain=site-a.example");
+        assert!(!optimizer_eligible(&filter));
+    }
+
+    #[test]
+    fn optimizer_eligible_redirect_is_not() {
+        let filter = parse_network("||ads.example^$script,redirect=noopjs");
+        assert!(!optimizer_eligible(&filter));
+    }
+
+    #[test]
+    fn optimizer_eligible_csp_is_not() {
+        let filter = parse_network("*$csp");
+        assert!(!optimizer_eligible(&filter));
     }
 }

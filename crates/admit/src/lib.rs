@@ -8,7 +8,7 @@ use adblock::{
 };
 use anyhow::{Context, Result};
 use model::{
-    AdmissionResult, Config, CosmeticPayload, DialectGap, Eligibility, ExclusionReason,
+    AdmissionResult, Config, CosmeticPayload, DialectGap, Eligibility, EngineId, ExclusionReason,
     ExclusionRecord, GapClass, NetworkRule, ParsedOutcome, ParsedRecord, ResourceCatalog,
     ResourceDecision, Rule, RuleState, ScriptletGrade, model::CosmeticRule, util::is_literal_arg,
 };
@@ -19,7 +19,7 @@ pub fn admit(records: &[ParsedRecord], config: &Config, root: &Path) -> Result<A
     let engine_resources = catalog.engine_resources();
     // `get_id()` already excludes the BAD_FILTER feature bit, so a parsed badfilter's
     // engine_id is the identity of the rule it cancels.
-    let badfilter_targets: BTreeSet<u64> = records
+    let badfilter_targets: BTreeSet<EngineId> = records
         .iter()
         .filter_map(|record| match &record.outcome {
             ParsedOutcome::Network(rule) if rule.is_badfilter => Some(rule.engine_id),
@@ -90,7 +90,7 @@ pub fn admit(records: &[ParsedRecord], config: &Config, root: &Path) -> Result<A
                             text: record.raw_text.clone(),
                             reason: ExclusionReason::BadfilterTarget(format!(
                                 "cancelled by $badfilter (id={})",
-                                engine_id
+                                engine_id.as_u64()
                             )),
                         });
                     } else {
@@ -747,7 +747,7 @@ mod tests {
         clean_probe_host, literal_probe_paths, load_catalog, qualify_resource,
         redirect_resource_name,
     };
-    use model::{Config, Dialect, Eligibility, NetworkRule, RuleState};
+    use model::{Config, Dialect, Eligibility, EngineId, NetworkRule, RuleState};
     use std::path::Path;
 
     #[test]
@@ -806,7 +806,7 @@ mod tests {
 
     fn google_ima_redirect_rule(source_permissions: u8) -> NetworkRule {
         NetworkRule {
-            engine_id: 0,
+            engine_id: EngineId(0),
             mask: 0,
             features: 0,
             hostname: Some("imasdk.googleapis.com".to_string()),

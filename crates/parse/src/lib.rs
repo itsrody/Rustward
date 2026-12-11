@@ -10,9 +10,10 @@ use adblock::{
 };
 use anyhow::{Context, Result};
 use fetch::FetchedSource;
+use model::equivalence::{literal_contains_equivalence, network_equivalence};
 use model::{
-    Config, Dialect, DialectGap, ExclusionReason, FastOperator, GapClass, HideOrUnhide,
-    NetworkRule, Origin, ParsedOutcome, ParsedRecord, RewriteReceipt, Rule, RuleState,
+    Config, Dialect, DialectGap, EngineId, ExclusionReason, FastOperator, GapClass, HideOrUnhide,
+    NetworkRule, Origin, ParsedOutcome, ParsedRecord, RewriteId, RewriteReceipt, Rule, RuleState,
     SourceFormat,
     model::{CosmeticPayload, CosmeticRule},
     util::{has_nested_procedural_selector, has_safe_literal_escapes, sha256_hex, sorted_unique},
@@ -325,7 +326,7 @@ fn build_network_rule(
     let (domains, not_domains) = collect_domain_values(options.as_ref(), &["domain", "from"]);
     let (to_domains, not_to_domains) = collect_domain_values(options.as_ref(), &["to"]);
     NetworkRule {
-        engine_id: filter.get_id(),
+        engine_id: EngineId(filter.get_id()),
         mask: filter.mask.bits(),
         features: filter.features_mask.bits(),
         hostname: filter.hostname.as_deref().map(str::to_string),
@@ -509,7 +510,7 @@ fn normalize_queryprune(
     }
     // Keep the source dialect visible in reports even though the emitted text is engine-native.
     rule.dialect_gaps = detect_network_gaps(text, &source.config);
-    if !verify::network_equivalence(
+    if !network_equivalence(
         std::slice::from_ref(&candidate),
         &candidate,
         source.config.permissions,
@@ -518,7 +519,7 @@ fn normalize_queryprune(
     }
 
     let id = format!("d8_queryprune_{}", &sha256_hex(text.as_bytes())[..12]);
-    rule.state = model::RuleState::Rewritten(id.clone());
+    rule.state = model::RuleState::Rewritten(RewriteId(id.clone()));
     let receipt = RewriteReceipt {
         id,
         family: "d8_queryprune".to_string(),
@@ -597,7 +598,7 @@ fn normalize_literal_contains(
     {
         return Ok(None);
     }
-    if !verify::literal_contains_equivalence(text, &candidate, source.config.permissions)? {
+    if !literal_contains_equivalence(text, &candidate, source.config.permissions)? {
         return Ok(None);
     }
 
@@ -616,7 +617,7 @@ fn normalize_literal_contains(
 
     let id = format!("d6_literal_contains-{}", &sha256_hex(text.as_bytes())[..12]);
     let mut admitted = candidate_rule;
-    admitted.state = RuleState::Rewritten(id.clone());
+    admitted.state = RuleState::Rewritten(RewriteId(id.clone()));
     let receipt = RewriteReceipt {
         id,
         family: "d6_literal_contains".to_string(),
@@ -1286,7 +1287,7 @@ mod tests {
             } if value == "Legacy Ad"
         ));
         assert!(
-            matches!(&rule.state, RuleState::Rewritten(id) if id.starts_with("d6_literal_contains-"))
+            matches!(&rule.state, RuleState::Rewritten(id) if id.as_str().starts_with("d6_literal_contains-"))
         );
         assert_eq!(record.preparse_receipts.len(), 1);
         assert_eq!(record.preparse_receipts[0].family, "d6_literal_contains");
@@ -1345,7 +1346,7 @@ mod tests {
         );
         assert!(rule.is_removeparam);
         assert!(
-            matches!(&rule.state, RuleState::Rewritten(id) if id.starts_with("d8_queryprune_"))
+            matches!(&rule.state, RuleState::Rewritten(id) if id.as_str().starts_with("d8_queryprune_"))
         );
         assert!(rule.dialect_gaps.iter().any(|gap| gap.kind == "queryprune"));
         assert_eq!(record.preparse_receipts.len(), 1);

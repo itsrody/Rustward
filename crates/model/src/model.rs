@@ -135,12 +135,35 @@ impl Eligibility {
     }
 }
 
+/// Opaque identifier for a network rule as assigned by the adblock-rust engine.
+/// Wraps `u64` to prevent mixing with other numeric identifiers and to document
+/// engine-facing intent at call sites.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
+pub struct EngineId(pub u64);
+
+impl EngineId {
+    pub fn as_u64(self) -> u64 {
+        self.0
+    }
+}
+
+/// Identifier for a rewrite receipt. Ties a `RuleState::Rewritten` variant to its
+/// `RewriteReceipt` so the two can be correlated in reports.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct RewriteId(pub String);
+
+impl RewriteId {
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum RuleState {
     Active,
     Pinned,
     Excluded(ExclusionReason),
-    Rewritten(String),
+    Rewritten(RewriteId),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -259,7 +282,7 @@ impl CosmeticPayload {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NetworkRule {
-    pub engine_id: u64,
+    pub engine_id: EngineId,
     pub mask: u32,
     pub features: u32,
     pub hostname: Option<String>,
@@ -543,7 +566,7 @@ pub struct AdmissionResult {
     /// Rules that would be visible to the engine before build-time `$badfilter` resolution.
     pub baseline: Vec<Rule>,
     /// Engine IDs cancelled by `$badfilter`; emission must never reintroduce them.
-    pub badfilter_targets: BTreeSet<u64>,
+    pub badfilter_targets: BTreeSet<EngineId>,
     pub excluded: Vec<ExclusionRecord>,
     pub resource_decisions: Vec<ResourceDecision>,
 }

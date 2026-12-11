@@ -1,7 +1,7 @@
 //! Deterministic, compiler-friendly list emission.
 
 use anyhow::Result;
-use model::{Config, CosmeticPayload, NetworkRule, Rule, RuleState};
+use model::{Config, CosmeticPayload, EngineId, NetworkRule, Rule, RuleState};
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug, Clone)]
@@ -15,7 +15,7 @@ pub fn emit(
     rules: &[Rule],
     config: &Config,
     build_id: &str,
-    badfilter_targets: &BTreeSet<u64>,
+    badfilter_targets: &BTreeSet<EngineId>,
     last_modified: &str,
 ) -> Result<EmitResult> {
     let mut selected: Vec<Rule> = rules
@@ -44,7 +44,7 @@ pub fn emit(
         if config.output.inline_audit_comments {
             if let Rule::Network(network) = rule {
                 if let RuleState::Rewritten(id) = &network.state {
-                    line.push_str(&format!(" ! Rustward: rewrite={id}"));
+                    line.push_str(&format!(" ! Rustward: rewrite={}", id.as_str()));
                 }
             }
         }

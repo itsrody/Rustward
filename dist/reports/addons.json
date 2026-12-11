@@ -2,7 +2,8 @@
   "loaded": 1,
   "enabled": 1,
   "exclusions_applied": 2,
-  "injections": 0,
+  "rules": 0,
+  "admitted_rules": 0,
   "addons": [
     {
       "id": "sextb-anti-detection",
@@ -12,6 +13,8 @@
       "enabled": true,
       "sha256": "0fbd6e6b245e38f9fa89957f61833279e63ce786db38fbb4187ef9569c45a8d6",
       "path": "addons/sextb-anti-detection.toml",
+      "rules": 0,
+      "admitted_rules": 0,
       "exclusions": [
         {
           "text": "sextb.cc,sextb.date,sextb.net##div[data-spots]",
@@ -31,8 +34,7 @@
           "require_match": true,
           "matched": 1
         }
-      ],
-      "injections": []
+      ]
     }
   ]
 }

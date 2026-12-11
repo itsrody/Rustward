@@ -1,6 +1,6 @@
 {
-  "build_id": "f0f7eb52ba864ee207c6e6a86008de77097b404860e7e8fd47100d2e19cf501c",
-  "config_hash": "0d35c0cbe40bbacd0aebcd8c00b704cc9b14f0cfe6d6d7df730bbedaf9df0e3b",
+  "build_id": "6f2a7f4be05a1054242f29a7c8fdaccdd8a2fe8a881e8c9c0453096fb89bf183",
+  "config_hash": "49dcb1a24cc8c401efc2c06ce2319fca0ab5b0200285f42fd6ae6eda595f7f94",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
   "lists_lock_hash": "a4692103d25535ef85daab8c413ed47d821ab7c5973ec90725a6d7b942743c60",
   "adblock_version": "=0.13.7",
@@ -8,7 +8,8 @@
   "metrics": {
     "addon_excluded": 2,
     "addon_exclusions_applied": 2,
-    "addon_injections": 0,
+    "addon_rules": 0,
+    "addon_rules_admitted": 0,
     "addons_enabled": 1,
     "addons_loaded": 1,
     "badfilter_resolved": 115,
@@ -15087,10 +15088,10 @@
     "candidate_opt_bytes": 47114813,
     "admitted_noopt_bytes": 54251141,
     "candidate_noopt_bytes": 47114877,
-    "admitted_build_ms": 658,
-    "candidate_build_ms": 557,
-    "admitted_qps": 265167.71332305274,
-    "candidate_qps": 267245.10975104227,
+    "admitted_build_ms": 651,
+    "candidate_build_ms": 539,
+    "admitted_qps": 215821.1604894413,
+    "candidate_qps": 221766.47122851788,
     "emit_order": "compiler-friendly-v1"
   }
 }

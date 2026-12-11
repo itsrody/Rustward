@@ -77,7 +77,14 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(first_list.contains("@@||scripts.example/lib.js$image,script"));
     assert!(first_list.contains("example.com,other.example##.ad"));
     assert!(first_list.contains("contains.example##.promo:has-text(Legacy Ad)"));
+    assert!(first_list.contains("example.com##.ad:matches-attr(data-ad)"));
+    assert!(first_list.contains("extended-unhide.example#@?#.ad:has(> span)"));
     assert!(!first_list.contains("contains-regex.example"));
+    assert!(!first_list.contains("has-text(/Sponsored/)"));
+    assert!(!first_list.contains(":upward("));
+    assert!(!first_list.contains(":remove("));
+    assert!(!first_list.contains(":is("));
+    assert!(!first_list.contains("nested-has.example"));
     assert!(first_list.contains("+js(abort-on-property-read, adblockWasFound)"));
     assert!(first_list.contains("+js(no-setTimeout-if, adblockNotif)"));
     assert!(first_list.contains("+js(addEventListener-defuser, click, interstitial)"));
@@ -108,6 +115,11 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(excluded.contains("redirect resource unknown-redirect"));
     assert!(excluded.contains("scriptlet unknown-scriptlet"));
     assert!(excluded.contains("example.com##.ad:matches-css(display: none)"));
+    assert!(excluded.contains("example.com##.ad:has-text(/Sponsored/)"));
+    assert!(excluded.contains("example.com##.ad:upward(1)"));
+    assert!(excluded.contains("example.com##.ad:remove()"));
+    assert!(excluded.contains("example.com##div:is(.ad:has-text(Sponsored))"));
+    assert!(excluded.contains("nested-has.example##.ad:has(> h2:contains(Ad))"));
     assert!(excluded.contains("contains-regex.example##.promo:contains(/Legacy/i)"));
     assert!(excluded.contains("||cname-tracker.example^$cname"));
     assert!(!excluded.contains("127.0.0.1 localhost"));
@@ -131,7 +143,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
         &fs::read(root.join("reports/analysis.json")).expect("read analysis"),
     )
     .expect("parse analysis");
-    assert_eq!(analysis["metrics"]["parse_errors"], 3);
+    assert_eq!(analysis["metrics"]["parse_errors"], 5);
     assert!(analysis["metrics"]["hosts_skips"].as_u64().unwrap_or(0) >= 3);
     assert!(analysis["metrics"]["comments"].as_u64().unwrap_or(0) >= 3);
 
@@ -182,6 +194,20 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(index["rules"].as_u64().unwrap_or(0) > 0);
     assert_eq!(index["pattern_token"], index["rules"]);
     assert!(index["distinct_token_buckets"].as_u64().unwrap_or(0) > 0);
+    let cosmetic = &verify["cosmetic"];
+    assert_eq!(cosmetic["violations"], 0);
+    assert_eq!(cosmetic["action_operators"], 0);
+    assert_eq!(cosmetic["untrusted_procedural"], 0);
+    assert_eq!(cosmetic["untrusted_scriptlet"], 0);
+    assert!(cosmetic["native_css"].as_u64().unwrap_or(0) > 0);
+    assert!(cosmetic["trusted_procedural"].as_u64().unwrap_or(0) > 0);
+    assert!(cosmetic["trusted_scriptlet"].as_u64().unwrap_or(0) > 0);
+    assert_eq!(
+        cosmetic["rules"].as_u64().unwrap_or(0),
+        cosmetic["native_css"].as_u64().unwrap_or(0)
+            + cosmetic["trusted_procedural"].as_u64().unwrap_or(0)
+            + cosmetic["trusted_scriptlet"].as_u64().unwrap_or(0)
+    );
 
     let build: Value =
         serde_json::from_slice(&fs::read(root.join("reports/build.json")).expect("read build"))

@@ -8,7 +8,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use crate::{model::RuleFamily, util::sha256_hex};
+use crate::{
+    model::{FastOperator, RuleFamily},
+    util::sha256_hex,
+};
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
@@ -406,7 +409,33 @@ impl Config {
             fs::read(path).with_context(|| format!("failed to read config {}", path.display()))?;
         let text = String::from_utf8(bytes)
             .with_context(|| format!("config {} is not UTF-8", path.display()))?;
-        toml::from_str(&text).with_context(|| format!("failed to parse config {}", path.display()))
+        let config: Self = toml::from_str(&text)
+            .with_context(|| format!("failed to parse config {}", path.display()))?;
+        config.validate()?;
+        Ok(config)
+    }
+
+    /// Reject cosmetic policy that cannot be honored. The procedural allowlist is limited to
+    /// operators whose in-page evaluation is a single non-layout predicate; a typo or an
+    /// unconfirmed operator must fail the build instead of silently broadening admission.
+    fn validate(&self) -> Result<()> {
+        let allowed = FastOperator::performance_confirmed_names();
+        for name in &self.cosmetic.light_procedural_allowlist {
+            if !FastOperator::performance_confirmed(name) {
+                anyhow::bail!(
+                    "cosmetic.light_procedural_allowlist contains `{name}`, which is not a \
+                     performance-confirmed procedural operator; allowed: {}",
+                    allowed.join(", ")
+                );
+            }
+        }
+        if self.cosmetic.allow_action_operators {
+            anyhow::bail!(
+                "cosmetic.allow_action_operators must stay disabled: action operators are not \
+                 native CSS and are not admitted by the cosmetic tier gate"
+            );
+        }
+        Ok(())
     }
 
     pub fn config_hash(&self, path: &Path) -> Result<String> {

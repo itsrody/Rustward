@@ -118,6 +118,9 @@ pub fn analyze(
                 CosmeticPayload::LightProcedural { .. } => {
                     bump(&mut metrics, "cosmetic_light_procedural")
                 }
+                CosmeticPayload::SlowProcedural(_) => {
+                    bump(&mut metrics, "cosmetic_slow_procedural")
+                }
                 CosmeticPayload::VettedScriptlet { .. } => {
                     bump(&mut metrics, "cosmetic_vetted_scriptlet")
                 }
@@ -145,6 +148,7 @@ pub fn analyze(
                 CosmeticPayload::LightProcedural { .. } => {
                     bump(&mut metrics, "output_light_procedural")
                 }
+                CosmeticPayload::SlowProcedural(_) => bump(&mut metrics, "output_slow_procedural"),
                 CosmeticPayload::VettedScriptlet { .. } => {
                     bump(&mut metrics, "output_vetted_scriptlet")
                 }

@@ -123,6 +123,7 @@ fn bucket(rule: &Rule) -> u8 {
                     12
                 }
             }
+            CosmeticPayload::SlowProcedural(_) => 12,
             CosmeticPayload::VettedScriptlet { .. } => 13,
         },
     }

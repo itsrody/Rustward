@@ -153,6 +153,19 @@ impl FastOperator {
             Self::MatchesAttr(_) => "matches-attr",
         }
     }
+
+    /// Procedural operators that Rustward has confirmed can be evaluated as a single,
+    /// non-layout in-page predicate over one element: a literal text check or a literal
+    /// attribute check. Everything else (`matches-css*`, `matches-path`, `min-text-length`,
+    /// `upward`, `xpath`, chained operators) requires computed style, layout, DOM traversal,
+    /// or XPath, and stays excluded until a separate performance review admits it.
+    pub fn performance_confirmed(name: &str) -> bool {
+        matches!(name, "has-text" | "matches-attr")
+    }
+
+    pub fn performance_confirmed_names() -> &'static [&'static str] {
+        &["has-text", "matches-attr"]
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -207,11 +220,14 @@ impl std::fmt::Display for RuleFamily {
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum CosmeticPayload {
+    /// A selector the engine realizes as a native CSS hide/unhide rule.
     NativeCss(String),
-    LightProcedural {
-        css: String,
-        op: FastOperator,
-    },
+    /// One performance-confirmed procedural operator on a plain CSS subject.
+    LightProcedural { css: String, op: FastOperator },
+    /// Any other procedural shape. This is a typed exclusion carrier: the rule is parsed and
+    /// reported with its operator names, but ADMIT rejects it as `SLOW_COSMETIC_OPERATOR` and it
+    /// never reaches rewrite, emit, or the cosmetic tier gate.
+    SlowProcedural(Vec<String>),
     VettedScriptlet {
         name: String,
         args: String,
@@ -226,6 +242,7 @@ impl CosmeticPayload {
         match self {
             Self::NativeCss(_) => "native_css",
             Self::LightProcedural { .. } => "light_procedural",
+            Self::SlowProcedural(_) => "slow_procedural",
             Self::VettedScriptlet { .. } => "vetted_scriptlet",
         }
     }
@@ -690,6 +707,45 @@ pub struct IndexCoverage {
     pub fallback_samples: Vec<String>,
 }
 
+/// Cosmetic tier coverage for the emitted list.
+///
+/// Every emitted cosmetic line is re-parsed with the pinned engine and must fall into one of
+/// three admitted tiers: a native CSS hide/unhide selector, a performance-confirmed procedural
+/// operator (`has-text`/`matches-attr`, literal argument), or a D11-trusted scriptlet whose
+/// resource is present in the final catalog and injectable under the engine permission mask.
+/// Anything else is a violation that blocks publication.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct CosmeticCoverage {
+    /// Emitted cosmetic lines classified.
+    pub rules: usize,
+    /// Native CSS selectors served through the engine's hide/unhide path.
+    pub native_css: usize,
+    /// Subset of `native_css` that is an unhide (`#@#`) rule.
+    pub native_css_unhide: usize,
+    /// Exactly one performance-confirmed procedural operator on a plain CSS subject.
+    pub trusted_procedural: usize,
+    /// D11-trusted scriptlet injection/uninjection.
+    pub trusted_scriptlet: usize,
+    /// Trusted procedural rules by operator name.
+    pub by_operator: BTreeMap<String, usize>,
+    /// Action operators (`:style`, `:remove`, …), which are never admissible.
+    pub action_operators: usize,
+    /// Procedural operators outside the performance-confirmed set, or non-literal/chained uses.
+    pub untrusted_procedural: usize,
+    /// Scriptlet rules whose resource is missing, non-injectable, or under-permissioned.
+    pub untrusted_scriptlet: usize,
+    /// Procedural operators nested inside another functional pseudo-class, which the engine folds
+    /// into a single CSS selector.
+    pub folded_procedural: usize,
+    /// Lines that look cosmetic but the engine could not parse.
+    pub unparsed: usize,
+    /// Sum of all violation classes; any value above zero blocks publication.
+    pub violations: usize,
+    /// First few violating lines, for auditability.
+    #[serde(default)]
+    pub samples: Vec<String>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VerifyReport {
     pub required: bool,
@@ -701,6 +757,8 @@ pub struct VerifyReport {
     pub coverage: VerifyCoverage,
     #[serde(default)]
     pub index: IndexCoverage,
+    #[serde(default)]
+    pub cosmetic: CosmeticCoverage,
 }
 
 impl Default for VerifyReport {
@@ -713,6 +771,7 @@ impl Default for VerifyReport {
             emit_order_violations: 0,
             coverage: VerifyCoverage::default(),
             index: IndexCoverage::default(),
+            cosmetic: CosmeticCoverage::default(),
         }
     }
 }

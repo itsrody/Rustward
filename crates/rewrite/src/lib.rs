@@ -1148,6 +1148,7 @@ impl CosmeticCheckExt for model::CosmeticRule {
                 ],
             },
             CosmeticPayload::VettedScriptlet { .. } => Vec::new(),
+            CosmeticPayload::SlowProcedural(_) => Vec::new(),
         }
     }
 
@@ -1160,7 +1161,7 @@ impl CosmeticCheckExt for model::CosmeticRule {
 }
 
 fn split_cosmetic(text: &str) -> Option<(&str, &str, &str)> {
-    for separator in ["##", "#@#", "#?#"] {
+    for separator in ["##", "#@#", "#@?#", "#?#"] {
         if let Some(index) = text.find(separator) {
             return Some((&text[..index], separator, &text[index + separator.len()..]));
         }

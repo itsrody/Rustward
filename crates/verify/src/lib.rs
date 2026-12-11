@@ -14,6 +14,7 @@ use model::{
 use serde::Serialize;
 use std::{collections::BTreeSet, time::Instant};
 
+pub mod cosmetic;
 pub mod index;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -183,6 +184,22 @@ pub fn verify(
             ),
         });
     }
+    let cosmetic = cosmetic::coverage(candidate_text, resources, config);
+    if cosmetic.violations > 0 {
+        mismatches.push(Mismatch {
+            case: "cosmetic-tier".to_string(),
+            detail: format!(
+                "{} emitted cosmetic rule(s) are outside the native-CSS/trusted-procedural/trusted-scriptlet tiers ({} action, {} procedural, {} scriptlet, {} folded, {} unparsed): {}",
+                cosmetic.violations,
+                cosmetic.action_operators,
+                cosmetic.untrusted_procedural,
+                cosmetic.untrusted_scriptlet,
+                cosmetic.folded_procedural,
+                cosmetic.unparsed,
+                cosmetic.samples.join(" | ")
+            ),
+        });
+    }
 
     Ok(VerifyReport {
         required: config.verify.required,
@@ -199,6 +216,7 @@ pub fn verify(
             cosmetic_hosts_checked,
         },
         index,
+        cosmetic,
     })
 }
 
@@ -896,6 +914,7 @@ fn passes_golden_rule(rule: &Rule, config: &Config) -> bool {
                 cosmetic.selector_ops == ["css-selector"] && cosmetic.action_detail.is_none()
             }
             CosmeticPayload::LightProcedural { .. } => cosmetic.action_detail.is_none(),
+            CosmeticPayload::SlowProcedural(_) => false,
             CosmeticPayload::VettedScriptlet {
                 resource_digest, ..
             } => *resource_digest != [0; 32],
@@ -1048,7 +1067,7 @@ fn corpus_for_texts<'a>(texts: impl Iterator<Item = &'a str>) -> Vec<CorpusCase>
 }
 
 fn split_cosmetic(text: &str) -> Option<(&str, &str, &str)> {
-    for separator in ["##", "#@#", "#?#"] {
+    for separator in ["##", "#@#", "#@?#", "#?#"] {
         if let Some(index) = text.find(separator) {
             return Some((&text[..index], separator, &text[index + separator.len()..]));
         }

@@ -114,10 +114,19 @@ Additional cosmetic shapes Rustward rejects before admission:
 
 - empty hostname token in a cosmetic host list (`a.com,,b.com`) → `UNSUPPORTED_SYNTAX`, kind
   `ubo_cosmetic_syntax`. The host set is ambiguous and not worth indexing.
-- procedural operator nested inside `:is()` / `:where()` → `UNSUPPORTED_SYNTAX`, kind
-  `ubo_cosmetic_syntax`. The engine can fold it into one `CssSelector`, hiding a slow/ambiguous
-  selector behind a native-looking rule.
+- procedural operator nested inside another functional pseudo-class (`:has`, `:not`, `:is`,
+  `:where`) → `UNSUPPORTED_SYNTAX`, kind `ubo_cosmetic_syntax`. The engine can fold it into one
+  `CssSelector`, hiding a procedural check behind a native-looking rule.
 - `nested_procedural` family is batch-excluded by ADMIT; do not re-enable without new probes.
+- any procedural shape other than one `has-text`/`matches-attr` after a plain CSS subject is carried
+  as `CosmeticPayload::SlowProcedural` and rejected at ADMIT as `SLOW_COSMETIC_OPERATOR`. It is never
+  classified as `NativeCss` just because the engine folded it.
+
+`verify` enforces the same three tiers over the emitted text: native CSS, confirmed procedural
+(`has-text`/`matches-attr`, one operator, literal argument), and D11-trusted scriptlets. Any action
+operator, unconfirmed/folded procedural shape, unparsable cosmetic line, or missing/untrusted
+scriptlet increments `cosmetic.violations` and blocks publication. `Config::load` rejects an unknown
+`light_procedural_allowlist` entry or `allow_action_operators = true`.
 
 These names are diagnostic labels from the current parser, not a compatibility target.
 

@@ -81,6 +81,13 @@ snapshot_path = "config/resources/brave-official.json"
 snapshot_sha256 = "31d6bdd604b45e155d1093064a082b8f93ca63650be4bbb3e338a7a60d485053"
 
 [cosmetic]
+# Cosmetic output is three tiers only: native CSS, one performance-confirmed procedural operator,
+# and D11-trusted scriptlets. `light_procedural_allowlist` may only contain operators accepted by
+# model::FastOperator::performance_confirmed; Config::load rejects anything else. VERIFY re-parses
+# every emitted cosmetic line and blocks publication if a rule is an action operator, an
+# unconfirmed/chained/regex procedural shape, a procedural operator nested inside another
+# functional pseudo-class (`:has`, `:not`, `:is`, `:where`),
+# an unparsable cosmetic line, or a scriptlet whose resource is missing/untrusted.
 allow_native_css = true
 light_procedural_allowlist = ["has-text", "matches-attr"]
 allow_regex_procedural_args = false

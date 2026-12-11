@@ -85,3 +85,12 @@ not lost.
     mismatch and blocks publication. The allowlist currently holds three inherently tokenless
     short/numeric patterns; the remaining emitted rules all receive a native token bucket or an
     optimizer group.
+20. **Cosmetic tier gate** — done. PARSE now carries every unsupported procedural shape as
+    `CosmeticPayload::SlowProcedural(ops)` instead of labeling it `NativeCss`, so ADMIT rejects it
+    with a typed `SLOW_COSMETIC_OPERATOR`. `Config::load` refuses an unknown
+    `light_procedural_allowlist` entry or `allow_action_operators = true`. VERIFY re-parses every
+    emitted cosmetic line with the pinned engine and re-checks the final resource catalog, publishing
+    `cosmetic.*` in `verify.json`; action operators, unconfirmed/nested procedural shapes, unparsable
+    cosmetic lines, and missing/untrusted/under-permissioned scriptlets all count as violations and
+    block publication. The admitted tiers remain native CSS, one literal
+    `has-text`/`matches-attr`, and D11-trusted scriptlets.

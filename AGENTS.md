@@ -151,6 +151,15 @@ mismatch and blocks publication. `index.fallback_allowlisted` is reserved for ru
 tokens are single characters or whose text cannot change without changing matching semantics
 (currently three short/numeric patterns). Do not grow the allowlist to hide a rewrite bug.
 
+**Cosmetic tier gate.** `verify` re-parses every emitted cosmetic line with the pinned engine and
+re-checks the final resource catalog. `cosmetic.violations` counts action operators, procedural
+shapes outside the performance-confirmed allowlist (`has-text`/`matches-attr`, one operator, literal
+argument), procedural operators nested inside another functional pseudo-class (`:has`, `:not`,
+`:is`, `:where`), missing/untrusted/under-permissioned
+scriptlets, and unparsable cosmetic lines. Any value above zero adds a mismatch and blocks
+publication. PARSE carries unsupported procedural shapes as `CosmeticPayload::SlowProcedural` so
+they are rejected at ADMIT with `SLOW_COSMETIC_OPERATOR` rather than masquerading as native CSS.
+
 ## Performance contract
 
 `verify::bench` reports optimized/no-optimize flatbuffer bytes, engine build time, and match QPS on
@@ -244,6 +253,8 @@ source-pin conflict, keep the newly intended source entry and `git rebase --cont
 - [ ] `cargo fmt --all --check`, `cargo check --all`, `cargo test --all` pass.
 - [ ] Full build has zero mismatches, zero golden-rule violations, zero emit-order violations.
 - [ ] `index.fallback_violations` is zero; any allowlisted fallback is inherently tokenless.
+- [ ] `cosmetic.violations` is zero; emitted cosmetics stay native CSS, confirmed procedural
+      (`has-text`/`matches-attr`, literal), or D11-trusted scriptlets.
 - [ ] Coverage did not collapse; every exclusion has a typed reason.
 - [ ] Bench explains its deltas; candidate bytes/build/QPS do not regress.
 - [ ] Emitted rules remain native and indexable; no dialect widening or off-engine emulation.

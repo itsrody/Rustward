@@ -169,6 +169,63 @@ pub fn is_literal_arg(value: &str) -> bool {
     })
 }
 
+/// Procedural operators that the pinned engine folds into a plain `CssSelector` when they appear
+/// inside another functional pseudo-class (for example `:has()`, `:not()`, `:is()`, `:where()`,
+/// `:nth-child(... of ...)`) instead of returning them as top-level operators. A bare native
+/// `:has()`/`:not()` is deliberately absent: standard CSS nesting is fine, and a top-level
+/// procedural operator is handled by the normal operator path. Only the source text reveals a
+/// nested procedural token, because the engine returns the whole selector as one `CssSelector`.
+const NESTED_PROCEDURAL_MARKERS: &[&str] = &[
+    ":contains(",
+    ":has-text(",
+    ":-abp-",
+    ":matches-attr(",
+    ":matches-css",
+    ":matches-path(",
+    ":matches-prop(",
+    ":min-text-length(",
+    ":others(",
+    ":shadow(",
+    ":upward(",
+    ":watch-attr(",
+    ":xpath(",
+    ":if(",
+    ":if-not(",
+];
+
+/// Returns true when a procedural operator occurs inside a functional pseudo-class. The engine
+/// may fold such a selector into one `CssSelector`, making it look native while hiding a
+/// procedural check the engine will not run as an operator (and a browser will not understand).
+pub fn has_nested_procedural_selector(selector: &str) -> bool {
+    let mut depth = 0usize;
+    let mut in_single = false;
+    let mut in_double = false;
+    let mut escaped = false;
+    for (index, ch) in selector.char_indices() {
+        if escaped {
+            escaped = false;
+            continue;
+        }
+        match ch {
+            '\\' => escaped = true,
+            '\'' if !in_double => in_single = !in_single,
+            '"' if !in_single => in_double = !in_double,
+            '(' if !in_single && !in_double => depth += 1,
+            ')' if !in_single && !in_double => depth = depth.saturating_sub(1),
+            ':' if depth > 0 && !in_single && !in_double => {
+                if NESTED_PROCEDURAL_MARKERS
+                    .iter()
+                    .any(|marker| selector[index..].starts_with(marker))
+                {
+                    return true;
+                }
+            }
+            _ => {}
+        }
+    }
+    false
+}
+
 pub fn write_json<T: Serialize>(path: &Path, value: &T) -> Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;

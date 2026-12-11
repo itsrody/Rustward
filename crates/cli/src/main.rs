@@ -681,6 +681,17 @@ fn build_report(
         "index_max_token_bucket",
         verification.index.max_token_bucket,
     );
+    report.metric("cosmetic_tier_rules", verification.cosmetic.rules);
+    report.metric("cosmetic_tier_native_css", verification.cosmetic.native_css);
+    report.metric(
+        "cosmetic_tier_procedural",
+        verification.cosmetic.trusted_procedural,
+    );
+    report.metric(
+        "cosmetic_tier_scriptlets",
+        verification.cosmetic.trusted_scriptlet,
+    );
+    report.metric("cosmetic_tier_violations", verification.cosmetic.violations);
     report.receipts = capped.records;
     report.receipts_total = capped.total;
     report.receipts_sha256 = sha256_hex(&serde_json::to_vec(&pipeline.rewrite.receipts)?);
@@ -773,6 +784,14 @@ fn build_markdown(
         verification.index.fallback_violations,
         verification.index.optimizer_fused,
         verification.index.builder_dropped,
+    ));
+    output.push_str(&format!(
+        "- cosmetic tiers: native CSS `{}` (unhide `{}`), trusted procedural `{}`, trusted scriptlets `{}`, violations `{}`\n",
+        verification.cosmetic.native_css,
+        verification.cosmetic.native_css_unhide,
+        verification.cosmetic.trusted_procedural,
+        verification.cosmetic.trusted_scriptlet,
+        verification.cosmetic.violations,
     ));
     output.push_str(&format!(
         "- flatbuffer bytes: admitted `{}`, candidate `{}`\n",

@@ -163,9 +163,22 @@ Allowed native CSS is any selector parsing to a single `CssSelector` with no act
 lightweight procedural allowlist is `:has-text(literal)` and `:matches-attr(literal-name)`; literal
 arguments only, no `/regex/`, one operator. It can be reduced further by config.
 
+The policy is enforced twice. PARSE classifies every non-native shape as
+`CosmeticPayload::SlowProcedural(ops)`, so ADMIT can reject it with a typed
+`SLOW_COSMETIC_OPERATOR` instead of letting it pose as `NativeCss`. VERIFY then re-parses every
+emitted cosmetic line with the pinned engine and re-checks the final resource catalog, counting
+action operators, unconfirmed/chained/regex procedural shapes, procedural operators nested inside
+another functional pseudo-class (`:has`, `:not`, `:is`, `:where`), unparsable cosmetic lines, and
+missing/untrusted scriptlets as violations. Any
+cosmetic violation is a verification mismatch and blocks publication, even if a future parse or
+rewrite change lets such a rule reach EMIT. `Config::load` also refuses a
+`light_procedural_allowlist` entry outside `FastOperator::performance_confirmed` or
+`allow_action_operators = true`.
+
 Before admission, Rustward also drops two cosmetic forms that adblock-rust parses but uBO's own
 parser rejects: host lists containing an empty token, and procedural operators nested inside
-`:is()`/`:where()`. They are recorded as `UNSUPPORTED_SYNTAX` with kind `ubo_cosmetic_syntax`;
+another functional pseudo-class (the engine folds them into one `CssSelector`). They are recorded
+as `UNSUPPORTED_SYNTAX` with kind `ubo_cosmetic_syntax`;
 no rewrite is attempted for either form.
 
 **Vetted scriptlet dual gate (D11).** A `##+js(name, args...)` rule is admitted only if:

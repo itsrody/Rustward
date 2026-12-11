@@ -160,7 +160,10 @@ source-pin conflict keep the newly intended source entry and `git rebase --conti
    `rewritten_url`. Differential verification compares the whole decision tuple.
 5. Cosmetics split into fast hostname CSS, generic class/id selectors, procedural-action JSON, and
    injected scriptlets. Only the first two (plus a tiny lightweight-procedural allowlist) are
-   admitted; scriptlets require the D11 dual gate.
+   admitted; scriptlets require the D11 dual gate. VERIFY re-parses the emitted list and blocks
+   publication on any action operator, procedural shape outside the allowlist, folded
+   `:has`/`:not`/`:is`/`:where` procedural selector, unparsable cosmetic line, or untrusted
+   scriptlet.
 
 ## Option support — short version
 

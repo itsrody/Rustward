@@ -15,7 +15,10 @@ use model::{
     NetworkRule, Origin, ParsedOutcome, ParsedRecord, RewriteReceipt, Rule, RuleState,
     SourceFormat,
     model::{CosmeticPayload, CosmeticRule},
-    util::{has_safe_literal_escapes, sha256_digest, sha256_hex, sorted_unique},
+    util::{
+        has_nested_procedural_selector, has_safe_literal_escapes, sha256_digest, sha256_hex,
+        sorted_unique,
+    },
 };
 use std::{collections::HashMap, fs, path::Path};
 
@@ -261,7 +264,7 @@ fn parse_line(
                     gap: Some(gap),
                 }));
             }
-            let rule = build_cosmetic_rule(source, &line, &filter, config, origin());
+            let rule = build_cosmetic_rule(source, &line, &filter, origin());
             Ok(base(ParsedOutcome::Cosmetic(rule)))
         }
         Err(error) => {
@@ -573,7 +576,7 @@ fn normalize_literal_contains(
         line_no: line.line_no,
         text: line.raw_text.clone(),
     };
-    let candidate_rule = build_cosmetic_rule(source, &candidate_line, &filter, config, origin());
+    let candidate_rule = build_cosmetic_rule(source, &candidate_line, &filter, origin());
     if candidate_rule.script_inject
         || candidate_rule.action_detail.is_some()
         || candidate_rule.action != HideOrUnhide::Hide
@@ -608,8 +611,7 @@ fn normalize_literal_contains(
         text: probe,
         raw_text: line.raw_text.clone(),
     };
-    let baseline_rule =
-        build_cosmetic_rule(source, &baseline_line, &baseline_filter, config, origin());
+    let baseline_rule = build_cosmetic_rule(source, &baseline_line, &baseline_filter, origin());
 
     let id = format!("d6_literal_contains-{}", &sha256_hex(text.as_bytes())[..12]);
     let mut admitted = candidate_rule;
@@ -781,7 +783,6 @@ fn build_cosmetic_rule(
     source: &FetchedSource,
     line: &EffectiveLine,
     filter: &adblock::filters::cosmetic::CosmeticFilter,
-    config: &Config,
     origin: Origin,
 ) -> CosmeticRule {
     let (host_part, separator, payload_part) = split_cosmetic(&line.text).unwrap_or_default();
@@ -837,7 +838,7 @@ fn build_cosmetic_rule(
             permission: filter.permission.to_bits(),
         }
     } else {
-        classify_selector(&filter.selector, config)
+        classify_selector(&filter.selector)
     };
 
     CosmeticRule {
@@ -867,7 +868,7 @@ fn build_cosmetic_rule(
 }
 
 fn split_cosmetic(text: &str) -> Option<(&str, &str, &str)> {
-    for separator in ["##", "#@#", "#?#"] {
+    for separator in ["##", "#@#", "#@?#", "#?#"] {
         if let Some(index) = text.find(separator) {
             return Some((&text[..index], separator, &text[index + separator.len()..]));
         }
@@ -905,7 +906,7 @@ fn operator_name(operator: &CosmeticFilterOperator) -> String {
     .to_string()
 }
 
-fn classify_selector(operators: &[CosmeticFilterOperator], config: &Config) -> CosmeticPayload {
+fn classify_selector(operators: &[CosmeticFilterOperator]) -> CosmeticPayload {
     if operators.len() == 1 {
         if let CosmeticFilterOperator::CssSelector(selector) = &operators[0] {
             return CosmeticPayload::NativeCss(selector.clone());
@@ -930,13 +931,10 @@ fn classify_selector(operators: &[CosmeticFilterOperator], config: &Config) -> C
             }
         }
     }
-    let detail = operators
-        .iter()
-        .map(|op| format!("{op:?}"))
-        .collect::<Vec<_>>()
-        .join(",");
-    let _ = config;
-    CosmeticPayload::NativeCss(detail)
+    // Everything else is a procedural shape Rustward does not admit. Carry the operator names so
+    // ADMIT can report a typed `SLOW_COSMETIC_OPERATOR` instead of letting the rule pose as native
+    // CSS and rely on a later text check.
+    CosmeticPayload::SlowProcedural(operators.iter().map(operator_name).collect())
 }
 
 /// Only a syntactically valid bare hostname has the uBO host-intent ambiguity. URL fragments and
@@ -1098,67 +1096,6 @@ fn has_empty_cosmetic_host(text: &str) -> bool {
     !host_part.trim().is_empty() && host_part.split(',').any(|token| token.trim().is_empty())
 }
 
-/// Procedural operators that uBO cannot serialize when nested in native `:is()`/`:where()`.
-/// A bare native `:has()` is deliberately absent: it is valid CSS in that position.
-const NESTED_PROCEDURAL_MARKERS: &[&str] = &[
-    ":contains(",
-    ":has-text(",
-    ":-abp-",
-    ":matches-attr(",
-    ":matches-css",
-    ":matches-path(",
-    ":matches-prop(",
-    ":min-text-length(",
-    ":others(",
-    ":shadow(",
-    ":upward(",
-    ":watch-attr(",
-    ":xpath(",
-    ":if(",
-    ":if-not(",
-];
-
-fn matching_paren(text: &str, after_open: usize) -> Option<usize> {
-    let mut depth = 1usize;
-    for (offset, ch) in text[after_open..].char_indices() {
-        match ch {
-            '(' => depth += 1,
-            ')' => {
-                depth -= 1;
-                if depth == 0 {
-                    return Some(after_open + offset);
-                }
-            }
-            _ => {}
-        }
-    }
-    None
-}
-
-/// uBO's selector compiler refuses procedural operators nested inside `:is()`/`:where()`; the
-/// pinned engine folds several of those selectors into a plain `CssSelector`, so detect them
-/// from the source text rather than from the parsed operator list.
-fn has_procedural_inside_is_where(selector: &str) -> bool {
-    for marker in [":is(", ":where("] {
-        let mut cursor = 0usize;
-        while let Some(offset) = selector[cursor..].find(marker) {
-            let start = cursor + offset + marker.len();
-            let Some(close) = matching_paren(selector, start) else {
-                break;
-            };
-            let argument = &selector[start..close];
-            if NESTED_PROCEDURAL_MARKERS
-                .iter()
-                .any(|token| argument.contains(token))
-            {
-                return true;
-            }
-            cursor = close + 1;
-        }
-    }
-    false
-}
-
 fn ubo_cosmetic_syntax_reason(text: &str) -> Option<ExclusionReason> {
     if has_empty_cosmetic_host(text) {
         return Some(ExclusionReason::UnsupportedSyntax(
@@ -1168,9 +1105,10 @@ fn ubo_cosmetic_syntax_reason(text: &str) -> Option<ExclusionReason> {
     let Some((_, _, selector)) = split_cosmetic(text) else {
         return None;
     };
-    if has_procedural_inside_is_where(selector) {
+    if has_nested_procedural_selector(selector) {
         return Some(ExclusionReason::UnsupportedSyntax(
-            "procedural operator nested inside :is()/:where() is rejected by uBO".to_string(),
+            "procedural operator nested inside another functional pseudo-class is not engine-native"
+                .to_string(),
         ));
     }
     None

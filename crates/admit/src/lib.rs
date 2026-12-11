@@ -330,6 +330,9 @@ fn admit_cosmetic(
                 )));
             }
         }
+        CosmeticPayload::SlowProcedural(ops) => {
+            return Err(ExclusionReason::SlowCosmetic(ops.join(",")));
+        }
         CosmeticPayload::VettedScriptlet { .. } => unreachable!(),
     }
     Ok(rule)

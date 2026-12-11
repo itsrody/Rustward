@@ -1,0 +1,38 @@
+{
+  "loaded": 1,
+  "enabled": 1,
+  "exclusions_applied": 2,
+  "injections": 0,
+  "addons": [
+    {
+      "id": "sextb-anti-detection",
+      "title": "Sextb anti-detection selectors",
+      "description": "Drop synthetic-bait cosmetic selectors probed by sextb.js while keeping unrelated host rules.",
+      "version": 1,
+      "enabled": true,
+      "sha256": "0fbd6e6b245e38f9fa89957f61833279e63ce786db38fbb4187ef9569c45a8d6",
+      "path": "addons/sextb-anti-detection.toml",
+      "exclusions": [
+        {
+          "text": "sextb.cc,sextb.date,sextb.net##div[data-spots]",
+          "sources": [
+            "ag-base"
+          ],
+          "reason": "sextb.js checks a synthetic div[data-spots] bait for computed display:none",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "sextb.cc,sextb.date,sextb.net##.right div[data-asg-ins]",
+          "sources": [
+            "ag-base"
+          ],
+          "reason": "sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none",
+          "require_match": true,
+          "matched": 1
+        }
+      ],
+      "injections": []
+    }
+  ]
+}

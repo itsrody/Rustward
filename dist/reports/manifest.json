@@ -1,12 +1,12 @@
 {
-  "build_id": "be52f7cf00bc3b15a501f95663b1be02f9d786e4e2f332808973d121b9057fc1",
-  "config_hash": "365b44e7936bf2ad1be58a7dbc7cf1c9200d32ceb530c5763d8dd19e15eb314c",
+  "build_id": "f0f7eb52ba864ee207c6e6a86008de77097b404860e7e8fd47100d2e19cf501c",
+  "config_hash": "0d35c0cbe40bbacd0aebcd8c00b704cc9b14f0cfe6d6d7df730bbedaf9df0e3b",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "d2c61d13bfd84e6f65b183cde8821ba698d7091e1f5b7f8f70c8cf966f5419e4",
+  "lists_lock_hash": "a4692103d25535ef85daab8c413ed47d821ab7c5973ec90725a6d7b942743c60",
   "adblock_version": "=0.13.7",
   "engine_profile": "desktop",
   "emit_order": "compiler-friendly-v1",
-  "last_modified": "Fri, 11 Dec 2026 15:08:03 +0000",
+  "last_modified": "Fri, 11 Dec 2026 16:05:48 +0000",
   "sources": [
     "ag-base",
     "ag-tracking",
@@ -27,5 +27,8 @@
     "oisd-big",
     "peter-lowe-hosts",
     "dan-pollock-hosts"
+  ],
+  "addons": [
+    "sextb-anti-detection"
   ]
 }

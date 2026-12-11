@@ -1,7 +1,7 @@
 # Rustward — Architecture Design
 
 **Status:** implemented; published by GitHub Actions on manual trigger and every 2 days.
-**Target engine:** Brave `adblock-rust` (`adblock` crate), pinned to `=0.13.6`.
+**Target engine:** Brave `adblock-rust` (`adblock` crate), pinned to `=0.13.7`.
 **Primary output:** `dist/Rustward.txt` — one deterministic, deduplicated, semantics-preserving,
 engine-optimized unified filter list, plus auditable sidecar reports.
 
@@ -39,7 +39,7 @@ result against the real engine, and emits `dist/Rustward.txt`.
 
 ## 2. What rust-adblock actually optimizes (ground truth)
 
-This design is based on reading `adblock-rust` 0.13.6 source and running a local probe program
+This design is based on reading `adblock-rust` 0.13.7 source and running a local probe program
 against it. These facts drive the whole architecture.
 
 ### 2.1 The engine's runtime optimizer is deliberately narrow
@@ -65,7 +65,7 @@ CSP, removeparam, cosmetic rules — receive *no* engine-side fusion. That is th
 
 ### 2.2 Verified semantic equivalences and pitfalls
 
-Probe results (`adblock` 0.13.6), reproduced in the appendix:
+Probe results (`adblock` 0.13.7), reproduced in the appendix:
 
 | Observation | Implication for Rustward |
 | --- | --- |
@@ -306,7 +306,7 @@ The split is deliberately along pipeline boundaries. If a single-crate build is 
 first milestone, the same module names can live under `src/` and be split later without changing
 interfaces.
 
-`[workspace.dependencies]` pins `adblock = { version = "=0.13.6", features = [...] }` so a crate
+`[workspace.dependencies]` pins `adblock = { version = "=0.13.7", features = [...] }` so a crate
 upgrade is an explicit, verified event.
 
 ---
@@ -641,9 +641,9 @@ knowledge is used for (a) alias normalization, (b) flagging rules whose intended
 engine cannot express, and (c) opt-in, intent-preserving rewrites. It is never used to silently
 guess semantics.
 
-**Network option compatibility** (verified against `adblock-rust` 0.13.6 parse + behavior):
+**Network option compatibility** (verified against `adblock-rust` 0.13.7 parse + behavior):
 
-| Option / aliases where used | Origin | rust-adblock 0.13.6 | Rustward action |
+| Option / aliases where used | Origin | rust-adblock 0.13.7 | Rustward action |
 | --- | --- | --- | --- |
 | `domain=`, `from=` | ABP / AG / uBO | Supported; values are hashed **literally** — entity `example.*` and `/regex/` values are not expanded (regex values are dropped, and an all-regex list errors with `NoSupportedDomains`) | Canonicalize alias; flag entity/regex values as semantic gaps, never "expand" them |
 | `to=` | AG / uBO | Positive values work; **negated-only `$to=~` is effectively inert** (no positive destination bucket) | R3 only for positives; reject negative-only forms |
@@ -663,7 +663,7 @@ guess semantics.
 
 **Cosmetic separator compatibility:**
 
-| Syntax | Origin | rust-adblock 0.13.6 | Action |
+| Syntax | Origin | rust-adblock 0.13.7 | Action |
 | --- | --- | --- | --- |
 | `##`, `#@#` | all | Supported; plain CSS goes to the fast `hostname_hide` path | R6 host unions apply when the selector is allowlisted |
 | Native CSS pseudo-classes (`:has()`, `:not()`, combinators, attribute selectors) | all | Parsed as a single `CssSelector` | Allowed as fast native CSS |
@@ -1040,7 +1040,7 @@ Exit codes: `0` success, `1` pipeline error, `2` verification mismatch (publish 
 ```toml
 [engine]
 profile = "desktop"                 # selects features + ParseOptions.permissions
-adblock_version = "=0.13.6"
+adblock_version = "=0.13.7"
 
 [output]
 path = "dist/Rustward.txt"          # all published artifacts live under dist/
@@ -1245,7 +1245,7 @@ reproducibility anchor.
 
 ---
 
-## Appendix A — Probe evidence (adblock-rust 0.13.6)
+## Appendix A — Probe evidence (adblock-rust 0.13.7)
 
 Small local program using `parse_filter`, `Engine::new_with_list_text`,
 `Engine::new_with_filter_set_no_optimize`, and `get_debug_info()` (with `debug-info` feature).
@@ -1278,7 +1278,7 @@ These are the concrete reasons for the reparse check, the no-pattern-concatenati
 
 ---
 
-## Appendix B — Dialect syntax probe evidence (adblock-rust 0.13.6)
+## Appendix B — Dialect syntax probe evidence (adblock-rust 0.13.7)
 
 Additional probe output used for the ABP/AdGuard/uBO compatibility matrix in §7.6.2. Parse status
 and selected parsed fields were captured with `parse_filter`; decisions with
@@ -1336,12 +1336,12 @@ Consequences already encoded in the design:
 - uBO scriptlet library: <https://github.com/gorhill/uBlock/wiki/Resources-Library>
 - uBO official scriptlet source: <https://github.com/gorhill/uBlock/blob/master/src/js/resources/scriptlets.js>
 - Brave official resources: <https://github.com/brave/adblock-resources>
-- Engine source of truth: `brave/adblock-rust` 0.13.6 (`abstract_network.rs`, `network.rs`,
+- Engine source of truth: `brave/adblock-rust` 0.13.7 (`abstract_network.rs`, `network.rs`,
   `cosmetic.rs`, `lists.rs`, `optimizer.rs`)
 
 ---
 
-## Appendix C — Cosmetic operator classification probe (adblock-rust 0.13.6, `css-validation`)
+## Appendix C — Cosmetic operator classification probe (adblock-rust 0.13.7, `css-validation`)
 
 Parsed with `parse_filter(..., ParseOptions::default())` using the `css-validation` feature so
 procedural operators are split into `CosmeticFilterOperator` variants instead of remaining inside a

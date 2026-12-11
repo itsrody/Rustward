@@ -20,7 +20,7 @@ license = "MPL-2.0"
 rust-version = "1.85"
 
 [workspace.dependencies]
-adblock = { version = "=0.13.6", features = ["css-validation", "debug-info"] }
+adblock = { version = "=0.13.7", features = ["css-validation", "debug-info"] }
 anyhow = "1"
 base64 = "0.22"
 clap = { version = "4", features = ["derive"] }

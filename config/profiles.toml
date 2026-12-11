@@ -4,7 +4,7 @@ description = "Brave desktop feature profile"
 
 [mobile]
 features = ["embedded-domain-resolver", "full-regex-handling", "single-thread"]
-description = "Mobile profile; same parser semantics as desktop for 0.13.6"
+description = "Mobile profile; same parser semantics as desktop for 0.13.7"
 
 [wasm]
 features = ["embedded-domain-resolver", "full-regex-handling"]

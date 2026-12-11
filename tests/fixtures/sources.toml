@@ -1,6 +1,6 @@
 [engine]
 profile = "desktop"
-adblock_version = "=0.13.6"
+adblock_version = "=0.13.7"
 permissions = 0
 
 [output]

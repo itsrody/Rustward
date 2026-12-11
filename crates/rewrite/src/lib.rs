@@ -99,7 +99,7 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
 /// D3/D4: normalize option aliases and ordering before the union passes. Every change is held to
 /// reparse equality and engine differential equivalence, and badfilter rules remain barriers.
 fn canonicalize_network(
-    rules: &mut Vec<Rule>,
+    rules: &mut [Rule],
     badfilter_targets: &HashSet<u64>,
     receipts: &mut Vec<RewriteReceipt>,
 ) -> Result<()> {
@@ -129,7 +129,7 @@ fn canonicalize_network(
             Rule::Network(network) => network.source_permissions,
             Rule::Cosmetic(_) => unreachable!(),
         };
-        if !verify::network_equivalence(&[before.clone()], &candidate, permissions)? {
+        if !verify::network_equivalence(std::slice::from_ref(&before), &candidate, permissions)? {
             continue;
         }
         let id = format!(
@@ -643,7 +643,7 @@ fn rewrite_subsumption(
     Ok(())
 }
 
-fn network_at<'a>(rules: &'a [Rule], index: usize) -> &'a NetworkRule {
+fn network_at(rules: &[Rule], index: usize) -> &NetworkRule {
     match &rules[index] {
         Rule::Network(network) => network,
         Rule::Cosmetic(_) => unreachable!("subsumption groups contain network rules only"),

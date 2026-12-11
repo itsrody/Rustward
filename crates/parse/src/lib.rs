@@ -15,12 +15,9 @@ use model::{
     NetworkRule, Origin, ParsedOutcome, ParsedRecord, RewriteReceipt, Rule, RuleState,
     SourceFormat,
     model::{CosmeticPayload, CosmeticRule},
-    util::{
-        has_nested_procedural_selector, has_safe_literal_escapes, sha256_digest, sha256_hex,
-        sorted_unique,
-    },
+    util::{has_nested_procedural_selector, has_safe_literal_escapes, sha256_hex, sorted_unique},
 };
-use std::{collections::HashMap, fs, path::Path};
+use std::{fs, path::Path};
 
 #[derive(Debug, Clone)]
 pub struct EffectiveLine {
@@ -512,7 +509,11 @@ fn normalize_queryprune(
     }
     // Keep the source dialect visible in reports even though the emitted text is engine-native.
     rule.dialect_gaps = detect_network_gaps(text, &source.config);
-    if !verify::network_equivalence(&[candidate.clone()], &candidate, source.config.permissions)? {
+    if !verify::network_equivalence(
+        std::slice::from_ref(&candidate),
+        &candidate,
+        source.config.permissions,
+    )? {
         return Ok(None);
     }
 
@@ -726,7 +727,7 @@ fn parse_network_options(text: &str) -> Option<ParsedNetworkOptions> {
             Some((name, value)) if !name.is_empty() && !value.is_empty() => {
                 (name.to_ascii_lowercase(), Some(value.to_string()))
             }
-            Some((name, _)) if name.is_empty() => return None,
+            Some(("", _)) => return None,
             _ => (item.to_ascii_lowercase(), None),
         };
         options.push(ParsedNetworkOption {
@@ -1102,9 +1103,7 @@ fn ubo_cosmetic_syntax_reason(text: &str) -> Option<ExclusionReason> {
             "empty hostname token in cosmetic host list is rejected by uBO".to_string(),
         ));
     }
-    let Some((_, _, selector)) = split_cosmetic(text) else {
-        return None;
-    };
+    let (_, _, selector) = split_cosmetic(text)?;
     if has_nested_procedural_selector(selector) {
         return Some(ExclusionReason::UnsupportedSyntax(
             "procedural operator nested inside another functional pseudo-class is not engine-native"
@@ -1163,24 +1162,6 @@ fn classify_parse_error(text: &str, error: &str) -> ExclusionReason {
         return ExclusionReason::Regex;
     }
     ExclusionReason::ParseError(error.to_string())
-}
-
-#[allow(dead_code)]
-fn digest_text(text: &str) -> [u8; 32] {
-    sha256_digest(text.as_bytes())
-}
-
-#[allow(dead_code)]
-fn option_map(options: &[(String, Vec<String>)]) -> HashMap<String, String> {
-    let mut map = HashMap::new();
-    for (_, values) in options {
-        for value in values {
-            if let Some((key, val)) = value.split_once('=') {
-                map.insert(key.to_ascii_lowercase(), val.to_string());
-            }
-        }
-    }
-    map
 }
 
 #[cfg(test)]

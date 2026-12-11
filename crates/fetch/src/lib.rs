@@ -42,7 +42,7 @@ pub fn pinned_last_modified(lock: &ListsLock) -> String {
 }
 
 fn parse_http_date(value: &str) -> Option<i64> {
-    let tokens: Vec<&str> = value.trim().split_whitespace().collect();
+    let tokens: Vec<&str> = value.split_whitespace().collect();
     if tokens.len() < 6 || !matches!(tokens[5], "GMT" | "UTC" | "+0000" | "-0000") {
         return None;
     }

@@ -3,27 +3,27 @@
     "badfilter_resolved": 115,
     "badfilter_targets_pruned": 16,
     "batch_excluded_nested_procedural": 680,
-    "comments": 73073,
-    "cosmetic_fast_native": 69306,
+    "comments": 73074,
+    "cosmetic_fast_native": 69310,
     "cosmetic_light_procedural": 415,
-    "cosmetic_rules": 81031,
+    "cosmetic_rules": 81035,
     "cosmetic_vetted_scriptlet": 25386,
     "directives": 101,
-    "effective_cosmetic_rules": 107164,
-    "effective_network_rules": 790795,
-    "eligible": 875983,
+    "effective_cosmetic_rules": 107172,
+    "effective_network_rules": 790804,
+    "eligible": 875993,
     "empty_lines": 4072,
-    "excluded_by_gate": 23765,
+    "excluded_by_gate": 23772,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "metadata": 42,
-    "network_rules": 680749,
-    "output_fast_native_css": 58177,
+    "network_rules": 680754,
+    "output_fast_native_css": 58181,
     "output_light_procedural": 391,
     "output_vetted_scriptlet": 22463,
     "parse_errors": 1789,
-    "raw_lines": 977059,
+    "raw_lines": 977077,
     "semantic_gaps_accepted": 68805,
     "semantic_gaps_accepted_all": 68805,
     "semantic_gaps_excluded": 511,
@@ -45,7 +45,7 @@
   },
   "dialects": {
     "hosts": 120939,
-    "ubo": 856120
+    "ubo": 856138
   },
   "gaps": {
     "all:SEMANTIC_GAP": 68805,
@@ -64,6 +64,6 @@
     "xpath:SEMANTIC_GAP": 28
   },
   "eligibility": {
-    "ELIGIBLE": 875983
+    "ELIGIBLE": 875993
   }
 }

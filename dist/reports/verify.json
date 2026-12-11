@@ -5,11 +5,31 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 781007,
-    "network_rules_probed": 245922,
+    "network_rules_total": 781013,
+    "network_rules_probed": 246084,
     "rewrite_receipts_total": 59068,
     "rewrite_receipts_exercised": 57424,
-    "cosmetic_hosts_total": 78582,
-    "cosmetic_hosts_checked": 63278
+    "cosmetic_hosts_total": 78585,
+    "cosmetic_hosts_checked": 63281
+  },
+  "index": {
+    "rules": 680754,
+    "single_domain": 3507,
+    "pattern_token": 676784,
+    "remove_param": 426,
+    "multi_domain": 22,
+    "to_domain": 1,
+    "optimizer_fused": 11,
+    "fallback": 3,
+    "fallback_allowlisted": 3,
+    "fallback_violations": 0,
+    "builder_dropped": 0,
+    "distinct_token_buckets": 541397,
+    "max_token_bucket": 71,
+    "buckets_size_1": 477253,
+    "buckets_size_2_4": 54130,
+    "buckets_size_5_16": 9727,
+    "buckets_size_17_plus": 287,
+    "fallback_samples": []
   }
 }

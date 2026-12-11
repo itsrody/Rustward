@@ -21,21 +21,26 @@ bench_iterations = 3
 Exit status `2` means publication is blocked. Never raise `max_mismatches`, delete a corpus case, or
 skip the golden-rule assertion to get a green run.
 
-## Four engines, same feature profile
+## Engines and baselines (current implementation)
 
-1. **Engine baseline** — every successfully parsed effective raw line (after `!#include` / `!#if`
-   expansion) in source order/priority. Semantic oracle for “what the engine would load today”.
-2. **Admitted baseline** — only lines that pass the golden rule, before dedup/rewrite, with official
-   resources loaded. This is the fair reference for dedup and R/D rewrites. Policy exclusions are
-   reported in `excluded.tsv`, not counted as mismatches. `$badfilter` lines and their targets are
-   retained here even though output omits both.
-3. **Intent baseline** — admitted lines with only the opt-in D1 bridge applied, no R-family
-   optimization. If D1 is off, it equals the admitted baseline.
-4. **Candidate** — `Rustward.txt` re-emitted in `emit_order = "compiler-friendly-v1"`.
+`verify::verify(config, admission.baseline, emit.rules, candidate_text, canonical_text,
+resources, receipts)` builds exactly two engines with the same feature profile and resources:
 
-All four are also built with `Engine::new_with_filter_set_no_optimize` to prove the list itself is
-optimized and not relying on engine fusion. A seeded-shuffle control proves emit order is
-behavior-neutral.
+1. **Admitted baseline** — rules that passed the golden rule, before dedup/rewrite. Policy
+   exclusions live in `excluded.tsv` and are not mismatches. `$badfilter` lines and their targets
+   stay in this baseline even though output omits both. Preparse rewrites (D6 extended CSS, D4
+   alias, …) contribute their original `baseline_rule` so the comparison is before/after
+   normalization, not rewritten-vs-rewritten.
+2. **Candidate** — the final `emit.rules` / `Rustward.txt` text in `compiler-friendly-v1` order.
+
+Both are built with `Engine::new_with_filter_set` (optimizer on) plus `use_resources`.
+`verify::bench` additionally builds admitted/candidate engines with
+`Engine::new_with_filter_set_no_optimize` and records build ms, serialized bytes, and QPS.
+
+Not currently in `crates/verify`: a separate “engine baseline” of all parsed raw lines, no-optimize
+differential verification, or a seeded-shuffle control.
+`docs/ARCHITECTURE.md` §8 describes that richer target design; the code above is the actual gate.
+If you add one of those controls, add it to both the implementation and this reference.
 
 ## Decision tuple (must match exactly)
 
@@ -54,47 +59,59 @@ matches. Do compare the presence/absence of a block/exception, not the rule iden
 A rule-only boolean check is insufficient. It misses regressions in `$important`, `$domain`/`$to`
 targeting, `$removeparam`, `$csp`, request-type narrowing, and redirects.
 
-## Corpus providers
+## Corpus generation (current implementation)
 
-1. **Rule-derived positives** — hostname rules at host/subdomain/path/port variants; plain patterns
-   embedded in path/query with and without prefix/suffix; `$domain`/`$to` matrices over included,
-   excluded, and neutral domains; type/method probes derived from parsed mask bits.
-2. **Negative controls** — common first-party and benign URLs across all resource types; catches
-   over-blocking from widening/subsumption.
-3. **Fixture corpora** — `corpus/*.csv|jsonl` real tuples `(url, source_url, type, method)`.
-4. **Deterministic mutation** — fixed-seed case/scheme/subdomain/trailing-dot/percent-encoding/
-   query/path perturbations.
-5. **Dialect-intent cases** — for every enabled D-family bridge:
-   - uBO bare host: document request must match after D1; query containing the host must not;
-   - `$rewrite=abp-resource:` vs `$redirect=` identical payloads;
-   - `$to` positives, negated-only, unsupported `$denyallow`;
-   - entity/regex domains and lookalikes;
-   - `$method`/`$all` dropped or narrowed values;
-   - cosmetic separators `#?#`, `#@?#`, `:has-text`, `##+js`;
-   - directive include/if matrices.
-6. **Special-action probes** — redirect, CSP, removeparam, `$important`, broad-type rules (including
-   `subdocument`), and rewrite-receipt before/after text.
-7. **Official-resource probes** — standard vs trusted scriptlets, aliases, missing dependencies,
-   non-injectable kinds, untrusted-source injection attempts.
-8. **Emit-order probes** — source order, canonical order, seeded shuffle.
+`generate_corpus(admitted_rules, max_cases)`:
 
-`verify.max_cases` bounds the generated corpus; coverage fields tell you whether zero mismatches is
-meaningful.
+1. **Unconditional negative controls** — 5 fixed hosts × 10 request types, plus a query-string
+   probe per host, against `https://example.org/`. These survive every budget cut.
+2. **Per-rule positives** — admitted network rules are sampled by stride so every source is
+   represented; each rule gets at most 24 cases (minimum 1).
+   - special-action grid first: rules with `$important`, exception, `$csp`, `$redirect`, or
+     `$removeparam` vary URL/source/type/method;
+   - `$domain`/`$from`/`$to` matrix when any domain set is present;
+   - general grid for every sampled rule.
+   - URLs come from `hostname` (host, path, subdomain), `$to` domains, the trimmed literal body in
+     path and query, and `$removeparam` parameter names. Sources are fixed
+     `site-a.example`/`site-b.example`/`neutral.example` plus `$domain`/`$from` values. Types come
+     from the parsed mask bits (fallback: script/image/document/subdocument/xhr); methods from the
+     method bits (fallback: GET/HEAD/POST).
+3. **Rewrite-receipt probes** — `generate_receipt_corpus` samples receipts and parses each
+   `before` entry and the `after` text into targeted script/image requests. This is what catches a
+   rewrite whose removed rule would otherwise never be sampled.
+
+The two generators have separate budgets: `generate_corpus` truncates at `max_cases`, then the
+receipt corpus may add up to `max_cases` more. That is why a 250,000-case budget can report
+~488,000 `cases_checked`. `rewrite_receipts_exercised` also counts cosmetic receipts whose hosts
+land in the selected cosmetic set.
+
+The `[verify].corpus` config field exists but is not consumed by `crates/verify` today; the corpus
+is rule-derived. Add fixture loading or deterministic mutation only with code, and document it here.
 
 ## Cosmetic verification
 
-For every host in the union of cosmetic host sets:
+Host set = every `CosmeticRule.hosts` / `.entities` value in the admitted baseline plus hosts
+derived from receipt `before`/`after` text (fallback `example.com` when empty). Receipt hosts are
+selected first, then the remaining hosts are stride-sampled up to `max_cosmetic_hosts`.
 
-- compare `url_cosmetic_resources(host)` after normalization: `hide_selectors`, `generichide`,
-  `injected_script`;
-- compare `hidden_class_id_selectors` over class/id sets from generic selectors;
-- assert every candidate rule reparses as native CSS, one allowlisted lightweight procedural
-  operator, or a D11-qualified scriptlet — zero blocked operators/trust failures;
-- assert emitted sections are in canonical order and the shuffle control has identical decisions
-  and no worse flatbuffer/QPS.
+For each selected host, compare `UrlSpecificResources` after normalization:
 
-For scriptlets, compare the multiset of independent `try { ... } catch` blocks, not concatenation
-order.
+- sorted `hide_selectors`;
+- sorted `procedural_actions`;
+- `generichide`;
+- normalized `injected_script`.
+
+Scriptlet normalization sorts independent `try { ... } catch ( e ) { }` blocks and top-level
+`function` / `async function` / `class` declarations, because re-emission changes concatenation
+order. This is a multiset comparison, not an order comparison.
+
+The harness does **not** call `hidden_class_id_selectors` or compare `resources.exceptions` today.
+Generic class/id behavior is covered by the golden-rule re-check and the engine differential, not a
+direct generic-selector query. Do not claim otherwise in review notes.
+
+The golden-rule re-check (`passes_golden_rule`) verifies eligibility, excluded families, accepted
+semantic gaps, network regex/match-case/gap constraints, and cosmetic payload/digest class.
+`emit_order_violations` is `candidate_text != canonical_text` for the configured emit order.
 
 ## Report shape
 
@@ -118,15 +135,16 @@ order.
 }
 ```
 
-Numbers drift with the corpus and upstream lists; the invariants are the three zero/false fields and
-stable-or-improving coverage.
+Numbers drift with the corpus and upstream lists. The invariants are `required: true`,
+`mismatches: []`, `golden_rule_violations: 0`, `emit_order_violations: 0`, and stable-or-improving
+coverage.
 
 Audit with:
 
 ```sh
 jq '{required, mismatches, golden_rule_violations, emit_order_violations,
      cases_checked, coverage}' dist/reports/verify.json
-jq 'length' dist/reports/manifest.json        # source count (currently 21)
+jq '.sources | length' dist/reports/manifest.json   # source count (currently 21)
 jq '.adblock_version' dist/reports/manifest.json
 wc -l dist/Rustward.txt
 cat dist/reports/build.md
@@ -139,17 +157,20 @@ Interpretation:
 - `cases_checked` dropping sharply means corpus generation or admission collapsed.
 - `network_rules_probed` / `rewrite_receipts_exercised` / `cosmetic_hosts_checked` should stay a
   meaningful fraction of totals. A drop means stride/selection changed.
-- Parse-error count and rewrite count should be explainable by the source diff.
+- Parse-error count (`dist/reports/analysis.json`) and rewrite count should be explainable by the
+  source diff.
 
 ## Mismatch remediation
 
-1. Reproduce with the emitted reproducer: request tuple, baseline/candidate rule ids, rewrite
-   receipts.
-2. Re-run with rewrite families disabled and bisect over receipts to find the offending family.
-3. Quarantine that family for the build; re-emit.
-4. If it persists with **all** R/D rewrites disabled, the bug is in directives, dedup, emit order, or
-   classification — fix the stage, do not disable verification.
-5. Add a regression probe before re-enabling the family.
+1. Read the `Mismatch { case, detail }` entry. `case` is a probe label (source id / line / type /
+   method or `cosmetic:<host>`), `detail` carries the baseline-vs-candidate decision debug. Rebuild
+   the request from that label.
+2. Set `RUSTWARD_DEBUG_REWRITE=1` to log rewrite-family activity, then bisect by removing one family
+   at a time from `[rewrite].enabled` in `config/sources.toml`.
+3. Quarantine that family for the build, re-emit, and confirm the mismatch disappears.
+4. If it persists with **all** rewrite families disabled, the bug is in directives, dedup, emit
+   order, or classification — fix the stage, do not disable verification.
+5. Add a regression probe (or extend the generator) before re-enabling the family.
 
 Expected exclusions (golden-rule policy) are tracked in `excluded.tsv`; they are not mismatches.
 The `dialect_gaps.tsv` records documented engine/dialect gaps.
@@ -207,7 +228,7 @@ Rules:
 git log --oneline -5
 jq '{mismatches, golden_rule_violations, emit_order_violations, cases_checked,
      coverage}' dist/reports/verify.json
-jq 'length' dist/reports/manifest.json
+jq '.sources | length' dist/reports/manifest.json
 rg -n 'adblock_version' dist/reports/manifest.json dist/reports/build.md
 git status --short
 ```
@@ -219,11 +240,11 @@ root `Rustward.txt*`).
 
 | Symptom | First checks |
 | --- | --- |
-| `mismatches` non-empty | Reproducer, rewrite receipts, which baseline (intent vs admitted), family bisect |
+| `mismatches` non-empty | Mismatch case label/detail, rewrite receipts, `RUSTWARD_DEBUG_REWRITE`, family bisect |
 | `golden_rule_violations > 0` | A rule bypassed ADMIT or a rewrite produced ineligible text; reparse candidate |
 | `emit_order_violations > 0` | Emit comparator or section ordering changed; do not regenerate expectations |
 | Cosmetic scriptlet missing | Permission bits, dependency closure, kind, `injected_script` realization |
 | Redirect missing | Resource name/`:N` stripping, permission 0, MimeType redirect support, probe URL |
-| `cases_checked` collapse | Corpus provider or `max_cases`, directive expansion, parse failures |
+| `cases_checked` collapse | Corpus generation or `max_cases`, receipt budget, parse failures |
 | CI commit-back conflict | Rebase, keep intended pins, rerun local build before another dispatch |
 | DAT deserialize failure | Pin/version mismatch; reparse from list text, do not migrate the cache |

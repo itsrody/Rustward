@@ -114,7 +114,7 @@ Update `docs/ARCHITECTURE.md` wherever it claims “verified against 0.13.x”, 
 - §2.2 equivalence table,
 - §2.3 API list,
 - §2.4 golden rule and cosmetic tiers,
-- §7.6.2 option compatibility matrix and dialect gaps,
+- §7.6.2 option-support matrix and dialect gaps,
 - Appendix A/B/C probe evidence.
 
 If a probe result changed, re-run the probe and update the evidence. Do not edit the conclusion

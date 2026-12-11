@@ -269,8 +269,9 @@ must be proven by reparsing and by engine decisions.
                         does NOT match https://x.com/?q=example.com
 ```
 
-Do not silently “upgrade” a bare hostname to `||...^` unless the source dialect intent is proven
-(D1) and the corpus includes the document-vs-query discriminator.
+Do not silently “upgrade” a bare hostname to `||...^`. The engine reads them differently, and
+changing the shape is a behavior change that needs an explicit differential probe, not a source-
+intent assumption.
 
 ### Implicit types
 

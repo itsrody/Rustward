@@ -1,8 +1,8 @@
-# Option and dialect compatibility — adblock-rust 0.13.7
+# Option and dialect support — adblock-rust 0.13.7
 
-Legend: **OK** = parsed and matched natively; **CAVEAT** = parsed but semantics differ from the
-dialect's intent; **ERR** = engine rejects the rule; **GATE** = parsed but admitted only through a
-Rustward policy gate (D11 / lightweight allowlist).
+Legend: **OK** = parsed and matched natively; **CAVEAT** = parsed, but the engine's semantics are
+narrower than the source syntax implies; **ERR** = engine rejects the rule; **GATE** = parsed but
+admitted only through a Rustward policy gate (D11 / lightweight allowlist).
 
 Never decide from this table alone. Confirm with `parse_filter` and a real engine request; the
 table records verified 0.13.7 behavior and the Rustward policy built on it.
@@ -16,7 +16,7 @@ table records verified 0.13.7 behavior and the Rustward policy built on it.
 | `$third-party`, `$3p` | OK | Negation flips the stored bit. | Keep. |
 | `$first-party`, `$1p` | OK | Alias family of third-party. | Keep. |
 | `$script`, `$image`, `$stylesheet`/`$css`, `$subdocument`/`$frame`, `$xmlhttprequest`/`$xhr`, `$font`, `$media`, `$object`/`$object-subrequest`, `$ping`/`$beacon`, `$websocket`, `$other`, `$document`/`$doc` | OK | Each sets a `FROM_*` mask bit. Negation removes the bit. | Union only with identical remaining mask/options. Compare final masks. |
-| `$all` | CAVEAT | Maps to `FROM_ALL_TYPES` only. uBO's `$all` also covers popup/document/inline-script/inline-font. | Keep only under `accepted_semantic_gaps = ["all", ...]`; record `all` gap. |
+| `$all` | CAVEAT | Maps to `FROM_ALL_TYPES` only; broader popup/document/inline behavior is not engine-native. | Keep only under `accepted_semantic_gaps = ["all", ...]`; record `all` gap. Do not emulate the missing bits. |
 | `$important` | OK | Makes a match override exceptions. `BlockerResult.important`. | Keep; compare `important` in verification. |
 | `$badfilter` | OK | Removes the target with the same `get_id()`. Comma form (`P$script,badfilter`). `P$script$badfilter` has a different mask. | Hard barrier: no rewrite/dedup/subsumption; exclude both lines from output, retain both in baseline. |
 | `$generichide`, `$ghide` | CAVEAT | Valid only on exceptions (`GenericHideWithoutException`). | Keep on `@@` rules; sets `UrlSpecificResources.generichide`. |
@@ -36,7 +36,8 @@ table records verified 0.13.7 behavior and the Rustward policy built on it.
 ### Aliases and canonicalization
 
 - `$from` → `$domain`
-- `$rewrite` → `$redirect` (ABP style, `abp-resource:` values are uBO resource aliases)
+- `$rewrite` → `$redirect` (ABP spelling; `abp-resource:` values resolve through the engine's
+  resource aliases)
 - `$css` → `$stylesheet`, `$frame` → `$subdocument`, `$xhr` → `$xmlhttprequest`,
   `$beacon` → `$ping`, `$doc` → `$document`, `$ghide` → `$generichide`,
   `$object-subrequest` → `$object`
@@ -69,7 +70,7 @@ unknown failures to “unsupported” to silence them.
 | --- | --- | --- |
 | `denyallow` | Unsupported | Engine rejects the option |
 | `cname` | Unsupported | No engine-native handling |
-| `all` | SemanticGap | Engine type mask is narrower than uBO intent |
+| `all` | SemanticGap | Engine type mask is narrower than the broadest reading of `$all` |
 | `rewrite` | Canonicalized | Alias maps to `$redirect` |
 | `queryprune` | Canonicalized | Alias maps to `$removeparam` |
 | `match-case` | SemanticGap | Forces regex machinery; plain form is invalid |
@@ -109,29 +110,32 @@ Engine parsing (`src/filters/cosmetic.rs`) with `css-validation`:
 | `host##.a, .b:has-text(x)` | `ProceduralFilterWithMultipleSelectors` | Exclude |
 | AdGuard `$#@#` / location modifiers | `LocationModifiersUnsupported` / modifiers ignored | Exclude or record gap |
 
-Additional uBO/engine divergence handled by Rustward before admission:
+Additional cosmetic shapes Rustward rejects before admission:
 
-- empty hostname token in a cosmetic host list (`a.com,,b.com`) — engine ignores it, uBO rejects
-  it → `UNSUPPORTED_SYNTAX`, kind `ubo_cosmetic_syntax`.
-- procedural operator nested inside `:is()` / `:where()` — engine may fold it into a single
-  `CssSelector`, uBO rejects it → `UNSUPPORTED_SYNTAX`, kind `ubo_cosmetic_syntax`.
+- empty hostname token in a cosmetic host list (`a.com,,b.com`) → `UNSUPPORTED_SYNTAX`, kind
+  `ubo_cosmetic_syntax`. The host set is ambiguous and not worth indexing.
+- procedural operator nested inside `:is()` / `:where()` → `UNSUPPORTED_SYNTAX`, kind
+  `ubo_cosmetic_syntax`. The engine can fold it into one `CssSelector`, hiding a slow/ambiguous
+  selector behind a native-looking rule.
 - `nested_procedural` family is batch-excluded by ADMIT; do not re-enable without new probes.
 
-## Dialect intent vs engine reading
+These names are diagnostic labels from the current parser, not a compatibility target.
 
-The engine's default reading differs from source intent in these places. Rustward may bridge only
-with a reparse check and an intent baseline:
+## Dialect intent is not a target
 
-| Source form | Engine reading | Intent | Bridge status |
-| --- | --- | --- | --- |
-| uBO bare `example.com` | substring pattern | host/document block | D1 only, with document-vs-query probes |
-| ABP `$rewrite=abp-resource:x` | identical to `$redirect=x` | same | D2 spelling only |
-| `$denyallow=x` | rejected | allowlist inside a block | No equivalent bridge; exclude |
-| Negative-only `$to=~x` | inert | block all but x | No equivalent; exclude/report |
-| Entity `example.*` | literal `example.*` | entity wildcard | Report; never expand |
-| `$all` | `FROM_ALL_TYPES` | broader than engine mask | Accept only as documented gap |
-| `$match-case` plain | error | case-sensitive literal | No repair; exclude |
-| `#?#...:-abp-contains` | `has-text` | ABP extended | Literal-only, verification baseline keeps ABP form |
-| `:contains()` literal | `has-text` | same | Normalize only literal args |
+The engine's reading is the only reading. There are no intent baselines or dialect bridges for
+source intent that the engine does not share:
 
-Anything not listed as a proven bridge stays excluded.
+| Source form | Engine reading | Policy |
+| --- | --- | --- |
+| bare `example.com` | substring pattern | Keep as the engine reads it; do not widen to `||example.com^` for intent |
+| `$rewrite=abp-resource:x` | identical to `$redirect=x` | Keep; it is native alias resolution |
+| `$denyallow=x` | rejected | Exclude; no equivalent |
+| negative-only `$to=~x` | inert | Exclude/report; no equivalent |
+| entity `example.*` | literal `example.*` | Report; never expand |
+| `$all` | `FROM_ALL_TYPES` | Accept only as a documented narrower native mask |
+| `$match-case` plain | error | Exclude; no repair |
+| `#?#...:-abp-contains` | `has-text` | Literal-only syntax normalization, with the pre-rewrite form as baseline |
+| `:contains()` literal | `has-text` | Normalize only literal args |
+
+Anything not listed as native stays excluded.

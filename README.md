@@ -1,13 +1,14 @@
 # Rustward
 
 Rustward generates `Rustward.txt`: a deduplicated, classified, rewritten, and verified unified
-filter list for [`adblock-rust`](https://github.com/brave/adblock-rust) engines. Its output stays
-close to uBO syntax, so the same list works well in uBO-compatible clients.
+filter list for [`adblock-rust`](https://github.com/brave/adblock-rust) engines. It compiles many
+third-party sources into one **engine-native, index-friendly** list whose load time, flatbuffer
+size, and match throughput target a hand-maintained single-source list.
 
 The engine parser is the only semantic oracle. The pinned engine is `adblock = "=0.13.7"`.
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design: dialect-aware rewrites for
-ABP / AdGuard / uBO syntax, the fast-native/official/engine-trusted golden rule,
-rewrite-to-eligible-or-exclude policy, compiler-friendly output ordering, and verification gates.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design: ABP / AdGuard / uBO input
+handling, the fast-native/official/engine-trusted golden rule, rewrite-to-eligible-or-exclude
+policy, compiler-friendly output ordering, verification gates, and performance benchmarks.
 
 ## Sources
 

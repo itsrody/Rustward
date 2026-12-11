@@ -48,9 +48,10 @@ predicates; use them instead of duplicating the table.
   resources are redirect candidates.
 - `ParseOptions.permissions` grants the bits for a list's filters. Rustward uses explicit
   per-source `trusted`/`permissions`; it never infers trust from a title.
-- uBO's `requiresTrust: true` maps to a nonzero permission bit. Rustward records grades
-  `standard` (permission 0) and `trusted` (nonzero), and grants trust bits only to configured
-  trusted sources.
+- Upstream `requiresTrust: true` metadata maps to a nonzero permission bit. `grade` is snapshot
+  metadata: the pinned uBO snapshot has 34 `trusted` scriptlets, but `google-ima-dai.js` is
+  permission 1 with grade `standard`. The gate must use `permission`, not the grade label.
+  Rustward grants trust bits only to configured trusted sources.
 - Dependencies are part of the requirement: every resource in the transitive closure must also be
   injectable by the source's mask. A missing or untrusted dependency fails the gate.
 
@@ -84,7 +85,7 @@ standalone injection or redirect.
   on another blocking rule.
 - `$rewrite=abp-resource:<alias>` is the same parsed structure; the alias resolves through the
   catalog.
-- `none` is uBO's “do not redirect” sentinel, not a resource. Do not emit it as a name.
+- `none` is the upstream “do not redirect” sentinel, not a resource. Do not emit it as a name.
 - Build probe URLs from the parsed literal body (including `^` separator and `*` wildcard
   spellings) instead of always probing a generic path; let the engine decide whether a redirect is
   actually produced.
@@ -104,11 +105,12 @@ grade, kind, content (+ encoding), dependencies, permission, and a canonical dig
 - `ResourceCatalog::dependency_closure(name)` — transitive, sorted, errors on a missing name
 - `OfficialResource::engine_resource` — maps `ResourceKind` to the engine `Resource`
 
-Pinned uBO facts (commit `3cca944b...`): 48 entries in `redirect-resources.js`; `click2load.html`
-is skipped because it declares `params`; the remaining 47 redirect resources and all 40 aliases are
-present. Pinned Brave bundle: 25 custom scriptlets, no redirect resources. `google-ima-dai.js` is
-uBO `requiresTrust: true`, so its snapshot permission is 1 and redirects to
-`google-ima3-dai`/`google-ima-dai` stay excluded for untrusted lists.
+Pinned uBO catalog (commit `3cca944b...`): the merged snapshot has 200 resources — 47 redirect
+resources with their 40 aliases, plus 153 scriptlet entries (including `.fn` function dependencies)
+and 275 aliases total. `redirect-resources.js` lists 48 entries; `click2load.html` is skipped
+because it declares `params`. The pinned Brave catalog adds 25 custom scriptlets and no redirect
+resources. `google-ima-dai.js` is upstream `requiresTrust: true`, so its snapshot permission is 1
+and redirects to `google-ima3-dai`/`google-ima-dai` stay excluded for untrusted lists.
 
 Names absent from both snapshots (`gemius`, `metrika-yandex-tag`, `ati-smarttag`, …) stay excluded.
 There is no “shim” registry in adblock-rust: shim-like placeholders are ordinary `Resource` values
@@ -118,8 +120,8 @@ and follow the same redirect/scriptlet gate.
 
 Admit `##+js(...)` only when all hold:
 
-1. **Official provenance + grade.** Name/alias exists in a verified uBO or Brave snapshot. Record
-   the publisher, commit, digest, aliases, dependencies, and grade.
+1. **Official provenance + grade.** Name/alias exists in a verified official snapshot. Record the
+   publisher, commit, digest, aliases, dependencies, and grade.
 2. **Trust closure.** `resource.permission.is_injectable_by(source.permissions)` for the resource
    and every dependency; kind is injectable.
 3. **Realization.** After engine construction, `url_cosmetic_resources(host).injected_script`
@@ -145,8 +147,8 @@ Same provenance/trust requirements, plus:
 - Refresh snapshots only from pinned upstream commits; update the SHA-256 pin and rebuild.
 - Add/remove a resource only with a coverage-test update in
   `crates/model/tests/resource_shim_coverage.rs` for names, aliases, kinds, and dependencies.
-- Duplicate names/aliases across uBO and Brave are a hard error, not a precedence choice.
-- Preserve `.js`/stem alias variants; uBO rules use both spellings.
+- Duplicate names/aliases across catalogs are a hard error, not a precedence choice.
+- Preserve `.js`/stem alias variants; engine lookups use both spellings.
 - Any permission change is a security change: verify `is_injectable_by` and realization for both
   positive and negative probes.
 - Do not reintroduce an excluded name just because it exists upstream. Official membership is

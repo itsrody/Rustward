@@ -1,13 +1,14 @@
 ---
 name: adblock-rust
-description: Expert guidance for Rustward's pinned adblock-rust engine (0.13.7) — engine APIs and matching semantics, filter-option/dialect compatibility, resource/scriptlet/redirect trust, serialized DAT behavior, differential verification gates, the adblock pin upgrade procedure, and the single-dispatch GitHub Actions publish flow. Use when changing parse/admit/rewrite/verify behavior, adding or classifying filter syntax, touching resource catalogs, bumping the `adblock` pin, or auditing published verification output.
+description: Expert guidance for compiling many third-party filter lists into one adblock-rust-native, index-friendly list for Rustward — engine APIs and matching/indexing semantics, filter-option support, native resource/scriptlet/redirect trust, serialized DAT behavior, differential verification gates, performance benchmarking, the adblock pin upgrade procedure, and the single-dispatch GitHub Actions publish flow. Use when changing parse/admit/rewrite/emit/verify behavior, classifying filter syntax, tuning output ordering or performance, touching resource catalogs, bumping the `adblock` pin, or auditing published output.
 ---
 
 # adblock-rust (0.13.7) for Rustward
 
-Rustward compiles many upstream filter lists into one verified list for the
+Rustward compiles many third-party filter lists into one list for the
 [`adblock-rust`](https://github.com/brave/adblock-rust) engine. This skill is the working
-knowledge needed to change engine-facing code without weakening the publish gates.
+knowledge needed to change engine-facing code without weakening the publish gates or the
+performance contract.
 
 **Authoritative local source of truth for engine behavior:**
 
@@ -18,12 +19,30 @@ knowledge needed to change engine-facing code without weakening the publish gate
 Read the engine source before trusting a comment, a wiki page, or an upstream list's intent. The
 engine parser is the semantic oracle for everything Rustward emits.
 
+## Project goal and scope
+
+The output is an **adblock-rust-native, index-friendly list**: every emitted line is parsed,
+matched, and indexed by the pinned engine itself, with load time, flatbuffer size, and match
+throughput at least as good as a hand-maintained single-source list. Multiple third-party lists
+are input; the generated list is the product.
+
+- Optimize for the engine's own data model: token buckets, `$domain`/`$to` maps, the optimizer's
+  narrow fusion rules, and section-specific lists.
+- uBO/ABP/AdGuard syntaxes are **inputs**, not compatibility targets. Do not preserve, broaden,
+  or bridge a dialect's intent when the engine reads it differently.
+- If an upstream feature is not engine-native and does not improve the native index, exclude it
+  with a typed reason. The reference is the engine plus the verification corpus, never another
+  blocker's behavior.
+- A behavior change is acceptable only when the differential gate stays at zero and the
+  performance metrics do not regress. Correctness and index efficiency are both release criteria.
+
 ## Reference files
 
 - `references/engine-api.md` — full API signatures, request/decision semantics, DAT behavior.
 - `references/option-matrix.md` — network/cosmetic option support, parse errors, dialect gaps.
 - `references/resources-and-trust.md` — resource model, permissions, scriptlet/redirect gates.
 - `references/verification-and-ci.md` — differential harness, report fields, publish runbook.
+- `references/performance-and-indexing.md` — engine index construction, emit-order levers, benchmarks.
 - `references/pin-upgrade.md` — full engine-bump checklist and rollback procedure.
 
 Read the relevant reference before changing engine-facing behavior. The files are intentionally
@@ -41,9 +60,9 @@ specific to the pinned 0.13.7 source; re-verify against the crate source when th
 3. **Never loosen admission to make a rule fit.** Rewrite only to a provably engine-equivalent
    form; otherwise exclude with a typed reason. `$cname`, `$denyallow`, regex domains, action
    operators, and unvetted resources stay excluded.
-4. **Official + trusted resources only.** Executable content comes from the pinned uBO/Brave
-   snapshots, passes the permission/dependency closure, and is proven to be realized by the
-   engine. Trust is never inferred.
+4. **Official + trusted resources only.** Executable content comes from the pinned official
+   resource catalogs (currently the uBO and Brave snapshots), passes the permission/dependency
+   closure, and is proven to be realized by the engine. Trust is never inferred.
 5. **One manual CI dispatch per batch.** Duplicate `gh workflow run` calls race the commit-back
    job. Push once, dispatch once, watch once.
 6. **Pinned upstream assets only.** Source URLs and SHA-256 pins come from `config/sources.toml`.
@@ -56,16 +75,16 @@ specific to the pinned 0.13.7 source; re-verify against the crate source when th
 | `Cargo.toml` | Workspace pin `adblock = "=0.13.7"`, features `css-validation`, `debug-info` |
 | `config/sources.toml` | Engine pin/profile, 21 sources + SHA-256 pins, verification thresholds |
 | `config/profiles.toml` | Feature profiles (`desktop`, `mobile`, `wasm`) |
-| `config/resources/*.json` | Content-addressed uBO/Brave resource snapshots |
+| `config/resources/*.json` | Content-addressed official resource snapshots (uBO/Brave upstream assets) |
 | `crates/parse` | Directive evaluation, `parse_filter`, gap/exclusion classification |
 | `crates/analyze` | Eligibility labels, family classification, metrics |
 | `crates/admit` | Golden-rule D-gates, resource qualification, trust/realization probes |
 | `crates/dedup` | Exact/semantic dedup, source-priority retention, `$badfilter` barriers |
-| `crates/rewrite` | Type/domain/cosmetic/exception unions and dialect bridges |
+| `crates/rewrite` | Type/domain/cosmetic/exception unions and native alias normalization |
 | `crates/emit` | Deterministic `compiler-friendly-v1` output ordering |
 | `crates/verify` | Differential harness over the real engine + benchmarks |
 | `crates/cli` | `rustward` binary, staged publish, exit codes |
-| `docs/ARCHITECTURE.md` | Full design, compatibility matrix, probe appendices |
+| `docs/ARCHITECTURE.md` | Full design, option-support matrix, probe appendices |
 | `crates/model/tests/resource_shim_coverage.rs` | Locked resource names/aliases/type mappings |
 
 ## Commands
@@ -116,11 +135,9 @@ git pull --rebase origin main
 Then audit, not just trust the green check:
 
 ```sh
-jq '{mismatches, golden_rule_violations, emit_order_violations,
-     cases_checked, network_rules_total, network_rules_probed,
-     rewrite_receipts_total, rewrite_receipts_exercised,
-     cosmetic_hosts_total, cosmetic_hosts_checked}' dist/reports/verify.json
-jq '.sources | length' dist/reports/manifest.json
+jq '{required, mismatches, golden_rule_violations, emit_order_violations,
+     cases_checked, coverage}' dist/reports/verify.json
+jq '.adblock_version, (.sources | length)' dist/reports/manifest.json
 wc -l dist/Rustward.txt
 ```
 
@@ -166,7 +183,7 @@ use adblock::lists::{parse_filter, ParseOptions, ParsedLine};
 use adblock::request::Request;
 
 let mut set = FilterSet::new(/* debug = */ true);
-let record = set.add_filter_list(text, ParseOptions::default());
+let record = set.add_filter_list(text.to_string(), ParseOptions::default());
 let engine = Engine::new_with_filter_set(set); // optimized
 // Engine::new_with_filter_set_no_optimize(set) for structural control
 
@@ -192,19 +209,25 @@ Full signatures and semantics: `references/engine-api.md`.
 
 ## Verification contract
 
-- Build **baseline**, **admitted baseline**, **intent baseline**, and **candidate** with the same
-  feature profile.
+- `verify::verify` builds exactly **two** optimized engines with the same feature profile:
+  **admitted baseline** (`admission.baseline`, before dedup/rewrite, retaining original ABP forms
+  for preparse rewrites) and **candidate** (`emit.rules` / emitted text). Benchmarks additionally
+  build no-optimize variants; verification itself does not.
 - Compare `should_block`, `important`, exception (via `force_check_exceptions`), `redirect`,
   `rewritten_url`, and `get_csp_directives()`.
 - **Do not compare** `filter`/`exception` debug text: rewrites intentionally change which rule
   matches.
-- Also build all four with `new_with_filter_set_no_optimize` and a seeded-shuffle control; emit
-  order must be behavior-neutral.
-- Cosmetics: compare normalized `url_cosmetic_resources` (selectors, `generichide`,
-  `injected_script`) and `hidden_class_id_selectors`; every injected invocation must map to an
-  admitted official resource and actually appear in `injected_script`.
+- Cosmetics: over a sampled host set, compare sorted `hide_selectors`, sorted
+  `procedural_actions`, `generichide`, and normalized `injected_script`. Scriptlet blocks are
+  compared as a sorted multiset, because emit order changes concatenation order.
+- Re-check the golden rule on every emitted rule and compare candidate text to canonical
+  `compiler-friendly-v1` text for emit-order violations.
 - A mismatch must produce a minimal reproducer and bisect the rewrite family. Never “fix” it by
   raising `max_mismatches` or deleting the failing probe.
+
+`docs/ARCHITECTURE.md` §8 describes a richer target design (extra baselines, no-optimize
+verification, seeded shuffle). The current `crates/verify` implements the two-engine differential
+described here; do not assume the extra controls exist.
 
 Details and coverage interpretation: `references/verification-and-ci.md`.
 
@@ -257,7 +280,8 @@ Detailed checklist, including feature/DAT compatibility and rollback: `reference
 - `$match-case` without a full regex is a parse error. Do not try to “fix” it by lowercasing.
 - A bare hostname is a substring pattern, not a hostname anchor. `example.com` matches
   `https://x.com/?q=example.com`; `||example.com^` does not.
-- `$all` is accepted but the engine's type mask does not cover uBO's popup/document/inline bits.
+- `$all` is accepted but maps only to `FROM_ALL_TYPES`; do not emulate broader popup/document/inline
+  behavior. Retain it only because the narrower native mask is still useful and indexable.
 - `$method` retains only GET/HEAD/POST; unknown methods are unrecognized.
 - Entity domains (`example.*`) are hashed literally; regex domains are rejected/dropped. Report the
   gap, never expand it.
@@ -282,5 +306,8 @@ Detailed checklist, including feature/DAT compatibility and rollback: `reference
 - [ ] `cargo fmt --all --check`, `cargo check --all`, `cargo test --all` pass.
 - [ ] Full build: `mismatches`, `golden_rule_violations`, `emit_order_violations` all `0`.
 - [ ] `cases_checked` and probe coverage did not collapse.
+- [ ] Bench: candidate QPS not below admitted baseline; bytes/build time not worse (or the trade is
+      explained and accepted).
+- [ ] Emitted rules stay native/indexable; no dialect-intent widening or off-engine emulation.
 - [ ] Docs (`docs/ARCHITECTURE.md`, `README.md`) updated for any engine-facing change.
 - [ ] One CI dispatch; watched to completion; rebased the commit-back; re-audited `dist/`.

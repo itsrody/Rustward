@@ -105,7 +105,7 @@ regex_fusion = false
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
-sha256 = "a2d0e765fa8c4a674734dcb7de9b125b4dc5dcea6d7debb057b5927614d3c0ee"
+sha256 = "1ba92a0423d1fc6b239ae20d2536e853ca99b1e8e1ec5c4d3c7294b206ecacb9"
 dialect = "ubo"
 format = "standard"
 host_semantics = "ubo"

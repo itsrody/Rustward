@@ -348,6 +348,18 @@ permissions = 0
 license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)"
 
 [[source]]
+id = "oisd-big"
+url = "https://big.oisd.nl/"
+sha256 = "e809f1ed7db89f78cd578f437ce424d1dcf1a787921df63d63e130c7db9819dd"
+dialect = "abp"
+format = "standard"
+priority = 67
+enabled = true
+trusted = false
+permissions = 0
+license = "oisd big; GPL-3.0 (https://github.com/sjhgvr/oisd/blob/main/LICENSE)"
+
+[[source]]
 id = "peter-lowe-hosts"
 url = "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext"
 sha256 = "6b7df7fa2785a7927c9f77fdc30abc3dc294a00e6d233cebdf7fe6fc11e3858b"

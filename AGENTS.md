@@ -73,7 +73,7 @@ fetch -> parse -> admit -> dedup -> rewrite -> emit -> verify + bench -> publish
 | `crates/emit` | Deterministic `compiler-friendly-v1` ordering and atomic publish |
 | `crates/verify` | Two-engine differential harness, corpus generation, benchmarks |
 | `crates/cli` | `rustward` binary, staged publishing, exit codes |
-| `config/sources.toml` | Engine pin/profile, 20 sources, verification and rewrite policy |
+| `config/sources.toml` | Engine pin/profile, 21 sources, verification and rewrite policy |
 | `config/resources/*.json` | SHA-pinned official uBO/Brave executable resources |
 | `.opencode/skills/adblock-rust/` | Expert engine/filter knowledge; read before engine-facing work |
 | `crates/*/tests`, `tests/fixtures` | Unit, equivalence, resource-coverage, and end-to-end fixture tests |
@@ -218,7 +218,7 @@ Docs-only changes (including this file) do not need a CI dispatch; one is only n
 config, source pins, or generated output changes.
 
 Expected: `required: true`, zero mismatches and violations, `index.fallback_violations: 0`,
-`adblock_version: "=0.13.7"`, currently 20 sources. If the scheduled run publishes while you work, rebase rather than force-pushing. For a
+`adblock_version: "=0.13.7"`, currently 21 sources. If the scheduled run publishes while you work, rebase rather than force-pushing. For a
 source-pin conflict, keep the newly intended source entry and `git rebase --continue`.
 
 ## Code and documentation conventions

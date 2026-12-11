@@ -1,6 +1,6 @@
 {
-  "build_id": "bf4a46ad1fc578d28839cec467a9eb885a71d64c6cd7a96afca6e1581717f9c7",
-  "config_hash": "3f21c537a04fa6aabe880f06cd3a738afe26978ef429ddf1f52cb4b2c61adf16",
+  "build_id": "2a616601d4829895a24e62610d7090c5a595162f203e0b84e0bd9f1b351b5e7d",
+  "config_hash": "27d4eaf71d428548b4e12866ee00b7a8ee5ae4d13adb9b3333c585bae5470735",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
   "lists_lock_hash": "b9438d496254a1d5e45dd6863ac7c5fa49e53cdf30ead6640f6debf8462cff5f",
   "adblock_version": "=0.13.7",
@@ -14994,10 +14994,10 @@
     "candidate_opt_bytes": 44049253,
     "admitted_noopt_bytes": 48952469,
     "candidate_noopt_bytes": 44049317,
-    "admitted_build_ms": 532,
-    "candidate_build_ms": 462,
-    "admitted_qps": 301995.5757720628,
-    "candidate_qps": 308384.61717776913,
+    "admitted_build_ms": 564,
+    "candidate_build_ms": 473,
+    "admitted_qps": 227853.23642016994,
+    "candidate_qps": 236841.77360988272,
     "emit_order": "compiler-friendly-v1"
   }
 }

@@ -77,6 +77,7 @@ pub fn candidate_lists(text: &str, permissions: u8) -> Vec<(String, u8)> {
     vec![(text.to_string(), permissions)]
 }
 
+#[must_use]
 pub fn verify(
     config: &Config,
     admitted_rules: &[Rule],

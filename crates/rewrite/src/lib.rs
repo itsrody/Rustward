@@ -20,6 +20,7 @@ pub struct RewriteResult {
     pub receipts: Vec<RewriteReceipt>,
 }
 
+#[must_use]
 pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
     let mut rules = rules;
     let mut receipts = Vec::new();

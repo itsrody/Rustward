@@ -11,6 +11,7 @@ pub struct EmitResult {
     pub rules: Vec<Rule>,
 }
 
+#[must_use]
 pub fn emit(
     rules: &[Rule],
     config: &Config,

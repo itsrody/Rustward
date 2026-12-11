@@ -13,6 +13,7 @@ pub struct DedupResult {
     pub dropped: Vec<DroppedRecord>,
 }
 
+#[must_use]
 pub fn dedup(rules: Vec<Rule>) -> Result<DedupResult> {
     let mut by_exact: BTreeMap<String, Rule> = BTreeMap::new();
     let mut by_semantic: BTreeMap<String, Rule> = BTreeMap::new();

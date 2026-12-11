@@ -137,7 +137,7 @@ license = "AdGuard Tracking Protection; see upstream ! Title/! Description metad
 [[source]]
 id = "ag-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt"
-sha256 = "c96a1e0de0cc328b59b490473ec9179d750036d0333c1a90fc7dd6b5ff054956"
+sha256 = "a6c0788b4f56b00868d390c32afe1246f81003dc2b035704176e6c714ac119bf"
 dialect = "ubo"
 format = "standard"
 priority = 96

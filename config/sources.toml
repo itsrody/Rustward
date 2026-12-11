@@ -254,7 +254,7 @@ license = "uBlock Origin Badware Risks; see upstream ! Title/! Description metad
 [[source]]
 id = "ubo-filters-min"
 url = "https://ublockorigin.pages.dev/filters/filters.min.txt"
-sha256 = "da1184b60eec3208de905a7cd9ee423b136f3b53edfd489f805ef93cb3dc2fcd"
+sha256 = "80ce9bcc7023f454a353813aca4da0b23cbbb5d5bb4cdd6d519d70bdf6fc8212"
 dialect = "ubo"
 format = "standard"
 priority = 74
@@ -266,7 +266,7 @@ license = "uBlock filters; GPL-3.0-or-later (uBlock Origin uAssets)"
 [[source]]
 id = "ubo-badware-min"
 url = "https://ublockorigin.pages.dev/filters/badware.min.txt"
-sha256 = "8de78ae26d714d8721f107056bb48e1315c0265d468c4cf8a1886a042ce2cded"
+sha256 = "eb3920eb80cf3188a804eaa459d6a6052b76498fc0daae88332a546f763083ea"
 dialect = "ubo"
 format = "standard"
 priority = 73
@@ -278,7 +278,7 @@ license = "uBlock filters - Badware risks; GPL-3.0-or-later (uBlock Origin uAsse
 [[source]]
 id = "ubo-privacy-min"
 url = "https://ublockorigin.pages.dev/filters/privacy.min.txt"
-sha256 = "be34436f4895050a7fd561b72b2583666185cd4616e86ad07c099073a83bdcc8"
+sha256 = "381f1288bd784404da28949720c5d6fc39bbe75277bebf5bdd0382e9eb3711da"
 dialect = "ubo"
 format = "standard"
 priority = 72
@@ -290,7 +290,7 @@ license = "uBlock filters - Privacy; GPL-3.0-or-later (uBlock Origin uAssets)"
 [[source]]
 id = "ubo-annoyances-min"
 url = "https://ublockorigin.pages.dev/filters/annoyances.min.txt"
-sha256 = "603eda9112d8fce51a88a0c978df518070d6aa1de0f9ec48ed448d2aad56b0ee"
+sha256 = "d81c0e513143127fe117feff7b9cf5902a45f630efa7dcc04c82f1eaf36f1d3e"
 dialect = "ubo"
 format = "standard"
 priority = 71

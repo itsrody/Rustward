@@ -117,14 +117,15 @@ work. It does not reorder the engine's runtime buckets.
 - engine construction time,
 - match QPS over the generated verification corpus, measured on the optimized engines.
 
-Current published result (21 sources, pin `=0.13.7`):
+Representative published run (21 sources, pin `=0.13.7`; upstream pins move and runner speed
+varies, so compare deltas rather than absolute QPS):
 
 | Metric | Admitted baseline | Candidate | Delta |
 | --- | --- | --- | --- |
 | optimized flatbuffer bytes | 48,952,405 | 44,049,253 | -10.0% |
 | no-optimize flatbuffer bytes | 48,952,469 | 44,049,317 | -10.0% |
-| engine build time | 687 ms | 601 ms | -12.5% |
-| match QPS | 190,848 | 198,839 | +4.2% |
+| engine build time | 532 ms | 462 ms | -13.2% |
+| match QPS | 301,996 | 308,385 | +2.1% |
 
 Targets from `docs/ARCHITECTURE.md`:
 
@@ -133,6 +134,9 @@ Targets from `docs/ARCHITECTURE.md`:
 - build time no worse than raw, target ≥ 10% faster,
 - zero decision mismatches,
 - deterministic, byte-identical output for the same inputs and lockfile.
+
+The current no-optimize reduction is ~10%, below the ≥20% target. Closing that gap without
+weakening verification is the main index-efficiency work remaining.
 
 The benchmark corpus is generated from admitted rules and rewrite receipts, not real traffic. Use
 it for relative comparisons across commits, not as an absolute QPS claim.

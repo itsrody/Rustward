@@ -1,8 +1,8 @@
 {
-  "build_id": "98d3887f097061e27a4120eeacb1dd09e198c5f2d3240fc4c17a624160844679",
-  "config_hash": "317649a108e6597d6f18e9e8ba8206c62fa7a85f1334cc352419e288476871b9",
+  "build_id": "85de539e9ef4df2e787cd9ed230a4242677fdb9c1f681c8a8a8e633e6c668af5",
+  "config_hash": "cef892e04ee5c5c9aece2beaec3c32ac6bbd43234b52f2c220ef4841646d7d6a",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "4ba13bd71b10d9c60346bbe5db9faa836e8628dffdc6b088e1977d64a5bf1419",
+  "lists_lock_hash": "29189817f5a21ff0005a90c30eadef51f236aba8ea4cd893ca1c334ffd05745c",
   "adblock_version": "=0.13.7",
   "emit_order": "compiler-friendly-v1",
   "metrics": {
@@ -17,8 +17,8 @@
     "batch_excluded_nested_procedural": 392,
     "comments": 58381,
     "cosmetic_fast_native": 50096,
-    "cosmetic_hosts_checked": 30948,
-    "cosmetic_hosts_total": 43709,
+    "cosmetic_hosts_checked": 30949,
+    "cosmetic_hosts_total": 43710,
     "cosmetic_light_procedural": 285,
     "cosmetic_rules": 45526,
     "cosmetic_tier_native_css": 45252,
@@ -30,11 +30,11 @@
     "directives": 101,
     "duplicates_exact": 90943,
     "duplicates_semantic": 16004,
-    "effective_cosmetic_rules": 85105,
+    "effective_cosmetic_rules": 85107,
     "effective_network_rules": 1002674,
     "eligible": 1045030,
     "empty_lines": 4073,
-    "excluded_by_gate": 44740,
+    "excluded_by_gate": 44742,
     "golden_rule_violations": 0,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
@@ -52,7 +52,7 @@
     "index_rules": 833570,
     "index_single_domain": 2711,
     "index_to_domain": 1,
-    "last_modified": "Fri, 11 Dec 2026 18:54:39 +0000",
+    "last_modified": "Fri, 11 Dec 2026 19:53:00 +0000",
     "metadata": 38,
     "network_rules": 833570,
     "network_rules_probed": 246816,
@@ -61,7 +61,7 @@
     "output_light_procedural": 274,
     "output_lines": 879096,
     "parse_errors": 1981,
-    "raw_lines": 1152386,
+    "raw_lines": 1152388,
     "receipts_exercised": 61301,
     "rewrites_applied": 64299,
     "semantic_gaps_accepted": 68559,
@@ -15034,8 +15034,8 @@
       "network_rules_probed": 246816,
       "rewrite_receipts_total": 64299,
       "rewrite_receipts_exercised": 61301,
-      "cosmetic_hosts_total": 43709,
-      "cosmetic_hosts_checked": 30948
+      "cosmetic_hosts_total": 43710,
+      "cosmetic_hosts_checked": 30949
     },
     "index": {
       "rules": 833570,
@@ -15076,14 +15076,14 @@
     }
   },
   "bench": {
-    "admitted_opt_bytes": 54261013,
-    "candidate_opt_bytes": 47121821,
-    "admitted_noopt_bytes": 54261077,
-    "candidate_noopt_bytes": 47121885,
-    "admitted_build_ms": 757,
-    "candidate_build_ms": 644,
-    "admitted_qps": 186432.82439595068,
-    "candidate_qps": 188404.80711519285,
+    "admitted_opt_bytes": 54261029,
+    "candidate_opt_bytes": 47121837,
+    "admitted_noopt_bytes": 54261093,
+    "candidate_noopt_bytes": 47121901,
+    "admitted_build_ms": 851,
+    "candidate_build_ms": 698,
+    "admitted_qps": 172382.3818632221,
+    "candidate_qps": 178091.2636554611,
     "emit_order": "compiler-friendly-v1"
   }
 }

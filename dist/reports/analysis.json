@@ -9,11 +9,11 @@
     "cosmetic_light_procedural": 285,
     "cosmetic_rules": 45526,
     "directives": 101,
-    "effective_cosmetic_rules": 85105,
+    "effective_cosmetic_rules": 85107,
     "effective_network_rules": 1002674,
     "eligible": 1045030,
     "empty_lines": 4073,
-    "excluded_by_gate": 44740,
+    "excluded_by_gate": 44742,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
@@ -22,7 +22,7 @@
     "output_fast_native_css": 45252,
     "output_light_procedural": 274,
     "parse_errors": 1981,
-    "raw_lines": 1152386,
+    "raw_lines": 1152388,
     "semantic_gaps_accepted": 68559,
     "semantic_gaps_accepted_all": 68559,
     "semantic_gaps_excluded": 437,
@@ -44,7 +44,7 @@
   "dialects": {
     "abp": 213881,
     "hosts": 120933,
-    "ubo": 817572
+    "ubo": 817574
   },
   "gaps": {
     "all:SEMANTIC_GAP": 68559,

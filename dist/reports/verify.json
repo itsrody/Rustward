@@ -5,17 +5,17 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 781016,
+    "network_rules_total": 781019,
     "network_rules_probed": 245918,
-    "rewrite_receipts_total": 59068,
+    "rewrite_receipts_total": 59069,
     "rewrite_receipts_exercised": 57424,
-    "cosmetic_hosts_total": 78489,
-    "cosmetic_hosts_checked": 63186
+    "cosmetic_hosts_total": 50016,
+    "cosmetic_hosts_checked": 34710
   },
   "index": {
-    "rules": 680757,
+    "rules": 680760,
     "single_domain": 3507,
-    "pattern_token": 676787,
+    "pattern_token": 676790,
     "remove_param": 426,
     "multi_domain": 22,
     "to_domain": 1,
@@ -33,11 +33,11 @@
     "fallback_samples": []
   },
   "cosmetic": {
-    "rules": 80450,
-    "native_css": 57596,
+    "rules": 57989,
+    "native_css": 57598,
     "native_css_unhide": 3402,
     "trusted_procedural": 391,
-    "trusted_scriptlet": 22463,
+    "trusted_scriptlet": 0,
     "by_operator": {
       "has-text": 391
     },

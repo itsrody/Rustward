@@ -137,7 +137,7 @@ license = "AdGuard Base filter (without EasyList); see upstream ! Title/! Descri
 [[source]]
 id = "ag-tracking"
 url = "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt"
-sha256 = "4b0b402f777db428c90d8540371ce0a3ab1949101d09251a0ed5f621aa931f4f"
+sha256 = "218f0922c47722f92be13a92834c92b45ef1a77257391a1bad71063598caaf2a"
 dialect = "ubo"
 format = "standard"
 priority = 98
@@ -150,7 +150,7 @@ license = "AdGuard Tracking Protection; see upstream ! Title/! Description metad
 [[source]]
 id = "ag-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt"
-sha256 = "b4eb4cc03790ec03c0d06b80bc109454caaee91911d31540e09455711bb97904"
+sha256 = "4b76375cb917a2f34a2ac89bace31df0a796c9cbf320341f8eb9750cf88759a5"
 dialect = "ubo"
 format = "standard"
 priority = 96

@@ -16,6 +16,22 @@
       "etag": "\"0f7da958116f48ad4d19012c0454a7ad\"",
       "last_modified": "Fri, 11 Dec 2026 12:58:35 GMT"
     },
+    "ag-base": {
+      "url": "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/eaee5e61e8c80d347f98b870701b08cfcf35424e39cbbd8c3fba0e344e688ade",
+      "sha256": "eaee5e61e8c80d347f98b870701b08cfcf35424e39cbbd8c3fba0e344e688ade",
+      "bytes": 2292919,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 100,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "AdGuard Base filter + EasyList (Optimized); see upstream ! Title/! Description metadata",
+      "etag": "\"fb1e56f79c5c807740ea25c794dad67e\"",
+      "last_modified": "Fri, 11 Dec 2026 11:54:13 GMT"
+    },
     "ag-tracking": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt",
       "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/f48f4cd670775df4c1ade0630570630878ece4fb75aa4e26885913ed975285a3",
@@ -332,6 +348,7 @@
   },
   "includes": {
     "ag-annoyances": {},
+    "ag-base": {},
     "ag-tracking": {},
     "dan-pollock-hosts": {},
     "easyprivacy": {},

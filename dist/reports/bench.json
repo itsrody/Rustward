@@ -1,11 +1,11 @@
 {
-  "admitted_opt_bytes": 52661213,
-  "candidate_opt_bytes": 46022981,
-  "admitted_noopt_bytes": 52661205,
-  "candidate_noopt_bytes": 46022965,
-  "admitted_build_ms": 577,
-  "candidate_build_ms": 484,
-  "admitted_qps": 299105.9347931977,
-  "candidate_qps": 300020.3460597802,
+  "admitted_opt_bytes": 54505805,
+  "candidate_opt_bytes": 47187037,
+  "admitted_noopt_bytes": 54505869,
+  "candidate_noopt_bytes": 47187101,
+  "admitted_build_ms": 631,
+  "candidate_build_ms": 530,
+  "admitted_qps": 275362.9929238654,
+  "candidate_qps": 278865.45271193277,
   "emit_order": "compiler-friendly-v1"
 }

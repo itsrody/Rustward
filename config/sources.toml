@@ -201,45 +201,6 @@ license = "Fanboy's Annoyances; see upstream ! Title/! Description metadata"
 
 
 [[source]]
-id = "fanboy-social"
-url = "https://filters.adtidy.org/extension/ublock/filters/123_optimized.txt"
-sha256 = "bdda949432ca6801be882d6ea161c406d8f45a4721cd221e97396e6c1fede435"
-dialect = "ubo"
-format = "standard"
-priority = 90
-enabled = true
-trusted = false
-permissions = 0
-license = "Fanboy's Social Blocking; see upstream ! Title/! Description metadata"
-
-
-[[source]]
-id = "web-annoyances-ultralist"
-url = "https://filters.adtidy.org/extension/ublock/filters/201_optimized.txt"
-sha256 = "399d37abe37c33342edd677cf84b21fc0f812d3f37b060c47a5054e156bac010"
-dialect = "ubo"
-format = "standard"
-priority = 88
-enabled = true
-trusted = false
-permissions = 0
-license = "Web Annoyances Ultralist; see upstream ! Title/! Description metadata"
-
-
-[[source]]
-id = "warning-removal"
-url = "https://filters.adtidy.org/extension/ublock/filters/207_optimized.txt"
-sha256 = "9a18b3ea6bd7771ef8dd1ab40f368f38863681ee437ee61d2823c5309796de7c"
-dialect = "ubo"
-format = "standard"
-priority = 86
-enabled = true
-trusted = false
-permissions = 0
-license = "Adblock Warning Removal; see upstream ! Title/! Description metadata"
-
-
-[[source]]
 id = "malicious-url"
 url = "https://filters.adtidy.org/extension/ublock/filters/208_optimized.txt"
 sha256 = "20b8a7eb1333f51390aae00e0614f7690ef5b1f940d642fdfb231c01043ff638"

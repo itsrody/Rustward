@@ -362,7 +362,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "peter-lowe-hosts"
 url = "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext"
-sha256 = "f05ac39a2ce72b4490428d5bde3144bd201cdb8afc3c0eec92d1042ebbbd00cc"
+sha256 = "c0bbb82d0afde2d4c91d3d5984d7c7aa444fdfbc8e34571fc193990e369be91b"
 dialect = "hosts"
 format = "hosts"
 priority = 66

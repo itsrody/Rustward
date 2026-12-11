@@ -103,9 +103,9 @@ regex_fusion = false
 # the build reproducible and turns upstream changes into an explicit review step.
 
 [[source]]
-id = "ag-base-easylist"
-url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
-sha256 = "4a52c25d8122af3c707b719b0d82bffdafa73687e9215924d11a7f0f7e894c6e"
+id = "ag-base"
+url = "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
+sha256 = "a2d0e765fa8c4a674734dcb7de9b125b4dc5dcea6d7debb057b5927614d3c0ee"
 dialect = "ubo"
 format = "standard"
 host_semantics = "ubo"
@@ -113,7 +113,7 @@ priority = 100
 enabled = true
 trusted = false
 permissions = 0
-license = "AdGuard Base filter + EasyList; see upstream ! Title/! Description metadata"
+license = "AdGuard Base filter (without EasyList); see upstream ! Title/! Description metadata"
 
 
 [[source]]

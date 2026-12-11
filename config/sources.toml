@@ -10,7 +10,7 @@ inline_audit_comments = false
 title = "Rustward"
 # Omitted: derived from the newest parseable pinned `last_modified` value in lists.lock.
 expires = "2 days"
-description = "Verified uBO-compatible filter list for adblock-rust engines."
+description = "Verified engine-native filter list for adblock-rust engines."
 
 [verify]
 required = true

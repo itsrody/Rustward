@@ -1,12 +1,12 @@
 {
-  "build_id": "6f2a7f4be05a1054242f29a7c8fdaccdd8a2fe8a881e8c9c0453096fb89bf183",
-  "config_hash": "49dcb1a24cc8c401efc2c06ce2319fca0ab5b0200285f42fd6ae6eda595f7f94",
+  "build_id": "90295025c28bf7bf9f34b6ede78835086ab1577489a4832b6bb4aefff0b11853",
+  "config_hash": "2229d07e619521f82787507a054f59c370e3873ade0ac46f3964cc255deb8be8",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "a4692103d25535ef85daab8c413ed47d821ab7c5973ec90725a6d7b942743c60",
+  "lists_lock_hash": "28772247c13b043c15691333d07ee9642e5a315717472b8d222548f63b198352",
   "adblock_version": "=0.13.7",
   "engine_profile": "desktop",
   "emit_order": "compiler-friendly-v1",
-  "last_modified": "Fri, 11 Dec 2026 16:05:48 +0000",
+  "last_modified": "Fri, 11 Dec 2026 18:16:53 +0000",
   "sources": [
     "ag-base",
     "ag-tracking",
@@ -29,6 +29,7 @@
     "dan-pollock-hosts"
   ],
   "addons": [
+    "anti-bait-bare-rules",
     "sextb-anti-detection"
   ]
 }

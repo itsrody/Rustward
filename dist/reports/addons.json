@@ -1,10 +1,79 @@
 {
-  "loaded": 1,
-  "enabled": 1,
-  "exclusions_applied": 2,
+  "loaded": 2,
+  "enabled": 2,
+  "exclusions_applied": 10,
   "rules": 0,
   "admitted_rules": 0,
   "addons": [
+    {
+      "id": "anti-bait-bare-rules",
+      "title": "Anti-bait bare-rule exclusions",
+      "description": "Drop bare generic cosmetic selectors that bypass upstream not(.adsbox)/not(.text-ad) bait guards.",
+      "version": 1,
+      "enabled": true,
+      "sha256": "fd303282c2db11cadd527cba2bf9d63afaa945e81f8786da3adcea9297fe8c3f",
+      "path": "addons/anti-bait-bare-rules.toml",
+      "rules": 0,
+      "admitted_rules": 0,
+      "exclusions": [
+        {
+          "text": "##.ad-link",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.ad-link:not(.adsbox)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.ad-slot",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.ad-slot:not(.adsbox):not(.adsbygoogle)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.ad-space",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.ad-space:not(.textads)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.ad_slot",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.ad_slot:not(.text-ad)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.ad_unit",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.ad_unit:not(.text-ad, .adsbox)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.adslot_1",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.adslot_1:not(.text-ad)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.adunit",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.adunit:not(.text-ad)",
+          "require_match": true,
+          "matched": 1
+        },
+        {
+          "text": "##.google-ad",
+          "sources": [],
+          "reason": "bare rule defeats upstream ##.google-ad:not(.testAd)",
+          "require_match": true,
+          "matched": 1
+        }
+      ]
+    },
     {
       "id": "sextb-anti-detection",
       "title": "Sextb anti-detection selectors",

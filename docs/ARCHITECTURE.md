@@ -479,10 +479,10 @@ mismatch, all rewrites in the responsible group/family are reverted and the pipe
   (`denyallow`, `#%#`, `$all`, entity domains, …).
 - **Structured `$` option parsing (Stage 4).** The raw option string is parsed into named
   `(name, value, negated)` entries before gap detection. `$denyallow`, `$all`, `$rewrite`,
-  literal `$queryprune` (normalized by D8 before parse), `$match-case`, entity domains (`.*`), dropped `$method=`/`$scheme=` values, and
-  uBO bare-hostname intent are reported from parsed fields rather than substring matches. The engine
-  remains authoritative for semantics; this parser only exposes option *shape* so a gap cannot be
-  missed by a spelling change.
+  literal `$queryprune` (normalized by D8 before parse), `$match-case`, entity domains (`.*`), and
+  dropped `$method=`/`$scheme=` values are reported from parsed fields rather than substring
+  matches. The engine remains authoritative for semantics; this parser only exposes option *shape*
+  so a gap cannot be missed by a spelling change.
 - **Engine feature profile matters.** The generator and the target browser must agree on
   `full-regex-handling` (otherwise `/regex/` rules are rejected), `css-validation` (otherwise
   malformed CSS may be accepted), and `embedded-domain-resolver`. Profiles live in
@@ -637,9 +637,9 @@ Third-party lists are written in four related but **non-identical dialects**, pl
 detection mode. Every source carries a
 `dialect = "abp" | "adguard" | "ubo" | "hosts" | "auto"` tag in `config/sources.toml`, and every
 `SourcedLine` inherits it. The *target* dialect is fixed: **rust-adblock's own syntax**. Dialect
-knowledge is used for (a) alias normalization, (b) flagging rules whose intended semantics the
-engine cannot express, and (c) opt-in, intent-preserving rewrites. It is never used to silently
-guess semantics.
+knowledge is used for (a) alias normalization and (b) flagging rules whose intended semantics the
+engine cannot express. It is never used to silently guess semantics or to widen a rule toward
+another blocker's reading.
 
 **Network option compatibility** (verified against `adblock-rust` 0.13.7 parse + behavior):
 
@@ -680,9 +680,9 @@ guess semantics.
 **Never-silent dialect gaps:**
 
 - **Bare-hostname ambiguity.** In uBO, `example.com` is treated as `||example.com^` (including the
-  document); in ABP and in rust-adblock it is a plain substring pattern. R5 applies only to
-  `FilterFormat::Hosts`. For Standard-format uBO sources, D1 is an explicit opt-in via
-  `host_semantics = "ubo"`; otherwise the engine's ABP-style interpretation is kept and reported.
+  document); in ABP and in rust-adblock it is a plain substring pattern. Rustward emits the engine's
+  reading and reports the gap rather than widening it to a hostname anchor. R5 applies only to
+  `FilterFormat::Hosts`.
 - **Entity / regex domains.** `$domain=example.*` is hashed as the literal string `example.*` and
   will not match real hostnames; `$domain=/regex/` is discarded. These rules are reported as
   ineffective in this engine, not rewritten into guesses.
@@ -705,7 +705,7 @@ and excluded semantic gaps by kind. VERIFY mirrors the policy in its golden-rule
 #### 7.6.3 Rewrite catalog
 
 The `R` family is dialect-independent optimization. The `D` family is dialect-aware normalization
-and intent preservation. All entries still go through the same reparse and differential gates.
+to engine-native syntax. All entries still go through the same reparse and differential gates.
 
 | # | Family | Transformation | Key preconditions |
 | --- | --- | --- | --- |
@@ -723,7 +723,6 @@ and intent preservation. All entries still go through the same reparse and diffe
 | R12 | Cosmetic generic promotion | host-specific plain-CSS hide with *all* known hosts → generic `##.ad` | Only when host set covers configured corpus domains; off by default |
 | R13 | Exception type union | `@@P$script` + `@@P$image` → `@@P$image,script` | Same pattern, hostname, domain sets, party, schemes, important, tag, modifier payload, and features; exception marker preserved; no badfilter pin |
 | R14 | Exception domain union | `@@P$domain=d1` + `@@P$domain=d2` → `@@P$domain=d1\|d2` | Positive `$domain=`/`$from=` lists only; no `~` values, no badfilter pin; parsed exception mask and non-domain fields must match; engine differential corpus covers every source domain |
-| D1 | uBO bare-hostname intent *(opt-in, off by default)* | `example.com` → `||example.com^` for Standard-format uBO sources | Only when source sets `host_semantics = "ubo"`; never for ABP/AdGuard/hosts sources; must pass document-vs-substring differential corpus |
 | D2 | ABP redirect alias | `rewrite=abp-resource:X` → engine-native `redirect=X` spelling | Engine already aliases both forms (identical mask/modifier); this is spelling normalization only; resource names are not translated |
 | D3 | Dialect alias canonicalization *(implemented as `network_canonicalization`)* | `from`→`domain`, `3p`→`third-party`, `1p`→`first-party`, `object-subrequest`→`object`, `css`→`stylesheet`, `frame`→`subdocument`, `xhr`→`xmlhttprequest`, `beacon`→`ping`, `doc`→`document`, `ghide`→`generichide` | Reparsed `engine_id`, `mask`, and `features_mask` must be identical; aliases with silently dropped values are flagged, not "fixed" |
 | D4 | Option/pipe-order canonicalization *(implemented as `network_canonicalization`)* | Sort `$` options and `\|`-delimited domain lists deterministically | Mixed positive/negative domain lists keep their order to preserve last-match-wins; badfilter barriers and modifier payloads are never touched; every change passes reparse + engine differential gates |
@@ -769,8 +768,7 @@ Notes:
   `||a.com^$script,badfilter` rule that previously cancelled only the script rule.
 - **D2–D4/D6/D8 are pure canonicalization** and are additionally gated by the §2.4 allowlist: a
   normalization that would leave a slow procedural operator is rejected and routed to D10.
-- **D1 is the only active intent bridge.** D5 and D7 were removed because they would emit slow
-  regex/action machinery. D1 is opt-in and uses the dialect-specific corpus cases in §8.2.
+- **D5 and D7 were removed** because they would emit slow regex/action machinery.
 - **D9 runs before the engine parser; D10 runs after analysis.** Both are recorded in receipts and
   reports so a rule never disappears without an explanation.
 - **Output dialect is never mixed.** Regardless of input dialect, every emitted rule is parsed and
@@ -899,17 +897,14 @@ Build engines with the **same feature profile**:
   are intentional and are reported in `excluded.tsv`, not counted as mismatches. `$badfilter` lines
   and their targets are retained in this baseline even though the candidate omits both, so build-time
   badfilter resolution is verified rather than trusted.
-- **Intent baseline:** admitted lines with only the opt-in D1 bridge applied, one rule at a time,
-  and **no** R-family optimization. This is the reference when D1 is enabled; otherwise it equals the
-  admitted baseline.
 - **Candidate:** `Rustward.txt`, built in `emit_order = "compiler-friendly-v1"`.
 
 Also build all baselines and the candidate with `new_with_filter_set_no_optimize` to prove the
 *list itself* is optimized and to catch any accidental dependence on engine-side fusion. A source-order
 control with the candidate rules shuffled is built once to prove the canonical emit order is
-behavior-neutral; it must produce the same decisions and no worse flatbuffer/QPS results. An intent
-bridge that fails against its intent baseline cannot be published, even if it would pass against the
-engine baseline.
+behavior-neutral; it must produce the same decisions and no worse flatbuffer/QPS results. A rewrite
+that widens or narrows engine behavior cannot be published, even if it would pass against the engine
+baseline.
 
 ### 8.2 Request corpus
 
@@ -929,10 +924,8 @@ Five providers, all deterministic:
    method)`, optionally borrowed from upstream benchmark data, with license notes.
 4. **Deterministic fuzz/mutation.** Fixed-seed RNG perturbs case, scheme, subdomain, trailing dot,
    percent-encoding, query strings, and path separators.
-5. **Dialect-intent cases.** For every enabled D-family rewrite, generate requests that distinguish
-   the source dialect's intent from rust-adblock's default reading:
-   - uBO bare host: document request to `https://example.com/` **must** match after D1, while
-     `https://x.com/?q=example.com` must not;
+5. **Rewrite-discriminator cases.** For every enabled D-family rewrite, generate requests that
+   distinguish a correct equivalence from an accidental widening:
    - ABP `rewrite=abp-resource:…` / `redirect=…`: identical redirect payload and resource name;
    - `$to=` positives, negated-only `$to=~`, and unsupported `$denyallow`: destination matrices that
      prove no accidental widening;
@@ -948,8 +941,8 @@ Five providers, all deterministic:
 
 ### 8.3 Comparison
 
-For each request and the applicable baseline (admitted baseline for dedup/R/D changes, intent
-baseline for the enabled D1 bridge; engine baseline only for broader semantic sanity checks):
+For each request and the applicable baseline (admitted baseline for dedup/R/D changes; engine
+baseline only for broader semantic sanity checks):
 
 ```
 baseline.check_network_request(req).should_block()
@@ -997,8 +990,7 @@ For cosmetic filters, for each host in the union of cosmetic host sets:
 A mismatch produces a minimal reproducer: request tuple, baseline rule ids, candidate rule ids, and
 the rewrite receipts whose groups contain those rules. The harness re-runs with those rewrite
 families disabled (bisect over receipts), pinpoints the offending family, quarantines it for that
-build, and re-emits. A mismatch that appears only against the intent baseline quarantines the
-responsible D-family opt-in. Differences caused solely by golden-rule exclusions are expected and are
+build, and re-emits. Differences caused solely by golden-rule exclusions are expected and are
 tracked in `excluded.tsv`, not treated as mismatches. If a mismatch persists with **all** R and D
 rewrites disabled, the failure is in directive evaluation, dedup, emit order, or classification and
 the build fails loudly.
@@ -1123,7 +1115,6 @@ enabled = [
   "cosmetic_host_union",
   "pattern_subsumption",
 ]
-ubo_host_semantics = false
 regex_fusion = false
 
 # Rolling upstream URLs are pinned by sha256; update-pins refreshes them in reviewed commits.
@@ -1133,7 +1124,6 @@ url = "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.tx
 sha256 = "a2d0e765fa8c4a674734dcb7de9b125b4dc5dcea6d7debb057b5927614d3c0ee"
 dialect = "ubo"
 format = "standard"
-host_semantics = "ubo"
 priority = 100
 enabled = true
 trusted = false
@@ -1146,7 +1136,6 @@ url = "https://ublockorigin.pages.dev/filters/filters.min.txt"
 sha256 = "dda87b991a1a2ab71ce30cfca3aae31e2e181eb005bf51692546cebcb4c31808"
 dialect = "ubo"
 format = "standard"
-host_semantics = "ubo"
 priority = 74
 enabled = true
 trusted = false
@@ -1174,8 +1163,8 @@ reproducibility anchor.
 | `$badfilter` target IDs change under rewriting | Pin badfilter rules and their target IDs; exclude from all transforms |
 | `$script$badfilter`-style syntax traps | Never trust generated text; reparse and compare parsed fields |
 | Implicit `FROM_ALL_TYPES` for `||host^` | Compare exact parsed masks; no textual modifier inference |
-| Dialect alias mis-normalization changes semantics | D3/D4 require reparse field equality; D1 is the only intent bridge and uses the intent baseline |
-| uBO bare-hostname vs ABP substring ambiguity | D1 only with explicit `host_semantics = "ubo"`; dialect-intent corpus proves document vs query matches |
+| Dialect alias mis-normalization changes semantics | D3/D4 require reparse field equality; no rewrite may widen a rule |
+| Bare-hostname vs hostname-anchor ambiguity | The engine's substring reading is emitted and the gap is reported; no intent bridge |
 | Ineligible rule silently passes through | Golden-rule admission is allowlist-based; every `INELIGIBLE`/failed rewrite is written to `reports/excluded.tsv`; emit asserts zero violations |
 | `!#if` / `!#include` drift across machines | Pin environment and include tree in config; hash both into build id; cache key includes directive hash |
 | Regex rules are expensive and hard to reason about | D7 removed; R11 stays disabled; regex input rules are rewrite-to-eligible candidates and are excluded when no native equivalent exists |
@@ -1216,8 +1205,7 @@ reproducibility anchor.
   Only D11-admitted invocations may appear in `injected_script`.
 - **Emit-order tests** assert `compiler-friendly-v1` bucket/token ordering, byte-identical rebuilds,
   and behavior-neutral seeded-shuffle controls.
-- **Baseline tests** assert that R/D rewrites match the admitted baseline while the enabled D1
-  bridge matches the intent baseline and is rejected when disabled.
+- **Baseline tests** assert that R/D rewrites match the admitted baseline.
 - **Fetch integration tests** using a local mock HTTP server: ETag 304, `! Redirect:`, malformed
   UTF-8, cache fallback.
 - **CI gate**: build a small multi-list union, assert zero mismatches and byte-identical output on
@@ -1227,7 +1215,7 @@ reproducibility anchor.
 
 ## 13. Implementation milestones
 
-1. **M0 — Foundation.** Workspace, config schema with `dialect`/`host_semantics`/`trusted`, fetch +
+1. **M0 — Foundation.** Workspace, config schema with `dialect`/`trusted`, fetch +
    cache + lockfile, pinned official resource snapshot, deterministic D9 directive evaluation,
    engine-backed parse, analysis JSON. No rewrites yet; emit the admitted raw list as `Rustward.txt`.
 2. **M1 — Determinism + verification.** Golden-rule admission, dedup, classification,
@@ -1236,7 +1224,7 @@ reproducibility anchor.
 3. **M2 — Safe rewrites.** R1–R6 plus dialect canonicalization D2–D4/D6/D8/D10/D11, with receipts,
    reparse checks, local differential checks, and rewrite-to-eligible/exclude behavior. Target the
    20% flatbuffer (no-opt) reduction.
-4. **M3 — Subsumption + hardening.** R7–R10, opt-in D1 with intent baseline, quarantine/bisect flow,
+4. **M3 — Subsumption + hardening.** R7–R10, quarantine/bisect flow,
    official-resource trust tests, emit-order controls, property tests, CI snapshots with the dialect
    fixture matrix.
 5. **M4 — Tooling extras.** `explain`/`diff` commands, incremental stage caching, profile support
@@ -1324,8 +1312,8 @@ Consequences already encoded in the design:
 - Entity domains are hashed literally and regex-valued domains are dropped/rejected, so they are
   reported as semantic gaps rather than expanded.
 - `$match-case` on a plain pattern is invalid; D7 was removed, so such rules are quarantined via D10.
-- Bare hostnames are substring patterns in rust-adblock; D1 requires explicit uBO intent and the
-  document-vs-query corpus cases.
+- Bare hostnames are substring patterns in rust-adblock; Rustward emits that reading rather than
+  widening to a hostname anchor.
 
 ### Syntax references used for the dialect layer
 

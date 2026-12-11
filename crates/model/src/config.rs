@@ -280,8 +280,6 @@ pub struct RewriteConfig {
     #[serde(default)]
     pub enabled: Vec<String>,
     #[serde(default)]
-    pub ubo_host_semantics: bool,
-    #[serde(default)]
     pub regex_fusion: bool,
 }
 
@@ -289,7 +287,6 @@ impl Default for RewriteConfig {
     fn default() -> Self {
         Self {
             enabled: Vec::new(),
-            ubo_host_semantics: false,
             regex_fusion: false,
         }
     }
@@ -356,8 +353,6 @@ pub struct SourceConfig {
     pub dialect: Dialect,
     #[serde(default)]
     pub format: SourceFormat,
-    #[serde(default)]
-    pub host_semantics: Option<String>,
     #[serde(default = "default_priority")]
     pub priority: i32,
     #[serde(default = "default_true")]

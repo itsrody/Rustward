@@ -528,7 +528,6 @@ fn load_includes(
             include_sha256: BTreeMap::new(),
             dialect: source.dialect,
             format: source.format,
-            host_semantics: source.host_semantics.clone(),
             priority: source.priority,
             enabled: source.enabled,
             trusted: source.trusted,

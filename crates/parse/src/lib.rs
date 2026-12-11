@@ -440,8 +440,8 @@ fn parse_paren_argument(text: &str) -> Option<(&str, usize)> {
 }
 
 /// D8: normalize AdGuard's `$queryprune=name` alias to the engine-native `$removeparam=name`.
-/// This is an intent bridge, not an equivalence rewrite: the engine rejects the alias outright, so
-/// the original has no engine behavior to compare against. Eligibility is limited to a single
+/// This is an alias normalization, not an equivalence rewrite: the engine rejects the alias
+/// outright, so the original has no engine behavior to compare against. Eligibility is limited to a single
 /// non-negated literal value accepted by the engine's `removeparam` parser.
 fn normalize_queryprune(
     text: &str,
@@ -1192,7 +1192,6 @@ fn detect_gap_for_error(text: &str) -> Option<DialectGap> {
             include_sha256: Default::default(),
             dialect: Dialect::Auto,
             format: SourceFormat::Standard,
-            host_semantics: None,
             priority: 0,
             enabled: true,
             trusted: false,
@@ -1267,7 +1266,6 @@ mod tests {
                     Dialect::Ubo
                 },
                 format,
-                host_semantics: None,
                 priority: 50,
                 enabled: true,
                 trusted: false,
@@ -1463,7 +1461,6 @@ mod tests {
             include_sha256: Default::default(),
             dialect: Dialect::Ubo,
             format: SourceFormat::Standard,
-            host_semantics: None,
             priority: 50,
             enabled: true,
             trusted: false,

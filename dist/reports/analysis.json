@@ -3,27 +3,27 @@
     "badfilter_resolved": 115,
     "badfilter_targets_pruned": 32,
     "batch_excluded_nested_procedural": 394,
-    "comments": 58408,
-    "cosmetic_fast_native": 55891,
+    "comments": 58399,
+    "cosmetic_fast_native": 55895,
     "cosmetic_light_procedural": 335,
-    "cosmetic_rules": 46592,
+    "cosmetic_rules": 46593,
     "directives": 101,
-    "effective_cosmetic_rules": 91804,
-    "effective_network_rules": 1005134,
-    "eligible": 1053269,
+    "effective_cosmetic_rules": 91809,
+    "effective_network_rules": 1005259,
+    "eligible": 1053398,
     "empty_lines": 4073,
-    "excluded_by_gate": 45654,
+    "excluded_by_gate": 45656,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "metadata": 44,
-    "network_rules": 833436,
-    "output_fast_native_css": 46279,
+    "network_rules": 833815,
+    "output_fast_native_css": 46280,
     "output_light_procedural": 313,
-    "parse_errors": 1985,
-    "raw_lines": 1161572,
-    "semantic_gaps_accepted": 68572,
-    "semantic_gaps_accepted_all": 68572,
+    "parse_errors": 1986,
+    "raw_lines": 1161694,
+    "semantic_gaps_accepted": 68559,
+    "semantic_gaps_accepted_all": 68559,
     "semantic_gaps_excluded": 438,
     "semantic_gaps_excluded_entity_domain": 305,
     "semantic_gaps_excluded_match-case": 96,
@@ -41,12 +41,12 @@
     "semantic_gaps_unresolved_xpath": 27
   },
   "dialects": {
-    "abp": 213594,
+    "abp": 213702,
     "hosts": 120933,
-    "ubo": 827045
+    "ubo": 827059
   },
   "gaps": {
-    "all:SEMANTIC_GAP": 68572,
+    "all:SEMANTIC_GAP": 68559,
     "cname:UNSUPPORTED": 2,
     "denyallow:UNSUPPORTED": 250,
     "entity_domain:SEMANTIC_GAP": 323,
@@ -54,13 +54,13 @@
     "match-case:SEMANTIC_GAP": 104,
     "matches-css:SEMANTIC_GAP": 40,
     "matches-path:SEMANTIC_GAP": 81,
-    "scriptlet:ENGINE_NATIVE": 28133,
+    "scriptlet:ENGINE_NATIVE": 28132,
     "ubo_bare_hostname:SEMANTIC_GAP": 2,
     "ubo_cosmetic_syntax:UNSUPPORTED": 337,
     "upward:SEMANTIC_GAP": 313,
     "xpath:SEMANTIC_GAP": 27
   },
   "eligibility": {
-    "ELIGIBLE": 1053269
+    "ELIGIBLE": 1053398
   }
 }

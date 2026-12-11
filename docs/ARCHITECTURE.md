@@ -1150,18 +1150,6 @@ regex_fusion = false
 
 # Rolling upstream URLs are pinned by sha256; update-pins refreshes them in reviewed commits.
 [[source]]
-id = "ag-base"
-url = "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
-sha256 = "a2d0e765fa8c4a674734dcb7de9b125b4dc5dcea6d7debb057b5927614d3c0ee"
-dialect = "ubo"
-format = "standard"
-priority = 100
-enabled = true
-trusted = false
-permissions = 0
-license = "AdGuard Base filter (without EasyList); see upstream metadata"
-
-[[source]]
 id = "ubo-filters-min"
 url = "https://ublockorigin.pages.dev/filters/filters.min.txt"
 sha256 = "dda87b991a1a2ab71ce30cfca3aae31e2e181eb005bf51692546cebcb4c31808"

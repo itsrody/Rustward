@@ -122,19 +122,6 @@ regex_fusion = false
 # the build reproducible and turns upstream changes into an explicit review step.
 
 [[source]]
-id = "ag-base"
-url = "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
-sha256 = "ce2eb276a9f818a4f577e948808eec9b666f484b16a3cc2e3daebaeefa1257d0"
-dialect = "ubo"
-format = "standard"
-priority = 100
-enabled = true
-trusted = false
-permissions = 0
-license = "AdGuard Base filter (without EasyList); see upstream ! Title/! Description metadata"
-
-
-[[source]]
 id = "ag-tracking"
 url = "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt"
 sha256 = "218f0922c47722f92be13a92834c92b45ef1a77257391a1bad71063598caaf2a"

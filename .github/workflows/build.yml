@@ -36,11 +36,16 @@ jobs:
         run: cargo run --release --quiet -- build
 
       - name: Upload dist artifact
+        # Always upload so a failed verification still exposes out/.staging-*/reports,
+        # including the exact mismatch details that blocked publication.
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Rustward-dist
-          path: dist/
-          if-no-files-found: error
+          path: |
+            dist/
+            out/
+          if-no-files-found: warn
 
       - name: Commit refreshed pins and output
         run: |

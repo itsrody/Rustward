@@ -317,6 +317,13 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
             verification.mismatches.len(),
             staging.display()
         );
+        for mismatch in verification.mismatches.iter().take(5) {
+            let mut detail: String = mismatch.detail.chars().take(4000).collect();
+            if detail.len() < mismatch.detail.len() {
+                detail.push('…');
+            }
+            eprintln!("mismatch [{}]: {}", mismatch.case, detail);
+        }
         std::process::exit(2);
     }
 

@@ -1,0 +1,63 @@
+# Warden's Addon: drop bare generic bait selectors that defeat upstream guard variants.
+#
+# Several upstream lists carry both a bare hide and a guarded hide for the same base
+# selector, for example `##.ad-slot` and
+# `##.ad-slot:not(.adsbox):not(.adsbygoogle)`. The guarded rule is the anti-detection
+# form: it still hides real ad slots but not the synthetic element a page builds with a
+# bait class. The bare rule is the superset, so leaving it in the list restores the
+# detection signal even though the guarded variant is present.
+#
+# This addon excludes only the bare text. No replacement rule is needed: the guarded
+# variant is already admitted from upstream and remains in the emitted list. The patch
+# uses the same exact-text model as sextb-anti-detection, without host widening, a
+# selector heuristic, or any network-rule change. `require_match = true` makes an
+# upstream rename fail the build for review instead of silently restoring the bare
+# selector. Host-specific `#@#` exceptions to the bare selector remain in place; where
+# the guard has its own exception, that host loses the cosmetic hide entirely, matching
+# the upstream unbreak intent.
+
+id = "anti-bait-bare-rules"
+title = "Anti-bait bare-rule exclusions"
+description = "Drop bare generic cosmetic selectors that bypass upstream not(.adsbox)/not(.text-ad) bait guards."
+version = 1
+enabled = true
+
+[[exclude]]
+text = "##.ad-link"
+reason = "bare rule defeats upstream ##.ad-link:not(.adsbox)"
+require_match = true
+
+[[exclude]]
+text = "##.ad-slot"
+reason = "bare rule defeats upstream ##.ad-slot:not(.adsbox):not(.adsbygoogle)"
+require_match = true
+
+[[exclude]]
+text = "##.ad-space"
+reason = "bare rule defeats upstream ##.ad-space:not(.textads)"
+require_match = true
+
+[[exclude]]
+text = "##.ad_slot"
+reason = "bare rule defeats upstream ##.ad_slot:not(.text-ad)"
+require_match = true
+
+[[exclude]]
+text = "##.ad_unit"
+reason = "bare rule defeats upstream ##.ad_unit:not(.text-ad, .adsbox)"
+require_match = true
+
+[[exclude]]
+text = "##.adslot_1"
+reason = "bare rule defeats upstream ##.adslot_1:not(.text-ad)"
+require_match = true
+
+[[exclude]]
+text = "##.adunit"
+reason = "bare rule defeats upstream ##.adunit:not(.text-ad)"
+require_match = true
+
+[[exclude]]
+text = "##.google-ad"
+reason = "bare rule defeats upstream ##.google-ad:not(.testAd)"
+require_match = true

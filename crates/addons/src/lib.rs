@@ -453,6 +453,47 @@ reason = "test bait"
     }
 
     #[test]
+    fn bare_bait_exclusion_keeps_the_guarded_variant_and_host_specific_rule() {
+        let root = root("bare-bait");
+        addon(
+            &root,
+            r###"
+id = "patch"
+[[exclude]]
+text = "##.ad-slot"
+reason = "bare selector defeats the adsbox guard"
+"###,
+        );
+        let config = Config::load(&root.join("sources.toml")).expect("load config");
+        let records = parse::parse_sources(
+            &[source(
+                "##.ad-slot\n##.ad-slot:not(.adsbox):not(.adsbygoogle)\nsite.example##.ad-slot",
+            )],
+            &root,
+            &config,
+        )
+        .expect("parse source");
+        let (records, report) = apply(records, &config, &root).expect("apply addons");
+        assert_eq!(report.exclusions_applied, 1);
+        assert!(matches!(
+            records[0].outcome,
+            ParsedOutcome::Unsupported {
+                reason: ExclusionReason::AddonExcluded(_),
+                ..
+            }
+        ));
+        assert!(matches!(
+            &records[1].outcome,
+            ParsedOutcome::Cosmetic(rule) if rule.text == "##.ad-slot:not(.adsbox):not(.adsbygoogle)"
+        ));
+        assert!(matches!(
+            &records[2].outcome,
+            ParsedOutcome::Cosmetic(rule) if rule.text == "site.example##.ad-slot"
+        ));
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
     fn stale_required_exclusion_fails() {
         let root = root("stale");
         addon(

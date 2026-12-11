@@ -186,7 +186,11 @@ scoped by source id, and are recorded as `ADDON_EXCLUDED` with the addon id and 
 exclusion that matches nothing fails the build, so an upstream rename cannot silently restore a
 detectable selector. Addons never add a selector heuristic, widen a rule to another host, or change
 engine semantics. `rustward addons` lists the loaded patches and `dist/reports/addons.json` records
-per-exclusion match counts and addon-rule admission.
+per-exclusion match counts and addon-rule admission. Upstream lists sometimes carry both a bare hide
+and a guarded variant for the same base selector, such as `##.ad-slot` and
+`##.ad-slot:not(.adsbox):not(.adsbygoogle)`. The bare superset defeats the guard, so
+`config/addons/anti-bait-bare-rules.toml` excludes only the bare text; the guarded variant remains
+admitted.
 
 Before admission, Rustward also drops two cosmetic forms that adblock-rust parses but uBO's own
 parser rejects: host lists containing an empty token, and procedural operators nested inside

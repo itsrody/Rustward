@@ -435,6 +435,12 @@ impl Config {
                  native CSS and are not admitted by the cosmetic tier gate"
             );
         }
+        if self.cosmetic.allow_vetted_scriptlets {
+            anyhow::bail!(
+                "cosmetic.allow_vetted_scriptlets must stay disabled: scriptlet injection runs in \
+                 page context, is fingerprintable, and is excluded as DETECTABLE_FORMAT"
+            );
+        }
         Ok(())
     }
 

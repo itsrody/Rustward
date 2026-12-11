@@ -122,11 +122,12 @@ Additional cosmetic shapes Rustward rejects before admission:
   as `CosmeticPayload::SlowProcedural` and rejected at ADMIT as `SLOW_COSMETIC_OPERATOR`. It is never
   classified as `NativeCss` just because the engine folded it.
 
-`verify` enforces the same three tiers over the emitted text: native CSS, confirmed procedural
-(`has-text`/`matches-attr`, one operator, literal argument), and D11-trusted scriptlets. Any action
-operator, unconfirmed/folded procedural shape, unparsable cosmetic line, or missing/untrusted
-scriptlet increments `cosmetic.violations` and blocks publication. `Config::load` rejects an unknown
-`light_procedural_allowlist` entry or `allow_action_operators = true`.
+`verify` enforces the same two emitted tiers over the text: native CSS and confirmed procedural
+(`has-text`/`matches-attr`, one operator, literal argument). Any action operator,
+unconfirmed/folded procedural shape, scriptlet, unparsable cosmetic line, or missing/untrusted
+resource increments `cosmetic.violations` and blocks publication. `Config::load` rejects an unknown
+`light_procedural_allowlist` entry, `allow_action_operators = true`, or
+`allow_vetted_scriptlets = true`.
 
 These names are diagnostic labels from the current parser, not a compatibility target.
 

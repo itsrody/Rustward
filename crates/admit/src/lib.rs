@@ -262,8 +262,11 @@ fn admit_cosmetic(
 
     if rule.script_inject {
         if !config.cosmetic.allow_vetted_scriptlets {
-            return Err(ExclusionReason::Policy(
-                "scriptlets are disabled".to_string(),
+            // Scriptlets execute in page context and define or mutate globals, property
+            // descriptors, timers, and storage. A page can fingerprint those effects directly,
+            // so the format is excluded even when the resource itself passes D11.
+            return Err(ExclusionReason::Detectable(
+                "scriptlet injection is fingerprintable in page context".to_string(),
             ));
         }
         let name = match &rule.payload {

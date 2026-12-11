@@ -52,8 +52,9 @@ tokenless pattern. Network patterns using `^` as a separator are admitted as lit
 matchers, with redundant punctuation escapes canonicalized away; full regexes, hostname wildcards,
 and path wildcards remain excluded. Literal `:contains(...)` selectors are normalized to
 `:has-text(...)` with receipts and an ABP-extended verification baseline. A cosmetic tier gate
-re-parses the emitted list and requires every rule to be native CSS, one literal
-`:has-text`/`:matches-attr`, or a D11-trusted scriptlet; `cosmetic.violations` must be zero.
+re-parses the emitted list and requires every rule to be native CSS or one literal
+`:has-text`/`:matches-attr`; scriptlet injection is excluded as `DETECTABLE_FORMAT` because in-page
+JavaScript is fingerprintable. `cosmetic.violations` must be zero.
 
 ## GitHub Actions
 

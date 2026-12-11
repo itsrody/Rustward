@@ -85,10 +85,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(!first_list.contains(":remove("));
     assert!(!first_list.contains(":is("));
     assert!(!first_list.contains("nested-has.example"));
-    assert!(first_list.contains("+js(abort-on-property-read, adblockWasFound)"));
-    assert!(first_list.contains("+js(no-setTimeout-if, adblockNotif)"));
-    assert!(first_list.contains("+js(addEventListener-defuser, click, interstitial)"));
-    assert!(first_list.contains("+js(brave-fix)"));
+    assert!(!first_list.contains("+js("));
     assert!(first_list.contains("||redirect-a.example^$script,redirect=noopjs:10"));
     assert!(first_list.contains("||redirect-b.example^$script,redirect=fuckadblock.js-3.2.0:5"));
     assert!(
@@ -113,7 +110,9 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     let excluded = fs::read_to_string(root.join("reports/excluded.tsv")).expect("read excluded");
     assert!(excluded.contains("BATCH_EXCLUDED"));
     assert!(excluded.contains("redirect resource unknown-redirect"));
-    assert!(excluded.contains("scriptlet unknown-scriptlet"));
+    assert!(excluded.contains("DETECTABLE_FORMAT"));
+    assert!(excluded.contains("example.com##+js(abort-on-property-read, adblockWasFound)"));
+    assert!(excluded.contains("example.com##+js(brave-fix)"));
     assert!(excluded.contains("example.com##.ad:matches-css(display: none)"));
     assert!(excluded.contains("example.com##.ad:has-text(/Sponsored/)"));
     assert!(excluded.contains("example.com##.ad:upward(1)"));
@@ -201,7 +200,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert_eq!(cosmetic["untrusted_scriptlet"], 0);
     assert!(cosmetic["native_css"].as_u64().unwrap_or(0) > 0);
     assert!(cosmetic["trusted_procedural"].as_u64().unwrap_or(0) > 0);
-    assert!(cosmetic["trusted_scriptlet"].as_u64().unwrap_or(0) > 0);
+    assert_eq!(cosmetic["trusted_scriptlet"], 0);
     assert_eq!(
         cosmetic["rules"].as_u64().unwrap_or(0),
         cosmetic["native_css"].as_u64().unwrap_or(0)

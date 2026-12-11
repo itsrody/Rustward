@@ -57,6 +57,9 @@ pub enum ExclusionReason {
     MatchCase,
     SlowCosmetic(String),
     ActionOperator,
+    /// A rule format that is intentionally excluded because it is easy for a page to fingerprint
+    /// and use for anti-adblock detection (for example in-page scriptlet injection).
+    Detectable(String),
     UnknownResource(String),
     Trust(String),
     BadfilterResolved,
@@ -76,6 +79,7 @@ impl ExclusionReason {
             Self::MatchCase => "MATCH_CASE",
             Self::SlowCosmetic(_) => "SLOW_COSMETIC_OPERATOR",
             Self::ActionOperator => "ACTION_OPERATOR",
+            Self::Detectable(_) => "DETECTABLE_FORMAT",
             Self::UnknownResource(_) => "UNKNOWN_RESOURCE",
             Self::Trust(_) => "ENGINE_TRUST",
             Self::BadfilterResolved => "BADFILTER_RESOLVED",
@@ -92,6 +96,7 @@ impl ExclusionReason {
             Self::ParseError(s)
             | Self::UnsupportedSyntax(s)
             | Self::SlowCosmetic(s)
+            | Self::Detectable(s)
             | Self::UnknownResource(s)
             | Self::Trust(s)
             | Self::Policy(s)
@@ -732,7 +737,9 @@ pub struct CosmeticCoverage {
     pub action_operators: usize,
     /// Procedural operators outside the performance-confirmed set, or non-literal/chained uses.
     pub untrusted_procedural: usize,
-    /// Scriptlet rules whose resource is missing, non-injectable, or under-permissioned.
+    /// Scriptlet rules that are excluded by policy, or whose resource is missing, non-injectable,
+    /// or under-permissioned. Scriptlets are fingerprintable in page context, so the policy
+    /// disables them by default.
     pub untrusted_scriptlet: usize,
     /// Procedural operators nested inside another functional pseudo-class, which the engine folds
     /// into a single CSS selector.

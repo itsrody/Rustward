@@ -786,7 +786,7 @@ fn build_markdown(
         verification.index.builder_dropped,
     ));
     output.push_str(&format!(
-        "- cosmetic tiers: native CSS `{}` (unhide `{}`), trusted procedural `{}`, trusted scriptlets `{}`, violations `{}`\n",
+        "- cosmetic tiers: native CSS `{}` (unhide `{}`), trusted procedural `{}`, scriptlets `{}` (must be 0), violations `{}`\n",
         verification.cosmetic.native_css,
         verification.cosmetic.native_css_unhide,
         verification.cosmetic.trusted_procedural,

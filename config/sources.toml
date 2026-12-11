@@ -81,19 +81,24 @@ snapshot_path = "config/resources/brave-official.json"
 snapshot_sha256 = "31d6bdd604b45e155d1093064a082b8f93ca63650be4bbb3e338a7a60d485053"
 
 [cosmetic]
-# Cosmetic output is three tiers only: native CSS, one performance-confirmed procedural operator,
-# and D11-trusted scriptlets. `light_procedural_allowlist` may only contain operators accepted by
+# Cosmetic output is two emitted tiers: native CSS and one performance-confirmed procedural
+# operator. `light_procedural_allowlist` may only contain operators accepted by
 # model::FastOperator::performance_confirmed; Config::load rejects anything else. VERIFY re-parses
 # every emitted cosmetic line and blocks publication if a rule is an action operator, an
 # unconfirmed/chained/regex procedural shape, a procedural operator nested inside another
-# functional pseudo-class (`:has`, `:not`, `:is`, `:where`),
-# an unparsable cosmetic line, or a scriptlet whose resource is missing/untrusted.
+# functional pseudo-class (`:has`, `:not`, `:is`, `:where`), an unparsable cosmetic line, or a
+# scriptlet.
+#
+# Scriptlet injection (`##+js(...)`) is disabled: it runs in page context and mutates globals,
+# property descriptors, timers, and storage, which a page can fingerprint directly. The official
+# snapshots and D11 resource gates remain in place, but admitted scriptlets are excluded as
+# DETECTABLE_FORMAT instead of emitted.
 allow_native_css = true
 light_procedural_allowlist = ["has-text", "matches-attr"]
 allow_regex_procedural_args = false
 allow_chained_procedural = false
 allow_action_operators = false
-allow_vetted_scriptlets = true
+allow_vetted_scriptlets = false
 allow_css_injection = false
 allow_js_injection = false
 

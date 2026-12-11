@@ -140,13 +140,14 @@ excluded from output, their matching targets are pruned, and both remain in the 
 so the differential gate proves the resolution is semantics-preserving. Badfilter rules are hard
 barriers — never rewritten, deduplicated, or subsumed.
 
-**Cosmetic tiers.** Tiers 0 and 1 stay first-class; tier 2 is the only permitted scriptlet path.
+**Cosmetic tiers.** Tiers 0 and 1 are emitted; tier 2 is retained as a gated path but disabled by
+production policy because in-page scriptlet injection is fingerprintable.
 
 | Tier / parsed shape | Engine bucket | Cost | Policy |
 | --- | --- | --- | --- |
 | 0 — `CssSelector` only, no action, no script | `hostname_hide` / generic CSS hide | Fast: real CSS, deduplicated by selector | **Allowed** |
 | 1 — one lightweight procedural operator on a plain CSS subject | `procedural_action` JSON | Moderate: content-script evaluation | **Allowed only from the small allowlist below** |
-| 2 — vetted uBO scriptlet passing the dual gate below | `inject_script` | Higher: real JS injection | **Allowed only via D11** |
+| 2 — vetted uBO scriptlet passing the dual gate below | `inject_script` | Higher: real JS injection | **Excluded as `DETECTABLE_FORMAT`** (`allow_vetted_scriptlets = false`) |
 | Complex/chained procedural operators, regex-valued procedural args | `procedural_action` JSON | Slow/complex | Rewrite if provably eligible; else exclude |
 | Action operators, `#$#`, `#%#`, HTML filters, unknown scriptlets | extra machinery | Slow/unsupported | **Excluded** |
 
@@ -169,11 +170,11 @@ The policy is enforced twice. PARSE classifies every non-native shape as
 emitted cosmetic line with the pinned engine and re-checks the final resource catalog, counting
 action operators, unconfirmed/chained/regex procedural shapes, procedural operators nested inside
 another functional pseudo-class (`:has`, `:not`, `:is`, `:where`), unparsable cosmetic lines, and
-missing/untrusted scriptlets as violations. Any
+any scriptlet as violations. Any
 cosmetic violation is a verification mismatch and blocks publication, even if a future parse or
 rewrite change lets such a rule reach EMIT. `Config::load` also refuses a
-`light_procedural_allowlist` entry outside `FastOperator::performance_confirmed` or
-`allow_action_operators = true`.
+`light_procedural_allowlist` entry outside `FastOperator::performance_confirmed`,
+`allow_action_operators = true`, and `allow_vetted_scriptlets = true`.
 
 Before admission, Rustward also drops two cosmetic forms that adblock-rust parses but uBO's own
 parser rejects: host lists containing an empty token, and procedural operators nested inside
@@ -181,7 +182,10 @@ another functional pseudo-class (the engine folds them into one `CssSelector`). 
 as `UNSUPPORTED_SYNTAX` with kind `ubo_cosmetic_syntax`;
 no rewrite is attempted for either form.
 
-**Vetted scriptlet dual gate (D11).** A `##+js(name, args...)` rule is admitted only if:
+**Vetted scriptlet dual gate (D11).** D11 still defines the only shape a scriptlet could take, but
+production policy excludes every scriptlet as `DETECTABLE_FORMAT` before emission. Re-enabling it
+requires flipping `allow_vetted_scriptlets` and removing that validation. Under the gate, a
+`##+js(name, args...)` rule is admitted only if:
 
 1. **Official provenance and grade.** `name` (or an alias) exists in a verified snapshot from an
    official publisher: uBlock Origin's scriptlet library (`src/js/resources/scriptlets.js` and its
@@ -253,8 +257,8 @@ stay excluded; `none` is uBO's "no redirect" keyword, not a resource.
 7. **Golden rule on every output rule.** Emit only fast-native, official, engine-trusted rules
    (§2.4). Non-fusable rules that are already eligible stay; ineligible rules are rewritten into
    eligible form when provably safe and excluded otherwise.
-8. **Fast cosmetics first, vetted scriptlets only as fallback.** Prefer native CSS, then the tiny
-   lightweight-procedural allowlist from §2.4. Scriptlets and redirect resources need the dual
+8. **Fast cosmetics only.** Prefer native CSS, then the tiny lightweight-procedural allowlist from
+   §2.4. Scriptlets are excluded as `DETECTABLE_FORMAT`; redirect resources still need the dual
    official-library/engine-trust gate. No action operators, injected CSS/JS, XPath, upward traversal,
    style/path matching, or chained procedural operators.
 
@@ -800,8 +804,8 @@ decisions(before_rules, r) == decisions(after_rule, r)   for all r in U
 reparse equality (syntax), and a large generated corpus through the real engine (behavioral).
 Anything that does not pass all three is not applied. Every candidate also has a non-negotiable
 golden-rule postcondition: the reparsed rule must be `ELIGIBLE` under §2.4 — native network syntax,
-native CSS / allowlisted lightweight procedural, or a D11-qualified official+trusted scriptlet/redirect.
-No action operators, injected CSS/JS, or unvetted resources are emitted.
+native CSS / allowlisted lightweight procedural, or a D11-qualified official+trusted redirect.
+No action operators, injected CSS/JS, scriptlets, or unvetted resources are emitted.
 
 ### 7.7 Sort and emit (`emit`)
 
@@ -829,10 +833,10 @@ and the engine's `TokenSelector` choices. The emitter uses a versioned, benchmar
    set, modifier digest)`. This keeps identical shapes and payloads adjacent for string interning and
    token-selection locality.
 6. Cosmetic sections: generic CSS hides, host-specific hides, allowlisted lightweight-procedural
-   rules, `##@#` unhides, then D11-qualified scriptlets last. Sort CSS/procedural rules by
-   `(selector, sorted hosts)`; sort scriptlets by `(official resource digest, grade, sorted hosts,
-   args)` so identical injected resources are contiguous. Excluded actions/injected CSS/JS never
-   appear.
+   rules, then `##@#` unhides. Scriptlets are absent under current policy; if the tier were
+   re-enabled they would sort last by `(official resource digest, grade, sorted hosts, args)` so
+   identical injected resources are contiguous. Sort CSS/procedural rules by `(selector, sorted
+   hosts)`. Excluded actions/injected CSS/JS never appear.
 
 The emitter verifies that this permutation is behavior-neutral: the corpus is run against the same
 rules in source order and in canonical order, and both decisions and flatbuffer sizes/QPS must match
@@ -1004,11 +1008,11 @@ For cosmetic filters, for each host in the union of cosmetic host sets:
 
 - compare normalized `url_cosmetic_resources(host)` from the admitted baseline and candidate:
   selectors, `generichide` flag, and injected script text. The candidate must expose **no** styles or
-  unvetted scriptlets; any scriptlet present must map to a D11-admitted official resource;
+  scriptlets; any scriptlet present is a violation under the current policy;
 - compare `hidden_class_id_selectors` over class/id sets extracted from generic selectors in both
   lists;
-- assert that every candidate rule reparses as `NativeCss`, one `LightProcedural` operator, or a
-  D11-qualified scriptlet from §2.4, with zero blocked operators and zero trust failures;
+- assert that every candidate rule reparses as `NativeCss` or one `LightProcedural` operator, with
+  zero blocked operators, zero scriptlets, and zero trust failures;
 - assert the emitted sections are in `compiler-friendly-v1` order and that a seeded-shuffle control
   has identical decisions and no worse flatbuffer/QPS metrics.
 
@@ -1120,13 +1124,13 @@ snapshot_path = "config/resources/brave-official.json"
 snapshot_sha256 = "31d6bdd604b45e155d1093064a082b8f93ca63650be4bbb3e338a7a60d485053"
 
 [cosmetic]
-# Fast path first; scriptlets only through [golden_rule] + [resources.ubo]/[resources.brave].
+# Fast path only; scriptlets are excluded as DETECTABLE_FORMAT.
 allow_native_css = true
 light_procedural_allowlist = ["has-text", "matches-attr"]  # literal args only
 allow_regex_procedural_args = false
 allow_chained_procedural = false
 allow_action_operators = false      # style/remove/remove-attr/remove-class
-allow_vetted_scriptlets = true      # D11, not arbitrary ##+js(...)
+allow_vetted_scriptlets = false     # in-page JS is fingerprintable
 allow_css_injection = false         # #$#
 allow_js_injection = false          # #%#
 

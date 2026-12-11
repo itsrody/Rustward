@@ -1,10 +1,11 @@
 //! Cosmetic tier coverage for the emitted list.
 //!
-//! The golden rule admits three cosmetic tiers: native CSS hide/unhide selectors, one
-//! performance-confirmed procedural operator on a plain CSS subject, and D11-trusted scriptlets.
-//! This module re-parses the emitted text with the pinned engine and re-checks resource trust over
-//! the final catalog, so the published list cannot drift into action operators, slow procedural
-//! operators, folded procedural selectors, or under-permissioned scriptlets.
+//! The golden rule admits native CSS hide/unhide selectors and one performance-confirmed
+//! procedural operator on a plain CSS subject. Scriptlet injection is excluded as
+//! `DETECTABLE_FORMAT` because it runs in page context and is fingerprintable. This module
+//! re-parses the emitted text with the pinned engine and re-checks resource trust over the final
+//! catalog, so the published list cannot drift into action operators, slow procedural operators,
+//! folded procedural selectors, scriptlets, or under-permissioned resources.
 
 use adblock::{
     filters::cosmetic::{CosmeticFilterMask, CosmeticFilterOperator},
@@ -45,7 +46,9 @@ pub fn coverage(candidate_text: &str, resources: &[Resource], config: &Config) -
         report.rules += 1;
 
         if parsed.mask.contains(CosmeticFilterMask::SCRIPT_INJECT) {
-            if scriptlet_is_trusted(&parsed.selector, resources, permissions) {
+            if config.cosmetic.allow_vetted_scriptlets
+                && scriptlet_is_trusted(&parsed.selector, resources, permissions)
+            {
                 report.trusted_scriptlet += 1;
             } else {
                 report.untrusted_scriptlet += 1;
@@ -262,8 +265,23 @@ example.com##div:not(.ad:matches-attr(data-ad))
     }
 
     #[test]
-    fn scriptlets_require_official_injectable_resources() {
+    fn scriptlets_are_violations_when_the_tier_is_disabled() {
         let config = config();
+        assert!(!config.cosmetic.allow_vetted_scriptlets);
+        let text = "\
+example.com##+js(abort-on-property-read, foo)
+example.com##+js(missing-scriptlet)
+";
+        let report = coverage(text, &[resource("abort-on-property-read", 0)], &config);
+        assert_eq!(report.trusted_scriptlet, 0);
+        assert_eq!(report.untrusted_scriptlet, 2);
+        assert_eq!(report.violations, 2);
+    }
+
+    #[test]
+    fn scriptlets_require_official_injectable_resources_when_enabled() {
+        let mut config = config();
+        config.cosmetic.allow_vetted_scriptlets = true;
         let trusted = resource("abort-on-property-read", 0);
         let gated = resource("trusted-only", 1);
         let text = "\

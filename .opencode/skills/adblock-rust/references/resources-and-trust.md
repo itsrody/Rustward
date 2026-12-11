@@ -118,6 +118,11 @@ and follow the same redirect/scriptlet gate.
 
 ## D11 scriptlet admission gate
 
+Current policy excludes every `##+js(...)` rule as `DETECTABLE_FORMAT`: in-page JavaScript mutates
+globals, descriptors, timers, and storage that a page can observe, so `allow_vetted_scriptlets =
+false` and `Config::load` rejects `true`. D11 still defines the gate that must pass if the tier is
+ever re-enabled:
+
 Admit `##+js(...)` only when all hold:
 
 1. **Official provenance + grade.** Name/alias exists in a verified official snapshot. Record the

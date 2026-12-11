@@ -88,9 +88,17 @@ not lost.
 20. **Cosmetic tier gate** — done. PARSE now carries every unsupported procedural shape as
     `CosmeticPayload::SlowProcedural(ops)` instead of labeling it `NativeCss`, so ADMIT rejects it
     with a typed `SLOW_COSMETIC_OPERATOR`. `Config::load` refuses an unknown
-    `light_procedural_allowlist` entry or `allow_action_operators = true`. VERIFY re-parses every
-    emitted cosmetic line with the pinned engine and re-checks the final resource catalog, publishing
-    `cosmetic.*` in `verify.json`; action operators, unconfirmed/nested procedural shapes, unparsable
-    cosmetic lines, and missing/untrusted/under-permissioned scriptlets all count as violations and
-    block publication. The admitted tiers remain native CSS, one literal
-    `has-text`/`matches-attr`, and D11-trusted scriptlets.
+    `light_procedural_allowlist` entry, `allow_action_operators = true`, or
+    `allow_vetted_scriptlets = true`. VERIFY re-parses every emitted cosmetic line with the pinned
+    engine and re-checks the final resource catalog, publishing `cosmetic.*` in `verify.json`;
+    action operators, unconfirmed/nested procedural shapes, scriptlets, and unparsable cosmetic
+    lines all count as violations and block publication. The emitted tiers are native CSS and one
+    literal `has-text`/`matches-attr`.
+21. **Detectable scriptlet exclusion** — done. Scriptlet injection (`##+js(...)`) is now excluded at
+    ADMIT as `DETECTABLE_FORMAT` with detail `scriptlet injection is fingerprintable in page
+    context`. In-page JavaScript mutates globals, property descriptors, timers, and storage, so any
+    page can observe it and treat the visitor as a blocker user. The D11 resource snapshot, grade,
+    permission, dependency, and realization gates remain in place for redirects and for any future
+    re-enable, but production config keeps `allow_vetted_scriptlets = false` and `Config::load`
+    rejects `true`. Remaining detectability is inherent to CSS hiding and network blocking: a site
+    can still test computed style on a bait element or observe a failed resource load.

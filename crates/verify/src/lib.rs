@@ -189,7 +189,7 @@ pub fn verify(
         mismatches.push(Mismatch {
             case: "cosmetic-tier".to_string(),
             detail: format!(
-                "{} emitted cosmetic rule(s) are outside the native-CSS/trusted-procedural/trusted-scriptlet tiers ({} action, {} procedural, {} scriptlet, {} folded, {} unparsed): {}",
+                "{} emitted cosmetic rule(s) are outside the native-CSS/confirmed-procedural tiers ({} action, {} procedural, {} scriptlet, {} folded, {} unparsed): {}",
                 cosmetic.violations,
                 cosmetic.action_operators,
                 cosmetic.untrusted_procedural,

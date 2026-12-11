@@ -11,14 +11,14 @@
     "directives": 101,
     "effective_cosmetic_rules": 85112,
     "effective_network_rules": 1002707,
-    "eligible": 1045068,
+    "eligible": 1045084,
     "empty_lines": 4073,
-    "excluded_by_gate": 44742,
+    "excluded_by_gate": 44726,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "metadata": 38,
-    "network_rules": 833600,
+    "network_rules": 833614,
     "output_fast_native_css": 45252,
     "output_light_procedural": 274,
     "parse_errors": 1981,
@@ -62,6 +62,6 @@
     "xpath:SEMANTIC_GAP": 27
   },
   "eligibility": {
-    "ELIGIBLE": 1045068
+    "ELIGIBLE": 1045084
   }
 }

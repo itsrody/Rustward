@@ -1309,7 +1309,6 @@ ag-base	5466	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in pag
 ag-base	5467	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	scamdoc.com##+js(prevent-fetch, pagead2.googlesyndication.com)
 ag-base	5468	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	paketmu.com##+js(prevent-fetch, pagead2.googlesyndication.com)
 ag-base	5469	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	motorsport.com##+js(abort-current-script, EventTarget.prototype.dispatchEvent, ms-article-comments)
-ag-base	5470	ubo	ENGINE_TRUST	engine did not realize redirect resource noop.js	||mstm.motorsport.com^$script,~3p,redirect-rule=noop.js
 ag-base	5475	ubo	REGEX	regex rules are not fast-native	@@||api.production.k8s.y3o.tv/*/video-ads/$domain=yallo.tv
 ag-base	5476	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	myrateplan.com##+js(set-constant, adblockEnabled, false)
 ag-base	5477	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	calibercorner.com##+js(prevent-fetch, pagead2.googlesyndication.com)
@@ -8583,7 +8582,6 @@ ag-tracking	526820	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable 
 ag-tracking	526823	ubo	REGEX	regex rules are not fast-native	@@||edge.adobedc.net/*/identity/acquire?$domain=goldmansachs.com
 ag-tracking	526824	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	goldmansachs.com##+js(prevent-fetch, edge.adobedc.net)
 ag-tracking	526825	ubo	REGEX	regex rules are not fast-native	@@||cdn.cquotient.com/js/*/gretel.min.js$domain=jp.drmartens.com
-ag-tracking	526836	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js,domain=parade.com
 ag-tracking	526839	ubo	REGEX	regex rules are not fast-native	@@||adobedc.demdex.net/*/identity/acquire?$domain=westjet.com
 ag-tracking	526842	ubo	REGEX	regex rules are not fast-native	@@||segmentify.com/*.json$domain=fisslermagaza.com.tr
 ag-tracking	526854	ubo	REGEX	regex rules are not fast-native	@@||cdn.optimizely.com/datafiles/*.json$domain=scheels.com
@@ -8600,7 +8598,6 @@ ag-tracking	526905	ubo	REGEX	regex rules are not fast-native	@@||cdn.optimizely.
 ag-tracking	526911	ubo	REGEX	regex rules are not fast-native	@@||cdn.cquotient.com/js/*/gretel.min.js$domain=store.smart.com.ph
 ag-tracking	526913	ubo	REGEX	regex rules are not fast-native	@@||cdn.tagcommander.com/*/tc_ENEDIS_*.js$domain=frontend-mes-prms-part-cloud.enedis.fr
 ag-tracking	526914	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	enedis.fr##+js(set-constant, window.tc_vars, {})
-ag-tracking	526916	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js,domain=heise.de
 ag-tracking	526917	ubo	REGEX	regex rules are not fast-native	@@||cdn.shopify.com/oxygen-v2/*/assets/Clarity-$domain=thegoodguys.com.au
 ag-tracking	526918	ubo	PARSE_ERROR	network filter error: no supported domains	@@||cdn.taboola.com/libtrc/unpkg/tfa.js$domain=/anitube\d+\.vip/
 ag-tracking	526919	ubo	REGEX	regex rules are not fast-native	@@||awsstatic.com/libra/*/vendor/web-vitals.attribution.iife.js$domain=aws.amazon.com
@@ -8609,11 +8606,9 @@ ag-tracking	526921	ubo	REGEX	regex rules are not fast-native	@@||experience.nine
 ag-tracking	526926	ubo	REGEX	regex rules are not fast-native	||tms.post.ch/*gtm.js|$script,redirect=google-analytics_analytics.js
 ag-tracking	526928	ubo	REGEX	regex rules are not fast-native	@@||datadoghq-browser-agent.com/*/datadog-logs.js$domain=crosset.onward.co.jp
 ag-tracking	526929	ubo	REGEX	regex rules are not fast-native	@@||tags.tiqcdn.com/utag/pch/*/prod/utag.js$domain=pch.com
-ag-tracking	526930	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||googletagservices.com/tag/js/gpt.js$xhr,script,redirect=googletagservices_gpt.js,domain=cava.tw
 ag-tracking	526931	ubo	SEMANTIC_GAP_POLICY	entity_domain	@@||integrations.fitanalytics.com/shop/modivo/pdp.js$domain=modivo.*
 ag-tracking	526932	ubo	SEMANTIC_GAP_POLICY	entity_domain	@@||widget.fitanalytics.com/widget_pdp.js$domain=modivo.*
 ag-tracking	526933	ubo	SEMANTIC_GAP_POLICY	entity_domain	@@||widget.fitanalytics.com/widget/api/$domain=modivo.*
-ag-tracking	526938	ubo	ENGINE_TRUST	engine did not realize redirect resource google-analytics_analytics.js	@@||google-analytics.com/analytics.js$script,redirect=google-analytics_analytics.js,domain=mond.how
 ag-tracking	526939	ubo	SEMANTIC_GAP_POLICY	entity_domain	@@||siteintercept.qualtrics.com^$domain=idealo.*
 ag-tracking	526946	ubo	REGEX	regex rules are not fast-native	@@||cdn.cxense.com/cx*.js$domain=onetz.de
 ag-tracking	526947	ubo	REGEX	regex rules are not fast-native	@@||cdn.cxense.com/sp*.html$domain=onetz.de
@@ -8637,7 +8632,6 @@ ag-tracking	526988	ubo	REGEX	regex rules are not fast-native	@@||curos.ca/res/*/
 ag-tracking	526989	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	trendyol-milla.com##+js(set-constant, process, {})
 ag-tracking	526990	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	trendyol-milla.com##+js(set-constant, process.env, '')
 ag-tracking	526992	ubo	ACTION_OPERATOR	DOM action operators are excluded	bitdefender.com##body[style="opacity: 0;"]:style(opacity: 1 !important;)
-ag-tracking	526993	ubo	ENGINE_TRUST	engine did not realize redirect resource noop.txt	||sstats.bitdefender.com^$xhr,redirect=noop.txt,~3p,important
 ag-tracking	526995	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	sports.yahoo.com##+js(set-constant, rapidInstance.isModuleTracked, falseFunc)
 ag-tracking	526996	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	sports.yahoo.com##+js(set-constant, rapidInstance.getRapidAttribute, falseFunc)
 ag-tracking	526997	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	sports.yahoo.com##+js(set-constant, rapidInstance.addModuleProgression, noopFunc)
@@ -8664,7 +8658,6 @@ ag-tracking	527028	ubo	REGEX	regex rules are not fast-native	@@||static.vocstati
 ag-tracking	527034	ubo	REGEX	regex rules are not fast-native	@@||cl-eu4.k5a.io/*.js$domain=itavisen.no
 ag-tracking	527036	ubo	REGEX	regex rules are not fast-native	@@||cdn.segment.com/analytics.js/*/analytics.min.js$script,domain=accounts-bc.com
 ag-tracking	527040	ubo	SEMANTIC_GAP_POLICY	entity_domain	@@||cdn.optimizely.com/datafiles/*.json$domain=pizzahut.*
-ag-tracking	527044	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||googletagservices.com/tag/js/gpt.js$xhr,script,redirect=googletagservices_gpt.js,domain=asda.com
 ag-tracking	527045	ubo	REGEX	regex rules are not fast-native	@@||auth.ticketmaster.com/epsf/gec*Login
 ag-tracking	527047	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	pluto.tv##+js(abort-on-stack-trace, Date.prototype.getTime, startSessionHeartBeat)
 ag-tracking	527048	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	item.gmarket.co.kr##+js(set-constant, pdsClickLog, noopFunc)
@@ -8690,7 +8683,6 @@ ag-tracking	527152	ubo	REGEX	regex rules are not fast-native	@@||yelpcdn.com/ass
 ag-tracking	527154	ubo	REGEX	regex rules are not fast-native	@@||cib.com.cn/cn/*/js/*/sensorsdata.min.js
 ag-tracking	527155	ubo	ACTION_OPERATOR	DOM action operators are excluded	mustar.meitetsu.co.jp##body[style="opacity: 0;"]:style(opacity: 1 !important;)
 ag-tracking	527156	ubo	REGEX	regex rules are not fast-native	@@||cdn.sophi.io/assets/demeter/*/stable/*.js$domain=nationalpost.com
-ag-tracking	527161	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||googletagservices.com/tag/js/gpt.js$xhr,script,redirect=googletagservices_gpt.js,domain=acs.org
 ag-tracking	527165	ubo	REGEX	regex rules are not fast-native	@@||scorecardresearch.com/*/streamingtag_plugin_jwplayer.js$domain=telemundopr.com
 ag-tracking	527166	ubo	REGEX	regex rules are not fast-native	@@||edge.permutive.app/*-web.js$domain=eldo.lu
 ag-tracking	527167	ubo	ACTION_OPERATOR	DOM action operators are excluded	e-begin.jp##.inviewSection:not(.is-show):style(transform: translateY(0) !important; opacity: 1 !important;)
@@ -8707,7 +8699,6 @@ ag-tracking	527214	ubo	REGEX	regex rules are not fast-native	@@||js.appboycdn.co
 ag-tracking	527224	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	newton.by##+js(set-constant, yaCounter22339861.reachGoal, noopFunc)
 ag-tracking	527225	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	newton.by##+js(set-constant, ga, noopFunc)
 ag-tracking	527228	ubo	REGEX	regex rules are not fast-native	@@||e.zg-api.com/*/analytics.js$domain=zillow.com
-ag-tracking	527243	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||googletagservices.com/tag/js/gpt.js$xhr,script,redirect=googletagservices_gpt.js,domain=wuzzuf.net
 ag-tracking	527251	ubo	REGEX	regex rules are not fast-native	@@||js.appboycdn.com/web-sdk/*/braze.min.js$domain=forum.paradoxplaza.com
 ag-tracking	527252	ubo	SEMANTIC_GAP_POLICY	entity_domain	@@||cdn.*.exponea.com/production*/consent?$subdocument,domain=proffsmagasinet.se|staypro.*
 ag-tracking	527253	ubo	REGEX	regex rules are not fast-native	@@||porntrex.com/*/?mode=async&action=js_stats&rand=$image,domain=porntrex.com
@@ -8723,7 +8714,6 @@ ag-tracking	527315	ubo	REGEX	regex rules are not fast-native	@@||cdn.segment.com
 ag-tracking	527316	ubo	REGEX	regex rules are not fast-native	@@||cdn.segment.com/analytics-next/bundles/ajs-destination.bundle.*.js$domain=reuters.com
 ag-tracking	527317	ubo	REGEX	regex rules are not fast-native	@@||cdn.segment.com/analytics-next/bundles/schemaFilter.bundle.*.js$domain=reuters.com
 ag-tracking	527318	ubo	REGEX	regex rules are not fast-native	@@||cdn.segment.com/next-integrations/actions/*.js$domain=reuters.com
-ag-tracking	527322	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js,domain=tf1info.fr
 ag-tracking	527336	ubo	REGEX	regex rules are not fast-native	@@||trc*.taboola.com^$domain=msnbc.com
 ag-tracking	527337	ubo	REGEX	regex rules are not fast-native	@@||cdn.optimizely.com/datafiles/*.json$domain=shop.mango.com
 ag-tracking	527343	ubo	REGEX	regex rules are not fast-native	@@||prod.adspsp.com/adb.*.min.js$domain=healthline.com
@@ -8751,7 +8741,6 @@ ag-tracking	527435	ubo	REGEX	regex rules are not fast-native	@@||analytics-*.cli
 ag-tracking	527437	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	tieba.baidu.com##+js(set-constant, passFingerPrint, noopFunc)
 ag-tracking	527443	ubo	BADFILTER_RESOLVED	badfilter resolved at build time and omitted from output	||connect.telstrawholesale.com^$badfilter
 ag-tracking	527444	ubo	REGEX	regex rules are not fast-native	@@||omtrdc.net/*/mbox/json$domain=apps.pnc.com
-ag-tracking	527446	ubo	ENGINE_TRUST	engine did not realize redirect resource google-analytics_analytics.js	@@||google-analytics.com/analytics.js$script,redirect=google-analytics_analytics.js,domain=coolermaster.com
 ag-tracking	527447	ubo	REGEX	regex rules are not fast-native	||cdn.permutive.app/*-web.js$script,redirect=noop.js,domain=theglobeandmail.com
 ag-tracking	527449	ubo	REGEX	regex rules are not fast-native	@@||id.flybuys.com.au/*/fingerprint2.min.js
 ag-tracking	527455	ubo	REGEX	regex rules are not fast-native	@@||sp1.baidu.com/*/gettts?$media
@@ -8780,7 +8769,6 @@ ag-tracking	527588	ubo	REGEX	regex rules are not fast-native	@@||cdn.optimizely.
 ag-tracking	527593	ubo	REGEX	regex rules are not fast-native	@@||lk.rt.ru/ruxitagentjs_*.js$domain=lk.rt.ru
 ag-tracking	527597	ubo	REGEX	regex rules are not fast-native	@@||pccomponentes.tt.omtrdc.net/rest/v*/delivery?$domain=pccomponentes.com
 ag-tracking	527599	ubo	REGEX	regex rules are not fast-native	@@||alternativeto.net/_next/data/*/*.json
-ag-tracking	527603	ubo	ENGINE_TRUST	engine did not realize redirect resource google-analytics_analytics.js	@@||google-analytics.com/analytics.js$script,redirect=google-analytics_analytics.js,domain=upc.pl
 ag-tracking	527606	ubo	REGEX	regex rules are not fast-native	@@||video.qq.com/getvinfo?*&otype=*&host=*&refer=htt$domain=v.qq.com
 ag-tracking	527607	ubo	REGEX	regex rules are not fast-native	@@||jssdkcdns.mparticle.com/js/v*/*/mparticle.js$domain=weather.com
 ag-tracking	527609	ubo	REGEX	regex rules are not fast-native	@@||ukw.jp^*/?cbk=$script,domain=system5.jp
@@ -13020,7 +13008,6 @@ ag-annoyances	12759	ubo	REGEX	regex rules are not fast-native	||d2wy8f7a9ursnm.c
 ag-annoyances	12761	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	polzadom.ru##+js(abort-current-script, document.getElementById, /window\.onclick/)
 ag-annoyances	12766	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	online-fix.me##+js(no-setTimeout-if, /[a-w0-9]{12\,}/)
 ag-annoyances	12767	ubo	ACTION_OPERATOR	DOM action operators are excluded	online-fix.me##div.quote a.btn:style(pointer-events: auto !important;)
-ag-annoyances	12775	ubo	ENGINE_TRUST	engine did not realize redirect resource googletagservices_gpt.js	@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js,domain=meteoblue.com
 ag-annoyances	12778	ubo	ACTION_OPERATOR	DOM action operators are excluded	postimees.ee##body:style(overflow: visible !important;)
 ag-annoyances	12779	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	postimees.ee##+js(remove-class, cookie-paywall-visible, article)
 ag-annoyances	12785	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	duolingo.com##+js(no-setTimeout-if, /handleWhetherBlocked[\s\S]*?\.clientHeight/)
@@ -25104,7 +25091,6 @@ ubo-filters-min	998	ubo	SLOW_COSMETIC_OPERATOR	matches-attr uses a non-literal a
 ubo-filters-min	999	ubo	SLOW_COSMETIC_OPERATOR	matches-attr uses a non-literal argument	pussyspace.com,pussyspace.net##a:matches-attr(/-h?ref/)
 ubo-filters-min	1004	ubo	REGEX	regex rules are not fast-native	||pussyspace.*/live/meet-and-fuck/$all
 ubo-filters-min	1005	ubo	REGEX	regex rules are not fast-native	||pussyspace.*/js/all.js?v=gitcache_gulp_
-ubo-filters-min	1006	ubo	ENGINE_TRUST	engine did not realize redirect resource noop.html	$frame,1p,redirect=noop.html,domain=pussyspace.com|pussyspace.net
 ubo-filters-min	1007	ubo	REGEX	regex rules are not fast-native	/click.php?$popup,3p,domain=pussyspace.com|pussyspace.net
 ubo-filters-min	1008	ubo	PARSE_ERROR	network filter error: unrecognised option	$image,3p,denyallow=cdn77.org|fpbns.net|globalcdn.co|others-cdn.com|rncdn7.com|sb-cd.com|stream.highwebmedia.com|thumb.live.mmcdn.com|upsiloncdn.net|xvideos-cdn.com|youjizz.com|ypncdn.com,from=pussyspace.com|pussyspace.net
 ubo-filters-min	1036	ubo	REGEX	regex rules are not fast-native	@@/^https:\/\/[a-z]\.pussyspace\.(?:com|net)\/xv7\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\/\d\/xv_\d{1,2}_t\.jpg$/$image,domain=pussyspace.com|pussyspace.net
@@ -33075,7 +33061,6 @@ ubo-filters-min	17188	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintab
 ubo-filters-min	17190	ubo	REGEX	regex rules are not fast-native	*$script,redirect-rule=noop.js,domain=soranews24.com
 ubo-filters-min	17191	ubo	PARSE_ERROR	network filter error: empty redirection	@@||googletagmanager.com/gtm.js$script,redirect-rule,domain=soranews24.com
 ubo-filters-min	17193	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/managed/js/gpt/*/pubads_impl.js$domain=soranews24.com
-ubo-filters-min	17198	ubo	ENGINE_TRUST	engine did not realize redirect resource noop.html	||googlesyndication.com/safeframe/$frame,redirect=noop.html,domain=soranews24.com
 ubo-filters-min	17208	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||g.doubleclick.net/gampad/ads?$xhr,removeparam=/^(cookie|ga_|u_)/,domain=soranews24.com
 ubo-filters-min	17210	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	rocketnews24.com,soranews24.com,youpouch.com##+js(set-attr, .lazy, src, [data-sco-src])
 ubo-filters-min	17211	ubo	ACTION_OPERATOR	DOM action operators are excluded	rocketnews24.com,soranews24.com,youpouch.com##div[id$="content"] img.lazy:style(opacity: 1 !important;)
@@ -35601,7 +35586,6 @@ ubo-filters-min	22045	ubo	REGEX	regex rules are not fast-native	/\bgamatotv\.inf
 ubo-filters-min	22048	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	ate60vs7zcjhsjo5qgv8.com##+js(nowoif, !vidsrc.)
 ubo-filters-min	22049	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	blog.livedoor.jp##+js(acs, document.addEventListener, google_ad_client)
 ubo-filters-min	22052	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	playtube.tv##+js(nowoif)
-ubo-filters-min	22055	ubo	ENGINE_TRUST	engine did not realize redirect resource 1x1.gif	||85po.com/player/stats.php?$1p,image,redirect=1x1.gif
 ubo-filters-min	22056	ubo	PARSE_ERROR	cosmetic filter error: html filtering is unsupported	komikindo.lol##^script[data-cfasync][data-rocket-src]:not([data-rocket-src*="komikindo.lol"])
 ubo-filters-min	22060	ubo	REGEX	regex rules are not fast-native	||vidlink.pro/api/*cash
 ubo-filters-min	22061	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	vidlink.pro##+js(aopw, Adcash)

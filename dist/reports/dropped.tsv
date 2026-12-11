@@ -106235,6 +106235,7 @@ ubo-filters-min	950	ubo	DUPLICATE_EXACT	kept ag-base:16091	anime-loads.org###lea
 ubo-filters-min	951	ubo	DUPLICATE_EXACT	kept ag-base:16090	anime-loads.org##.skycontent
 ubo-filters-min	976	ubo	DUPLICATE_EXACT	kept ag-base:14566	luxuretv.com##iframe[data-src^="https://rokymedia.com/"]
 ubo-filters-min	978	ubo	DUPLICATE_EXACT	kept ag-base:14567	luxuretv.com###vz_im_ad
+ubo-filters-min	1006	ubo	DUPLICATE_SEMANTIC	kept ag-base:5410	$frame,1p,redirect=noop.html,domain=pussyspace.com|pussyspace.net
 ubo-filters-min	1009	ubo	DUPLICATE_EXACT	kept ag-base:5411	||pussyspace.$image
 ubo-filters-min	1010	ubo	DUPLICATE_EXACT	kept ag-base:5412	@@||www.pussyspace.com/player/playBTN.png|
 ubo-filters-min	1011	ubo	DUPLICATE_EXACT	kept ag-base:5413	@@||www.pussyspace.com/favicon.ico|

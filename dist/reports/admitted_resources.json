@@ -381,8 +381,8 @@
     "permission": 0,
     "source_id": "ag-base",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource noop.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "googlesyndication_adsbygoogle.js",
@@ -2207,8 +2207,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "fingerprint3.js",
@@ -2229,8 +2229,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "noop.html",
@@ -2251,8 +2251,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "google-analytics_analytics.js",
@@ -2262,8 +2262,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource google-analytics_analytics.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "noop.html",
@@ -2284,8 +2284,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource noop.txt"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "noop.js",
@@ -2306,8 +2306,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "1x1.gif",
@@ -2394,8 +2394,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "1x1.gif",
@@ -2460,8 +2460,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "google-analytics_analytics.js",
@@ -2526,8 +2526,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "google-analytics_analytics.js",
@@ -2614,8 +2614,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource google-analytics_analytics.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "2x2.png",
@@ -2669,8 +2669,8 @@
     "permission": 0,
     "source_id": "ag-tracking",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource google-analytics_analytics.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "google-analytics_analytics.js",
@@ -4099,8 +4099,8 @@
     "permission": 0,
     "source_id": "ag-annoyances",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource googletagservices_gpt.js"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "googlesyndication_adsbygoogle.js",
@@ -4561,8 +4561,8 @@
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource noop.html"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "noopframe",
@@ -8059,8 +8059,8 @@
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource noop.html"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "1x1.gif",
@@ -9698,8 +9698,8 @@
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: engine did not realize redirect resource 1x1.gif"
+    "decision": "admitted",
+    "reason": null
   },
   {
     "name": "google-ima.js",

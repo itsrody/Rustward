@@ -107,3 +107,12 @@ not lost.
     raw string and could report an order-only mismatch. It now compares the sorted comma-separated
     policy multiset. The scriptlet removal shifted stride sampling onto a host with two matching
     `$csp` rules, which is how the flake surfaced; no rule semantics changed.
+23. **Anti-bait bare-selector exclusions** — partially done for the CSS-bait half of item 21.
+    `config/addons/anti-bait-bare-rules.toml` drops bare generic hides (`##.ad-link`, `##.ad-slot`,
+    `##.ad-space`, `##.ad_slot`, `##.ad_unit`, `##.adslot_1`, `##.adunit`, `##.google-ad`) whose
+    guarded variants (`:not(.adsbox)`, `:not(.text-ad)`, `:not(.textads)`, `:not(.testAd)`) are
+    already admitted. The bare superset would otherwise hide a page's synthetic bait element and
+    restore the detection signal. This adds no rules and no host widening. Remaining detectability
+    is still inherent to CSS hiding and failed-resource observation; the deferred uBO unbreak
+    `#@#` exceptions, detector-script network exceptions, and site-wide `$ghide` exceptions are not
+    part of this change.

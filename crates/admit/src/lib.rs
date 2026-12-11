@@ -26,6 +26,50 @@ pub fn admit(records: &[ParsedRecord], config: &Config, root: &Path) -> Result<A
             _ => None,
         })
         .collect();
+
+    // --- Batch realization pre-pass ---
+    // Build one engine for all redirect rules and one for all scriptlet rules instead of
+    // one engine per rule. This is the dominant cost when a list carries many $redirect
+    // or +js(...) rules.
+    let redirect_rules: Vec<&NetworkRule> = records
+        .iter()
+        .filter_map(|record| match &record.outcome {
+            ParsedOutcome::Network(rule) if rule.is_redirect && rule.modifier_option.is_some() => {
+                Some(rule)
+            }
+            _ => None,
+        })
+        .collect();
+    let redirect_realized = realize_redirect_batch(
+        &redirect_rules,
+        config.engine.permissions,
+        &engine_resources,
+    );
+
+    let scriptlet_rules: Vec<(&str, &str, &[String])> = records
+        .iter()
+        .filter_map(|record| match &record.outcome {
+            ParsedOutcome::Cosmetic(rule) if rule.script_inject => {
+                let name = match &rule.payload {
+                    CosmeticPayload::VettedScriptlet { name, .. } => name.as_str(),
+                    _ => return None,
+                };
+                let hosts: &[String] = if rule.hosts.is_empty() {
+                    rule.entities.as_slice()
+                } else {
+                    rule.hosts.as_slice()
+                };
+                Some((name, rule.text.as_str(), hosts))
+            }
+            _ => None,
+        })
+        .collect();
+    let scriptlet_realized = realize_scriptlet_batch(
+        &scriptlet_rules,
+        config.engine.permissions,
+        &engine_resources,
+    );
+
     let mut accepted = Vec::new();
     let mut baseline = Vec::new();
     let mut excluded = Vec::new();
@@ -64,6 +108,7 @@ pub fn admit(records: &[ParsedRecord], config: &Config, root: &Path) -> Result<A
                 &catalog,
                 &engine_resources,
                 &mut resource_decisions,
+                Some(&redirect_realized),
             ) {
                 Ok(()) => {
                     let mut rule = rule.clone();
@@ -111,6 +156,7 @@ pub fn admit(records: &[ParsedRecord], config: &Config, root: &Path) -> Result<A
                 &catalog,
                 &engine_resources,
                 &mut resource_decisions,
+                Some(&scriptlet_realized),
             ) {
                 Ok(admitted_rule) => {
                     // Preparse rewrites keep their original ABP extended form in the baseline so
@@ -187,6 +233,7 @@ fn admit_network(
     catalog: &ResourceCatalog,
     engine_resources: &[Resource],
     decisions: &mut Vec<ResourceDecision>,
+    redirect_realized: Option<&BTreeSet<EngineId>>,
 ) -> std::result::Result<(), ExclusionReason> {
     if rule.eligibility != Eligibility::Eligible {
         return match &rule.eligibility {
@@ -225,6 +272,8 @@ fn admit_network(
                 engine_resources,
                 decisions,
                 false,
+                redirect_realized.map(|set| set.contains(&rule.engine_id)),
+                None,
             )?;
         }
     }
@@ -237,6 +286,7 @@ fn admit_cosmetic(
     catalog: &ResourceCatalog,
     engine_resources: &[Resource],
     decisions: &mut Vec<ResourceDecision>,
+    scriptlet_realized: Option<&BTreeSet<String>>,
 ) -> std::result::Result<CosmeticRule, ExclusionReason> {
     let mut rule = rule.clone();
     if rule.eligibility != Eligibility::Eligible {
@@ -285,6 +335,8 @@ fn admit_cosmetic(
             engine_resources,
             decisions,
             true,
+            None,
+            scriptlet_realized.map(|set| set.contains(&name)),
         )?;
         if let Some(resource) = catalog.find(&name) {
             if let CosmeticPayload::VettedScriptlet {
@@ -385,6 +437,7 @@ impl ResourceRule for CosmeticRule {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn qualify_resource<R: ResourceRule>(
     requested_name: &str,
     rule: &R,
@@ -393,6 +446,8 @@ fn qualify_resource<R: ResourceRule>(
     engine_resources: &[Resource],
     decisions: &mut Vec<ResourceDecision>,
     scriptlet: bool,
+    redirect_realized: Option<bool>,
+    scriptlet_realized: Option<bool>,
 ) -> std::result::Result<(), ExclusionReason> {
     let resource_label = if scriptlet {
         "scriptlet"
@@ -473,9 +528,13 @@ fn qualify_resource<R: ResourceRule>(
         }
         if ubo.require_realization {
             let realized = if scriptlet {
-                realize_scriptlet(&rule_text, effective_permissions, engine_resources, &hosts)
+                scriptlet_realized.unwrap_or_else(|| {
+                    realize_scriptlet(&rule_text, effective_permissions, engine_resources, &hosts)
+                })
             } else {
-                rule.realize_redirect(effective_permissions, engine_resources)
+                redirect_realized.unwrap_or_else(|| {
+                    rule.realize_redirect(effective_permissions, engine_resources)
+                })
             };
             if !realized {
                 return Err(ExclusionReason::Trust(format!(
@@ -509,6 +568,134 @@ fn build_engine(rule_text: &str, permissions: u8, resources: &[Resource]) -> Eng
     let mut engine = Engine::new_with_filter_set(set);
     engine.use_resources(resources.iter().cloned());
     engine
+}
+
+/// Builds one engine containing every redirect rule and checks each rule's probe URLs against
+/// the shared engine. Returns the set of engine IDs whose redirect resource is realized.
+///
+/// This replaces building one `Engine` per redirect rule (`realize_redirect`), which is
+/// expensive on lists with many `$redirect` rules.
+fn realize_redirect_batch(
+    rules: &[&NetworkRule],
+    permissions: u8,
+    resources: &[Resource],
+) -> BTreeSet<EngineId> {
+    if rules.is_empty() {
+        return BTreeSet::new();
+    }
+    let mut set = FilterSet::new(false);
+    for rule in rules {
+        set.add_filter_list(
+            rule.text.clone(),
+            ParseOptions {
+                permissions: PermissionMask::from_bits(permissions),
+                ..Default::default()
+            },
+        );
+    }
+    let mut engine = Engine::new_with_filter_set(set);
+    engine.use_resources(resources.iter().cloned());
+
+    let mut realized = BTreeSet::new();
+    for rule in rules {
+        let options = rule_options(&rule.text);
+
+        let mut source_hosts: Vec<String> = rule
+            .domains
+            .iter()
+            .map(|host| clean_probe_host(host))
+            .collect();
+        if source_hosts.is_empty() {
+            source_hosts.push("site.example".to_string());
+        }
+
+        let mut target_hosts: Vec<String> = rule
+            .to_domains
+            .iter()
+            .map(|host| clean_probe_host(host))
+            .collect();
+        if let Some(host) = &rule.hostname {
+            target_hosts.push(clean_probe_host(host));
+        } else {
+            target_hosts.extend(source_hosts.iter().cloned());
+        }
+        target_hosts.push("ads.example".to_string());
+        target_hosts.sort();
+        target_hosts.dedup();
+
+        let request_types = redirect_request_types(&options);
+        let methods = redirect_methods(&options);
+        let paths = redirect_probe_paths(rule);
+
+        let mut found = false;
+        'outer: for source in &source_hosts {
+            let source_url = format!("https://{source}/");
+            for target in &target_hosts {
+                for path in &paths {
+                    let url = format!("https://{target}{path}");
+                    for request_type in &request_types {
+                        for method in &methods {
+                            if let Ok(request) =
+                                Request::new(&url, &source_url, request_type, method)
+                            {
+                                if engine.check_network_request(&request).redirect.is_some() {
+                                    found = true;
+                                    break 'outer;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if found {
+            realized.insert(rule.engine_id);
+        }
+    }
+    realized
+}
+
+/// Builds one engine containing every scriptlet rule and checks each rule's injected script
+/// against the shared engine. Returns the set of scriptlet names whose resource is realized.
+fn realize_scriptlet_batch(
+    rules: &[(&str, &str, &[String])], // (scriptlet_name, rule_text, hosts)
+    permissions: u8,
+    resources: &[Resource],
+) -> BTreeSet<String> {
+    if rules.is_empty() {
+        return BTreeSet::new();
+    }
+    let mut set = FilterSet::new(false);
+    for (_, rule_text, _) in rules {
+        set.add_filter_list(
+            rule_text.to_string(),
+            ParseOptions {
+                permissions: PermissionMask::from_bits(permissions),
+                ..Default::default()
+            },
+        );
+    }
+    let mut engine = Engine::new_with_filter_set(set);
+    engine.use_resources(resources.iter().cloned());
+
+    let mut realized = BTreeSet::new();
+    for (name, rule_text, hosts) in rules {
+        let _ = rule_text; // rule text already added to engine above
+        let host = hosts.first().map(String::as_str).unwrap_or("example.com");
+        let url = if host.contains("://") {
+            host.to_string()
+        } else {
+            format!("https://{host}/")
+        };
+        if !engine
+            .url_cosmetic_resources(&url)
+            .injected_script
+            .is_empty()
+        {
+            realized.insert(name.to_string());
+        }
+    }
+    realized
 }
 
 fn realize_scriptlet(
@@ -868,6 +1055,8 @@ mod tests {
             &engine_resources,
             &mut decisions,
             false,
+            None,
+            None,
         )
         .expect_err("untrusted redirect token must be excluded");
 
@@ -893,6 +1082,8 @@ mod tests {
             &engine_resources,
             &mut trusted_decisions,
             false,
+            None,
+            None,
         )
         .expect_err("redirect kind gate must remain permission 0");
         assert_eq!(trusted_error.code(), "ENGINE_TRUST");

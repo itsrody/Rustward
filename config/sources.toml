@@ -164,7 +164,7 @@ license = "AdGuard Tracking Protection; see upstream ! Title/! Description metad
 [[source]]
 id = "ag-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt"
-sha256 = "67f932f0b27b1abac248ad994493f3f3306b779c14a0c809496482d388ed901c"
+sha256 = "7faff15a8a621f521111729b1a2befb9507f10a62e27b1881d853da782f00bb9"
 dialect = "ubo"
 format = "standard"
 priority = 96
@@ -338,7 +338,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "oisd-big"
 url = "https://big.oisd.nl/"
-sha256 = "2d3345f1a6a4fd40e609b7f977a697c2a75eae57de7938808c377de620861ade"
+sha256 = "296a222332e4b0ffd4bc732a2338b96d7cca8a745e6a3bee3abfc80625700f79"
 dialect = "abp"
 format = "standard"
 priority = 67

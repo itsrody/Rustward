@@ -8363,32 +8363,31 @@ ag-annoyances	30500	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nest
 ag-annoyances	30502	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-annoyances	30504	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-annoyances	30528	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	30584	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	30615	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	30616	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30620	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30646	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	30667	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	30693	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	30708	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	30710	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	30712	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30749	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30751	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30585	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	30616	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	30617	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30621	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30647	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	30668	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	30694	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	30709	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	30711	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	30713	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30750	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30752	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30770	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30753	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30771	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30774	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30777	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	30783	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30820	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30822	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	30857	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30772	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30775	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30778	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	30784	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30821	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30823	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-annoyances	30858	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30859	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30860	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30861	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30863	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30862	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30864	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30865	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30866	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -8407,7 +8406,7 @@ ag-annoyances	30878	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualifica
 ag-annoyances	30879	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30880	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30881	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	30883	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	30882	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30884	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30885	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	30886	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -8642,7 +8641,7 @@ ag-annoyances	31114	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualifica
 ag-annoyances	31115	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31116	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31117	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31119	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31118	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31120	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31121	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31122	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -8713,7 +8712,7 @@ ag-annoyances	31186	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualifica
 ag-annoyances	31187	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31188	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31189	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31191	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31190	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31192	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31193	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31194	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -8915,26 +8914,26 @@ ag-annoyances	31389	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualifica
 ag-annoyances	31390	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31391	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31392	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31394	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31393	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31395	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31397	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31396	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31398	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31399	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31400	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31402	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31404	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31401	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31403	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31405	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31406	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31407	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31408	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31409	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31410	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31412	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31411	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31413	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31414	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31419	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31432	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-annoyances	31499	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31415	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31420	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31433	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-annoyances	31500	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31501	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31502	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -9002,7 +9001,7 @@ ag-annoyances	31563	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualifica
 ag-annoyances	31564	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31565	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31566	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31568	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31567	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31569	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31570	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31571	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -9128,45 +9127,46 @@ ag-annoyances	31690	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualifica
 ag-annoyances	31691	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31692	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	31693	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	31750	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	31852	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	31859	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	32042	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	31694	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	31751	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	31853	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	31860	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	32043	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	32069	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32092	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32094	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32154	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32386	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	32489	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32506	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32517	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32524	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32527	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32532	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32540	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32044	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	32070	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32093	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32095	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32155	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32387	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	32490	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32507	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32518	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32525	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32528	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32533	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-annoyances	32541	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32560	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32578	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32542	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32561	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-annoyances	32579	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32732	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	32844	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	32893	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	33042	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	33117	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33183	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	33213	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33242	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33253	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33259	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33286	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	33306	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	33332	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33367	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-annoyances	33373	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-annoyances	33389	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-annoyances	33397	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32580	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32733	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	32845	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	32894	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	33043	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	33118	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33184	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	33214	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33243	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33254	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33260	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33287	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	33307	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	33333	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33368	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-annoyances	33374	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-annoyances	33390	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-annoyances	33398	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 easyprivacy	5900	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 easyprivacy	9948	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9949	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification

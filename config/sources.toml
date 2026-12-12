@@ -334,7 +334,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "oisd-big"
 url = "https://big.oisd.nl/"
-sha256 = "6ab96920a85be10e0b56a8447909b559a8e50ef933a283159735b0360fdc7c81"
+sha256 = "315bedb9e1953c875793ee5ca085899467af326eff2384a4a16ea56c5a58c01f"
 dialect = "abp"
 format = "standard"
 priority = 67

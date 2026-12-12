@@ -1496,9 +1496,6 @@ fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
         .collect()
 }
 
-/// Build probe requests for a network rule, probing multiple URL/type combinations
-/// so the golden-rule probe can verify the rule's engine decision.
-
 #[cfg(test)]
 mod tests {
     use super::*;

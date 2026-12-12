@@ -72,7 +72,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(first_list.contains("! Last modified: Sat, 14 Nov 2026 13:05:16 +0000\n"));
     assert!(first_list.contains("! Expires: 2 days\n"));
     assert!(first_list.contains("! Description: Rust-verified rules list for Brave Browser.\n"));
-    assert!(first_list.contains("||ads.example^$image"));
+    assert!(first_list.contains("||ads.example^$image,script"));
     assert!(first_list.contains("||tracker.example^$domain=site-a.example|site-b.example"));
     assert!(
         first_list

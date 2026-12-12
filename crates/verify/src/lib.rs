@@ -15,7 +15,7 @@ use model::{
     RewriteReceipt, Rule, VerifyCoverage, VerifyReport,
 };
 use serde::Serialize;
-use std::{collections::BTreeSet, time::Instant};
+use std::{borrow::Cow, collections::BTreeSet, time::Instant};
 
 pub mod cosmetic;
 pub mod index;
@@ -32,11 +32,11 @@ pub struct Decision {
 
 #[derive(Debug, Clone)]
 pub struct CorpusCase {
-    pub url: String,
-    pub source_url: String,
+    pub url: Cow<'static, str>,
+    pub source_url: Cow<'static, str>,
     pub request_type: &'static str,
     pub method: &'static str,
-    pub label: String,
+    pub label: Cow<'static, str>,
 }
 
 pub fn build_engine(lists: &[(String, u8)], resources: &[Resource], optimize: bool) -> Engine {
@@ -137,7 +137,7 @@ pub fn verify(
         let after = cosmetic_snapshot(&candidate.url_cosmetic_resources(&url));
         if before != after {
             mismatches.push(Mismatch {
-                case: format!("cosmetic:{host}"),
+                case: format!("cosmetic:{host}").into(),
                 detail: format!("cosmetic resources {before:?} != {after:?}"),
             });
             if mismatches.len() > config.verify.max_mismatches {
@@ -167,20 +167,20 @@ pub fn verify(
     let emit_order_violations = usize::from(candidate_text != canonical_text);
     if golden_rule_violations > 0 {
         mismatches.push(Mismatch {
-            case: "golden-rule".to_string(),
+            case: Cow::Borrowed("golden-rule"),
             detail: format!("{golden_rule_violations} emitted rules fail the golden rule"),
         });
     }
     if emit_order_violations > 0 {
         mismatches.push(Mismatch {
-            case: "emit-order".to_string(),
+            case: Cow::Borrowed("emit-order"),
             detail: "candidate text is not in canonical compiler-friendly-v1 order".to_string(),
         });
     }
     let index = index::coverage(candidate_text, &config.verify.index_fallback_allowlist);
     if index.fallback_violations > 0 {
         mismatches.push(Mismatch {
-            case: "index-fallback".to_string(),
+            case: Cow::Borrowed("index-fallback"),
             detail: format!(
                 "{} emitted network rule(s) have no engine token and are not allowlisted: {}",
                 index.fallback_violations,
@@ -191,7 +191,7 @@ pub fn verify(
     let cosmetic = cosmetic::coverage(candidate_text, resources, config);
     if cosmetic.violations > 0 {
         mismatches.push(Mismatch {
-            case: "cosmetic-tier".to_string(),
+            case: Cow::Borrowed("cosmetic-tier"),
             detail: format!(
                 "{} emitted cosmetic rule(s) are outside the native-CSS/confirmed-procedural tiers ({} action, {} procedural, {} scriptlet, {} folded, {} unparsed): {}",
                 cosmetic.violations,
@@ -265,7 +265,13 @@ fn throughput(engine: &Engine, corpus: &[CorpusCase], iterations: usize) -> f64 
     let requests: Vec<Request> = corpus
         .iter()
         .filter_map(|case| {
-            Request::new(&case.url, &case.source_url, case.request_type, case.method).ok()
+            Request::new(
+                case.url.as_ref(),
+                case.source_url.as_ref(),
+                case.request_type,
+                case.method,
+            )
+            .ok()
         })
         .collect();
     if requests.is_empty() {
@@ -350,17 +356,18 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
 
     fn push(
         cases: &mut Vec<CorpusCase>,
-        seen: &mut BTreeSet<String>,
-        label: String,
-        url: String,
-        source: String,
+        seen: &mut BTreeSet<Cow<'static, str>>,
+        label: impl Into<Cow<'static, str>>,
+        url: impl Into<Cow<'static, str>>,
+        source: impl Into<Cow<'static, str>>,
         kind: &'static str,
         method: &'static str,
     ) {
+        let label = label.into();
         if seen.insert(label.clone()) {
             cases.push(CorpusCase {
-                url,
-                source_url: source,
+                url: url.into(),
+                source_url: source.into(),
                 request_type: kind,
                 method,
                 label,
@@ -382,7 +389,7 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
                 &mut seen,
                 format!("negative:{host}:{kind}"),
                 format!("https://{host}/benign.js"),
-                "https://example.org/".to_string(),
+                Cow::Borrowed("https://example.org/"),
                 kind,
                 "GET",
             );
@@ -392,7 +399,7 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
             &mut seen,
             format!("negative:{host}:query"),
             format!("https://{host}/benign.js?utm_source=rs&keep=1"),
-            "https://example.org/".to_string(),
+            Cow::Borrowed("https://example.org/"),
             "document",
             "GET",
         );
@@ -429,9 +436,9 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
         let mut rule_cases = Vec::new();
 
         {
-            let mut push_rule = |label: String,
-                                 url: String,
-                                 source: String,
+            let mut push_rule = |label: Cow<'static, str>,
+                                 url: Cow<'static, str>,
+                                 source: Cow<'static, str>,
                                  kind: &'static str,
                                  method: &'static str| {
                 if seen.insert(label.clone()) {
@@ -461,9 +468,10 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
                                     format!(
                                         "special:{}:{}:{url_index}:{source}:{kind}:{method}",
                                         network.source_id, network.line_no
-                                    ),
-                                    url.clone(),
-                                    source.clone(),
+                                    )
+                                    .into(),
+                                    url.clone().into(),
+                                    source.clone().into(),
                                     kind,
                                     method,
                                 );
@@ -488,9 +496,10 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
                                     format!(
                                         "matrix:{}:{}:{url_index}:{source}:{kind}:{method}",
                                         network.source_id, network.line_no
-                                    ),
-                                    url.clone(),
-                                    source.clone(),
+                                    )
+                                    .into(),
+                                    url.clone().into(),
+                                    source.clone().into(),
                                     kind,
                                     method,
                                 );
@@ -508,9 +517,10 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
                                 format!(
                                     "general:{}:{}:{url_index}:{source}:{kind}:{method}",
                                     network.source_id, network.line_no
-                                ),
-                                url.clone(),
-                                source.clone(),
+                                )
+                                .into(),
+                                url.clone().into(),
+                                source.clone().into(),
                                 kind,
                                 method,
                             );
@@ -744,10 +754,11 @@ fn generate_receipt_corpus(receipts: &[RewriteReceipt], budget: usize) -> (Vec<C
                         "receipt:{}:{}:{side}:{url_index}:{kind}",
                         receipt.id, receipt.family
                     );
+                    let label: Cow<'static, str> = label.into();
                     if seen.insert(label.clone()) {
                         cases.push(CorpusCase {
-                            url: url.clone(),
-                            source_url: format!("https://{}.example/", receipt.source_id),
+                            url: url.clone().into(),
+                            source_url: format!("https://{}.example/", receipt.source_id).into(),
                             request_type: kind,
                             method: "GET",
                             label,

@@ -2,7 +2,10 @@
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::{BTreeMap, BTreeSet};
+use std::{
+    borrow::Cow,
+    collections::{BTreeMap, BTreeSet},
+};
 
 use crate::config::Dialect;
 
@@ -694,7 +697,7 @@ pub struct ReportReceipt {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Mismatch {
-    pub case: String,
+    pub case: Cow<'static, str>,
     pub detail: String,
 }
 

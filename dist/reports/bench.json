@@ -1,11 +1,11 @@
 {
   "admitted_opt_bytes": 54254645,
-  "candidate_opt_bytes": 47126389,
+  "candidate_opt_bytes": 47126381,
   "admitted_noopt_bytes": 54254717,
   "candidate_noopt_bytes": 47126453,
-  "admitted_build_ms": 759,
-  "candidate_build_ms": 634,
-  "admitted_qps": 186404.175706449,
-  "candidate_qps": 188051.26947569897,
+  "admitted_build_ms": 771,
+  "candidate_build_ms": 659,
+  "admitted_qps": 179446.48761882941,
+  "candidate_qps": 185550.2206081906,
   "emit_order": "compiler-friendly-v1"
 }

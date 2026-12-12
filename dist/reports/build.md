@@ -8,7 +8,7 @@
 - rewrites: `64320`
 - mismatches: `0`
 - verification cases: `500000` (network rules `246373`/`994393`, receipts `61297`/`64320`, cosmetic hosts `30977`/`43835`)
-- index buckets: `672741` distinct, largest `70`; fallback `3` (`3` allowlisted, `0` violations), optimizer-fused `11`, builder-dropped `0`
+- index buckets: `673005` distinct, largest `68`; fallback `3` (`3` allowlisted, `0` violations), optimizer-fused `11`, builder-dropped `0`
 - cosmetic tiers: native CSS `45291` (unhide `3598`), trusted procedural `276`, scriptlets `0` (must be 0), violations `0`
-- flatbuffer bytes: admitted `54254645`, candidate `47126389`
-- engine build ms: admitted `759`, candidate `634`
+- flatbuffer bytes: admitted `54254645`, candidate `47126381`
+- engine build ms: admitted `771`, candidate `659`

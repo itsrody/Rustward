@@ -24,12 +24,12 @@
     "fallback_allowlisted": 3,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 672741,
-    "max_token_bucket": 70,
-    "buckets_size_1": 599089,
-    "buckets_size_2_4": 62242,
-    "buckets_size_5_16": 11046,
-    "buckets_size_17_plus": 364,
+    "distinct_token_buckets": 673005,
+    "max_token_bucket": 68,
+    "buckets_size_1": 599297,
+    "buckets_size_2_4": 62299,
+    "buckets_size_5_16": 11058,
+    "buckets_size_17_plus": 351,
     "fallback_samples": []
   },
   "cosmetic": {

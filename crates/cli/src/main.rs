@@ -2,9 +2,9 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use classify::ClassificationReport as ClassifyResultImpl;
 use model::{
-    AdmissionResult as AdmissionResultImpl, AnalysisReport as AnalysisReportImpl, BuildReport,
-    Config, PayloadTruncation, ReportReceipt, Rule,
+    AdmissionResult as AdmissionResultImpl, Config, PayloadTruncation, ReportReceipt, Rule,
 };
+use plugin::{PipelineStage, PluginContext, PluginManager};
 use serde::Serialize;
 use std::{
     collections::BTreeMap,
@@ -72,20 +72,35 @@ struct Pipeline {
     records: Vec<model::ParsedRecord>,
     addon_report: addons::AddonReport,
     admission: AdmissionResultImpl,
+    classify: ClassifyResultImpl,
     dedup: DedupResultImpl,
     rewrite: RewriteResultImpl,
     emit: EmitResultImpl,
     resources: Vec<adblock::resources::Resource>,
+    plugin_manager: PluginManager,
 }
 
 impl Pipeline {
     fn run(root: PathBuf, config_path: PathBuf, fetch_mode: FetchMode) -> Result<Self> {
+        let plugin_manager = PluginManager::new();
+
+        // ========== FETCH STAGE ==========
         let started = Instant::now();
         let config = Config::load(&config_path)?;
+        plugin_manager.before_stage(
+            PipelineStage::Fetch,
+            &mut PluginContext::new(config.clone()),
+        )?;
         let config_hash = config.config_hash(&config_path)?;
         let profile_hash = config.profile_hash(&root);
-        let (sources, lock) = fetch::fetch_all_with_mode(&config, &root, fetch_mode)?;
+        let (mut sources, lock) = fetch::fetch_all_with_mode(&config, &root, fetch_mode)?;
+        plugin_manager.process(PipelineStage::Fetch, &mut sources)?;
+        plugin_manager.after_stage(
+            PipelineStage::Fetch,
+            &mut PluginContext::new(config.clone()),
+        )?;
         timing("fetch", started.elapsed());
+
         let lock_bytes = lock.to_bytes()?;
         let lock_hash = sha256_hex(&lock_bytes);
         let build_material = format!(
@@ -98,39 +113,111 @@ impl Pipeline {
             .last_modified
             .clone()
             .unwrap_or_else(|| fetch::pinned_last_modified(&lock));
+
+        // ========== PARSE STAGE ==========
         let started = Instant::now();
-        let records = parse::parse_sources(&sources, &root, &config)?;
+        plugin_manager.before_stage(
+            PipelineStage::Parse,
+            &mut PluginContext::new(config.clone()),
+        )?;
+        let mut records = parse::parse_sources(&sources, &root, &config)?;
+        plugin_manager.process(PipelineStage::Parse, &mut records)?;
+        plugin_manager.after_stage(
+            PipelineStage::Parse,
+            &mut PluginContext::new(config.clone()),
+        )?;
         let preparse_receipts: Vec<_> = records
             .iter()
             .flat_map(|record| record.preparse_receipts.iter().cloned())
             .collect();
         timing("parse", started.elapsed());
+
+        // ========== ADDONS STAGE ==========
         let started = Instant::now();
-        let (records, mut addon_report) = addons::apply(records, &config, &root)?;
+        plugin_manager.before_stage(
+            PipelineStage::Addons,
+            &mut PluginContext::new(config.clone()),
+        )?;
+        let (mut records, mut addon_report) = addons::apply(records, &config, &root)?;
+        plugin_manager.process(PipelineStage::Addons, &mut records)?;
+        plugin_manager.after_stage(
+            PipelineStage::Addons,
+            &mut PluginContext::new(config.clone()),
+        )?;
         timing("addons", started.elapsed());
+
+        // ========== ADMIT STAGE ==========
         let started = Instant::now();
-        let admission = admit::admit(&records, &config, &root)?;
+        plugin_manager.before_stage(
+            PipelineStage::Admit,
+            &mut PluginContext::new(config.clone()),
+        )?;
+        let mut admission = admit::admit(&records, &config, &root)?;
+        plugin_manager.process(PipelineStage::Admit, &mut admission)?;
+        plugin_manager.after_stage(
+            PipelineStage::Admit,
+            &mut PluginContext::new(config.clone()),
+        )?;
         addons::finalize_rules(&mut addon_report, &admission)?;
         timing("admit", started.elapsed());
+
+        // ========== CLASSIFY STAGE ==========
         let started = Instant::now();
-        let classify = classify::classify_rules(&admission.accepted, "rustward")?;
+        plugin_manager.before_stage(
+            PipelineStage::Admit,
+            &mut PluginContext::new(config.clone()),
+        )?;
+        let mut classify = classify::classify_rules(&admission.accepted, "rustward")?;
+        plugin_manager.process(PipelineStage::Admit, &mut classify)?;
+        plugin_manager.after_stage(
+            PipelineStage::Admit,
+            &mut PluginContext::new(config.clone()),
+        )?;
         timing("classify", started.elapsed());
+
+        // ========== DEDUP STAGE ==========
         let started = Instant::now();
-        let dedup = dedup::dedup(classify_rules_to_vec(&classify))?;
+        plugin_manager.before_stage(
+            PipelineStage::Dedup,
+            &mut PluginContext::new(config.clone()),
+        )?;
+        let mut dedup = dedup::dedup(classify_rules_to_vec(&classify))?;
+        plugin_manager.process(PipelineStage::Dedup, &mut dedup)?;
+        plugin_manager.after_stage(
+            PipelineStage::Dedup,
+            &mut PluginContext::new(config.clone()),
+        )?;
         timing("dedup", started.elapsed());
+
+        // ========== REWRITE STAGE ==========
         let started = Instant::now();
+        plugin_manager.before_stage(
+            PipelineStage::Rewrite,
+            &mut PluginContext::new(config.clone()),
+        )?;
         let mut rewrite = rewrite::rewrite(dedup.rules.clone(), &config)?;
         if !preparse_receipts.is_empty() {
             let mut receipts = preparse_receipts;
             receipts.extend(std::mem::take(&mut rewrite.receipts));
             rewrite.receipts = receipts;
         }
+        plugin_manager.process(PipelineStage::Rewrite, &mut rewrite)?;
+        plugin_manager.after_stage(
+            PipelineStage::Rewrite,
+            &mut PluginContext::new(config.clone()),
+        )?;
         timing("rewrite", started.elapsed());
+
+        // ========== RESOURCES ==========
         let started = Instant::now();
         let resources = engine_resources(&config, &root);
         timing("resources", started.elapsed());
+
+        // ========== EMIT STAGE ==========
         let started = Instant::now();
-        let emit = emit::emit(
+        plugin_manager
+            .before_stage(PipelineStage::Emit, &mut PluginContext::new(config.clone()))?;
+        let mut emit = emit::emit(
             &rewrite.rules,
             &config,
             &build_id,
@@ -138,7 +225,10 @@ impl Pipeline {
             &last_modified,
             &resources,
         )?;
+        plugin_manager.process(PipelineStage::Emit, &mut emit)?;
+        plugin_manager.after_stage(PipelineStage::Emit, &mut PluginContext::new(config.clone()))?;
         timing("emit", started.elapsed());
+
         Ok(Self {
             config,
             sources,
@@ -151,10 +241,12 @@ impl Pipeline {
             records,
             addon_report,
             admission,
+            classify,
             dedup,
             rewrite,
             emit,
             resources,
+            plugin_manager,
         })
     }
 
@@ -180,7 +272,7 @@ impl Pipeline {
         )
     }
 
-    fn analysis(&self) -> Result<AnalysisReportImpl> {
+    fn analysis(&self) -> Result<model::AnalysisReport> {
         analyze::analyze(
             &self.records,
             &self.admission,
@@ -275,16 +367,6 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
             sha256_hex(pipeline.emit.text.as_bytes())
         ),
     )?;
-    // Emit the engine-native DAT flatbuffer when the output format is Dat. The DAT can be
-    // loaded directly by Engine::deserialize() with zero parse overhead.
-    if let Some(dat_bytes) = &pipeline.emit.dat_bytes {
-        let dat_path = staging.join("Rustward.dat");
-        fs::write(&dat_path, dat_bytes)?;
-        write_text(
-            &staging.join("Rustward.dat.sha256"),
-            &format!("{}  Rustward.dat\n", sha256_hex(dat_bytes)),
-        )?;
-    }
     write_json(&staging.join("reports/manifest.json"), &manifest(&pipeline))?;
     write_json(&staging.join("reports/build.json"), &report)?;
     write_json(&staging.join("reports/analysis.json"), &analysis)?;
@@ -385,16 +467,6 @@ fn publish(root: &Path, staging: &Path, output_path: &Path) -> Result<()> {
         staging.join(format!("{name}.sha256")),
         output_root.join(format!("{name}.sha256")),
     )?;
-    // Publish the engine-native DAT flatbuffer alongside the text list when present.
-    let dat_staging = staging.join("Rustward.dat");
-    if dat_staging.exists() {
-        let dat_output = output_root.join("Rustward.dat");
-        fs::rename(&dat_staging, &dat_output)?;
-        let dat_sha_staging = staging.join("Rustward.dat.sha256");
-        if dat_sha_staging.exists() {
-            fs::rename(&dat_sha_staging, output_root.join("Rustward.dat.sha256"))?;
-        }
-    }
 
     let reports = output_root.join("reports");
     if reports.exists() {
@@ -599,7 +671,7 @@ fn manifest(pipeline: &Pipeline) -> Manifest {
     }
 }
 
-#[derive(Debug)]
+#[derive(Debug, Serialize)]
 struct CappedReceipts {
     records: Vec<ReportReceipt>,
     total: usize,
@@ -637,7 +709,7 @@ fn cap_before(values: &[String]) -> (Vec<String>, Option<PayloadTruncation>) {
     }
     (
         capped,
-        Some(PayloadTruncation {
+        Option::Some(PayloadTruncation {
             bytes,
             sha256: digest,
         }),
@@ -650,7 +722,7 @@ fn cap_after(value: &str) -> (String, Option<PayloadTruncation>) {
     }
     (
         truncate_utf8(value, MAX_RECEIPT_FIELD_BYTES),
-        Some(PayloadTruncation {
+        Option::Some(PayloadTruncation {
             bytes: value.len(),
             sha256: sha256_hex(value.as_bytes()),
         }),
@@ -693,11 +765,11 @@ fn capped_receipts(receipts: &[model::RewriteReceipt]) -> Result<CappedReceipts>
 
 fn build_report(
     pipeline: &Pipeline,
-    analysis: &AnalysisReportImpl,
+    analysis: &model::AnalysisReport,
     verification: &model::VerifyReport,
     bench: &model::BenchReport,
-) -> Result<BuildReport> {
-    let mut report = BuildReport::new(
+) -> Result<model::BuildReport> {
+    let mut report = model::BuildReport::new(
         pipeline.build_id.clone(),
         pipeline.config_hash.clone(),
         pipeline.profile_hash.clone(),
@@ -818,8 +890,8 @@ fn gap_rows(pipeline: &Pipeline) -> Vec<String> {
 }
 
 fn build_markdown(
-    report: &BuildReport,
-    analysis: &AnalysisReportImpl,
+    report: &model::BuildReport,
+    analysis: &model::AnalysisReport,
     verification: &model::VerifyReport,
     bench: &model::BenchReport,
 ) -> String {

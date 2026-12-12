@@ -19,6 +19,7 @@ addons.workspace = true
 analyze.workspace = true
 classify.workspace = true
 model.workspace = true
+plugin.workspace = true
 dedup.workspace = true
 emit.workspace = true
 fetch.workspace = true

@@ -8,6 +8,7 @@ members = [
   "crates/classify",
   "crates/admit",
   "crates/addons",
+  "crates/plugin",
   "crates/dedup",
   "crates/rewrite",
   "crates/emit",
@@ -39,6 +40,7 @@ regex = "1"
 
 model = { path = "crates/model" }
 classify = { path = "crates/classify" }
+plugin = { path = "crates/plugin" }
 fetch = { path = "crates/fetch" }
 parse = { path = "crates/parse" }
 analyze = { path = "crates/analyze" }

@@ -1,6 +1,6 @@
 {
-  "build_id": "b6b5c2a6176e38674728fd23b206cc979df8feac4e5abec2eead89c391c0b544",
-  "config_hash": "527f59595b6065028ab24009657dc5bb0dfa35e91b89d1c3a60263034b577ce9",
+  "build_id": "6ef322697f31ec784f7da6deb3b045eaf58d584a6ea649255b74c86ccb51c34c",
+  "config_hash": "a4e791c8104f607c09e28f63cb252a90279ef5fa309e9a3144e4499724e2b21c",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
   "lists_lock_hash": "0373f4476339e7d8b3b249f65d94eea342f60f9f50984e0c3091157a73faa71e",
   "adblock_version": "=0.13.7",
@@ -37,6 +37,7 @@
     "anti-bait-bare-rules.adslot_1",
     "anti-bait-bare-rules.adunit",
     "anti-bait-bare-rules.google-ad",
+    "cosmetic-detectability-policy",
     "sextb-anti-detection.div-data-spots",
     "sextb-anti-detection.right-div-data-asg-ins"
   ]

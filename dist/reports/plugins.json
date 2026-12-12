@@ -1,8 +1,8 @@
 {
   "admitted_rules": 0,
-  "enabled": 10,
+  "enabled": 11,
   "exclusions_applied": 10,
-  "loaded": 10,
+  "loaded": 11,
   "plugins": [
     {
       "admitted_rules": 0,
@@ -186,6 +186,18 @@
       "rules": 0,
       "sha256": "88ea6ad8310f6d90b15b1aeab30933c8b5ff3beefa3be4ab635ce29af3b7ef04",
       "title": "anti-bait-bare-rules.google-ad",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "cosmetic-detectability-policy",
+      "enabled": true,
+      "exclusions": [],
+      "id": "cosmetic-detectability-policy",
+      "path": "plugins/cosmetic-detectability-policy.toml",
+      "rules": 0,
+      "sha256": "e2a29359b3a3d17a86946a8ab989679c7369d3e1442ac9945b59cc041d167df9",
+      "title": "cosmetic-detectability-policy",
       "version": 1
     },
     {

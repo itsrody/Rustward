@@ -111,8 +111,9 @@ allow_js_injection = false
 # `function = "injection"` parses its `rules` as synthetic source `plugin:<name>` at PARSE.
 # Both pass the same PARSE/ADMIT/VERIFY gates. See config/plugins/.
 
+# Plugins temporarily disabled to isolate CI issue
 [plugins]
-dir = "plugins"
+dir = "plugins_disabled"
 
 [rewrite]
 enabled = [

@@ -294,8 +294,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "AdGuard/uBO - URL Tracking Protection; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"6b1c0ee8-2c90a\"",
-      "last_modified": "Fri, 11 Dec 2026 14:55:36 GMT"
+      "etag": "\"6b1c0ef0-2c90a\"",
+      "last_modified": "Fri, 11 Dec 2026 14:55:44 GMT"
     }
   },
   "includes": {

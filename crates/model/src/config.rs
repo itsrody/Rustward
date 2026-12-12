@@ -588,37 +588,6 @@ impl Config {
                         }
                     }
                 }
-                PluginFunction::GoldenRuleProbe => {
-                    let probe = plugin.golden_rule_probe.as_ref().ok_or_else(|| {
-                        anyhow::anyhow!(
-                            "plugin `{}` has function `golden_rule_probe` but no probe fields",
-                            plugin.name
-                        )
-                    })?;
-                    if probe.min_match_cases == 0 {
-                        anyhow::bail!(
-                            "plugin `{}` golden_rule_probe min_match_cases must be at least 1",
-                            plugin.name
-                        );
-                    }
-                    let mut seen_sources = BTreeSet::new();
-                    for source in &probe.sources {
-                        if source.is_empty() || !source_ids.contains(source.as_str()) {
-                            anyhow::bail!(
-                                "plugin `{}` probe source `{}` is unknown",
-                                plugin.name,
-                                source
-                            );
-                        }
-                        if !seen_sources.insert(source) {
-                            anyhow::bail!(
-                                "plugin `{}` probe repeats source `{}`",
-                                plugin.name,
-                                source
-                            );
-                        }
-                    }
-                }
                 PluginFunction::IndexEfficiency => {
                     let policy = plugin.index_efficiency.as_ref().ok_or_else(|| {
                         anyhow::anyhow!(

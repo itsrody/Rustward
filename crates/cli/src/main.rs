@@ -1306,7 +1306,6 @@ fn build_report(
             }
             model::PluginFunction::Exclusion => {}
             model::PluginFunction::DetectabilityPolicy => {}
-            model::PluginFunction::GoldenRuleProbe => {}
             model::PluginFunction::IndexEfficiency => {}
             model::PluginFunction::CosmeticTierGuardian => {}
             model::PluginFunction::ResourceRealization => {}

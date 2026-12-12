@@ -5,8 +5,7 @@
 //!   - `exclusion`: removes upstream rules matching a pattern at ADMIT
 //!   - `injection`: injects synthetic rules at PARSE
 //!   - `detectability_policy`: applies detectability-based exclusion policy at ADMIT/DEDUP
-//!   - `golden_rule_probe`: probes each admitted rule against the real engine at ADMIT,
-//!     excluding rules whose engine decision does not match admission expectation
+//!   - `index_efficiency`: excludes rules with no index token or only broad `$to=` at REWRITE
 //!
 //! The engine remains the oracle; a plugin never gets a private matching or
 //! rewriting path. Plugin exclusions are recorded as `PLUGIN_EXCLUDED`.

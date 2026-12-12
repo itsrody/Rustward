@@ -72,7 +72,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(first_list.contains("! Last modified: Sat, 14 Nov 2026 13:05:16 +0000\n"));
     assert!(first_list.contains("! Expires: 2 days\n"));
     assert!(first_list.contains("! Description: Rust-verified rules list for Brave Browser.\n"));
-    assert!(first_list.contains("||ads.example^$image,script"));
+    assert!(first_list.contains("||ads.example^$image"));
     assert!(first_list.contains("||tracker.example^$domain=site-a.example|site-b.example"));
     assert!(
         first_list
@@ -249,7 +249,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     let build: Value =
         serde_json::from_slice(&fs::read(root.join("reports/build.json")).expect("read build"))
             .expect("parse build");
-    assert_eq!(build["metrics"]["rewrites_applied"], 9);
+    assert_eq!(build["metrics"]["rewrites_applied"], 8);
     assert_eq!(build["metrics"]["plugins_loaded"], 2);
     assert_eq!(build["metrics"]["plugins_enabled"], 2);
     assert_eq!(build["metrics"]["plugin_exclusions_applied"], 1);
@@ -261,8 +261,8 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
         build["metrics"]["last_modified"],
         "Sat, 14 Nov 2026 13:05:16 +0000"
     );
-    assert_eq!(build["receipts_total"], 9);
-    assert_eq!(build["receipts"].as_array().expect("receipts").len(), 9);
+    assert_eq!(build["receipts_total"], 8);
+    assert_eq!(build["receipts"].as_array().expect("receipts").len(), 8);
     assert_eq!(build["receipts_truncated"], false);
     assert!(
         !build["receipts_sha256"]

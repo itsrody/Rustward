@@ -10,6 +10,7 @@ use fetch::FetchedSource;
 use model::{
     Addon, AddonExclusion, AdmissionResult, Config, ExclusionReason, ParsedOutcome, ParsedRecord,
     SourceConfig, SourceFormat,
+    detectability::{DetectabilityScanResult, scan_rules_for_detectability},
 };
 use serde::Serialize;
 use std::{collections::BTreeMap, path::Path};
@@ -22,6 +23,8 @@ pub struct AddonReport {
     pub rules: usize,
     pub admitted_rules: usize,
     pub addons: Vec<AddonReportEntry>,
+    /// Detectability scan results across all rules processed by addons.
+    pub detectability: DetectabilityScanResult,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -44,11 +47,15 @@ pub struct AddonReportEntry {
 #[derive(Debug, Clone, Serialize)]
 pub struct AddonExclusionReport {
     pub text: String,
+    pub mode: String,
     pub sources: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reason: Option<String>,
     pub require_match: bool,
     pub matched: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub detectability_class: Option<String>,
+    pub severity: u8,
 }
 
 impl AddonReport {
@@ -75,10 +82,16 @@ impl AddonReport {
                     .iter()
                     .map(|exclusion| AddonExclusionReport {
                         text: exclusion.text.clone(),
+                        mode: exclusion.mode.as_str().to_string(),
                         sources: exclusion.sources.clone(),
                         reason: exclusion.reason.clone(),
                         require_match: exclusion.require_match,
                         matched: 0,
+                        detectability_class: exclusion
+                            .detectability_class
+                            .as_ref()
+                            .map(|c| c.as_str().to_string()),
+                        severity: exclusion.severity,
                     })
                     .collect(),
                 rule_texts: Vec::new(),
@@ -91,6 +104,7 @@ impl AddonReport {
             rules: 0,
             admitted_rules: 0,
             addons,
+            detectability: DetectabilityScanResult::default(),
         }
     }
 
@@ -108,6 +122,10 @@ impl AddonReport {
 /// error, not a silent last-writer-wins. A required exclusion that matches nothing fails the build
 /// so an upstream refresh cannot make a patch inert without review. Addon rules are then parsed as
 /// one normal synthetic source.
+///
+/// Before applying exclusions, all parsed rules are scanned for detectability patterns (bare
+/// selectors, no host restriction, common bait class names, etc.). Findings are recorded in the
+/// report's `detectability` field for audit purposes.
 pub fn apply(
     mut records: Vec<ParsedRecord>,
     config: &Config,
@@ -115,11 +133,39 @@ pub fn apply(
 ) -> Result<(Vec<ParsedRecord>, AddonReport)> {
     let mut report = AddonReport::new(config);
 
+    // Collect all parsed rules for detectability scanning before applying exclusions.
+    let scan_rules: Vec<(&str, &str, usize, bool)> = records
+        .iter()
+        .filter_map(|record| match &record.outcome {
+            ParsedOutcome::Network(rule) => Some((
+                rule.text.as_str(),
+                record.source_id.as_str(),
+                record.line_no,
+                !rule.domains.is_empty() || !rule.not_domains.is_empty(),
+            )),
+            ParsedOutcome::Cosmetic(rule) => {
+                let has_host = !rule.hosts.is_empty() || !rule.entities.is_empty();
+                Some((
+                    rule.text.as_str(),
+                    record.source_id.as_str(),
+                    record.line_no,
+                    has_host,
+                ))
+            }
+            _ => None,
+        })
+        .collect();
+
+    let detectability = scan_rules_for_detectability(&scan_rules);
+    report.detectability = detectability;
+
     for record in &mut records {
         let mut matches: Vec<(&str, usize)> = Vec::new();
         for addon in config.addons.enabled() {
             for (exclusion_index, exclusion) in addon.exclude.iter().enumerate() {
-                if exclusion_matches(record, exclusion) {
+                if exclusion.matches(record.raw_text.trim())
+                    && exclusion.applies_to_source(&record.source_id)
+                {
                     matches.push((addon.id.as_str(), exclusion_index));
                 }
             }
@@ -259,31 +305,6 @@ pub fn finalize_rules(report: &mut AddonReport, admission: &AdmissionResult) -> 
     }
     report.admitted_rules = report.addons.iter().map(|entry| entry.admitted_rules).sum();
     Ok(())
-}
-
-fn exclusion_matches(record: &ParsedRecord, exclusion: &AddonExclusion) -> bool {
-    if !matches!(
-        record.outcome,
-        ParsedOutcome::Network(_) | ParsedOutcome::Cosmetic(_)
-    ) {
-        return false;
-    }
-    if !exclusion.sources.is_empty()
-        && !exclusion
-            .sources
-            .iter()
-            .any(|source| source == &record.source_id)
-    {
-        return false;
-    }
-    if record.raw_text.trim() == exclusion.text {
-        return true;
-    }
-    match &record.outcome {
-        ParsedOutcome::Network(rule) => rule.text == exclusion.text,
-        ParsedOutcome::Cosmetic(rule) => rule.text == exclusion.text,
-        _ => false,
-    }
 }
 
 fn exclusion_detail(addon: &Addon, exclusion: &AddonExclusion) -> String {

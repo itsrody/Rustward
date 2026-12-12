@@ -24,40 +24,64 @@ enabled = true
 
 [[exclude]]
 text = "##.ad-link"
+mode = "exact"
 reason = "bare rule defeats upstream ##.ad-link:not(.adsbox)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.ad-slot"
+mode = "exact"
 reason = "bare rule defeats upstream ##.ad-slot:not(.adsbox):not(.adsbygoogle)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.ad-space"
+mode = "exact"
 reason = "bare rule defeats upstream ##.ad-space:not(.textads)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.ad_slot"
+mode = "exact"
 reason = "bare rule defeats upstream ##.ad_slot:not(.text-ad)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.ad_unit"
+mode = "exact"
 reason = "bare rule defeats upstream ##.ad_unit:not(.text-ad, .adsbox)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.adslot_1"
+mode = "exact"
 reason = "bare rule defeats upstream ##.adslot_1:not(.text-ad)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.adunit"
+mode = "exact"
 reason = "bare rule defeats upstream ##.adunit:not(.text-ad)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true
 
 [[exclude]]
 text = "##.google-ad"
+mode = "exact"
 reason = "bare rule defeats upstream ##.google-ad:not(.testAd)"
+detectability_class = "bare_class_selector"
+severity = 4
 require_match = true

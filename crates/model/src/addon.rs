@@ -5,7 +5,10 @@
 //! as every other list. It may also exclude upstream rules by exact canonical/upstream text before
 //! ADMIT. The engine remains the oracle; an addon never gets a private matching or rewriting path.
 
-use crate::config::Dialect;
+use crate::{
+    config::Dialect,
+    detectability::{DetectabilityClass, ExclusionMatchMode},
+};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -50,10 +53,22 @@ fn default_addon_dialect() -> Dialect {
 
 /// Removes an upstream rule when either its trimmed upstream text or its parsed canonical text is
 /// exactly `text`. `sources` optionally restricts the patch to named source ids.
+///
+/// The `mode` field controls how `text` is matched against rule text:
+/// - `Exact` (default): exact text match, preserving existing behavior
+/// - `Prefix`: rule text starts with `text`
+/// - `Suffix`: rule text ends with `text`
+/// - `Contains`: rule text contains `text` anywhere
+/// - `Regex`: `text` is treated as a regular expression
+///
+/// The optional `detectability_class` and `severity` fields record why a rule is considered
+/// detectable by anti-adblock scripts, enabling audit and reporting of exclusion decisions.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct AddonExclusion {
     pub text: String,
+    #[serde(default)]
+    pub mode: ExclusionMatchMode,
     #[serde(default)]
     pub sources: Vec<String>,
     #[serde(default)]
@@ -62,6 +77,28 @@ pub struct AddonExclusion {
     /// patch must be reviewed instead of silently doing nothing after an upstream refresh.
     #[serde(default = "default_true")]
     pub require_match: bool,
+    /// Optional classification of why this rule is detectable by anti-adblock scripts.
+    #[serde(default)]
+    pub detectability_class: Option<DetectabilityClass>,
+    /// Severity of the detectability finding (1=info, 5=critical). Default: medium (3).
+    #[serde(default = "default_medium_severity")]
+    pub severity: u8,
+}
+
+fn default_medium_severity() -> u8 {
+    3
+}
+
+impl AddonExclusion {
+    /// Checks whether this exclusion matches a given rule text using the configured match mode.
+    pub fn matches(&self, text: &str) -> bool {
+        self.mode.matches_pattern(&self.text, text)
+    }
+
+    /// Checks whether this exclusion applies to a given source ID.
+    pub fn applies_to_source(&self, source_id: &str) -> bool {
+        self.sources.is_empty() || self.sources.iter().any(|s| s == source_id)
+    }
 }
 
 /// Addon settings and the files loaded from `dir` (relative to the config file's directory).

@@ -15,12 +15,18 @@ enabled = true
 
 [[exclude]]
 text = "sextb.cc,sextb.date,sextb.net##div[data-spots]"
+mode = "exact"
 sources = ["ag-base"]
 reason = "sextb.js checks a synthetic div[data-spots] bait for computed display:none"
+detectability_class = "bare_class_selector"
+severity = 5
 require_match = true
 
 [[exclude]]
 text = "sextb.cc,sextb.date,sextb.net##.right div[data-asg-ins]"
+mode = "exact"
 sources = ["ag-base"]
 reason = "sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none"
+detectability_class = "bare_class_selector"
+severity = 5
 require_match = true

@@ -132,7 +132,39 @@ pub fn canonical_network_text(text: &str) -> Option<String> {
         })
         .collect();
     canonical.sort();
+    // If `$all` is present (positive), every other content-type option is redundant:
+    // `$all` already includes all network types plus document, so `$all,script` == `$all`.
+    collapse_all_option(&mut canonical);
     Some(format!("{prefix}${}", canonical.join(",")))
+}
+
+/// If `$all` is present (positive, non-negated), drop all content-type options since `$all`
+/// already includes every network type plus document (`FROM_ALL_TYPES`). Options that are not
+/// content types (`domain`, `to`, `third-party`, `first-party`, `important`, `tag`, `redirect`,
+/// `removeparam`, `generichide`, `csp`, `method`, `badfilter`, `rewrite`, etc.) are preserved.
+fn collapse_all_option(options: &mut Vec<String>) {
+    let has_all = options.iter().any(|opt| opt == "all");
+    if !has_all {
+        return;
+    }
+    const CONTENT_TYPES: &[&str] = &[
+        "script",
+        "image",
+        "stylesheet",
+        "subdocument",
+        "xmlhttprequest",
+        "font",
+        "media",
+        "object",
+        "other",
+        "ping",
+        "websocket",
+        "document",
+    ];
+    options.retain(|opt| {
+        let name = opt.split('=').next().unwrap_or(opt);
+        name == "all" || !CONTENT_TYPES.contains(&name)
+    });
 }
 
 fn canonical_domain_list(value: &str) -> String {

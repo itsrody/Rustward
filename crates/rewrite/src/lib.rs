@@ -95,8 +95,27 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
     if config.rewrite_enabled("network_canonicalization") {
         canonicalize_network(&mut rules, &badfilter_targets, &mut receipts)?;
     }
+    // Canonicalization can make previously-distinct rules textually identical (e.g. alias
+    // normalization). Drop exact duplicates that emerged, keeping the first occurrence.
+    post_canonicalization_dedup(&mut rules);
 
     Ok(RewriteResult { rules, receipts })
+}
+
+/// Remove exact text duplicates that emerged after canonicalization made previously-distinct
+/// rules textually identical. Keeps the first occurrence in deterministic order; no receipt is
+/// emitted because this is deduplication, not a rewrite.
+fn post_canonicalization_dedup(rules: &mut Vec<Rule>) {
+    let mut seen: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    rules.retain(|rule| {
+        let text = rule.text().to_string();
+        if seen.contains(&text) {
+            false
+        } else {
+            seen.insert(text);
+            true
+        }
+    });
 }
 
 /// D3/D4: normalize option aliases and ordering before the union passes. Every change is held to
@@ -798,10 +817,10 @@ fn pattern_subsumption_key(rule: &NetworkRule) -> String {
 
 fn is_plain_substring_rule(rule: &NetworkRule) -> bool {
     rule.body.len() >= 4
-        && rule.hostname.is_none()
+        && (rule.hostname.is_none()
+            || (rule.hostname_anchor && rule.hostname.as_deref().is_some_and(|h| !h.contains('*'))))
         && !rule.left_anchor
         && !rule.right_anchor
-        && !rule.hostname_anchor
         && !rule.is_regex
         && !rule.is_literal_boundary_regex
         && !rule.is_complete_regex

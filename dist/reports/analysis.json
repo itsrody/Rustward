@@ -1,30 +1,30 @@
 {
   "metrics": {
-    "addon_excluded": 10,
     "badfilter_resolved": 115,
     "badfilter_targets_pruned": 31,
     "batch_excluded_nested_procedural": 393,
-    "comments": 58386,
-    "cosmetic_fast_native": 50146,
+    "comments": 58381,
+    "cosmetic_fast_native": 50149,
     "cosmetic_light_procedural": 287,
-    "cosmetic_rules": 45567,
+    "cosmetic_rules": 45568,
     "directives": 101,
-    "effective_cosmetic_rules": 85177,
-    "effective_network_rules": 1002414,
-    "eligible": 1044837,
+    "effective_cosmetic_rules": 85191,
+    "effective_network_rules": 1002449,
+    "eligible": 1044875,
     "empty_lines": 4074,
-    "excluded_by_gate": 44745,
+    "excluded_by_gate": 44746,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "metadata": 38,
-    "network_rules": 833228,
-    "output_fast_native_css": 45291,
+    "network_rules": 833332,
+    "output_fast_native_css": 45292,
     "output_light_procedural": 276,
     "parse_errors": 1981,
-    "raw_lines": 1152204,
-    "semantic_gaps_accepted": 68562,
-    "semantic_gaps_accepted_all": 68560,
+    "plugin_excluded": 10,
+    "raw_lines": 1152238,
+    "semantic_gaps_accepted": 68557,
+    "semantic_gaps_accepted_all": 68555,
     "semantic_gaps_accepted_ubo_bare_hostname": 2,
     "semantic_gaps_excluded": 435,
     "semantic_gaps_excluded_entity_domain": 305,
@@ -41,12 +41,12 @@
     "semantic_gaps_unresolved_xpath": 27
   },
   "dialects": {
-    "abp": 213873,
+    "abp": 213875,
     "hosts": 120933,
-    "ubo": 817398
+    "ubo": 817430
   },
   "gaps": {
-    "all:SEMANTIC_GAP": 68560,
+    "all:SEMANTIC_GAP": 68555,
     "cname:UNSUPPORTED": 2,
     "denyallow:UNSUPPORTED": 250,
     "entity_domain:SEMANTIC_GAP": 323,
@@ -54,13 +54,13 @@
     "match-case:SEMANTIC_GAP": 104,
     "matches-css:SEMANTIC_GAP": 40,
     "matches-path:SEMANTIC_GAP": 82,
-    "scriptlet:ENGINE_NATIVE": 28132,
+    "scriptlet:ENGINE_NATIVE": 28133,
     "ubo_bare_hostname:SEMANTIC_GAP": 2,
     "ubo_cosmetic_syntax:UNSUPPORTED": 337,
     "upward:SEMANTIC_GAP": 308,
     "xpath:SEMANTIC_GAP": 27
   },
   "eligibility": {
-    "ELIGIBLE": 1044837
+    "ELIGIBLE": 1044875
   }
 }

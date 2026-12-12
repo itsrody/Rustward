@@ -136,7 +136,7 @@ regex_fusion = false
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
-sha256 = "593cf7c1c73d718d0e980844044d651f09d2304bffea52fca7319853f469392b"
+sha256 = "96c4fac76cff06a87a282c7b6c2547cf67b1f6d3892189c4b3d6bbc885c28b20"
 dialect = "ubo"
 format = "standard"
 priority = 100
@@ -149,7 +149,7 @@ license = "AdGuard Base filter + EasyList (Optimized); see upstream ! Title/! De
 [[source]]
 id = "ag-tracking"
 url = "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt"
-sha256 = "49d0133c4ecb87688e3c2003728ea061e1ba2a8a5ffbb7a73a183340001355d6"
+sha256 = "08a7fb399b548bb1c7d28506b77e3a3c10e316677733d48ff75cce1902f02b8b"
 dialect = "ubo"
 format = "standard"
 priority = 98
@@ -175,7 +175,7 @@ license = "AdGuard Annoyances; see upstream ! Title/! Description metadata"
 [[source]]
 id = "easyprivacy"
 url = "https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt"
-sha256 = "6300cce6df11f8fef4c37c9bcb8474d9900d4b8039ac57858e153f8b2b91da86"
+sha256 = "74ecae0953c5d6535f215981422e83bb499f03caeeb7ca7e3c79173c7082b73d"
 dialect = "ubo"
 format = "standard"
 priority = 94
@@ -227,7 +227,7 @@ license = "Phishing URL Blocklist; see upstream ! Title/! Description metadata"
 [[source]]
 id = "scam-blocklist"
 url = "https://filters.adtidy.org/extension/ublock/filters/256_optimized.txt"
-sha256 = "ff9cd1a0b80a14399c03df0e18070ef272f224ab1f279853c7ce2530d8c20ba6"
+sha256 = "ae6c39ae602319b144f9f10e1ec22df00e5b3c9b6f40fe66f7832c5d8e80b070"
 dialect = "ubo"
 format = "standard"
 priority = 78
@@ -336,7 +336,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "oisd-big"
 url = "https://big.oisd.nl/"
-sha256 = "315bedb9e1953c875793ee5ca085899467af326eff2384a4a16ea56c5a58c01f"
+sha256 = "88f43f9db57f6dbf82be66c5f1bc577c9b69d7b17a09f1b84d99d8ea0cae3110"
 dialect = "abp"
 format = "standard"
 priority = 67

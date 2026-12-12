@@ -3800,8 +3800,8 @@ ag-base	12135	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12136	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12138	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12139	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12150	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	12161	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12140	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12151	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	12162	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12163	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12164	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -3811,427 +3811,427 @@ ag-base	12167	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12168	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12169	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12170	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12174	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12171	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12175	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12176	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12177	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12178	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12181	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12183	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12179	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12182	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12184	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12185	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12186	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12187	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12188	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12206	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	12210	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	12212	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ag-base	12189	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12207	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	12211	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
 ag-base	12213	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	12223	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12230	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12214	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ag-base	12224	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12265	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12266	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12271	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12282	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12267	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12272	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12283	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12284	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12325	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12334	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12342	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12371	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12285	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12326	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12335	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12343	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12372	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12401	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12430	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12433	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12373	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12402	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12431	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12434	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12459	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
-ag-base	12480	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12435	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12460	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
 ag-base	12481	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12514	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12534	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12536	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12539	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12482	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12515	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12535	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12537	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12540	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12541	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12542	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12544	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12555	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12543	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12545	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12556	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12557	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12560	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12563	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12567	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12558	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12561	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12564	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12568	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12570	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12574	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12576	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12584	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12591	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12597	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12602	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12605	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12612	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12569	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12571	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12575	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12577	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12585	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12592	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12598	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12603	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12606	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12613	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12616	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12614	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12617	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12618	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12619	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12620	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12625	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12630	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12621	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12626	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12631	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12632	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12651	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12654	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12658	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12633	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12652	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12655	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12659	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12662	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12664	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12666	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12673	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12677	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12660	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12663	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12665	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12667	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12674	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12678	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12679	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12685	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12688	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12680	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12686	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12689	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12692	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12690	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12693	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12694	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12695	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12722	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12696	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12725	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12728	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12730	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12724	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12726	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12729	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12731	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12732	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12733	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12734	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12740	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12744	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12752	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12756	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12735	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12741	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12745	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12753	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12757	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12761	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12758	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12762	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12768	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12770	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12763	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12769	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12771	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12773	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12772	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12774	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12783	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12788	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12795	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12775	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12784	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12789	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12796	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12798	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12797	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12799	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12801	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12806	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12810	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12800	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12802	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12807	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12811	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12812	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12813	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12815	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12817	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12819	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12822	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12814	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12816	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12818	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12820	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12823	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12824	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12825	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12826	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12827	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12828	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12833	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12835	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12837	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12844	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12854	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12864	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12829	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12834	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12836	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12838	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12845	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12855	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12865	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12886	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12898	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12902	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12905	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	12906	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12866	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12887	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12899	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12903	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12906	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-base	12907	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12908	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12914	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12920	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	12935	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12942	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12945	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12909	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12915	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12921	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	12936	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12943	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12946	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12953	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12955	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12957	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12947	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12954	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12956	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12958	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12967	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12969	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12959	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12968	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12970	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12972	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12975	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12983	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12971	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12973	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12976	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	12984	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	12986	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13004	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13007	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	12985	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	12987	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13005	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13008	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13011	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13009	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13012	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13013	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13014	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13015	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13019	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13021	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13023	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13016	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13020	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13022	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13024	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13025	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13027	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13031	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13026	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13028	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13032	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13039	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13033	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13040	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13041	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13042	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13050	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13052	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13056	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13059	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13043	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13051	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13053	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13057	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13060	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13062	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13066	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13061	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13063	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13067	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13072	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13068	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13073	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13074	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13076	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13075	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13077	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13078	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13084	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13095	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13079	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13085	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13096	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13104	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13097	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13105	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13108	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13111	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13106	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13109	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13112	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13121	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13133	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13146	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13113	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13122	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13134	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13147	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13150	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13163	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13148	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13151	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13164	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13165	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13166	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13170	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13167	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13171	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13174	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13176	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13182	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13172	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13175	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13177	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13183	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13184	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13185	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13189	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13192	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13186	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13190	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13193	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13194	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13197	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13201	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13205	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13207	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13195	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13198	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13202	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13206	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13208	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13210	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13209	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13211	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13212	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13213	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13219	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13223	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13214	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13220	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13224	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13225	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13227	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13234	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13239	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13226	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13228	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13235	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13240	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13244	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13241	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13245	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13246	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13248	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13247	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13249	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13250	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13254	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13259	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13261	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13251	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13255	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13260	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13262	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13263	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13268	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13264	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13269	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13270	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13271	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13272	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13273	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13276	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13274	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13277	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13278	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13279	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13280	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13283	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13281	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13284	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13285	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13286	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13291	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13294	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13295	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	13287	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13292	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13295	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13296	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13298	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13297	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13299	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13306	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13308	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13310	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13312	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13300	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13307	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13309	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13311	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13313	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13314	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13317	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13315	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13318	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13319	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13322	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13320	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13323	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13330	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13339	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13324	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13331	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13340	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13342	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13344	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13346	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13349	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13352	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13341	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13343	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13345	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13347	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13350	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13353	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13354	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13356	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13358	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13355	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13357	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13359	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13360	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	13362	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13360	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13361	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
 ag-base	13363	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13364	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13365	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13368	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13370	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13366	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13369	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13371	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13372	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13373	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13375	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13374	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13376	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13379	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13385	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13390	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13377	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13380	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13386	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13391	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13392	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13399	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13393	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13400	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13406	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13409	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13401	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13407	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13410	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13411	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13416	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13412	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13417	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13418	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13419	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13420	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	13421	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13423	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13420	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13421	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ag-base	13422	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13424	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13428	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13425	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13429	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13432	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13430	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13433	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13436	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13434	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13437	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13445	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13447	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13451	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13459	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13470	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13472	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13438	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13446	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13448	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13452	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13460	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13471	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13473	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13474	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13476	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13474	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13475	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13477	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13478	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13479	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13480	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13481	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13482	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13486	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13491	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13483	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13487	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13492	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13493	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13494	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13495	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13496	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13497	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13501	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13498	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13502	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13503	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13504	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13506	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13508	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13505	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13507	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13509	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13510	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13511	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13512	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13513	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13514	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13515	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13514	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13515	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13516	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13519	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13521	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13517	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13520	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13522	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13526	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13523	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13527	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13533	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13549	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13528	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13534	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13550	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13551	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13552	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13553	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13554	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13556	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13558	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13555	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13557	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13559	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13560	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13562	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13561	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13563	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13564	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13565	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13568	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13570	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13578	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13580	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13582	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13566	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13569	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13571	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13579	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13581	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13583	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13595	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13599	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13613	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13584	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13596	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13600	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13614	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13615	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13616	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13617	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13618	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13622	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13619	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13623	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13624	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13628	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13625	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13629	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13630	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13632	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13631	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13633	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13634	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13636	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13635	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13637	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13640	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13638	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13641	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13642	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13643	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -4239,312 +4239,312 @@ ag-base	13644	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13645	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13646	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13647	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13649	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13652	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13661	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	13664	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13680	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13648	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13650	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13653	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13662	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	13665	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13681	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13688	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13692	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13697	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13700	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13702	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13682	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13689	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13693	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13698	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13701	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13703	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13715	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13717	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13704	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13716	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13718	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13719	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13720	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13721	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13722	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13724	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13731	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13735	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13738	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
-ag-base	13739	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13750	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13752	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13758	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13762	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13765	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13725	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13732	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13736	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13739	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
+ag-base	13740	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13751	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13753	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13759	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13763	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13766	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13767	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13768	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13769	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13771	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13776	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13778	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13780	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13783	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13785	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13770	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13772	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	13777	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13779	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13781	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13784	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13786	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13787	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13788	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13791	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13789	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13792	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13793	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13794	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13796	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13798	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13794	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13795	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	13797	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13799	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13800	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13804	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13801	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13805	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13806	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13815	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13818	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13827	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13831	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13833	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13807	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13816	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13819	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13828	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13832	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13834	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13839	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13842	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13835	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13840	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13843	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13847	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13844	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13848	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13849	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13850	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13851	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13860	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	13869	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13852	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13861	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	13870	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13876	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13878	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13883	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13891	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13871	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13877	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13879	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13884	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13892	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13897	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13893	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13898	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13905	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	13918	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13946	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	13947	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13899	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13906	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	13919	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13947	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-base	13948	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13949	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	13950	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13961	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13964	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13969	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13982	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13985	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13988	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13991	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13993	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	13998	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14029	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14030	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14037	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13951	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13962	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13965	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13970	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13983	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13986	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13989	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13992	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13994	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	13999	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14030	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14031	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	14038	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14043	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14052	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14053	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14055	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14039	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14044	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14053	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14054	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14056	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14060	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14063	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14057	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14061	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14064	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14066	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14070	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14065	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14067	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14071	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14074	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14076	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14086	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14089	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14100	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14124	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14135	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14138	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14150	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14154	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14072	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14075	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14077	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14087	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14090	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14101	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14125	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14136	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14139	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14151	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14155	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14160	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14166	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14183	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14190	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14195	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14156	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14161	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14167	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14184	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14191	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14196	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14198	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14197	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14199	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14200	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14202	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14201	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14203	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14204	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14206	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14219	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14226	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14242	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14244	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14245	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14247	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14254	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14205	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14207	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14220	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14227	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14243	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14245	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14246	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14248	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14255	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14258	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14256	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14259	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14260	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14261	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14266	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14270	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14279	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14262	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14267	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14271	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14280	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14281	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14284	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14282	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14285	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14290	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14298	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14286	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14291	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	14299	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14303	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14305	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14300	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14304	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14306	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14310	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14313	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14320	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14326	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14328	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14339	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	14346	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14353	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14307	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14311	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14314	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14321	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14327	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14329	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14340	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ag-base	14347	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	14354	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14371	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14382	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14389	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14395	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14397	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14399	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14355	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14372	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14383	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14390	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14396	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14398	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14400	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14401	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14404	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14402	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14405	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14420	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14424	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14406	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14421	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14425	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14428	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14432	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14442	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14446	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14464	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14467	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14494	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14502	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14426	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14429	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14433	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14443	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14447	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14465	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14468	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14495	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14503	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14508	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14512	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	14517	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14504	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14509	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14513	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	14518	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	14523	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14558	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14563	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14567	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14568	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14519	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14524	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14559	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14564	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14568	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	14569	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14571	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14573	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14583	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14590	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14600	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14570	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14572	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14574	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14584	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14591	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	14601	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14602	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14603	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14604	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14605	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14621	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	14630	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14632	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14637	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14645	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14667	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14679	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	14707	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	14717	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	14758	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	14762	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	14765	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14807	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	14839	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	14852	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14606	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14622	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14631	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14633	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14638	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14646	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14668	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14680	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14708	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14718	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	14759	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	14763	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	14766	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	14808	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14840	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
 ag-base	14853	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	14890	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	14854	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	14891	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	14898	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	14963	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	15022	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-ag-base	15105	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
-ag-base	15240	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	15364	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	15634	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	15640	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	15715	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	15842	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16086	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16194	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16231	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	16247	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16251	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16261	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16265	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	14892	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	14899	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	14964	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	15023	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
+ag-base	15106	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ag-base	15241	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	15365	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	15635	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	15641	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	15716	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	15843	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16087	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16195	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16232	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	16248	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16252	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16262	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16266	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16267	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16271	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16276	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16280	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16281	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16268	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16272	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16277	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16281	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16282	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16283	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16284	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16285	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16284	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16285	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16286	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16287	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16287	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16288	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16289	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16291	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16294	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16290	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16292	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16295	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16296	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16297	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16298	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16299	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16300	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16306	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16312	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16301	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16307	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16313	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16314	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16315	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16316	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16315	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16316	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16317	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16318	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16329	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16334	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16341	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16349	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16319	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16330	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16335	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16342	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-base	16350	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16353	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16355	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16357	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16363	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16368	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16376	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16382	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16392	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16402	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16411	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16351	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16354	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16356	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16358	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16364	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16369	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16377	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16383	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16393	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16403	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16412	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16414	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16416	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16419	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16421	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16413	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16415	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16417	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16420	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16422	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16423	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16470	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16485	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16424	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16471	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16486	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16487	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16488	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16489	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16497	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16501	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16490	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16498	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16502	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16505	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16503	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16506	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16507	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16508	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -4554,36 +4554,36 @@ ag-base	16511	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16512	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16513	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16514	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16516	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16518	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16515	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16517	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16519	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16520	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16521	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16522	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16542	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	16523	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16543	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	16544	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16595	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16544	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	16545	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16596	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16607	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16613	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16597	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16608	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16614	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16620	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16663	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	16673	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16715	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16726	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16615	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16621	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16664	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	16674	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16716	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	16727	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16748	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	16728	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16749	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	16754	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16750	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-base	16755	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16756	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16757	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16758	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16767	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16775	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	16778	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16759	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16768	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16776	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-base	16779	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16780	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16781	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -4594,24 +4594,24 @@ ag-base	16785	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16786	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16787	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	16788	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	16793	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
-ag-base	16891	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	16893	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17229	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	17345	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17379	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17385	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17395	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17397	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	17399	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	17401	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	17403	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	17405	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-base	17409	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17709	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16789	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	16794	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
+ag-base	16892	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	16894	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17230	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	17346	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17380	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17386	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17396	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17398	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	17400	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	17402	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	17404	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	17406	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-base	17410	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	17710	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17711	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17715	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17712	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17716	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17717	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17718	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -4623,80 +4623,81 @@ ag-base	17723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17724	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17725	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17726	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17886	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17888	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17727	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17887	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17889	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	17900	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-ag-base	17913	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17916	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17920	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17924	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17926	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17930	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17890	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	17901	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
+ag-base	17914	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17917	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17921	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17925	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17927	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	17931	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17934	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17955	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17964	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17975	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	17998	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	18005	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	18021	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	18030	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	18041	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17932	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17935	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17956	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17965	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17976	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	17999	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	18006	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	18022	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	18031	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	18042	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	18079	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	18082	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	18201	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	18330	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	18043	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	18080	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	18083	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	18202	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-base	18331	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	18332	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	18370	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	18445	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	18490	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-base	18787	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	19415	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19429	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	18333	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	18371	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	18446	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	18491	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-base	18788	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	19416	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	19430	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	19431	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19435	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19437	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19439	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	19432	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	19436	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	19438	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	19440	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19443	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19445	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	19441	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	19444	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	19446	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	19447	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	19452	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	43198	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43200	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43201	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43213	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43215	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43222	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43224	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43225	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43227	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43228	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43229	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43234	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43235	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	19448	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-base	19453	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	43236	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43240	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43241	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43244	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43245	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43238	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43239	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	43251	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43252	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43256	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43257	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43258	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43259	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43253	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	43260	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43261	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	43262	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43270	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	43271	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43263	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43265	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43266	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43267	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43272	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	43273	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43274	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43278	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43279	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43282	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43283	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43289	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43290	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43294	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43295	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43296	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43297	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43298	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43299	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43300	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43308	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43309	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	43311	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-tracking	9	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	10	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	11	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -4897,299 +4898,298 @@ ag-tracking	519157	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualificat
 ag-tracking	519158	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519159	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-tracking	519161	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	519238	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519239	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519260	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519240	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519261	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519390	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519400	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519410	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519414	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519419	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519449	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519262	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519391	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519401	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519411	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519415	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519420	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519450	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519451	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519452	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519460	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519475	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519499	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519507	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519453	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519461	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519476	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519500	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519508	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519550	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519587	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519602	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519623	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519625	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519631	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519509	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519551	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519588	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519603	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519624	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519626	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519632	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519633	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519664	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519634	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519665	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519673	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519676	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519685	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519691	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519699	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519717	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519734	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519666	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519674	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519677	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519686	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519692	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519700	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519718	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519735	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519755	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519760	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519784	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519814	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519736	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519756	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519761	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519785	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519815	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519833	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519816	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519834	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519838	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519845	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519847	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519860	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519878	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519903	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519835	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519839	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519846	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519848	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519861	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519879	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519904	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519910	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519905	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519911	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519912	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519913	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519914	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519920	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519964	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
-ag-tracking	519965	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519915	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519921	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519965	ubo	match-case	SEMANTIC_GAP	match-case forces regex machinery
 ag-tracking	519966	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519967	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519968	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	519969	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	519980	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520007	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520019	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520022	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520039	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519970	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	519981	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520008	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520020	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520023	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520040	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520041	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520045	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520091	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520122	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520138	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520150	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520153	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520042	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520046	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520092	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520123	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520139	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520151	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520154	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520163	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520155	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520164	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520196	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520165	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520197	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520206	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520215	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520219	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520242	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520265	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520284	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520305	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520198	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520207	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520216	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520220	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520233	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520243	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520266	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520285	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520306	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520307	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520326	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520383	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520440	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520442	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520454	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520519	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520539	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520308	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520327	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520384	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520441	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520443	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520455	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520520	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520540	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520573	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520581	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520615	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520627	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520641	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520541	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520574	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520582	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520616	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520628	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520642	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520654	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520643	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520655	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520663	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520656	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520664	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520671	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520676	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520665	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520672	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520677	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520684	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520686	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520690	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520678	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520685	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520687	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520691	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520692	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520706	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520717	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520719	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520734	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520759	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520786	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520693	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520707	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520718	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520720	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520735	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520760	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520787	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520820	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520788	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520821	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520862	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520822	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520863	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520864	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520874	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520885	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520865	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520875	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520886	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520890	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520904	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520887	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520891	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520905	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520906	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520907	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520908	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520920	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520924	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520944	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520951	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520956	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520963	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520975	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520985	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520909	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520921	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520925	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520945	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520952	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520957	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520964	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520976	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	520986	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520992	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	520996	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521002	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521018	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521039	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521057	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520987	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520993	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	520997	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521003	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521019	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521040	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521058	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521063	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521068	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521059	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521064	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521069	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521079	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521096	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521070	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521080	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521097	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521107	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	521130	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521133	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521139	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521202	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521226	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521098	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521108	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	521131	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521134	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521140	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521203	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521227	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521228	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521229	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521252	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521268	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521233	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521253	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521269	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521270	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521271	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521272	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521273	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521274	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521297	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521275	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521298	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521355	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521384	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521402	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521299	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521356	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521385	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521403	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521404	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	521405	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521480	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	521553	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521608	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-ag-tracking	521671	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	521735	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	522990	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-tracking	523806	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-ag-tracking	524821	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-tracking	521406	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521481	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	521554	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521609	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
+ag-tracking	521672	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	521736	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	522991	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-tracking	523807	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ag-tracking	524822	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524823	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524824	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524825	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-tracking	524827	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-tracking	524830	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-tracking	524826	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-tracking	524828	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-tracking	524831	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524832	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524833	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-tracking	524837	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-tracking	524834	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524838	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524839	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-tracking	524843	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-ag-tracking	524845	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-tracking	524840	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-tracking	524844	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-tracking	524846	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-tracking	524848	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-tracking	524852	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-tracking	525323	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	524847	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-tracking	524849	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-tracking	524853	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-tracking	525324	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	525325	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	525327	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	525329	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525326	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525328	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	525330	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	525331	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	525336	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	525338	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	525345	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	525351	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525332	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525337	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525339	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	525346	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	525352	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	525394	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526729	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525353	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	525395	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526724	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526730	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526732	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526731	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526733	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526760	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526822	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526826	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526859	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526888	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526904	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526916	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526933	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	526734	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526761	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526823	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526827	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526860	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526889	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526905	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526917	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526934	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-tracking	526935	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	526941	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	526960	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526966	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526974	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526936	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	526942	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	526961	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526967	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526975	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526976	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526991	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526977	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526992	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	526997	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	526993	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526998	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	526999	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527000	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527001	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527002	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527007	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527003	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527008	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527009	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527010	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527011	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527012	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527013	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527016	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527042	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527049	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527014	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527017	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527043	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-tracking	527050	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527056	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527051	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527057	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527064	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527081	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527058	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527065	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527082	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527091	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527083	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527092	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527173	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527194	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527226	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527093	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527174	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527195	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527227	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527254	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527270	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527424	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527228	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527255	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527271	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	527425	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-tracking	527426	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527439	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527560	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527665	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527671	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527427	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527440	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527561	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527666	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-tracking	527672	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 ag-tracking	527673	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527703	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527709	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527739	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527771	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527889	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-ag-tracking	527909	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	527951	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532131	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527674	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527704	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527710	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527740	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527772	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527890	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-tracking	527910	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	527952	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532132	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532133	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532134	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -5219,20 +5219,21 @@ ag-tracking	532157	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualificat
 ag-tracking	532158	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532159	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532160	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532180	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532183	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532161	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532181	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532184	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532185	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532186	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532188	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532193	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532187	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532189	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532194	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532195	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532205	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532196	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532206	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-tracking	532208	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532207	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532209	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	532210	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ag-tracking	532211	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	1614	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	1615	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	1617	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -9169,10 +9170,7 @@ ag-annoyances	33420	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nest
 ag-annoyances	33426	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-annoyances	33442	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	33450	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
-easyprivacy	5904	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
-easyprivacy	9946	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9947	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9948	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	5905	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 easyprivacy	9949	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9950	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9951	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -9200,21 +9198,24 @@ easyprivacy	9972	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualificatio
 easyprivacy	9973	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9974	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9975	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9979	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9981	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9976	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9977	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9978	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9982	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9983	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9984	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9985	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9986	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9990	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9991	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9992	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9998	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	9999	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	10000	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9987	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9989	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9993	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9994	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	9995	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	10001	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	10002	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	10003	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-easyprivacy	10004	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	10005	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	10006	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+easyprivacy	10007	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 fanboy-annoyances	1116	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 fanboy-annoyances	1117	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 fanboy-annoyances	1118	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -80680,11 +80681,6 @@ scam-blocklist	1872	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 scam-blocklist	1874	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 scam-blocklist	1876	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 scam-blocklist	1878	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-scam-blocklist	1880	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-scam-blocklist	1882	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-scam-blocklist	1884	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-scam-blocklist	1886	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
-scam-blocklist	1888	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-badware	230	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-badware	232	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-badware	260	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits

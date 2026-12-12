@@ -1,6 +1,6 @@
 {
-  "build_id": "039d8b52bbc7a6593c5b2ca21c394af0394e73e6cfe6401329415e11587d4729",
-  "config_hash": "69e6706eb810872890b416ec48031bb9670de253b98369244dd1dadc0da4e7e8",
+  "build_id": "c19d5a9431a425bc3b94c67e296740818901dd3fd65b284df58bc5c5ff5323ba",
+  "config_hash": "592bf305d5d41eaad814733cdc4c4f6b0f2c08e43e163204b2d447fa857927b1",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
   "lists_lock_hash": "ccd0676e866561a8bfd4849525315461b63ab2b24dadf020dc3408245608d08f",
   "adblock_version": "=0.13.7",
@@ -15080,10 +15080,10 @@
     "candidate_opt_bytes": 47127485,
     "admitted_noopt_bytes": 54256237,
     "candidate_noopt_bytes": 47127557,
-    "admitted_build_ms": 753,
-    "candidate_build_ms": 643,
-    "admitted_qps": 188625.0803218407,
-    "candidate_qps": 190536.9331181749,
+    "admitted_build_ms": 602,
+    "candidate_build_ms": 518,
+    "admitted_qps": 280226.15217447525,
+    "candidate_qps": 289803.67803549714,
     "emit_order": "compiler-friendly-v1"
   }
 }

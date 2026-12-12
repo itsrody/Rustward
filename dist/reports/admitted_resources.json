@@ -319,6 +319,17 @@
     "reason": null
   },
   {
+    "name": "googlesyndication_adsbygoogle.js",
+    "canonical_name": "googlesyndication_adsbygoogle.js",
+    "grade": "standard",
+    "digest": "b7789a92c04d7cdc596b3d7f940bec01a7d8382479aac6f0eebdbcc4d72b7c2e",
+    "permission": 0,
+    "source_id": "ag-base",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "noop.js",
     "canonical_name": "noop.js",
     "grade": "standard",

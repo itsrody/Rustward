@@ -563,6 +563,11 @@ impl Pipeline {
                 }
             }
         }
+        // Sync admission.baseline with rewrite.rules so VERIFY compares identical
+        // rule sets. Rewrite (e.g., type_union) may merge or remove rules, and
+        // baseline must match exactly what's emitted.
+        admission.baseline = rewrite.rules.clone();
+
         plugin_manager.after_stage(
             PipelineStage::Rewrite,
             &mut PluginContext::new(config.clone()),

@@ -63,6 +63,7 @@ dir = "plugins"
 
 [rewrite]
 enabled = [
+    "type_union",
     "domain_union",
     "exception_type_union",
     "exception_domain_union",

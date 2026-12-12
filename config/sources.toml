@@ -133,7 +133,7 @@ regex_fusion = false
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
-sha256 = "80e2b2163b3266a83505d50ccf69bcffb10e95d927fd8bcb3b8638721f47e581"
+sha256 = "332d632cde4a2852cd186a6c52ad68e7ee55b2a6c9d65a46e123652033a00f8a"
 dialect = "ubo"
 format = "standard"
 priority = 100
@@ -333,7 +333,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "oisd-big"
 url = "https://big.oisd.nl/"
-sha256 = "54a4796e7ed5a0c59c89be73bb1aabc701064fad5d082ab6632bb8372196b573"
+sha256 = "3db26c0aa59519c003bece880278a4739bf41d4fa5c6f943f5f05702df462e31"
 dialect = "abp"
 format = "standard"
 priority = 67

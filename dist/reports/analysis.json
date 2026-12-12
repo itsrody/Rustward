@@ -10,19 +10,19 @@
     "cosmetic_rules": 45589,
     "directives": 101,
     "effective_cosmetic_rules": 85190,
-    "effective_network_rules": 1002443,
-    "eligible": 1044887,
+    "effective_network_rules": 1002435,
+    "eligible": 1044879,
     "empty_lines": 4073,
     "excluded_by_gate": 44737,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "metadata": 38,
-    "network_rules": 833456,
+    "network_rules": 833458,
     "output_fast_native_css": 45312,
     "output_light_procedural": 277,
     "parse_errors": 1981,
-    "raw_lines": 1152242,
+    "raw_lines": 1152234,
     "semantic_gaps_accepted": 68562,
     "semantic_gaps_accepted_all": 68560,
     "semantic_gaps_accepted_ubo_bare_hostname": 2,
@@ -41,9 +41,9 @@
     "semantic_gaps_unresolved_xpath": 27
   },
   "dialects": {
-    "abp": 213763,
+    "abp": 213749,
     "hosts": 120933,
-    "ubo": 817546
+    "ubo": 817552
   },
   "gaps": {
     "all:SEMANTIC_GAP": 68560,
@@ -61,6 +61,6 @@
     "xpath:SEMANTIC_GAP": 27
   },
   "eligibility": {
-    "ELIGIBLE": 1044887
+    "ELIGIBLE": 1044879
   }
 }

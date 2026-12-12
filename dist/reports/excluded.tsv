@@ -6099,305 +6099,305 @@ ag-base	21111	ubo	ADDON_EXCLUDED	addon `anti-bait-bare-rules`: bare rule defeats
 ag-base	21308	ubo	ADDON_EXCLUDED	addon `anti-bait-bare-rules`: bare rule defeats upstream ##.adslot_1:not(.text-ad)	##.adslot_1
 ag-base	21339	ubo	ADDON_EXCLUDED	addon `anti-bait-bare-rules`: bare rule defeats upstream ##.adunit:not(.text-ad)	##.adunit
 ag-base	21722	ubo	ADDON_EXCLUDED	addon `anti-bait-bare-rules`: bare rule defeats upstream ##.google-ad:not(.testAd)	##.google-ad
-ag-base	31887	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=12244340895086756087)	||monetag.com^
-ag-base	39093	ubo	REGEX	regex rules are not fast-native	||opera.com^*PWNgames$document
-ag-base	39104	ubo	REGEX	regex rules are not fast-native	||stake.com/*&clickId=$document
-ag-base	39109	ubo	REGEX	regex rules are not fast-native	||warthunder.com/*&utm_id=$document
-ag-base	39518	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/[a-z]{10,}\.(cfd|click|cyou|online|pro|qpon|rest|shop|site|space|store|top|website|xyz)\/\d{6,}\/\d{6,}\/[a-z]$/$media,3p
-ag-base	39525	ubo	PARSE_ERROR	network filter error: unrecognised option	||24click.top^$popup
-ag-base	39526	ubo	PARSE_ERROR	network filter error: unrecognised option	||adfractal.com^$popup
-ag-base	39527	ubo	PARSE_ERROR	network filter error: unrecognised option	||adnxs-simple.com^$popup
-ag-base	39528	ubo	PARSE_ERROR	network filter error: unrecognised option	||animeapp.org^$popup
-ag-base	39529	ubo	PARSE_ERROR	network filter error: unrecognised option	||asiafilm.org^$popup
-ag-base	39530	ubo	PARSE_ERROR	network filter error: unrecognised option	||bbcwebhosting.com^$popup
-ag-base	39531	ubo	PARSE_ERROR	network filter error: unrecognised option	||betshucklean.com^$popup
-ag-base	39532	ubo	PARSE_ERROR	network filter error: unrecognised option	||bufingarribes.com^$popup
-ag-base	39533	ubo	PARSE_ERROR	network filter error: unrecognised option	||cactusheadroomscaling.com^$popup
-ag-base	39534	ubo	PARSE_ERROR	network filter error: unrecognised option	||celestialtechdev.surf^$popup
-ag-base	39535	ubo	PARSE_ERROR	network filter error: unrecognised option	||childrendreami.com^$popup
-ag-base	39536	ubo	PARSE_ERROR	network filter error: unrecognised option	||condles-temark.com^$popup
-ag-base	39537	ubo	PARSE_ERROR	network filter error: unrecognised option	||cr-brands.net^$popup
-ag-base	39538	ubo	PARSE_ERROR	network filter error: unrecognised option	||crdefault1.com^$popup
-ag-base	39539	ubo	PARSE_ERROR	network filter error: unrecognised option	||crn77.com^$popup
-ag-base	39540	ubo	PARSE_ERROR	network filter error: unrecognised option	||diagramjawlineunhappy.com^$popup
-ag-base	39541	ubo	PARSE_ERROR	network filter error: unrecognised option	||doubleclick.net^$popup
-ag-base	39542	ubo	PARSE_ERROR	network filter error: unrecognised option	||drinvexis.com^$popup
-ag-base	39543	ubo	PARSE_ERROR	network filter error: unrecognised option	||effectiveratecpm.com^$popup
-ag-base	39544	ubo	PARSE_ERROR	network filter error: unrecognised option	||erlclick.com^$popup
-ag-base	39545	ubo	PARSE_ERROR	network filter error: unrecognised option	||eshkol.io^$popup
-ag-base	39546	ubo	PARSE_ERROR	network filter error: unrecognised option	||faitournibbler.rest^$popup
-ag-base	39547	ubo	PARSE_ERROR	network filter error: unrecognised option	||fractionfridgejudiciary.com^$popup
-ag-base	39548	ubo	PARSE_ERROR	network filter error: unrecognised option	||gadssystems.com^$popup
-ag-base	39549	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamebassadors.network^$popup
-ag-base	39550	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamerhit.co^$popup
-ag-base	39551	ubo	PARSE_ERROR	network filter error: unrecognised option	||gml-grp.com^$popup
-ag-base	39552	ubo	PARSE_ERROR	network filter error: unrecognised option	||goaffnk.com^$popup
-ag-base	39553	ubo	PARSE_ERROR	network filter error: unrecognised option	||goosebomb.com^$popup
-ag-base	39554	ubo	PARSE_ERROR	network filter error: unrecognised option	||hai8g.com^$popup
-ag-base	39555	ubo	PARSE_ERROR	network filter error: unrecognised option	||html-load.com^$popup
-ag-base	39556	ubo	PARSE_ERROR	network filter error: unrecognised option	||imghst-de.com^$popup
-ag-base	39557	ubo	PARSE_ERROR	network filter error: unrecognised option	||madurird.com^$popup
-ag-base	39558	ubo	PARSE_ERROR	network filter error: unrecognised option	||mgw5jk0m.xyz^$popup
-ag-base	39559	ubo	PARSE_ERROR	network filter error: unrecognised option	||nekochat.cloud^$popup
-ag-base	39560	ubo	PARSE_ERROR	network filter error: unrecognised option	||ntesgsght.com^$popup
-ag-base	39561	ubo	PARSE_ERROR	network filter error: unrecognised option	||osarmapa.net^$popup
-ag-base	39562	ubo	PARSE_ERROR	network filter error: unrecognised option	||pemsrv.com^$popup
-ag-base	39563	ubo	PARSE_ERROR	network filter error: unrecognised option	||perispro.com^$popup
-ag-base	39564	ubo	PARSE_ERROR	network filter error: unrecognised option	||playerhit.co^$popup
-ag-base	39565	ubo	PARSE_ERROR	network filter error: unrecognised option	||playhere.win^$popup
-ag-base	39566	ubo	PARSE_ERROR	network filter error: unrecognised option	||rabon.org^$popup
-ag-base	39567	ubo	PARSE_ERROR	network filter error: unrecognised option	||riskaudioblinked.com^$popup
-ag-base	39568	ubo	PARSE_ERROR	network filter error: unrecognised option	||searchapp.website^$popup
-ag-base	39569	ubo	PARSE_ERROR	network filter error: unrecognised option	||she-want-fuck.com^$popup
-ag-base	39570	ubo	PARSE_ERROR	network filter error: unrecognised option	||shuanshu.com.com^$popup
-ag-base	39571	ubo	PARSE_ERROR	network filter error: unrecognised option	||sowve.com^$popup
-ag-base	39572	ubo	PARSE_ERROR	network filter error: unrecognised option	||tcliktrc.online^$popup
-ag-base	39573	ubo	PARSE_ERROR	network filter error: unrecognised option	||thebrowsergame.com^$popup
-ag-base	39574	ubo	PARSE_ERROR	network filter error: unrecognised option	||tnkexchange.com^$popup
-ag-base	39575	ubo	PARSE_ERROR	network filter error: unrecognised option	||tsyndicate.com^$popup
-ag-base	39576	ubo	PARSE_ERROR	network filter error: unrecognised option	||twigwisp.com^$popup
-ag-base	39577	ubo	PARSE_ERROR	network filter error: unrecognised option	||twinrdengine.com^$popup
-ag-base	39578	ubo	PARSE_ERROR	network filter error: unrecognised option	||u5s5.com^$popup
-ag-base	39579	ubo	PARSE_ERROR	network filter error: unrecognised option	||upuplet.net^$popup
-ag-base	39580	ubo	PARSE_ERROR	network filter error: unrecognised option	||uspiix.com^$popup
-ag-base	39581	ubo	PARSE_ERROR	network filter error: unrecognised option	||warthunder.com/*utm_id=$popup
-ag-base	39582	ubo	PARSE_ERROR	network filter error: unrecognised option	||xtendmedia.com^$popup
-ag-base	39583	ubo	PARSE_ERROR	network filter error: unrecognised option	||23.109.150.208^$popup
-ag-base	39737	ubo	REGEX	regex rules are not fast-native	||google.*/pagead/lvz?
-ag-base	39762	ubo	REGEX	regex rules are not fast-native	||jwpcdn.com/player/*/googima.js
-ag-base	39821	ubo	REGEX	regex rules are not fast-native	||ssl-images-amazon.com/images/*/DAsf-
-ag-base	39876	ubo	REGEX	regex rules are not fast-native	||z3x-team.com/wp-content/*-banner-
-ag-base	39884	ubo	REGEX	regex rules are not fast-native	||cloudfront.net/*.min.css$script,3p
-ag-base	40206	ubo	PARSE_ERROR	network filter error: unrecognised option	||s.click.aliexpress.com/e/*?dp=$popup
-ag-base	40207	ubo	PARSE_ERROR	network filter error: unrecognised option	||stake.com/*&clickId=$popup
-ag-base	40310	ubo	REGEX	regex rules are not fast-native	||api.coinmarketcap.com/content/*/ad-banner/
-ag-base	40314	ubo	REGEX	regex rules are not fast-native	||aps.dz/en/_next/*banner$image
-ag-base	40336	ubo	REGEX	regex rules are not fast-native	||chatgpt.com/backend-api/bazaar/*/ads
-ag-base	40338	ubo	REGEX	regex rules are not fast-native	||cloudfront.net^*/sponsors/$domain=pbs.org
-ag-base	40342	ubo	REGEX	regex rules are not fast-native	||dailymail.co.uk^*/linkListItem-$domain=thisismoney.co.uk
-ag-base	40343	ubo	REGEX	regex rules are not fast-native	||dev.to^*/billboards/post_body_bottom^
-ag-base	40351	ubo	REGEX	regex rules are not fast-native	||ebaystatic.com^*/ScandalJS-
-ag-base	40359	ubo	REGEX	regex rules are not fast-native	||filemoon.*/js/baf.js
-ag-base	40375	ubo	REGEX	regex rules are not fast-native	||igg-games.*/maven/
-ag-base	40378	ubo	REGEX	regex rules are not fast-native	||immoweb.be/*/dpg/
-ag-base	40403	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/dash.mpd^$domain=cnn.com
-ag-base	40404	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/main.mpd^$domain=cnn.com
-ag-base	40410	ubo	REGEX	regex rules are not fast-native	||nrl.com^*/sponsors/
-ag-base	40411	ubo	REGEX	regex rules are not fast-native	||numista.com/*/banners/$image
-ag-base	40420	ubo	REGEX	regex rules are not fast-native	||paypalobjects.com/web/res/*/js/ad.js
-ag-base	40423	ubo	REGEX	regex rules are not fast-native	||pexels.com^*/sponsored-media/
-ag-base	40430	ubo	REGEX	regex rules are not fast-native	||prd.media.cnn.com/global/*/dash.mpd$domain=cnn.com
-ag-base	40436	ubo	REGEX	regex rules are not fast-native	||putlocker.*/banner/static/
-ag-base	40437	ubo	REGEX	regex rules are not fast-native	||putlocker.*/sab_
-ag-base	40443	ubo	REGEX	regex rules are not fast-native	||s-opgg-kit.op.gg/gnb/config/*/lol.ads.json
-ag-base	40451	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
-ag-base	40459	ubo	REGEX	regex rules are not fast-native	||startpage.com^*/afs/
-ag-base	40474	ubo	REGEX	regex rules are not fast-native	||truthsocial.com^*/ads^
-ag-base	40488	ubo	REGEX	regex rules are not fast-native	||x.com/*/videoads/
-ag-base	40495	ubo	REGEX	regex rules are not fast-native	/\/[0-9a-f]{32}\/invoke\.js/$script,3p
-ag-base	40516	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=1337x.buzz|adblockeronstape.me|adblockeronstreamtape.me|adblockeronstrtape.xyz|adblockplustape.com|adblockplustape.xyz|adblockstreamtape.art|adblockstreamtape.fr|adblockstreamtape.site|adblocktape.online|adblocktape.store|adblocktape.wiki|advertisertape.com|animeworld.biz|antiadtape.com|atrocidades18.net|cloudemb.com|cloudvideo.tv|d000d.com|databasegdriveplayer.xyz|datanodes.to|dembed1.com|diampokusy.com|dirproxy.info|dood.la|dood.li|dood.pm|dood.re|dood.sh|dood.so|dood.to|dood.watch|dood.wf|dood.ws|dood.yt|doods.pro|dooood.com|ds2play.com|embedsito.com|fembed-hd.com|file-upload.com|filemoon.sx|geoip.redirect-ads.com|gettapeads.com|gogoanime.lol|gogoanime.nl|haes.tech|hubfiles.ws|hydrax.xyz|katfile.com|kissanime.lol|livetv498.me|loader.to|luluvdo.com|mega4upload.net|mixdroop.co|mixdrop.ag|mixdrop.bz|mixdrop.click|mixdrop.club|mixdrop.nu|mixdrop.ps|mixdrop.si|mixdrop.sx|mixdrop.to|mixdrp.co|mixdrp.to|noblocktape.com|okru.link|oneproxy.org|piracyproxy.biz|piraproxy.info|pixroute.com|playtube.ws|sbfast.com|sbplay2.xyz|sbthe.com|scloud.online|shavetape.cash|slmaxed.com|ssbstream.net|stapadblockuser.info|stapadblockuser.xyz|stape.fun|stape.me|stapewithadblock.beauty|stapewithadblock.monster|stapewithadblock.xyz|strcloud.in|streamadblocker.cc|streamadblocker.com|streamadblocker.store|streamadblocker.xyz|streamlare.com|streamnoads.com|streamta.pe|streamtape.cc|streamtape.com|streamtape.to|streamtape.xyz|streamtapeadblock.art|streamtapeadblockuser.art|streamtapeadblockuser.homes|streamtapeadblockuser.monster|streamtapeadblockuser.xyz|strtape.cloud|strtapeadblocker.xyz|strtapewithadblock.art|strtapewithadblock.xyz|strtpe.link|supervideo.tv|suzihaza.com|tapeadsenjoyer.com|tapeadvertisement.com|tapeantiads.com|tapeblocker.com|tapelovesads.org|tapenoads.com|tapepops.com|tapewithadblock.com|tapewithadblock.org|theproxy.ws|trafficdepot.xyz|tubeload.co|un-block-voe.net|uproxy.co|upstream.to|upvid.biz|userload.co|vanfem.com|vgfplay.com|vidcloud9.com|vidlox.me|viewsb.com|vivo.sx|voe-unblock.com|voe-unblock.net|voe.sx|voeunblock1.com|voeunblock2.com|voiranime.com|watchsb.com|wiztube.xyz|wootly.ch|y2mate.is|ytmp3.sh
-ag-base	40517	ubo	PARSE_ERROR	network filter error: unrecognised option	||amazon-adsystem.com^$popup,domain=twitch.tv
-ag-base	40518	ubo	PARSE_ERROR	network filter error: unrecognised option	||bitskins.com^$popup,domain=hltv.org
-ag-base	40519	ubo	PARSE_ERROR	network filter error: unrecognised option	||facebook.com/ads/ig_redirect/$popup,domain=instagram.com
-ag-base	40520	ubo	PARSE_ERROR	network filter error: unrecognised option	||gg.bet^$popup,domain=cq-esports.com
-ag-base	40521	ubo	PARSE_ERROR	network filter error: unrecognised option	||notube.*/p/$popup
-ag-base	40522	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,domain=07c225f3.online|content-loader.com|css-load.com|html-load.cc|html-load.com|img-load.com
-ag-base	40527	ubo	REGEX	regex rules are not fast-native	||123av.*/assets/ad/
-ag-base	40614	ubo	REGEX	regex rules are not fast-native	||otomi-games.com/wp-content/uploads/*-Ad-728-
-ag-base	40623	ubo	REGEX	regex rules are not fast-native	||pornhub.*/_xa/ads
-ag-base	40653	ubo	REGEX	regex rules are not fast-native	||tube8.*/_xa/ads
-ag-base	40665	ubo	REGEX	regex rules are not fast-native	||xhaccess.com^*/vast?
-ag-base	40666	ubo	REGEX	regex rules are not fast-native	||xhamster.com*/vast?
-ag-base	40667	ubo	REGEX	regex rules are not fast-native	||xhamster.desi*/vast?
-ag-base	40668	ubo	REGEX	regex rules are not fast-native	||xhamster2.com*/vast?
-ag-base	40669	ubo	REGEX	regex rules are not fast-native	||xhamster3.com*/vast?
-ag-base	40670	ubo	REGEX	regex rules are not fast-native	||xhcdn.com/site/*/ntvb.gif
-ag-base	40681	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\.(club|news|live|online|store|tech|guru|cloud|bid|xyz|site|pro|info|online|icu|monster|buzz|fun|website|photos|re|casa|top|today|space|network|live|work|systems|ml|world|life)\/.*/$~media,domain=1vag.com|4tube.com|asianpornmovies.com|getsex.xxx|glam0ur.com|hclips.com|hdzog.com|homemadevids.org|hotmovs.com|justthegays.com|milfzr.com|porn555.com|pornforrelax.com|pornj.com|pornl.com|puporn.com|see.xxx|shemalez.com|sss.xxx|streanplay.cc|thegay.com|thegay.porn|tits-guru.com|tubepornclassic.com|tuberel.com|txxx.com|txxx.tube|upornia.com|vjav.com|voyeurhit.com|xozilla.com
-ag-base	40682	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/.*sw[0-9._].*/$script,xhr,domain=1vag.com|4tube.com|adult-channels.com|analdin.com|biguz.net|bogrodius.com|chikiporn.com|fantasti.cc|fuqer.com|fux.com|hclips.com|heavy-r.com|hog.tv|megapornx.com|milfzr.com|mypornhere.com|porn555.com|pornchimp.com|pornerbros.com|pornj.com|pornl.com|pornototale.com|porntube.com|sexu.com|sss.xxx|thisav.com|titkino.net|tubepornclassic.com|tuberel.com|tubev.sex|txxx.com|vidmo.org|vpornvideos.com|xozilla.com|youporn.lc|youpornhub.it|yourdailypornstars.com
-ag-base	40683	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/$script,subdocument,domain=3movs.com|4kporn.xxx|4tube.com|alotporn.com|alphaporno.com|alrincon.com|amateur8.com|anyporn.com|badjojo.com|bdsmstreak.com|bestfreetube.xxx|bigtitslust.com|bravotube.net|cockmeter.com|crazyporn.xxx|daftporn.com|ebony8.com|erome.com|exoav.com|fantasti.cc|fapality.com|fapnado.com|fetishshrine.com|freeporn8.com|gfsvideos.com|gotporn.com|hdporn24.org|hdpornmax.com|hdtube.porn|hellporno.com|hentai2w.com|hottorrent.org|hqsextube.xxx|hqtube.xxx|iceporn.com|imgderviches.work|imx.to|its.porn|katestube.com|lesbian8.com|love4porn.com|lustypuppy.com|manga18fx.com|manhwa18.cc|maturetubehere.com|megatube.xxx|milffox.com|momxxxfun.com|openloadporn.co|orsm.net|pervclips.com|porn-plus.com|porndr.com|pornicom.com|pornid.xxx|pornotrack.net|pornrabbit.com|pornwatchers.com|pornwhite.com|pussy.org|redhdtube.xxx|rule34.art|rule34pornvids.com|runporn.com|sexvid.porn|sexvid.pro|sexvid.xxx|sexytorrents.info|shameless.com|sleazyneasy.com|sortporn.com|stepmom.one|stileproject.com|str8ongay.com|tnaflix.com|urgayporn.com|vikiporn.com|wankoz.com|xbabe.com|xcafe.com|xhqxmovies.com|xxx-torrent.net|xxxdessert.com|xxxextreme.org|xxxonxxx.com|yourlust.com|youx.xxx|zbporn.com|zbporn.tv
-ag-base	40684	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
-ag-base	40685	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
-ag-base	40686	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.js|$domain=thegay.com
-ag-base	40687	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/provider.hlsjs.js|$domain=thegay.com
-ag-base	40688	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
-ag-base	40689	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
-ag-base	40690	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.js|$domain=thegay.com
-ag-base	40691	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/provider.hlsjs.js|$domain=thegay.com
-ag-base	40692	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/assets/preview*.js|$domain=thegay.com
-ag-base	40693	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/static/js/*.js|$domain=thegay.com
-ag-base	40696	ubo	PARSE_ERROR	network filter error: unrecognised option	|http*://*?$popup,3p,domain=forums.socialmediagirls.com|pornhub.com|redtube.com|tube8.com|youporn.com|youporngay.com
-ag-base	40697	ubo	PARSE_ERROR	network filter error: unrecognised option	||ashemaletube.com/o7x/$popup
-ag-base	40698	ubo	PARSE_ERROR	network filter error: unrecognised option	||nhentai.net/api/_/popunder?$popup
-ag-base	40699	ubo	PARSE_ERROR	network filter error: unrecognised option	||temu.com^$popup,domain=pornproxy.art
-ag-base	40700	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=hentai2read.com|porn-tube-club.com
-ag-base	43170	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	agoda.com##.PropertyCardItem:has(div:contains(Promoted))
-ag-base	43172	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	atlanticsuperstore.ca,fortinos.ca,loblaws.ca,maxi.ca,newfoundlandgrocerystores.ca,nofrills.ca,provigo.ca,realcanadiansuperstore.ca,valumart.ca,yourindependentgrocer.ca,zehrs.ca##.indiana-scroll-container > ul > li:has(.chakra-badge:contains(/Sponsorisé|Sponsored/))
-ag-base	43173	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	autotrader.co.uk##[data-testid="desktop-search"] li:has(span:contains(Ad))
-ag-base	43183	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	bleepingcomputer.com##.bc-heading:contains(ponsor Posts) + ul
-ag-base	43185	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	coolors.co##a:has(div:last-child:contains(Hide))
-ag-base	43187	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	dev.to##div[data-display-unit]:has(span:contains(Promoted))
-ag-base	43194	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	euronews.com##.m-object:has(.m-object__quote:contains(/In partnership with|En partenariat avec|Mit Unterstützung von|In collaborazione con|En colaboración con|Em parceria com|Совместно с|ile birlikte|Σε συνεργασία με|Együttműködésben a|با همکاری|بالمشاركة مع/))
-ag-base	43196	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	flipkart.com##.grid-formation:has(div:contains(AD))
-ag-base	43197	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	gamepadla.com##.pMain:has(> .relative > script:contains(gpdl_hb_all))
-ag-base	43199	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="Carousel_wrapper"]:contains(Promoted))
-ag-base	43200	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="ModuleSet_moduleSetContainer"]:contains(Promoted))
-ag-base	43201	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	instagram.com##div[style="max-height: inherit; max-width: inherit; display: none !important;"]:has(span:contains(Paid partnership))
-ag-base	43202	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43203	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43204	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43205	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"]> div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43206	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
-ag-base	43207	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__sub-description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
-ag-base	43208	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div[data-testid="mainFeed"] > div[data-display-contents="true"]:has(p:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
-ag-base	43212	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nextdoor.com##[data-v3-view-type="V3Wrapper"]:has(> [data-testid="feed-item-visibility-tracker"]:contains(Sponsored))
-ag-base	43213	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nordstrom.com##article:has(.Yw5es:contains(Sponsored))
-ag-base	43216	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	pinterest.com##div[data-grid-item]:has(a:contains(/(Ad|Sponsored|Sponsorisé|Gesponsert|Gesponsord|Promocionado|Patrocinado|Sponsorizzato|Sponsorowane|広告|贊助內容|赞助的 Pin 图|후원 핀|ממומן|قيد الدعم|Được tài trợ|प्रायोजित|স্পনসর করা|స్పాన్సర్ చేసారు|Спонсорований)[\u200B-\u200D\uFEFF]*$/))
-ag-base	43217	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	priceline.com##[data-testid="carousel-container"] > li:has(span:contains(/^Ad$/))
-ag-base	43223	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	search.yahoo.com##div.mb-28:has(span:contains(Ads))
-ag-base	43224	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	sephora.com##div[class^="css-"]:has(>a:has(span:contains(Sponsored)))
-ag-base	43228	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[class^="styles_productCardVariantMiniWrapper_"]:has(div.h-text-sm:contains(Sponsored))
-ag-base	43229	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="ListingPageProductListing"]:has(span:contains(Sponsored))
-ag-base	43230	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="addToCartSuccessModalRecommendationsTile"]:has(p.h-text-xs:contains(Sponsored))
-ag-base	43231	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.autoFitGoodsList > div:has(._2QlTgZaA:contains(/^AD$/))
-ag-base	43232	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.mainContent div:has(> .goods-container ._2QlTgZaA:contains(/^AD$/))
-ag-base	43233	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##li.splide__slide:has(._2QlTgZaA:contains(/^AD$/))
-ag-base	43234	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	timesofindia.indiatimes.com##div[data-type="in_view"]:has(> div > span:contains(Tired of too many ads?))
-ag-base	43236	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	twitter.com,x.com##h2[role="heading"]:contains(/Promoted|Gesponsert|Promocionado|Sponsorisé|Sponsorizzato|Promowane|Promovido|Реклама|Uitgelicht|Sponsorlu|Promotert|Promoveret|Sponsrad|Mainostettu|Sponzorováno|Promovat|Ajánlott|Προωθημένο|Dipromosikan|Được quảng bá|推廣|推广|推薦|推荐|プロモーション|프로모션|ประชาสมพนธ|परचरत|বজঞপত|تشہیر شدہ|مروج|تبلیغی|מקודם/)
-ag-base	43242	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	bing.com##li.b_algo:has(.rms_img[src*="id=ODLS.A2450BEC-5595-40BA-9F13-D9EC6AB74B9F"]):has(.tptt:contains(/^([Aa]mazon(\.[acdefinps][aeglnorst]m?\.?[abjmtu]?[kprux]?)?|Best Buy|Booking\.com|eBay|eDreams|Lenovo US|Trip\.com|Tripadvisor|Walmart)$/))
-ag-base	43243	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	tripadvisor.*##[data-automation="crossSellShelf"] div:has(> span:contains(Sponsored))
-ag-base	43245	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	walmart.*##div[role="group"]:has(div:contains(/Sponsored|Commandité/))
-ag-base	43247	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	yts.*##.col-lg-12:contains(/Please enable|indirirken/)
-ag-base	43248	ubo	ACTION_OPERATOR	DOM action operators are excluded	6abc.com,abc11.com,abc13.com,abc30.com,abc7.com,abc7chicago.com,abc7news.com,abc7ny.com,abcotvs.net##.nav.sticky:style(top:0px;)
-ag-base	43249	ubo	ACTION_OPERATOR	DOM action operators are excluded	dailystar.co.uk##[data-testid="commercial-above-header-box-1"]:remove()
-ag-base	43250	ubo	ACTION_OPERATOR	DOM action operators are excluded	distrowatch.com##.TablesTitle > div:not([style="padding"]):style(width:100%;)
-ag-base	43251	ubo	ACTION_OPERATOR	DOM action operators are excluded	euronews.com###o-site-hr__leaderboard-wallpaper.u-show-for-xlarge:remove()
-ag-base	43252	ubo	ACTION_OPERATOR	DOM action operators are excluded	ilmeteo.it###banner-mnz-topleft:style(height:80px;)
-ag-base	43253	ubo	ACTION_OPERATOR	DOM action operators are excluded	twitch.tv##.video-player--stream-display-ad_lower-third:style(height:100% !important;)
-ag-base	43693	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	reddxxx.com##.items-center:contains(/^ad$/)
-ag-base	43694	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	ashemaletube.com,boyfriendtv.com##head > style:contains(page-shell):remove()
-ag-base	43695	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com##body:style(cursor:default;)
-ag-base	43696	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell > *:style(pointer-events:auto;)
-ag-base	43697	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell:style(padding-top:0;background-image:none;cursor:auto;pointer-events:none;)
-ag-base	43698	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com##body:style(background-image:none;)
-ag-base	43699	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.content > div[class]:not([class*="-"]):style(min-height:40px !important;)
-ag-base	43700	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.top-content > div[class]:not([class*="-"]):style(min-height:40px !important;)
-ag-base	43701	ubo	ACTION_OPERATOR	DOM action operators are excluded	otomi-games.com##.clean-grid-grid-post:has(> [id^="otomi-"] + .clean-grid-grid-post-details-full):remove()
-ag-base	43715	ubo	REGEX	regex rules are not fast-native	@@||adm.fwmrm.net^*/videoadrenderer.$object,domain=cnbc.com|go.com|nbc.com|nbcnews.com
-ag-base	43718	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/prebid.min.js$domain=laurelberninteriors.com
-ag-base	43719	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/vendor/prebid/*/prebid.min.js$domain=laurelberninteriors.com
-ag-base	43721	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/sites/*/ads.min.js$domain=laurelberninteriors.com
-ag-base	43732	ubo	REGEX	regex rules are not fast-native	@@||adsales.snidigital.com/*/ads-config.min.js$script
-ag-base	43734	ubo	REGEX	regex rules are not fast-native	@@||adswizz.com/adswizz/js/SynchroClient*.js$script,3p,domain=jjazz.net|lamusica.com
-ag-base	43750	ubo	REGEX	regex rules are not fast-native	@@||autotrader.co.uk^*/advert$~3p
-ag-base	43751	ubo	REGEX	regex rules are not fast-native	@@||avclub.com^*/adManager.$script,~3p
-ag-base	43752	ubo	REGEX	regex rules are not fast-native	@@||bankofamerica.com^*?adx=$~3p,xhr
-ag-base	43754	ubo	REGEX	regex rules are not fast-native	@@||bbc.co.uk^*/adverts.js
-ag-base	43777	ubo	REGEX	regex rules are not fast-native	@@||connatix.com*/connatix.player.$script,domain=ebaumsworld.com|funker530.com|pagesix.com|tvinsider.com|washingtonexaminer.com
-ag-base	43781	ubo	REGEX	regex rules are not fast-native	@@||delivery-cdn-cf.adswizz.com/adswizz/js/SynchroClient*.js$script,domain=tunein.com
-ag-base	43800	ubo	REGEX	regex rules are not fast-native	@@||fuseplatform.net^*/fuse.js$script,domain=broadsheet.com.au|friendcafe.jp
-ag-base	43802	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads*%20Web%20Player$domain=imasdk.googleapis.com
-ag-base	43803	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*%2Ftver.$xhr,domain=imasdk.googleapis.com
-ag-base	43804	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_Collapse_Autoplay_$xhr,domain=imasdk.googleapis.com
-ag-base	43805	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&prev_scp=kw%3Diqdspiegel%2Cdigtransform%2Ciqadtile4%2$xhr,domain=spiegel.de
-ag-base	43806	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*.crunchyroll.com$xhr,domain=imasdk.googleapis.com
-ag-base	43808	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*tver.$xhr,domain=imasdk.googleapis.com
-ag-base	43810	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp$xhr,domain=imasdk.googleapis.com
-ag-base	43815	ubo	REGEX	regex rules are not fast-native	@@||global-uploads.webflow.com/*_dimensions-$image,domain=dimensions.com
-ag-base	43829	ubo	REGEX	regex rules are not fast-native	@@||htlbid.com^*/htlbid.js$domain=hodinkee.com
-ag-base	43837	ubo	REGEX	regex rules are not fast-native	@@||itv.com/itv/hserver/*/site=itv/$xhr
-ag-base	43838	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1910068404617880451)	@@||itv.com/itv/tserver/$~3p
-ag-base	43849	ubo	REGEX	regex rules are not fast-native	@@||lokopromo.com^*/adsimages/$~3p
-ag-base	43873	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/gampad/ads?*laurelberninteriors.com*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_In-Post_ClicktoPlay_$domain=imasdk.googleapis.com
-ag-base	43875	ubo	REGEX	regex rules are not fast-native	@@||patreonusercontent.com/*.gif?token-$image,domain=patreon.com
-ag-base	43890	ubo	REGEX	regex rules are not fast-native	@@||powersports.honda.com/js/*/Popup2.js$~3p
-ag-base	43903	ubo	REGEX	regex rules are not fast-native	@@||s.confluency.site/*.com/4/js/$script
-ag-base	43928	ubo	REGEX	regex rules are not fast-native	@@||tpc.googlesyndication.com/pagead/js/*/elements/html/interstitial_ad_frame_$script,domain=safeframe.googlesyndication.com
-ag-base	43935	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/*Nelonen$script
-ag-base	43937	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/1?*mtv_desktop$xhr
-ag-base	43946	ubo	REGEX	regex rules are not fast-native	@@||widgets.jobbio.com^*/display.min.js$domain=interestingengineering.com
-ag-base	43949	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$xhr,domain=google.ae|google.at|google.be|google.bg|google.by|google.ca|google.ch|google.cl|google.co.id|google.co.il|google.co.in|google.co.jp|google.co.ke|google.co.kr|google.co.nz|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.br|google.com.co|google.com.ec|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.pe|google.com.ph|google.com.pk|google.com.py|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.uy|google.com.vn|google.cz|google.de|google.dk|google.dz|google.ee|google.es|google.fi|google.fr|google.gr|google.hr|google.hu|google.ie|google.it|google.lt|google.lv|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk
-ag-base	43951	ubo	REGEX	regex rules are not fast-native	@@||yaytrade.com^*/chunks/pages/advert/$~3p
-ag-base	43953	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/rq/darla/*/g-r-min.js$domain=yahoo.com
-ag-base	43955	ubo	REGEX	regex rules are not fast-native	@@||zohopublic.com^*/ADManager_$subdocument,xhr,domain=manageengine.com|zohopublic.com
-ag-base	43957	ubo	PARSE_ERROR	network filter error: csp with content type	@@||google.com/recaptcha/$csp,subdocument
-ag-base	43964	ubo	REGEX	regex rules are not fast-native	@@||hcaptcha.com^*/api.js
-ag-base	44020	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=11619413723560312377)	@@||disneyplus.com^$generichide
-ag-base	44023	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=13073950604734542908)	@@||dropbox.com^$generichide
-ag-base	44024	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=5127862511533993872)	@@||facebook.com^$generichide
-ag-base	44030	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6880916937312072113)	@@||github.io^$generichide
-ag-base	44052	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15474154011984812486)	@@||notion.so^$generichide
-ag-base	44066	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6795327026117918126)	@@||reddit.com^$generichide
-ag-base	44084	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15010022528755240817)	@@||whatsapp.com^$generichide
-ag-base	44099	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=3657177204796304470)	@@||succeedscene.com^$script
-ag-base	44115	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15491594735974073776)	@@||sonichits.com^$generichide
-ag-base	44118	ubo	REGEX	regex rules are not fast-native	@@||taboolanews.com/summary-page/*_samsung-carnival-$generichide
-ag-base	44124	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$generichide
-ag-base	44127	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1075914163187651768)	@@||adtng.com/get/$subdocument,domain=hanime.tv
-ag-base	44150	ubo	REGEX	regex rules are not fast-native	@@||imasdk.googleapis.com/js/core/bridge*.html$subdocument,domain=~airtelxstream.in|~danet.vn|~einthusan.tv|~sonyliv.com|~spotify.com
-ag-base	44159	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/managed/js/gpt/*/pubads_impl.js$domain=blog.nicovideo.jp|laurelberninteriors.com|metropcs.mobi
-ag-base	44160	ubo	REGEX	regex rules are not fast-native	@@||googleads.g.doubleclick.net/pagead/html/*/zrt_lookup_$subdocument,domain=ycp.synk-casualgames.com
-ag-base	44162	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/*/show_ads_impl$script,domain=battlecats-db.com|game.anymanager.io|games.wkb.jp|sudokugame.org
-ag-base	44163	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/adsense/*/slotcar_library_$script,domain=game.anymanager.io|sudokugame.org
-ag-base	44164	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/gpt/*/pubads_impl.js?$script,domain=wunderground.com
-ag-base	44179	ubo	REGEX	regex rules are not fast-native	@@||astatic.ccmbg.com^*/prebid$script,domain=linternaute.com
-ag-base	44180	ubo	REGEX	regex rules are not fast-native	@@||banki.ru/bitrix/*/advertising.block/$stylesheet
-ag-base	44185	ubo	REGEX	regex rules are not fast-native	@@||cdn.jsdelivr.net/npm/*/videojs-contrib-ads.min.js$domain=24ur.com
-ag-base	44187	ubo	REGEX	regex rules are not fast-native	@@||clj.valuecommerce.com/*/vcushion.min.js
-ag-base	44188	ubo	REGEX	regex rules are not fast-native	@@||cloudflare.com^*/videojs-contrib-ads.js$domain=wtk.pl|zeam.com
-ag-base	44189	ubo	REGEX	regex rules are not fast-native	@@||copilog2.jp/*/webroot/ad_img/$domain=ikkaku.net
-ag-base	44190	ubo	REGEX	regex rules are not fast-native	@@||core.windows.net^*/annonser/$image,domain=kmauto.no
-ag-base	44198	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*%2Flemino_instr%$domain=imasdk.googleapis.com
-ag-base	44204	ubo	REGEX	regex rules are not fast-native	@@||i.cdn.bg/js/nuevo/*/videojs8/plugins/videojs-contrib-ads.min.js$script,~3p
-ag-base	44214	ubo	REGEX	regex rules are not fast-native	@@||kanalfrederikshavn.dk^*/jquery.openx.js?
-ag-base	44219	ubo	REGEX	regex rules are not fast-native	@@||minigame.aeriagames.jp/*/ae-tpgs-$~3p
-ag-base	44222	ubo	REGEX	regex rules are not fast-native	@@||mssl.fwmrm.net/libs/adm/*/AdManager.js$script,domain=ruutu.fi
-ag-base	44237	ubo	REGEX	regex rules are not fast-native	@@||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv$xhr,domain=imasdk.googleapis.com
-ag-base	44261	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/av/gemini-ui/*/advertiser/$domain=gemini.yahoo.com
-ag-base	44265	ubo	REGEX	regex rules are not fast-native	@@||47news.jp/static/special/*/300x250_640x480.webp$~3p
-ag-base	44273	ubo	REGEX	regex rules are not fast-native	@@||img.cf.47news.jp/static/*/300x250$~3p
-ag-base	44274	ubo	REGEX	regex rules are not fast-native	@@||img.tile.expert/*/*_300x600_$image,~3p
-ag-base	44275	ubo	REGEX	regex rules are not fast-native	@@||keibana.com/wp-content/uploads/*/300x250_$~3p
-ag-base	44279	ubo	REGEX	regex rules are not fast-native	@@||nihasi.ru/upload/resize_cache/*/300_250_$image,~3p
-ag-base	44282	ubo	REGEX	regex rules are not fast-native	@@||wavepc.pl/wp-content/*-500x100.png$image,~3p
-ag-base	44284	ubo	PARSE_ERROR	network filter error: unrecognised option	@@^utm_source=aff^$popup,domain=gamble.co.uk|gokkeninonlinecasino.nl|top5casinosites.co.uk
-ag-base	44285	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||accounts.google.com^$popup
-ag-base	44286	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/clk*&destinationURL=$popup
-ag-base	44287	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/$popup,domain=billiger.de|creditcard.com.au|debitcards.com.au|finder.com|finder.com.au|findershopping.com.au|guide-epargne.be|legacy.com|mail.yahoo.com|nytimes.com|spaargids.be|whatphone.com.au
-ag-base	44288	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/clk/*http$popup
-ag-base	44289	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/trackclk/*http$popup
-ag-base	44290	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.atmosphere.copernicus.eu^$popup
-ag-base	44291	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.cs.washington.edu^$popup
-ag-base	44292	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.doordash.com^$popup
-ag-base	44293	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.elevateplatform.co.uk^$popup
-ag-base	44294	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.emarketer.com/redirect.spark?$popup,domain=emarketer.com
-ag-base	44295	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.google.com^$popup
-ag-base	44296	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.listonic.com^$popup
-ag-base	44297	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.microsoft.com^$popup
-ag-base	44298	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.midwayusa.com^$popup
-ag-base	44299	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.openai.com^$popup
-ag-base	44300	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.pinterest.com^$popup
-ag-base	44301	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.shopee.*/$popup
-ag-base	44302	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.snapchat.com^$popup
-ag-base	44303	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.spotify.com^$popup
-ag-base	44304	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.taboola.com^$popup
-ag-base	44305	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.temu.com^$popup
-ag-base	44306	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.tiktok.com^$popup
-ag-base	44307	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.twitter.com^$popup
-ag-base	44308	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.com^$popup
-ag-base	44309	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.ru^$popup
-ag-base	44310	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.x.com^$popup
-ag-base	44311	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.gg^$popup
-ag-base	44312	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.welaika.com^$popup
-ag-base	44313	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||biz.yelp.com/ads?$popup
-ag-base	44314	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||doubleclick.net/clk;$popup,domain=3g.co.uk|4g.co.uk|hotukdeals.com|jobamatic.com|play.google.com|santander.co.uk|techrepublic.com
-ag-base	44315	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||g.doubleclick.net/aclk?$popup,domain=bodas.com.mx|bodas.net|casamentos.com.br|casamentos.pt|casamiento.com.uy|casamientos.com.ar|mariages.net|matrimonio.com|matrimonio.com.co|matrimonio.com.pe|matrimonios.cl|pianobuyer.com|weddingspot.co.uk|zillow.com
-ag-base	44316	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||hutchgo.advertserve.com^$popup,domain=hutchgo.com|hutchgo.com.cn|hutchgo.com.hk|hutchgo.com.sg|hutchgo.com.tw
-ag-base	44317	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||lulustream.com^$popup,domain=luluvdo.com
-ag-base	44318	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||streamtape.com^$popup,domain=streamtape.to
-ag-base	44319	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.google.*/search?q=*&oq=*&aqs=chrome.*&sourceid=chrome&$popup,3p
-ag-base	44320	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.ticketmaster.$popup,domain=adclick.g.doubleclick.net
-ag-base	44327	ubo	REGEX	regex rules are not fast-native	@@||inporn.com/*/embed.js$script,~3p
-ag-base	44328	ubo	REGEX	regex rules are not fast-native	@@||spankbang.com^*/prebid-ads.js$domain=spankbang.com
+ag-base	31891	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=12244340895086756087)	||monetag.com^
+ag-base	39098	ubo	REGEX	regex rules are not fast-native	||opera.com^*PWNgames$document
+ag-base	39109	ubo	REGEX	regex rules are not fast-native	||stake.com/*&clickId=$document
+ag-base	39114	ubo	REGEX	regex rules are not fast-native	||warthunder.com/*&utm_id=$document
+ag-base	39523	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/[a-z]{10,}\.(cfd|click|cyou|online|pro|qpon|rest|shop|site|space|store|top|website|xyz)\/\d{6,}\/\d{6,}\/[a-z]$/$media,3p
+ag-base	39530	ubo	PARSE_ERROR	network filter error: unrecognised option	||24click.top^$popup
+ag-base	39531	ubo	PARSE_ERROR	network filter error: unrecognised option	||adfractal.com^$popup
+ag-base	39532	ubo	PARSE_ERROR	network filter error: unrecognised option	||adnxs-simple.com^$popup
+ag-base	39533	ubo	PARSE_ERROR	network filter error: unrecognised option	||animeapp.org^$popup
+ag-base	39534	ubo	PARSE_ERROR	network filter error: unrecognised option	||asiafilm.org^$popup
+ag-base	39535	ubo	PARSE_ERROR	network filter error: unrecognised option	||bbcwebhosting.com^$popup
+ag-base	39536	ubo	PARSE_ERROR	network filter error: unrecognised option	||betshucklean.com^$popup
+ag-base	39537	ubo	PARSE_ERROR	network filter error: unrecognised option	||bufingarribes.com^$popup
+ag-base	39538	ubo	PARSE_ERROR	network filter error: unrecognised option	||cactusheadroomscaling.com^$popup
+ag-base	39539	ubo	PARSE_ERROR	network filter error: unrecognised option	||celestialtechdev.surf^$popup
+ag-base	39540	ubo	PARSE_ERROR	network filter error: unrecognised option	||childrendreami.com^$popup
+ag-base	39541	ubo	PARSE_ERROR	network filter error: unrecognised option	||condles-temark.com^$popup
+ag-base	39542	ubo	PARSE_ERROR	network filter error: unrecognised option	||cr-brands.net^$popup
+ag-base	39543	ubo	PARSE_ERROR	network filter error: unrecognised option	||crdefault1.com^$popup
+ag-base	39544	ubo	PARSE_ERROR	network filter error: unrecognised option	||crn77.com^$popup
+ag-base	39545	ubo	PARSE_ERROR	network filter error: unrecognised option	||diagramjawlineunhappy.com^$popup
+ag-base	39546	ubo	PARSE_ERROR	network filter error: unrecognised option	||doubleclick.net^$popup
+ag-base	39547	ubo	PARSE_ERROR	network filter error: unrecognised option	||drinvexis.com^$popup
+ag-base	39548	ubo	PARSE_ERROR	network filter error: unrecognised option	||effectiveratecpm.com^$popup
+ag-base	39549	ubo	PARSE_ERROR	network filter error: unrecognised option	||erlclick.com^$popup
+ag-base	39550	ubo	PARSE_ERROR	network filter error: unrecognised option	||eshkol.io^$popup
+ag-base	39551	ubo	PARSE_ERROR	network filter error: unrecognised option	||faitournibbler.rest^$popup
+ag-base	39552	ubo	PARSE_ERROR	network filter error: unrecognised option	||fractionfridgejudiciary.com^$popup
+ag-base	39553	ubo	PARSE_ERROR	network filter error: unrecognised option	||gadssystems.com^$popup
+ag-base	39554	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamebassadors.network^$popup
+ag-base	39555	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamerhit.co^$popup
+ag-base	39556	ubo	PARSE_ERROR	network filter error: unrecognised option	||gml-grp.com^$popup
+ag-base	39557	ubo	PARSE_ERROR	network filter error: unrecognised option	||goaffnk.com^$popup
+ag-base	39558	ubo	PARSE_ERROR	network filter error: unrecognised option	||goosebomb.com^$popup
+ag-base	39559	ubo	PARSE_ERROR	network filter error: unrecognised option	||hai8g.com^$popup
+ag-base	39560	ubo	PARSE_ERROR	network filter error: unrecognised option	||html-load.com^$popup
+ag-base	39561	ubo	PARSE_ERROR	network filter error: unrecognised option	||imghst-de.com^$popup
+ag-base	39562	ubo	PARSE_ERROR	network filter error: unrecognised option	||madurird.com^$popup
+ag-base	39563	ubo	PARSE_ERROR	network filter error: unrecognised option	||mgw5jk0m.xyz^$popup
+ag-base	39564	ubo	PARSE_ERROR	network filter error: unrecognised option	||nekochat.cloud^$popup
+ag-base	39565	ubo	PARSE_ERROR	network filter error: unrecognised option	||ntesgsght.com^$popup
+ag-base	39566	ubo	PARSE_ERROR	network filter error: unrecognised option	||osarmapa.net^$popup
+ag-base	39567	ubo	PARSE_ERROR	network filter error: unrecognised option	||pemsrv.com^$popup
+ag-base	39568	ubo	PARSE_ERROR	network filter error: unrecognised option	||perispro.com^$popup
+ag-base	39569	ubo	PARSE_ERROR	network filter error: unrecognised option	||playerhit.co^$popup
+ag-base	39570	ubo	PARSE_ERROR	network filter error: unrecognised option	||playhere.win^$popup
+ag-base	39571	ubo	PARSE_ERROR	network filter error: unrecognised option	||rabon.org^$popup
+ag-base	39572	ubo	PARSE_ERROR	network filter error: unrecognised option	||riskaudioblinked.com^$popup
+ag-base	39573	ubo	PARSE_ERROR	network filter error: unrecognised option	||searchapp.website^$popup
+ag-base	39574	ubo	PARSE_ERROR	network filter error: unrecognised option	||she-want-fuck.com^$popup
+ag-base	39575	ubo	PARSE_ERROR	network filter error: unrecognised option	||shuanshu.com.com^$popup
+ag-base	39576	ubo	PARSE_ERROR	network filter error: unrecognised option	||sowve.com^$popup
+ag-base	39577	ubo	PARSE_ERROR	network filter error: unrecognised option	||tcliktrc.online^$popup
+ag-base	39578	ubo	PARSE_ERROR	network filter error: unrecognised option	||thebrowsergame.com^$popup
+ag-base	39579	ubo	PARSE_ERROR	network filter error: unrecognised option	||tnkexchange.com^$popup
+ag-base	39580	ubo	PARSE_ERROR	network filter error: unrecognised option	||tsyndicate.com^$popup
+ag-base	39581	ubo	PARSE_ERROR	network filter error: unrecognised option	||twigwisp.com^$popup
+ag-base	39582	ubo	PARSE_ERROR	network filter error: unrecognised option	||twinrdengine.com^$popup
+ag-base	39583	ubo	PARSE_ERROR	network filter error: unrecognised option	||u5s5.com^$popup
+ag-base	39584	ubo	PARSE_ERROR	network filter error: unrecognised option	||upuplet.net^$popup
+ag-base	39585	ubo	PARSE_ERROR	network filter error: unrecognised option	||uspiix.com^$popup
+ag-base	39586	ubo	PARSE_ERROR	network filter error: unrecognised option	||warthunder.com/*utm_id=$popup
+ag-base	39587	ubo	PARSE_ERROR	network filter error: unrecognised option	||xtendmedia.com^$popup
+ag-base	39588	ubo	PARSE_ERROR	network filter error: unrecognised option	||23.109.150.208^$popup
+ag-base	39743	ubo	REGEX	regex rules are not fast-native	||google.*/pagead/lvz?
+ag-base	39768	ubo	REGEX	regex rules are not fast-native	||jwpcdn.com/player/*/googima.js
+ag-base	39827	ubo	REGEX	regex rules are not fast-native	||ssl-images-amazon.com/images/*/DAsf-
+ag-base	39882	ubo	REGEX	regex rules are not fast-native	||z3x-team.com/wp-content/*-banner-
+ag-base	39890	ubo	REGEX	regex rules are not fast-native	||cloudfront.net/*.min.css$script,3p
+ag-base	40212	ubo	PARSE_ERROR	network filter error: unrecognised option	||s.click.aliexpress.com/e/*?dp=$popup
+ag-base	40213	ubo	PARSE_ERROR	network filter error: unrecognised option	||stake.com/*&clickId=$popup
+ag-base	40316	ubo	REGEX	regex rules are not fast-native	||api.coinmarketcap.com/content/*/ad-banner/
+ag-base	40320	ubo	REGEX	regex rules are not fast-native	||aps.dz/en/_next/*banner$image
+ag-base	40342	ubo	REGEX	regex rules are not fast-native	||chatgpt.com/backend-api/bazaar/*/ads
+ag-base	40344	ubo	REGEX	regex rules are not fast-native	||cloudfront.net^*/sponsors/$domain=pbs.org
+ag-base	40348	ubo	REGEX	regex rules are not fast-native	||dailymail.co.uk^*/linkListItem-$domain=thisismoney.co.uk
+ag-base	40349	ubo	REGEX	regex rules are not fast-native	||dev.to^*/billboards/post_body_bottom^
+ag-base	40357	ubo	REGEX	regex rules are not fast-native	||ebaystatic.com^*/ScandalJS-
+ag-base	40365	ubo	REGEX	regex rules are not fast-native	||filemoon.*/js/baf.js
+ag-base	40381	ubo	REGEX	regex rules are not fast-native	||igg-games.*/maven/
+ag-base	40384	ubo	REGEX	regex rules are not fast-native	||immoweb.be/*/dpg/
+ag-base	40409	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/dash.mpd^$domain=cnn.com
+ag-base	40410	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/main.mpd^$domain=cnn.com
+ag-base	40416	ubo	REGEX	regex rules are not fast-native	||nrl.com^*/sponsors/
+ag-base	40417	ubo	REGEX	regex rules are not fast-native	||numista.com/*/banners/$image
+ag-base	40426	ubo	REGEX	regex rules are not fast-native	||paypalobjects.com/web/res/*/js/ad.js
+ag-base	40429	ubo	REGEX	regex rules are not fast-native	||pexels.com^*/sponsored-media/
+ag-base	40436	ubo	REGEX	regex rules are not fast-native	||prd.media.cnn.com/global/*/dash.mpd$domain=cnn.com
+ag-base	40442	ubo	REGEX	regex rules are not fast-native	||putlocker.*/banner/static/
+ag-base	40443	ubo	REGEX	regex rules are not fast-native	||putlocker.*/sab_
+ag-base	40449	ubo	REGEX	regex rules are not fast-native	||s-opgg-kit.op.gg/gnb/config/*/lol.ads.json
+ag-base	40457	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
+ag-base	40465	ubo	REGEX	regex rules are not fast-native	||startpage.com^*/afs/
+ag-base	40480	ubo	REGEX	regex rules are not fast-native	||truthsocial.com^*/ads^
+ag-base	40494	ubo	REGEX	regex rules are not fast-native	||x.com/*/videoads/
+ag-base	40501	ubo	REGEX	regex rules are not fast-native	/\/[0-9a-f]{32}\/invoke\.js/$script,3p
+ag-base	40522	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=1337x.buzz|adblockeronstape.me|adblockeronstreamtape.me|adblockeronstrtape.xyz|adblockplustape.com|adblockplustape.xyz|adblockstreamtape.art|adblockstreamtape.fr|adblockstreamtape.site|adblocktape.online|adblocktape.store|adblocktape.wiki|advertisertape.com|animeworld.biz|antiadtape.com|atrocidades18.net|cloudemb.com|cloudvideo.tv|d000d.com|databasegdriveplayer.xyz|datanodes.to|dembed1.com|diampokusy.com|dirproxy.info|dood.la|dood.li|dood.pm|dood.re|dood.sh|dood.so|dood.to|dood.watch|dood.wf|dood.ws|dood.yt|doods.pro|dooood.com|ds2play.com|embedsito.com|fembed-hd.com|file-upload.com|filemoon.sx|geoip.redirect-ads.com|gettapeads.com|gogoanime.lol|gogoanime.nl|haes.tech|hubfiles.ws|hydrax.xyz|katfile.com|kissanime.lol|livetv498.me|loader.to|luluvdo.com|mega4upload.net|mixdroop.co|mixdrop.ag|mixdrop.bz|mixdrop.click|mixdrop.club|mixdrop.nu|mixdrop.ps|mixdrop.si|mixdrop.sx|mixdrop.to|mixdrp.co|mixdrp.to|noblocktape.com|okru.link|oneproxy.org|piracyproxy.biz|piraproxy.info|pixroute.com|playtube.ws|sbfast.com|sbplay2.xyz|sbthe.com|scloud.online|shavetape.cash|slmaxed.com|ssbstream.net|stapadblockuser.info|stapadblockuser.xyz|stape.fun|stape.me|stapewithadblock.beauty|stapewithadblock.monster|stapewithadblock.xyz|strcloud.in|streamadblocker.cc|streamadblocker.com|streamadblocker.store|streamadblocker.xyz|streamlare.com|streamnoads.com|streamta.pe|streamtape.cc|streamtape.com|streamtape.to|streamtape.xyz|streamtapeadblock.art|streamtapeadblockuser.art|streamtapeadblockuser.homes|streamtapeadblockuser.monster|streamtapeadblockuser.xyz|strtape.cloud|strtapeadblocker.xyz|strtapewithadblock.art|strtapewithadblock.xyz|strtpe.link|supervideo.tv|suzihaza.com|tapeadsenjoyer.com|tapeadvertisement.com|tapeantiads.com|tapeblocker.com|tapelovesads.org|tapenoads.com|tapepops.com|tapewithadblock.com|tapewithadblock.org|theproxy.ws|trafficdepot.xyz|tubeload.co|un-block-voe.net|uproxy.co|upstream.to|upvid.biz|userload.co|vanfem.com|vgfplay.com|vidcloud9.com|vidlox.me|viewsb.com|vivo.sx|voe-unblock.com|voe-unblock.net|voe.sx|voeunblock1.com|voeunblock2.com|voiranime.com|watchsb.com|wiztube.xyz|wootly.ch|y2mate.is|ytmp3.sh
+ag-base	40523	ubo	PARSE_ERROR	network filter error: unrecognised option	||amazon-adsystem.com^$popup,domain=twitch.tv
+ag-base	40524	ubo	PARSE_ERROR	network filter error: unrecognised option	||bitskins.com^$popup,domain=hltv.org
+ag-base	40525	ubo	PARSE_ERROR	network filter error: unrecognised option	||facebook.com/ads/ig_redirect/$popup,domain=instagram.com
+ag-base	40526	ubo	PARSE_ERROR	network filter error: unrecognised option	||gg.bet^$popup,domain=cq-esports.com
+ag-base	40527	ubo	PARSE_ERROR	network filter error: unrecognised option	||notube.*/p/$popup
+ag-base	40528	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,domain=07c225f3.online|content-loader.com|css-load.com|html-load.cc|html-load.com|img-load.com
+ag-base	40533	ubo	REGEX	regex rules are not fast-native	||123av.*/assets/ad/
+ag-base	40620	ubo	REGEX	regex rules are not fast-native	||otomi-games.com/wp-content/uploads/*-Ad-728-
+ag-base	40629	ubo	REGEX	regex rules are not fast-native	||pornhub.*/_xa/ads
+ag-base	40659	ubo	REGEX	regex rules are not fast-native	||tube8.*/_xa/ads
+ag-base	40671	ubo	REGEX	regex rules are not fast-native	||xhaccess.com^*/vast?
+ag-base	40672	ubo	REGEX	regex rules are not fast-native	||xhamster.com*/vast?
+ag-base	40673	ubo	REGEX	regex rules are not fast-native	||xhamster.desi*/vast?
+ag-base	40674	ubo	REGEX	regex rules are not fast-native	||xhamster2.com*/vast?
+ag-base	40675	ubo	REGEX	regex rules are not fast-native	||xhamster3.com*/vast?
+ag-base	40676	ubo	REGEX	regex rules are not fast-native	||xhcdn.com/site/*/ntvb.gif
+ag-base	40687	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\.(club|news|live|online|store|tech|guru|cloud|bid|xyz|site|pro|info|online|icu|monster|buzz|fun|website|photos|re|casa|top|today|space|network|live|work|systems|ml|world|life)\/.*/$~media,domain=1vag.com|4tube.com|asianpornmovies.com|getsex.xxx|glam0ur.com|hclips.com|hdzog.com|homemadevids.org|hotmovs.com|justthegays.com|milfzr.com|porn555.com|pornforrelax.com|pornj.com|pornl.com|puporn.com|see.xxx|shemalez.com|sss.xxx|streanplay.cc|thegay.com|thegay.porn|tits-guru.com|tubepornclassic.com|tuberel.com|txxx.com|txxx.tube|upornia.com|vjav.com|voyeurhit.com|xozilla.com
+ag-base	40688	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/.*sw[0-9._].*/$script,xhr,domain=1vag.com|4tube.com|adult-channels.com|analdin.com|biguz.net|bogrodius.com|chikiporn.com|fantasti.cc|fuqer.com|fux.com|hclips.com|heavy-r.com|hog.tv|megapornx.com|milfzr.com|mypornhere.com|porn555.com|pornchimp.com|pornerbros.com|pornj.com|pornl.com|pornototale.com|porntube.com|sexu.com|sss.xxx|thisav.com|titkino.net|tubepornclassic.com|tuberel.com|tubev.sex|txxx.com|vidmo.org|vpornvideos.com|xozilla.com|youporn.lc|youpornhub.it|yourdailypornstars.com
+ag-base	40689	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/$script,subdocument,domain=3movs.com|4kporn.xxx|4tube.com|alotporn.com|alphaporno.com|alrincon.com|amateur8.com|anyporn.com|badjojo.com|bdsmstreak.com|bestfreetube.xxx|bigtitslust.com|bravotube.net|cockmeter.com|crazyporn.xxx|daftporn.com|ebony8.com|erome.com|exoav.com|fantasti.cc|fapality.com|fapnado.com|fetishshrine.com|freeporn8.com|gfsvideos.com|gotporn.com|hdporn24.org|hdpornmax.com|hdtube.porn|hellporno.com|hentai2w.com|hottorrent.org|hqsextube.xxx|hqtube.xxx|iceporn.com|imgderviches.work|imx.to|its.porn|katestube.com|lesbian8.com|love4porn.com|lustypuppy.com|manga18fx.com|manhwa18.cc|maturetubehere.com|megatube.xxx|milffox.com|momxxxfun.com|openloadporn.co|orsm.net|pervclips.com|porn-plus.com|porndr.com|pornicom.com|pornid.xxx|pornotrack.net|pornrabbit.com|pornwatchers.com|pornwhite.com|pussy.org|redhdtube.xxx|rule34.art|rule34pornvids.com|runporn.com|sexvid.porn|sexvid.pro|sexvid.xxx|sexytorrents.info|shameless.com|sleazyneasy.com|sortporn.com|stepmom.one|stileproject.com|str8ongay.com|tnaflix.com|urgayporn.com|vikiporn.com|wankoz.com|xbabe.com|xcafe.com|xhqxmovies.com|xxx-torrent.net|xxxdessert.com|xxxextreme.org|xxxonxxx.com|yourlust.com|youx.xxx|zbporn.com|zbporn.tv
+ag-base	40690	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
+ag-base	40691	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
+ag-base	40692	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.js|$domain=thegay.com
+ag-base	40693	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/provider.hlsjs.js|$domain=thegay.com
+ag-base	40694	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
+ag-base	40695	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
+ag-base	40696	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.js|$domain=thegay.com
+ag-base	40697	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/provider.hlsjs.js|$domain=thegay.com
+ag-base	40698	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/assets/preview*.js|$domain=thegay.com
+ag-base	40699	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/static/js/*.js|$domain=thegay.com
+ag-base	40702	ubo	PARSE_ERROR	network filter error: unrecognised option	|http*://*?$popup,3p,domain=forums.socialmediagirls.com|pornhub.com|redtube.com|tube8.com|youporn.com|youporngay.com
+ag-base	40703	ubo	PARSE_ERROR	network filter error: unrecognised option	||ashemaletube.com/o7x/$popup
+ag-base	40704	ubo	PARSE_ERROR	network filter error: unrecognised option	||nhentai.net/api/_/popunder?$popup
+ag-base	40705	ubo	PARSE_ERROR	network filter error: unrecognised option	||temu.com^$popup,domain=pornproxy.art
+ag-base	40706	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=hentai2read.com|porn-tube-club.com
+ag-base	43176	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	agoda.com##.PropertyCardItem:has(div:contains(Promoted))
+ag-base	43178	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	atlanticsuperstore.ca,fortinos.ca,loblaws.ca,maxi.ca,newfoundlandgrocerystores.ca,nofrills.ca,provigo.ca,realcanadiansuperstore.ca,valumart.ca,yourindependentgrocer.ca,zehrs.ca##.indiana-scroll-container > ul > li:has(.chakra-badge:contains(/Sponsorisé|Sponsored/))
+ag-base	43179	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	autotrader.co.uk##[data-testid="desktop-search"] li:has(span:contains(Ad))
+ag-base	43189	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	bleepingcomputer.com##.bc-heading:contains(ponsor Posts) + ul
+ag-base	43191	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	coolors.co##a:has(div:last-child:contains(Hide))
+ag-base	43193	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	dev.to##div[data-display-unit]:has(span:contains(Promoted))
+ag-base	43200	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	euronews.com##.m-object:has(.m-object__quote:contains(/In partnership with|En partenariat avec|Mit Unterstützung von|In collaborazione con|En colaboración con|Em parceria com|Совместно с|ile birlikte|Σε συνεργασία με|Együttműködésben a|با همکاری|بالمشاركة مع/))
+ag-base	43202	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	flipkart.com##.grid-formation:has(div:contains(AD))
+ag-base	43203	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	gamepadla.com##.pMain:has(> .relative > script:contains(gpdl_hb_all))
+ag-base	43205	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="Carousel_wrapper"]:contains(Promoted))
+ag-base	43206	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="ModuleSet_moduleSetContainer"]:contains(Promoted))
+ag-base	43207	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	instagram.com##div[style="max-height: inherit; max-width: inherit; display: none !important;"]:has(span:contains(Paid partnership))
+ag-base	43208	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43209	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43210	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43211	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"]> div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43212	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
+ag-base	43213	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__sub-description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
+ag-base	43214	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div[data-testid="mainFeed"] > div[data-display-contents="true"]:has(p:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
+ag-base	43218	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nextdoor.com##[data-v3-view-type="V3Wrapper"]:has(> [data-testid="feed-item-visibility-tracker"]:contains(Sponsored))
+ag-base	43219	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nordstrom.com##article:has(.Yw5es:contains(Sponsored))
+ag-base	43222	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	pinterest.com##div[data-grid-item]:has(a:contains(/(Ad|Sponsored|Sponsorisé|Gesponsert|Gesponsord|Promocionado|Patrocinado|Sponsorizzato|Sponsorowane|広告|贊助內容|赞助的 Pin 图|후원 핀|ממומן|قيد الدعم|Được tài trợ|प्रायोजित|স্পনসর করা|స్పాన్సర్ చేసారు|Спонсорований)[\u200B-\u200D\uFEFF]*$/))
+ag-base	43223	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	priceline.com##[data-testid="carousel-container"] > li:has(span:contains(/^Ad$/))
+ag-base	43229	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	search.yahoo.com##div.mb-28:has(span:contains(Ads))
+ag-base	43230	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	sephora.com##div[class^="css-"]:has(>a:has(span:contains(Sponsored)))
+ag-base	43234	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[class^="styles_productCardVariantMiniWrapper_"]:has(div.h-text-sm:contains(Sponsored))
+ag-base	43235	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="ListingPageProductListing"]:has(span:contains(Sponsored))
+ag-base	43236	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="addToCartSuccessModalRecommendationsTile"]:has(p.h-text-xs:contains(Sponsored))
+ag-base	43237	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.autoFitGoodsList > div:has(._2QlTgZaA:contains(/^AD$/))
+ag-base	43238	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.mainContent div:has(> .goods-container ._2QlTgZaA:contains(/^AD$/))
+ag-base	43239	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##li.splide__slide:has(._2QlTgZaA:contains(/^AD$/))
+ag-base	43240	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	timesofindia.indiatimes.com##div[data-type="in_view"]:has(> div > span:contains(Tired of too many ads?))
+ag-base	43242	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	twitter.com,x.com##h2[role="heading"]:contains(/Promoted|Gesponsert|Promocionado|Sponsorisé|Sponsorizzato|Promowane|Promovido|Реклама|Uitgelicht|Sponsorlu|Promotert|Promoveret|Sponsrad|Mainostettu|Sponzorováno|Promovat|Ajánlott|Προωθημένο|Dipromosikan|Được quảng bá|推廣|推广|推薦|推荐|プロモーション|프로모션|ประชาสมพนธ|परचरत|বজঞপত|تشہیر شدہ|مروج|تبلیغی|מקודם/)
+ag-base	43248	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	bing.com##li.b_algo:has(.rms_img[src*="id=ODLS.A2450BEC-5595-40BA-9F13-D9EC6AB74B9F"]):has(.tptt:contains(/^([Aa]mazon(\.[acdefinps][aeglnorst]m?\.?[abjmtu]?[kprux]?)?|Best Buy|Booking\.com|eBay|eDreams|Lenovo US|Trip\.com|Tripadvisor|Walmart)$/))
+ag-base	43249	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	tripadvisor.*##[data-automation="crossSellShelf"] div:has(> span:contains(Sponsored))
+ag-base	43251	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	walmart.*##div[role="group"]:has(div:contains(/Sponsored|Commandité/))
+ag-base	43253	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	yts.*##.col-lg-12:contains(/Please enable|indirirken/)
+ag-base	43254	ubo	ACTION_OPERATOR	DOM action operators are excluded	6abc.com,abc11.com,abc13.com,abc30.com,abc7.com,abc7chicago.com,abc7news.com,abc7ny.com,abcotvs.net##.nav.sticky:style(top:0px;)
+ag-base	43255	ubo	ACTION_OPERATOR	DOM action operators are excluded	dailystar.co.uk##[data-testid="commercial-above-header-box-1"]:remove()
+ag-base	43256	ubo	ACTION_OPERATOR	DOM action operators are excluded	distrowatch.com##.TablesTitle > div:not([style="padding"]):style(width:100%;)
+ag-base	43257	ubo	ACTION_OPERATOR	DOM action operators are excluded	euronews.com###o-site-hr__leaderboard-wallpaper.u-show-for-xlarge:remove()
+ag-base	43258	ubo	ACTION_OPERATOR	DOM action operators are excluded	ilmeteo.it###banner-mnz-topleft:style(height:80px;)
+ag-base	43259	ubo	ACTION_OPERATOR	DOM action operators are excluded	twitch.tv##.video-player--stream-display-ad_lower-third:style(height:100% !important;)
+ag-base	43699	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	reddxxx.com##.items-center:contains(/^ad$/)
+ag-base	43700	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	ashemaletube.com,boyfriendtv.com##head > style:contains(page-shell):remove()
+ag-base	43701	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com##body:style(cursor:default;)
+ag-base	43702	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell > *:style(pointer-events:auto;)
+ag-base	43703	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell:style(padding-top:0;background-image:none;cursor:auto;pointer-events:none;)
+ag-base	43704	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com##body:style(background-image:none;)
+ag-base	43705	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.content > div[class]:not([class*="-"]):style(min-height:40px !important;)
+ag-base	43706	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.top-content > div[class]:not([class*="-"]):style(min-height:40px !important;)
+ag-base	43707	ubo	ACTION_OPERATOR	DOM action operators are excluded	otomi-games.com##.clean-grid-grid-post:has(> [id^="otomi-"] + .clean-grid-grid-post-details-full):remove()
+ag-base	43721	ubo	REGEX	regex rules are not fast-native	@@||adm.fwmrm.net^*/videoadrenderer.$object,domain=cnbc.com|go.com|nbc.com|nbcnews.com
+ag-base	43724	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/prebid.min.js$domain=laurelberninteriors.com
+ag-base	43725	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/vendor/prebid/*/prebid.min.js$domain=laurelberninteriors.com
+ag-base	43727	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/sites/*/ads.min.js$domain=laurelberninteriors.com
+ag-base	43738	ubo	REGEX	regex rules are not fast-native	@@||adsales.snidigital.com/*/ads-config.min.js$script
+ag-base	43740	ubo	REGEX	regex rules are not fast-native	@@||adswizz.com/adswizz/js/SynchroClient*.js$script,3p,domain=jjazz.net|lamusica.com
+ag-base	43756	ubo	REGEX	regex rules are not fast-native	@@||autotrader.co.uk^*/advert$~3p
+ag-base	43757	ubo	REGEX	regex rules are not fast-native	@@||avclub.com^*/adManager.$script,~3p
+ag-base	43758	ubo	REGEX	regex rules are not fast-native	@@||bankofamerica.com^*?adx=$~3p,xhr
+ag-base	43760	ubo	REGEX	regex rules are not fast-native	@@||bbc.co.uk^*/adverts.js
+ag-base	43783	ubo	REGEX	regex rules are not fast-native	@@||connatix.com*/connatix.player.$script,domain=ebaumsworld.com|funker530.com|pagesix.com|tvinsider.com|washingtonexaminer.com
+ag-base	43787	ubo	REGEX	regex rules are not fast-native	@@||delivery-cdn-cf.adswizz.com/adswizz/js/SynchroClient*.js$script,domain=tunein.com
+ag-base	43806	ubo	REGEX	regex rules are not fast-native	@@||fuseplatform.net^*/fuse.js$script,domain=broadsheet.com.au|friendcafe.jp
+ag-base	43808	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads*%20Web%20Player$domain=imasdk.googleapis.com
+ag-base	43809	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*%2Ftver.$xhr,domain=imasdk.googleapis.com
+ag-base	43810	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_Collapse_Autoplay_$xhr,domain=imasdk.googleapis.com
+ag-base	43811	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&prev_scp=kw%3Diqdspiegel%2Cdigtransform%2Ciqadtile4%2$xhr,domain=spiegel.de
+ag-base	43812	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*.crunchyroll.com$xhr,domain=imasdk.googleapis.com
+ag-base	43814	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*tver.$xhr,domain=imasdk.googleapis.com
+ag-base	43816	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp$xhr,domain=imasdk.googleapis.com
+ag-base	43821	ubo	REGEX	regex rules are not fast-native	@@||global-uploads.webflow.com/*_dimensions-$image,domain=dimensions.com
+ag-base	43835	ubo	REGEX	regex rules are not fast-native	@@||htlbid.com^*/htlbid.js$domain=hodinkee.com
+ag-base	43843	ubo	REGEX	regex rules are not fast-native	@@||itv.com/itv/hserver/*/site=itv/$xhr
+ag-base	43844	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1910068404617880451)	@@||itv.com/itv/tserver/$~3p
+ag-base	43855	ubo	REGEX	regex rules are not fast-native	@@||lokopromo.com^*/adsimages/$~3p
+ag-base	43879	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/gampad/ads?*laurelberninteriors.com*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_In-Post_ClicktoPlay_$domain=imasdk.googleapis.com
+ag-base	43881	ubo	REGEX	regex rules are not fast-native	@@||patreonusercontent.com/*.gif?token-$image,domain=patreon.com
+ag-base	43896	ubo	REGEX	regex rules are not fast-native	@@||powersports.honda.com/js/*/Popup2.js$~3p
+ag-base	43909	ubo	REGEX	regex rules are not fast-native	@@||s.confluency.site/*.com/4/js/$script
+ag-base	43934	ubo	REGEX	regex rules are not fast-native	@@||tpc.googlesyndication.com/pagead/js/*/elements/html/interstitial_ad_frame_$script,domain=safeframe.googlesyndication.com
+ag-base	43941	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/*Nelonen$script
+ag-base	43943	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/1?*mtv_desktop$xhr
+ag-base	43952	ubo	REGEX	regex rules are not fast-native	@@||widgets.jobbio.com^*/display.min.js$domain=interestingengineering.com
+ag-base	43955	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$xhr,domain=google.ae|google.at|google.be|google.bg|google.by|google.ca|google.ch|google.cl|google.co.id|google.co.il|google.co.in|google.co.jp|google.co.ke|google.co.kr|google.co.nz|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.br|google.com.co|google.com.ec|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.pe|google.com.ph|google.com.pk|google.com.py|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.uy|google.com.vn|google.cz|google.de|google.dk|google.dz|google.ee|google.es|google.fi|google.fr|google.gr|google.hr|google.hu|google.ie|google.it|google.lt|google.lv|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk
+ag-base	43957	ubo	REGEX	regex rules are not fast-native	@@||yaytrade.com^*/chunks/pages/advert/$~3p
+ag-base	43959	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/rq/darla/*/g-r-min.js$domain=yahoo.com
+ag-base	43961	ubo	REGEX	regex rules are not fast-native	@@||zohopublic.com^*/ADManager_$subdocument,xhr,domain=manageengine.com|zohopublic.com
+ag-base	43963	ubo	PARSE_ERROR	network filter error: csp with content type	@@||google.com/recaptcha/$csp,subdocument
+ag-base	43970	ubo	REGEX	regex rules are not fast-native	@@||hcaptcha.com^*/api.js
+ag-base	44026	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=11619413723560312377)	@@||disneyplus.com^$generichide
+ag-base	44029	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=13073950604734542908)	@@||dropbox.com^$generichide
+ag-base	44030	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=5127862511533993872)	@@||facebook.com^$generichide
+ag-base	44036	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6880916937312072113)	@@||github.io^$generichide
+ag-base	44058	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15474154011984812486)	@@||notion.so^$generichide
+ag-base	44072	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6795327026117918126)	@@||reddit.com^$generichide
+ag-base	44090	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15010022528755240817)	@@||whatsapp.com^$generichide
+ag-base	44105	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=3657177204796304470)	@@||succeedscene.com^$script
+ag-base	44121	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15491594735974073776)	@@||sonichits.com^$generichide
+ag-base	44124	ubo	REGEX	regex rules are not fast-native	@@||taboolanews.com/summary-page/*_samsung-carnival-$generichide
+ag-base	44130	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$generichide
+ag-base	44133	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1075914163187651768)	@@||adtng.com/get/$subdocument,domain=hanime.tv
+ag-base	44156	ubo	REGEX	regex rules are not fast-native	@@||imasdk.googleapis.com/js/core/bridge*.html$subdocument,domain=~airtelxstream.in|~danet.vn|~einthusan.tv|~sonyliv.com|~spotify.com
+ag-base	44165	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/managed/js/gpt/*/pubads_impl.js$domain=blog.nicovideo.jp|laurelberninteriors.com|metropcs.mobi
+ag-base	44166	ubo	REGEX	regex rules are not fast-native	@@||googleads.g.doubleclick.net/pagead/html/*/zrt_lookup_$subdocument,domain=ycp.synk-casualgames.com
+ag-base	44168	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/*/show_ads_impl$script,domain=battlecats-db.com|game.anymanager.io|games.wkb.jp|sudokugame.org
+ag-base	44169	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/adsense/*/slotcar_library_$script,domain=game.anymanager.io|sudokugame.org
+ag-base	44170	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/gpt/*/pubads_impl.js?$script,domain=wunderground.com
+ag-base	44185	ubo	REGEX	regex rules are not fast-native	@@||astatic.ccmbg.com^*/prebid$script,domain=linternaute.com
+ag-base	44186	ubo	REGEX	regex rules are not fast-native	@@||banki.ru/bitrix/*/advertising.block/$stylesheet
+ag-base	44191	ubo	REGEX	regex rules are not fast-native	@@||cdn.jsdelivr.net/npm/*/videojs-contrib-ads.min.js$domain=24ur.com
+ag-base	44193	ubo	REGEX	regex rules are not fast-native	@@||clj.valuecommerce.com/*/vcushion.min.js
+ag-base	44194	ubo	REGEX	regex rules are not fast-native	@@||cloudflare.com^*/videojs-contrib-ads.js$domain=wtk.pl|zeam.com
+ag-base	44195	ubo	REGEX	regex rules are not fast-native	@@||copilog2.jp/*/webroot/ad_img/$domain=ikkaku.net
+ag-base	44196	ubo	REGEX	regex rules are not fast-native	@@||core.windows.net^*/annonser/$image,domain=kmauto.no
+ag-base	44204	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*%2Flemino_instr%$domain=imasdk.googleapis.com
+ag-base	44210	ubo	REGEX	regex rules are not fast-native	@@||i.cdn.bg/js/nuevo/*/videojs8/plugins/videojs-contrib-ads.min.js$script,~3p
+ag-base	44220	ubo	REGEX	regex rules are not fast-native	@@||kanalfrederikshavn.dk^*/jquery.openx.js?
+ag-base	44225	ubo	REGEX	regex rules are not fast-native	@@||minigame.aeriagames.jp/*/ae-tpgs-$~3p
+ag-base	44228	ubo	REGEX	regex rules are not fast-native	@@||mssl.fwmrm.net/libs/adm/*/AdManager.js$script,domain=ruutu.fi
+ag-base	44243	ubo	REGEX	regex rules are not fast-native	@@||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv$xhr,domain=imasdk.googleapis.com
+ag-base	44267	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/av/gemini-ui/*/advertiser/$domain=gemini.yahoo.com
+ag-base	44271	ubo	REGEX	regex rules are not fast-native	@@||47news.jp/static/special/*/300x250_640x480.webp$~3p
+ag-base	44279	ubo	REGEX	regex rules are not fast-native	@@||img.cf.47news.jp/static/*/300x250$~3p
+ag-base	44280	ubo	REGEX	regex rules are not fast-native	@@||img.tile.expert/*/*_300x600_$image,~3p
+ag-base	44281	ubo	REGEX	regex rules are not fast-native	@@||keibana.com/wp-content/uploads/*/300x250_$~3p
+ag-base	44285	ubo	REGEX	regex rules are not fast-native	@@||nihasi.ru/upload/resize_cache/*/300_250_$image,~3p
+ag-base	44288	ubo	REGEX	regex rules are not fast-native	@@||wavepc.pl/wp-content/*-500x100.png$image,~3p
+ag-base	44290	ubo	PARSE_ERROR	network filter error: unrecognised option	@@^utm_source=aff^$popup,domain=gamble.co.uk|gokkeninonlinecasino.nl|top5casinosites.co.uk
+ag-base	44291	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||accounts.google.com^$popup
+ag-base	44292	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/clk*&destinationURL=$popup
+ag-base	44293	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/$popup,domain=billiger.de|creditcard.com.au|debitcards.com.au|finder.com|finder.com.au|findershopping.com.au|guide-epargne.be|legacy.com|mail.yahoo.com|nytimes.com|spaargids.be|whatphone.com.au
+ag-base	44294	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/clk/*http$popup
+ag-base	44295	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/trackclk/*http$popup
+ag-base	44296	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.atmosphere.copernicus.eu^$popup
+ag-base	44297	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.cs.washington.edu^$popup
+ag-base	44298	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.doordash.com^$popup
+ag-base	44299	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.elevateplatform.co.uk^$popup
+ag-base	44300	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.emarketer.com/redirect.spark?$popup,domain=emarketer.com
+ag-base	44301	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.google.com^$popup
+ag-base	44302	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.listonic.com^$popup
+ag-base	44303	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.microsoft.com^$popup
+ag-base	44304	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.midwayusa.com^$popup
+ag-base	44305	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.openai.com^$popup
+ag-base	44306	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.pinterest.com^$popup
+ag-base	44307	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.shopee.*/$popup
+ag-base	44308	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.snapchat.com^$popup
+ag-base	44309	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.spotify.com^$popup
+ag-base	44310	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.taboola.com^$popup
+ag-base	44311	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.temu.com^$popup
+ag-base	44312	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.tiktok.com^$popup
+ag-base	44313	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.twitter.com^$popup
+ag-base	44314	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.com^$popup
+ag-base	44315	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.ru^$popup
+ag-base	44316	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.x.com^$popup
+ag-base	44317	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.gg^$popup
+ag-base	44318	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.welaika.com^$popup
+ag-base	44319	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||biz.yelp.com/ads?$popup
+ag-base	44320	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||doubleclick.net/clk;$popup,domain=3g.co.uk|4g.co.uk|hotukdeals.com|jobamatic.com|play.google.com|santander.co.uk|techrepublic.com
+ag-base	44321	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||g.doubleclick.net/aclk?$popup,domain=bodas.com.mx|bodas.net|casamentos.com.br|casamentos.pt|casamiento.com.uy|casamientos.com.ar|mariages.net|matrimonio.com|matrimonio.com.co|matrimonio.com.pe|matrimonios.cl|pianobuyer.com|weddingspot.co.uk|zillow.com
+ag-base	44322	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||hutchgo.advertserve.com^$popup,domain=hutchgo.com|hutchgo.com.cn|hutchgo.com.hk|hutchgo.com.sg|hutchgo.com.tw
+ag-base	44323	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||lulustream.com^$popup,domain=luluvdo.com
+ag-base	44324	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||streamtape.com^$popup,domain=streamtape.to
+ag-base	44325	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.google.*/search?q=*&oq=*&aqs=chrome.*&sourceid=chrome&$popup,3p
+ag-base	44326	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.ticketmaster.$popup,domain=adclick.g.doubleclick.net
+ag-base	44333	ubo	REGEX	regex rules are not fast-native	@@||inporn.com/*/embed.js$script,~3p
+ag-base	44334	ubo	REGEX	regex rules are not fast-native	@@||spankbang.com^*/prebid-ads.js$domain=spankbang.com
 ag-tracking	9	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	www.youtube.com##+js(no-xhr-if, /\/api\/stats\/atr\?.+?&rt=\d+\.\d+.+?&volume=\d+&cbr=.+?&fexp=v1%[-%0-9C]{300\,}&.+?&muted=\d(&vis=3)?&docid=/ method:POST)
 ag-tracking	10	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	slobodnadalmacija.hr,meconomynews.com,brandbrief.co.kr,motorgraph.com##+js(abort-current-script, atob, eval(decodeURIComponent(escape(window.atob("KCgpPT5)
 ag-tracking	11	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	slobodnadalmacija.hr,meconomynews.com,brandbrief.co.kr,motorgraph.com##+js(noeval-if, /07c225f3\.online|content-loader\.com|css-load\.com|html-load\.com/)
@@ -44732,9 +44732,9 @@ ubo-privacy-removeparam	4068	ubo	PARSE_ERROR	network filter error: empty removep
 ubo-privacy-removeparam	4070	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||fakt.pl/*&srcc=ucs$removeparam
 ubo-privacy-removeparam	4071	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||przegladsportowy.pl/*&srcc=ucs$removeparam
 stevenblack-fakenews-gambling	43830	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=9403888846855457092)	0.0.0.0 totaladblock.com
-oisd-big	66107	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
-oisd-big	72436	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
-oisd-big	163147	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
+oisd-big	66105	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
+oisd-big	72433	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
+oisd-big	163141	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
 dan-pollock-hosts	77	hosts	PARSE_ERROR	unsupported	::1  ip6-localhost ip6-loopback
 dan-pollock-hosts	1913	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 dig
 dan-pollock-hosts	2540	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 millida.net/

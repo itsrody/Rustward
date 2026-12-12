@@ -11,66 +11,90 @@
       "description": "Drop bare generic cosmetic selectors that bypass upstream not(.adsbox)/not(.text-ad) bait guards.",
       "version": 1,
       "enabled": true,
-      "sha256": "fd303282c2db11cadd527cba2bf9d63afaa945e81f8786da3adcea9297fe8c3f",
+      "sha256": "77319c45380019abf9fd38baba0f5893c9a7d0c568b6ca9840d9286ed65b8f4e",
       "path": "addons/anti-bait-bare-rules.toml",
       "rules": 0,
       "admitted_rules": 0,
       "exclusions": [
         {
           "text": "##.ad-link",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.ad-link:not(.adsbox)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.ad-slot",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.ad-slot:not(.adsbox):not(.adsbygoogle)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.ad-space",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.ad-space:not(.textads)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.ad_slot",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.ad_slot:not(.text-ad)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.ad_unit",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.ad_unit:not(.text-ad, .adsbox)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.adslot_1",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.adslot_1:not(.text-ad)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.adunit",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.adunit:not(.text-ad)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         },
         {
           "text": "##.google-ad",
+          "mode": "exact",
           "sources": [],
           "reason": "bare rule defeats upstream ##.google-ad:not(.testAd)",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 4
         }
       ]
     },
@@ -80,30 +104,41 @@
       "description": "Drop synthetic-bait cosmetic selectors probed by sextb.js while keeping unrelated host rules.",
       "version": 1,
       "enabled": true,
-      "sha256": "0fbd6e6b245e38f9fa89957f61833279e63ce786db38fbb4187ef9569c45a8d6",
+      "sha256": "19c8ccf30ca2cc4e8dc024b1b3de1d1a422758899349a359eaac822d602f419d",
       "path": "addons/sextb-anti-detection.toml",
       "rules": 0,
       "admitted_rules": 0,
       "exclusions": [
         {
           "text": "sextb.cc,sextb.date,sextb.net##div[data-spots]",
+          "mode": "exact",
           "sources": [
             "ag-base"
           ],
           "reason": "sextb.js checks a synthetic div[data-spots] bait for computed display:none",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 5
         },
         {
           "text": "sextb.cc,sextb.date,sextb.net##.right div[data-asg-ins]",
+          "mode": "exact",
           "sources": [
             "ag-base"
           ],
           "reason": "sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none",
           "require_match": true,
-          "matched": 1
+          "matched": 1,
+          "detectability_class": "bare_class_selector",
+          "severity": 5
         }
       ]
     }
-  ]
+  ],
+  "detectability": {
+    "total_scanned": 1087472,
+    "detectable_count": 1027242,
+    "excluded_count": 0
+  }
 }

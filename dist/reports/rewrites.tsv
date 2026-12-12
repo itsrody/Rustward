@@ -7156,6 +7156,7 @@ hostname_subsumption-190d9769cc86	hostname_subsumption	||amazon-adsystem.com^ ||
 hostname_subsumption-1b17e6ada394	hostname_subsumption	||hit.interia.pl^ || ||iwa3.hit.interia.pl^	structural-subsumption;reparse-equal;engine-differential	||hit.interia.pl^
 hostname_subsumption-1cf485544cb0	hostname_subsumption	||inmobi.com^ || ||japan.inmobi.com^	structural-subsumption;reparse-equal;engine-differential	||inmobi.com^
 hostname_subsumption-caac26cbee5e	hostname_subsumption	||go2cloud.org^ || ||jsmith.go2cloud.org^	structural-subsumption;reparse-equal;engine-differential	||go2cloud.org^
+hostname_subsumption-f4a4a8f64b8e	hostname_subsumption	||gajukogyxywahu.com^ || ||jssdk.gajukogyxywahu.com^	structural-subsumption;reparse-equal;engine-differential	||gajukogyxywahu.com^
 hostname_subsumption-a1db5b15a360	hostname_subsumption	||hit.gemius.pl^ || ||keepaneyeadmk.hit.gemius.pl^	structural-subsumption;reparse-equal;engine-differential	||hit.gemius.pl^
 hostname_subsumption-fc017cfa821f	hostname_subsumption	||hit.gemius.pl^ || ||keepaneyegdemk.hit.gemius.pl^	structural-subsumption;reparse-equal;engine-differential	||hit.gemius.pl^
 hostname_subsumption-a0231d6b6b90	hostname_subsumption	||adocean.pl^ || ||keepaneyemk.adocean.pl^	structural-subsumption;reparse-equal;engine-differential	||adocean.pl^

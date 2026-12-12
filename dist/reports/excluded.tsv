@@ -6090,305 +6090,305 @@ ag-base	20126	ubo	REGEX	regex rules are not fast-native	/api/users?token=$popup
 ag-base	20127	ubo	REGEX	regex rules are not fast-native	/gtm.js?$popup
 ag-base	20128	ubo	REGEX	regex rules are not fast-native	/jump/next.php?$popup
 ag-base	20129	ubo	REGEX	regex rules are not fast-native	/smartpop/*$popup
-ag-base	31937	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=12244340895086756087)	||monetag.com^
-ag-base	39183	ubo	REGEX	regex rules are not fast-native	||opera.com^*PWNgames$document
-ag-base	39194	ubo	REGEX	regex rules are not fast-native	||stake.com/*&clickId=$document
-ag-base	39199	ubo	REGEX	regex rules are not fast-native	||warthunder.com/*&utm_id=$document
-ag-base	39608	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/[a-z]{10,}\.(cfd|click|cyou|online|pro|qpon|rest|shop|site|space|store|top|website|xyz)\/\d{6,}\/\d{6,}\/[a-z]$/$media,3p
-ag-base	39615	ubo	PARSE_ERROR	network filter error: unrecognised option	||24click.top^$popup
-ag-base	39616	ubo	PARSE_ERROR	network filter error: unrecognised option	||adfractal.com^$popup
-ag-base	39617	ubo	PARSE_ERROR	network filter error: unrecognised option	||adnxs-simple.com^$popup
-ag-base	39618	ubo	PARSE_ERROR	network filter error: unrecognised option	||animeapp.org^$popup
-ag-base	39619	ubo	PARSE_ERROR	network filter error: unrecognised option	||asiafilm.org^$popup
-ag-base	39620	ubo	PARSE_ERROR	network filter error: unrecognised option	||bbcwebhosting.com^$popup
-ag-base	39621	ubo	PARSE_ERROR	network filter error: unrecognised option	||betshucklean.com^$popup
-ag-base	39622	ubo	PARSE_ERROR	network filter error: unrecognised option	||bufingarribes.com^$popup
-ag-base	39623	ubo	PARSE_ERROR	network filter error: unrecognised option	||cactusheadroomscaling.com^$popup
-ag-base	39624	ubo	PARSE_ERROR	network filter error: unrecognised option	||celestialtechdev.surf^$popup
-ag-base	39625	ubo	PARSE_ERROR	network filter error: unrecognised option	||childrendreami.com^$popup
-ag-base	39626	ubo	PARSE_ERROR	network filter error: unrecognised option	||condles-temark.com^$popup
-ag-base	39627	ubo	PARSE_ERROR	network filter error: unrecognised option	||cr-brands.net^$popup
-ag-base	39628	ubo	PARSE_ERROR	network filter error: unrecognised option	||crdefault1.com^$popup
-ag-base	39629	ubo	PARSE_ERROR	network filter error: unrecognised option	||crn77.com^$popup
-ag-base	39630	ubo	PARSE_ERROR	network filter error: unrecognised option	||diagramjawlineunhappy.com^$popup
-ag-base	39631	ubo	PARSE_ERROR	network filter error: unrecognised option	||doubleclick.net^$popup
-ag-base	39632	ubo	PARSE_ERROR	network filter error: unrecognised option	||drinvexis.com^$popup
-ag-base	39633	ubo	PARSE_ERROR	network filter error: unrecognised option	||effectiveratecpm.com^$popup
-ag-base	39634	ubo	PARSE_ERROR	network filter error: unrecognised option	||erlclick.com^$popup
-ag-base	39635	ubo	PARSE_ERROR	network filter error: unrecognised option	||eshkol.io^$popup
-ag-base	39636	ubo	PARSE_ERROR	network filter error: unrecognised option	||faitournibbler.rest^$popup
-ag-base	39637	ubo	PARSE_ERROR	network filter error: unrecognised option	||fractionfridgejudiciary.com^$popup
-ag-base	39638	ubo	PARSE_ERROR	network filter error: unrecognised option	||gadssystems.com^$popup
-ag-base	39639	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamebassadors.network^$popup
-ag-base	39640	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamerhit.co^$popup
-ag-base	39641	ubo	PARSE_ERROR	network filter error: unrecognised option	||gml-grp.com^$popup
-ag-base	39642	ubo	PARSE_ERROR	network filter error: unrecognised option	||goaffnk.com^$popup
-ag-base	39643	ubo	PARSE_ERROR	network filter error: unrecognised option	||goosebomb.com^$popup
-ag-base	39644	ubo	PARSE_ERROR	network filter error: unrecognised option	||hai8g.com^$popup
-ag-base	39645	ubo	PARSE_ERROR	network filter error: unrecognised option	||html-load.com^$popup
-ag-base	39646	ubo	PARSE_ERROR	network filter error: unrecognised option	||imghst-de.com^$popup
-ag-base	39647	ubo	PARSE_ERROR	network filter error: unrecognised option	||madurird.com^$popup
-ag-base	39648	ubo	PARSE_ERROR	network filter error: unrecognised option	||mgw5jk0m.xyz^$popup
-ag-base	39649	ubo	PARSE_ERROR	network filter error: unrecognised option	||nekochat.cloud^$popup
-ag-base	39650	ubo	PARSE_ERROR	network filter error: unrecognised option	||ntesgsght.com^$popup
-ag-base	39651	ubo	PARSE_ERROR	network filter error: unrecognised option	||osarmapa.net^$popup
-ag-base	39652	ubo	PARSE_ERROR	network filter error: unrecognised option	||pemsrv.com^$popup
-ag-base	39653	ubo	PARSE_ERROR	network filter error: unrecognised option	||perispro.com^$popup
-ag-base	39654	ubo	PARSE_ERROR	network filter error: unrecognised option	||playerhit.co^$popup
-ag-base	39655	ubo	PARSE_ERROR	network filter error: unrecognised option	||playhere.win^$popup
-ag-base	39656	ubo	PARSE_ERROR	network filter error: unrecognised option	||rabon.org^$popup
-ag-base	39657	ubo	PARSE_ERROR	network filter error: unrecognised option	||riskaudioblinked.com^$popup
-ag-base	39658	ubo	PARSE_ERROR	network filter error: unrecognised option	||searchapp.website^$popup
-ag-base	39659	ubo	PARSE_ERROR	network filter error: unrecognised option	||she-want-fuck.com^$popup
-ag-base	39660	ubo	PARSE_ERROR	network filter error: unrecognised option	||shuanshu.com.com^$popup
-ag-base	39661	ubo	PARSE_ERROR	network filter error: unrecognised option	||sowve.com^$popup
-ag-base	39662	ubo	PARSE_ERROR	network filter error: unrecognised option	||tcliktrc.online^$popup
-ag-base	39663	ubo	PARSE_ERROR	network filter error: unrecognised option	||thebrowsergame.com^$popup
-ag-base	39664	ubo	PARSE_ERROR	network filter error: unrecognised option	||tnkexchange.com^$popup
-ag-base	39665	ubo	PARSE_ERROR	network filter error: unrecognised option	||tsyndicate.com^$popup
-ag-base	39666	ubo	PARSE_ERROR	network filter error: unrecognised option	||twigwisp.com^$popup
-ag-base	39667	ubo	PARSE_ERROR	network filter error: unrecognised option	||twinrdengine.com^$popup
-ag-base	39668	ubo	PARSE_ERROR	network filter error: unrecognised option	||u5s5.com^$popup
-ag-base	39669	ubo	PARSE_ERROR	network filter error: unrecognised option	||upuplet.net^$popup
-ag-base	39670	ubo	PARSE_ERROR	network filter error: unrecognised option	||uspiix.com^$popup
-ag-base	39671	ubo	PARSE_ERROR	network filter error: unrecognised option	||warthunder.com/*utm_id=$popup
-ag-base	39672	ubo	PARSE_ERROR	network filter error: unrecognised option	||xtendmedia.com^$popup
-ag-base	39673	ubo	PARSE_ERROR	network filter error: unrecognised option	||23.109.150.208^$popup
-ag-base	39828	ubo	REGEX	regex rules are not fast-native	||google.*/pagead/lvz?
-ag-base	39853	ubo	REGEX	regex rules are not fast-native	||jwpcdn.com/player/*/googima.js
-ag-base	39912	ubo	REGEX	regex rules are not fast-native	||ssl-images-amazon.com/images/*/DAsf-
-ag-base	39967	ubo	REGEX	regex rules are not fast-native	||z3x-team.com/wp-content/*-banner-
-ag-base	39975	ubo	REGEX	regex rules are not fast-native	||cloudfront.net/*.min.css$script,3p
-ag-base	40297	ubo	PARSE_ERROR	network filter error: unrecognised option	||s.click.aliexpress.com/e/*?dp=$popup
-ag-base	40298	ubo	PARSE_ERROR	network filter error: unrecognised option	||stake.com/*&clickId=$popup
-ag-base	40401	ubo	REGEX	regex rules are not fast-native	||api.coinmarketcap.com/content/*/ad-banner/
-ag-base	40405	ubo	REGEX	regex rules are not fast-native	||aps.dz/en/_next/*banner$image
-ag-base	40427	ubo	REGEX	regex rules are not fast-native	||chatgpt.com/backend-api/bazaar/*/ads
-ag-base	40429	ubo	REGEX	regex rules are not fast-native	||cloudfront.net^*/sponsors/$domain=pbs.org
-ag-base	40433	ubo	REGEX	regex rules are not fast-native	||dailymail.co.uk^*/linkListItem-$domain=thisismoney.co.uk
-ag-base	40434	ubo	REGEX	regex rules are not fast-native	||dev.to^*/billboards/post_body_bottom^
-ag-base	40442	ubo	REGEX	regex rules are not fast-native	||ebaystatic.com^*/ScandalJS-
-ag-base	40450	ubo	REGEX	regex rules are not fast-native	||filemoon.*/js/baf.js
-ag-base	40466	ubo	REGEX	regex rules are not fast-native	||igg-games.*/maven/
-ag-base	40469	ubo	REGEX	regex rules are not fast-native	||immoweb.be/*/dpg/
-ag-base	40494	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/dash.mpd^$domain=cnn.com
-ag-base	40495	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/main.mpd^$domain=cnn.com
-ag-base	40501	ubo	REGEX	regex rules are not fast-native	||nrl.com^*/sponsors/
-ag-base	40502	ubo	REGEX	regex rules are not fast-native	||numista.com/*/banners/$image
-ag-base	40511	ubo	REGEX	regex rules are not fast-native	||paypalobjects.com/web/res/*/js/ad.js
-ag-base	40514	ubo	REGEX	regex rules are not fast-native	||pexels.com^*/sponsored-media/
-ag-base	40521	ubo	REGEX	regex rules are not fast-native	||prd.media.cnn.com/global/*/dash.mpd$domain=cnn.com
-ag-base	40527	ubo	REGEX	regex rules are not fast-native	||putlocker.*/banner/static/
-ag-base	40528	ubo	REGEX	regex rules are not fast-native	||putlocker.*/sab_
-ag-base	40534	ubo	REGEX	regex rules are not fast-native	||s-opgg-kit.op.gg/gnb/config/*/lol.ads.json
-ag-base	40542	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
-ag-base	40550	ubo	REGEX	regex rules are not fast-native	||startpage.com^*/afs/
-ag-base	40565	ubo	REGEX	regex rules are not fast-native	||truthsocial.com^*/ads^
-ag-base	40579	ubo	REGEX	regex rules are not fast-native	||x.com/*/videoads/
-ag-base	40586	ubo	REGEX	regex rules are not fast-native	/\/[0-9a-f]{32}\/invoke\.js/$script,3p
-ag-base	40607	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=1337x.buzz|adblockeronstape.me|adblockeronstreamtape.me|adblockeronstrtape.xyz|adblockplustape.com|adblockplustape.xyz|adblockstreamtape.art|adblockstreamtape.fr|adblockstreamtape.site|adblocktape.online|adblocktape.store|adblocktape.wiki|advertisertape.com|animeworld.biz|antiadtape.com|atrocidades18.net|cloudemb.com|cloudvideo.tv|d000d.com|databasegdriveplayer.xyz|datanodes.to|dembed1.com|diampokusy.com|dirproxy.info|dood.la|dood.li|dood.pm|dood.re|dood.sh|dood.so|dood.to|dood.watch|dood.wf|dood.ws|dood.yt|doods.pro|dooood.com|ds2play.com|embedsito.com|fembed-hd.com|file-upload.com|filemoon.sx|geoip.redirect-ads.com|gettapeads.com|gogoanime.lol|gogoanime.nl|haes.tech|hubfiles.ws|hydrax.xyz|katfile.com|kissanime.lol|livetv498.me|loader.to|luluvdo.com|mega4upload.net|mixdroop.co|mixdrop.ag|mixdrop.bz|mixdrop.click|mixdrop.club|mixdrop.nu|mixdrop.ps|mixdrop.si|mixdrop.sx|mixdrop.to|mixdrp.co|mixdrp.to|noblocktape.com|okru.link|oneproxy.org|piracyproxy.biz|piraproxy.info|pixroute.com|playtube.ws|sbfast.com|sbplay2.xyz|sbthe.com|scloud.online|shavetape.cash|slmaxed.com|ssbstream.net|stapadblockuser.info|stapadblockuser.xyz|stape.fun|stape.me|stapewithadblock.beauty|stapewithadblock.monster|stapewithadblock.xyz|strcloud.in|streamadblocker.cc|streamadblocker.com|streamadblocker.store|streamadblocker.xyz|streamlare.com|streamnoads.com|streamta.pe|streamtape.cc|streamtape.com|streamtape.to|streamtape.xyz|streamtapeadblock.art|streamtapeadblockuser.art|streamtapeadblockuser.homes|streamtapeadblockuser.monster|streamtapeadblockuser.xyz|strtape.cloud|strtapeadblocker.xyz|strtapewithadblock.art|strtapewithadblock.xyz|strtpe.link|supervideo.tv|suzihaza.com|tapeadsenjoyer.com|tapeadvertisement.com|tapeantiads.com|tapeblocker.com|tapelovesads.org|tapenoads.com|tapepops.com|tapewithadblock.com|tapewithadblock.org|theproxy.ws|trafficdepot.xyz|tubeload.co|un-block-voe.net|uproxy.co|upstream.to|upvid.biz|userload.co|vanfem.com|vgfplay.com|vidcloud9.com|vidlox.me|viewsb.com|vivo.sx|voe-unblock.com|voe-unblock.net|voe.sx|voeunblock1.com|voeunblock2.com|voiranime.com|watchsb.com|wiztube.xyz|wootly.ch|y2mate.is|ytmp3.sh
-ag-base	40608	ubo	PARSE_ERROR	network filter error: unrecognised option	||amazon-adsystem.com^$popup,domain=twitch.tv
-ag-base	40609	ubo	PARSE_ERROR	network filter error: unrecognised option	||bitskins.com^$popup,domain=hltv.org
-ag-base	40610	ubo	PARSE_ERROR	network filter error: unrecognised option	||facebook.com/ads/ig_redirect/$popup,domain=instagram.com
-ag-base	40611	ubo	PARSE_ERROR	network filter error: unrecognised option	||gg.bet^$popup,domain=cq-esports.com
-ag-base	40612	ubo	PARSE_ERROR	network filter error: unrecognised option	||notube.*/p/$popup
-ag-base	40613	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,domain=07c225f3.online|content-loader.com|css-load.com|html-load.cc|html-load.com|img-load.com
-ag-base	40618	ubo	REGEX	regex rules are not fast-native	||123av.*/assets/ad/
-ag-base	40705	ubo	REGEX	regex rules are not fast-native	||otomi-games.com/wp-content/uploads/*-Ad-728-
-ag-base	40714	ubo	REGEX	regex rules are not fast-native	||pornhub.*/_xa/ads
-ag-base	40744	ubo	REGEX	regex rules are not fast-native	||tube8.*/_xa/ads
-ag-base	40756	ubo	REGEX	regex rules are not fast-native	||xhaccess.com^*/vast?
-ag-base	40757	ubo	REGEX	regex rules are not fast-native	||xhamster.com*/vast?
-ag-base	40758	ubo	REGEX	regex rules are not fast-native	||xhamster.desi*/vast?
-ag-base	40759	ubo	REGEX	regex rules are not fast-native	||xhamster2.com*/vast?
-ag-base	40760	ubo	REGEX	regex rules are not fast-native	||xhamster3.com*/vast?
-ag-base	40761	ubo	REGEX	regex rules are not fast-native	||xhcdn.com/site/*/ntvb.gif
-ag-base	40772	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\.(club|news|live|online|store|tech|guru|cloud|bid|xyz|site|pro|info|online|icu|monster|buzz|fun|website|photos|re|casa|top|today|space|network|live|work|systems|ml|world|life)\/.*/$~media,domain=1vag.com|4tube.com|asianpornmovies.com|getsex.xxx|glam0ur.com|hclips.com|hdzog.com|homemadevids.org|hotmovs.com|justthegays.com|milfzr.com|porn555.com|pornforrelax.com|pornj.com|pornl.com|puporn.com|see.xxx|shemalez.com|sss.xxx|streanplay.cc|thegay.com|thegay.porn|tits-guru.com|tubepornclassic.com|tuberel.com|txxx.com|txxx.tube|upornia.com|vjav.com|voyeurhit.com|xozilla.com
-ag-base	40773	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/.*sw[0-9._].*/$script,xhr,domain=1vag.com|4tube.com|adult-channels.com|analdin.com|biguz.net|bogrodius.com|chikiporn.com|fantasti.cc|fuqer.com|fux.com|hclips.com|heavy-r.com|hog.tv|megapornx.com|milfzr.com|mypornhere.com|porn555.com|pornchimp.com|pornerbros.com|pornj.com|pornl.com|pornototale.com|porntube.com|sexu.com|sss.xxx|thisav.com|titkino.net|tubepornclassic.com|tuberel.com|tubev.sex|txxx.com|vidmo.org|vpornvideos.com|xozilla.com|youporn.lc|youpornhub.it|yourdailypornstars.com
-ag-base	40774	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/$script,subdocument,domain=3movs.com|4kporn.xxx|4tube.com|alotporn.com|alphaporno.com|alrincon.com|amateur8.com|anyporn.com|badjojo.com|bdsmstreak.com|bestfreetube.xxx|bigtitslust.com|bravotube.net|cockmeter.com|crazyporn.xxx|daftporn.com|ebony8.com|erome.com|exoav.com|fantasti.cc|fapality.com|fapnado.com|fetishshrine.com|freeporn8.com|gfsvideos.com|gotporn.com|hdporn24.org|hdpornmax.com|hdtube.porn|hellporno.com|hentai2w.com|hottorrent.org|hqsextube.xxx|hqtube.xxx|iceporn.com|imgderviches.work|imx.to|its.porn|katestube.com|lesbian8.com|love4porn.com|lustypuppy.com|manga18fx.com|manhwa18.cc|maturetubehere.com|megatube.xxx|milffox.com|momxxxfun.com|openloadporn.co|orsm.net|pervclips.com|porn-plus.com|porndr.com|pornicom.com|pornid.xxx|pornotrack.net|pornrabbit.com|pornwatchers.com|pornwhite.com|pussy.org|redhdtube.xxx|rule34.art|rule34pornvids.com|runporn.com|sexvid.porn|sexvid.pro|sexvid.xxx|sexytorrents.info|shameless.com|sleazyneasy.com|sortporn.com|stepmom.one|stileproject.com|str8ongay.com|tnaflix.com|urgayporn.com|vikiporn.com|wankoz.com|xbabe.com|xcafe.com|xhqxmovies.com|xxx-torrent.net|xxxdessert.com|xxxextreme.org|xxxonxxx.com|yourlust.com|youx.xxx|zbporn.com|zbporn.tv
-ag-base	40775	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
-ag-base	40776	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
-ag-base	40777	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.js|$domain=thegay.com
-ag-base	40778	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/provider.hlsjs.js|$domain=thegay.com
-ag-base	40779	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
-ag-base	40780	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
-ag-base	40781	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.js|$domain=thegay.com
-ag-base	40782	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/provider.hlsjs.js|$domain=thegay.com
-ag-base	40783	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/assets/preview*.js|$domain=thegay.com
-ag-base	40784	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/static/js/*.js|$domain=thegay.com
-ag-base	40787	ubo	PARSE_ERROR	network filter error: unrecognised option	|http*://*?$popup,3p,domain=forums.socialmediagirls.com|pornhub.com|redtube.com|tube8.com|youporn.com|youporngay.com
-ag-base	40788	ubo	PARSE_ERROR	network filter error: unrecognised option	||ashemaletube.com/o7x/$popup
-ag-base	40789	ubo	PARSE_ERROR	network filter error: unrecognised option	||nhentai.net/api/_/popunder?$popup
-ag-base	40790	ubo	PARSE_ERROR	network filter error: unrecognised option	||temu.com^$popup,domain=pornproxy.art
-ag-base	40791	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=hentai2read.com|porn-tube-club.com
-ag-base	43264	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	agoda.com##.PropertyCardItem:has(div:contains(Promoted))
-ag-base	43266	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	atlanticsuperstore.ca,fortinos.ca,loblaws.ca,maxi.ca,newfoundlandgrocerystores.ca,nofrills.ca,provigo.ca,realcanadiansuperstore.ca,valumart.ca,yourindependentgrocer.ca,zehrs.ca##.indiana-scroll-container > ul > li:has(.chakra-badge:contains(/Sponsorisé|Sponsored/))
-ag-base	43267	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	autotrader.co.uk##[data-testid="desktop-search"] li:has(span:contains(Ad))
-ag-base	43277	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	bleepingcomputer.com##.bc-heading:contains(ponsor Posts) + ul
-ag-base	43279	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	coolors.co##a:has(div:last-child:contains(Hide))
-ag-base	43281	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	dev.to##div[data-display-unit]:has(span:contains(Promoted))
-ag-base	43288	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	euronews.com##.m-object:has(.m-object__quote:contains(/In partnership with|En partenariat avec|Mit Unterstützung von|In collaborazione con|En colaboración con|Em parceria com|Совместно с|ile birlikte|Σε συνεργασία με|Együttműködésben a|با همکاری|بالمشاركة مع/))
-ag-base	43290	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	flipkart.com##.grid-formation:has(div:contains(AD))
-ag-base	43291	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	gamepadla.com##.pMain:has(> .relative > script:contains(gpdl_hb_all))
-ag-base	43293	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="Carousel_wrapper"]:contains(Promoted))
-ag-base	43294	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="ModuleSet_moduleSetContainer"]:contains(Promoted))
-ag-base	43295	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	instagram.com##div[style="max-height: inherit; max-width: inherit; display: none !important;"]:has(span:contains(Paid partnership))
-ag-base	43296	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43297	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43298	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43299	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"]> div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
-ag-base	43300	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
-ag-base	43301	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__sub-description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
-ag-base	43302	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div[data-testid="mainFeed"] > div[data-display-contents="true"]:has(p:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
-ag-base	43306	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nextdoor.com##[data-v3-view-type="V3Wrapper"]:has(> [data-testid="feed-item-visibility-tracker"]:contains(Sponsored))
-ag-base	43307	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nordstrom.com##article:has(.Yw5es:contains(Sponsored))
-ag-base	43310	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	pinterest.com##div[data-grid-item]:has(a:contains(/(Ad|Sponsored|Sponsorisé|Gesponsert|Gesponsord|Promocionado|Patrocinado|Sponsorizzato|Sponsorowane|広告|贊助內容|赞助的 Pin 图|후원 핀|ממומן|قيد الدعم|Được tài trợ|प्रायोजित|স্পনসর করা|స్పాన్సర్ చేసారు|Спонсорований)[\u200B-\u200D\uFEFF]*$/))
-ag-base	43311	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	priceline.com##[data-testid="carousel-container"] > li:has(span:contains(/^Ad$/))
-ag-base	43317	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	search.yahoo.com##div.mb-28:has(span:contains(Ads))
-ag-base	43318	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	sephora.com##div[class^="css-"]:has(>a:has(span:contains(Sponsored)))
-ag-base	43322	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[class^="styles_productCardVariantMiniWrapper_"]:has(div.h-text-sm:contains(Sponsored))
-ag-base	43323	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="ListingPageProductListing"]:has(span:contains(Sponsored))
-ag-base	43324	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="addToCartSuccessModalRecommendationsTile"]:has(p.h-text-xs:contains(Sponsored))
-ag-base	43325	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.autoFitGoodsList > div:has(._2QlTgZaA:contains(/^AD$/))
-ag-base	43326	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.mainContent div:has(> .goods-container ._2QlTgZaA:contains(/^AD$/))
-ag-base	43327	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##li.splide__slide:has(._2QlTgZaA:contains(/^AD$/))
-ag-base	43328	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	timesofindia.indiatimes.com##div[data-type="in_view"]:has(> div > span:contains(Tired of too many ads?))
-ag-base	43330	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	twitter.com,x.com##h2[role="heading"]:contains(/Promoted|Gesponsert|Promocionado|Sponsorisé|Sponsorizzato|Promowane|Promovido|Реклама|Uitgelicht|Sponsorlu|Promotert|Promoveret|Sponsrad|Mainostettu|Sponzorováno|Promovat|Ajánlott|Προωθημένο|Dipromosikan|Được quảng bá|推廣|推广|推薦|推荐|プロモーション|프로모션|ประชาสมพนธ|परचरत|বজঞপত|تشہیر شدہ|مروج|تبلیغی|מקודם/)
-ag-base	43336	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	bing.com##li.b_algo:has(.rms_img[src*="id=ODLS.A2450BEC-5595-40BA-9F13-D9EC6AB74B9F"]):has(.tptt:contains(/^([Aa]mazon(\.[acdefinps][aeglnorst]m?\.?[abjmtu]?[kprux]?)?|Best Buy|Booking\.com|eBay|eDreams|Lenovo US|Trip\.com|Tripadvisor|Walmart)$/))
-ag-base	43337	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	tripadvisor.*##[data-automation="crossSellShelf"] div:has(> span:contains(Sponsored))
-ag-base	43339	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	walmart.*##div[role="group"]:has(div:contains(/Sponsored|Commandité/))
-ag-base	43341	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	yts.*##.col-lg-12:contains(/Please enable|indirirken/)
-ag-base	43342	ubo	ACTION_OPERATOR	DOM action operators are excluded	6abc.com,abc11.com,abc13.com,abc30.com,abc7.com,abc7chicago.com,abc7news.com,abc7ny.com,abcotvs.net##.nav.sticky:style(top:0px;)
-ag-base	43343	ubo	ACTION_OPERATOR	DOM action operators are excluded	dailystar.co.uk##[data-testid="commercial-above-header-box-1"]:remove()
-ag-base	43344	ubo	ACTION_OPERATOR	DOM action operators are excluded	distrowatch.com##.TablesTitle > div:not([style="padding"]):style(width:100%;)
-ag-base	43345	ubo	ACTION_OPERATOR	DOM action operators are excluded	euronews.com###o-site-hr__leaderboard-wallpaper.u-show-for-xlarge:remove()
-ag-base	43346	ubo	ACTION_OPERATOR	DOM action operators are excluded	ilmeteo.it###banner-mnz-topleft:style(height:80px;)
-ag-base	43347	ubo	ACTION_OPERATOR	DOM action operators are excluded	twitch.tv##.video-player--stream-display-ad_lower-third:style(height:100% !important;)
-ag-base	43787	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	reddxxx.com##.items-center:contains(/^ad$/)
-ag-base	43788	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	ashemaletube.com,boyfriendtv.com##head > style:contains(page-shell):remove()
-ag-base	43789	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com##body:style(cursor:default;)
-ag-base	43790	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell > *:style(pointer-events:auto;)
-ag-base	43791	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell:style(padding-top:0;background-image:none;cursor:auto;pointer-events:none;)
-ag-base	43792	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com##body:style(background-image:none;)
-ag-base	43793	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.content > div[class]:not([class*="-"]):style(min-height:40px !important;)
-ag-base	43794	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.top-content > div[class]:not([class*="-"]):style(min-height:40px !important;)
-ag-base	43795	ubo	ACTION_OPERATOR	DOM action operators are excluded	otomi-games.com##.clean-grid-grid-post:has(> [id^="otomi-"] + .clean-grid-grid-post-details-full):remove()
-ag-base	43809	ubo	REGEX	regex rules are not fast-native	@@||adm.fwmrm.net^*/videoadrenderer.$object,domain=cnbc.com|go.com|nbc.com|nbcnews.com
-ag-base	43812	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/prebid.min.js$domain=laurelberninteriors.com
-ag-base	43813	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/vendor/prebid/*/prebid.min.js$domain=laurelberninteriors.com
-ag-base	43815	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/sites/*/ads.min.js$domain=laurelberninteriors.com
-ag-base	43826	ubo	REGEX	regex rules are not fast-native	@@||adsales.snidigital.com/*/ads-config.min.js$script
-ag-base	43828	ubo	REGEX	regex rules are not fast-native	@@||adswizz.com/adswizz/js/SynchroClient*.js$script,3p,domain=jjazz.net|lamusica.com
-ag-base	43844	ubo	REGEX	regex rules are not fast-native	@@||autotrader.co.uk^*/advert$~3p
-ag-base	43845	ubo	REGEX	regex rules are not fast-native	@@||avclub.com^*/adManager.$script,~3p
-ag-base	43846	ubo	REGEX	regex rules are not fast-native	@@||bankofamerica.com^*?adx=$~3p,xhr
-ag-base	43848	ubo	REGEX	regex rules are not fast-native	@@||bbc.co.uk^*/adverts.js
-ag-base	43871	ubo	REGEX	regex rules are not fast-native	@@||connatix.com*/connatix.player.$script,domain=ebaumsworld.com|funker530.com|pagesix.com|tvinsider.com|washingtonexaminer.com
-ag-base	43875	ubo	REGEX	regex rules are not fast-native	@@||delivery-cdn-cf.adswizz.com/adswizz/js/SynchroClient*.js$script,domain=tunein.com
-ag-base	43894	ubo	REGEX	regex rules are not fast-native	@@||fuseplatform.net^*/fuse.js$script,domain=broadsheet.com.au|friendcafe.jp
-ag-base	43896	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads*%20Web%20Player$domain=imasdk.googleapis.com
-ag-base	43897	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*%2Ftver.$xhr,domain=imasdk.googleapis.com
-ag-base	43898	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_Collapse_Autoplay_$xhr,domain=imasdk.googleapis.com
-ag-base	43899	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&prev_scp=kw%3Diqdspiegel%2Cdigtransform%2Ciqadtile4%2$xhr,domain=spiegel.de
-ag-base	43900	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*.crunchyroll.com$xhr,domain=imasdk.googleapis.com
-ag-base	43902	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*tver.$xhr,domain=imasdk.googleapis.com
-ag-base	43904	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp$xhr,domain=imasdk.googleapis.com
-ag-base	43909	ubo	REGEX	regex rules are not fast-native	@@||global-uploads.webflow.com/*_dimensions-$image,domain=dimensions.com
-ag-base	43923	ubo	REGEX	regex rules are not fast-native	@@||htlbid.com^*/htlbid.js$domain=hodinkee.com
-ag-base	43931	ubo	REGEX	regex rules are not fast-native	@@||itv.com/itv/hserver/*/site=itv/$xhr
-ag-base	43932	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1910068404617880451)	@@||itv.com/itv/tserver/$~3p
-ag-base	43943	ubo	REGEX	regex rules are not fast-native	@@||lokopromo.com^*/adsimages/$~3p
-ag-base	43967	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/gampad/ads?*laurelberninteriors.com*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_In-Post_ClicktoPlay_$domain=imasdk.googleapis.com
-ag-base	43969	ubo	REGEX	regex rules are not fast-native	@@||patreonusercontent.com/*.gif?token-$image,domain=patreon.com
-ag-base	43984	ubo	REGEX	regex rules are not fast-native	@@||powersports.honda.com/js/*/Popup2.js$~3p
-ag-base	43997	ubo	REGEX	regex rules are not fast-native	@@||s.confluency.site/*.com/4/js/$script
-ag-base	44022	ubo	REGEX	regex rules are not fast-native	@@||tpc.googlesyndication.com/pagead/js/*/elements/html/interstitial_ad_frame_$script,domain=safeframe.googlesyndication.com
-ag-base	44029	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/*Nelonen$script
-ag-base	44031	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/1?*mtv_desktop$xhr
-ag-base	44040	ubo	REGEX	regex rules are not fast-native	@@||widgets.jobbio.com^*/display.min.js$domain=interestingengineering.com
-ag-base	44043	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$xhr,domain=google.ae|google.at|google.be|google.bg|google.by|google.ca|google.ch|google.cl|google.co.id|google.co.il|google.co.in|google.co.jp|google.co.ke|google.co.kr|google.co.nz|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.br|google.com.co|google.com.ec|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.pe|google.com.ph|google.com.pk|google.com.py|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.uy|google.com.vn|google.cz|google.de|google.dk|google.dz|google.ee|google.es|google.fi|google.fr|google.gr|google.hr|google.hu|google.ie|google.it|google.lt|google.lv|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk
-ag-base	44045	ubo	REGEX	regex rules are not fast-native	@@||yaytrade.com^*/chunks/pages/advert/$~3p
-ag-base	44047	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/rq/darla/*/g-r-min.js$domain=yahoo.com
-ag-base	44049	ubo	REGEX	regex rules are not fast-native	@@||zohopublic.com^*/ADManager_$subdocument,xhr,domain=manageengine.com|zohopublic.com
-ag-base	44051	ubo	PARSE_ERROR	network filter error: csp with content type	@@||google.com/recaptcha/$csp,subdocument
-ag-base	44058	ubo	REGEX	regex rules are not fast-native	@@||hcaptcha.com^*/api.js
-ag-base	44114	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=11619413723560312377)	@@||disneyplus.com^$generichide
-ag-base	44117	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=13073950604734542908)	@@||dropbox.com^$generichide
-ag-base	44118	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=5127862511533993872)	@@||facebook.com^$generichide
-ag-base	44124	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6880916937312072113)	@@||github.io^$generichide
-ag-base	44146	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15474154011984812486)	@@||notion.so^$generichide
-ag-base	44160	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6795327026117918126)	@@||reddit.com^$generichide
-ag-base	44178	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15010022528755240817)	@@||whatsapp.com^$generichide
-ag-base	44193	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=3657177204796304470)	@@||succeedscene.com^$script
-ag-base	44209	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15491594735974073776)	@@||sonichits.com^$generichide
-ag-base	44212	ubo	REGEX	regex rules are not fast-native	@@||taboolanews.com/summary-page/*_samsung-carnival-$generichide
-ag-base	44218	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$generichide
-ag-base	44221	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1075914163187651768)	@@||adtng.com/get/$subdocument,domain=hanime.tv
-ag-base	44244	ubo	REGEX	regex rules are not fast-native	@@||imasdk.googleapis.com/js/core/bridge*.html$subdocument,domain=~airtelxstream.in|~danet.vn|~einthusan.tv|~sonyliv.com|~spotify.com
-ag-base	44253	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/managed/js/gpt/*/pubads_impl.js$domain=blog.nicovideo.jp|laurelberninteriors.com|metropcs.mobi
-ag-base	44254	ubo	REGEX	regex rules are not fast-native	@@||googleads.g.doubleclick.net/pagead/html/*/zrt_lookup_$subdocument,domain=ycp.synk-casualgames.com
-ag-base	44256	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/*/show_ads_impl$script,domain=battlecats-db.com|game.anymanager.io|games.wkb.jp|sudokugame.org
-ag-base	44257	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/adsense/*/slotcar_library_$script,domain=game.anymanager.io|sudokugame.org
-ag-base	44258	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/gpt/*/pubads_impl.js?$script,domain=wunderground.com
-ag-base	44273	ubo	REGEX	regex rules are not fast-native	@@||astatic.ccmbg.com^*/prebid$script,domain=linternaute.com
-ag-base	44274	ubo	REGEX	regex rules are not fast-native	@@||banki.ru/bitrix/*/advertising.block/$stylesheet
-ag-base	44279	ubo	REGEX	regex rules are not fast-native	@@||cdn.jsdelivr.net/npm/*/videojs-contrib-ads.min.js$domain=24ur.com
-ag-base	44281	ubo	REGEX	regex rules are not fast-native	@@||clj.valuecommerce.com/*/vcushion.min.js
-ag-base	44282	ubo	REGEX	regex rules are not fast-native	@@||cloudflare.com^*/videojs-contrib-ads.js$domain=wtk.pl|zeam.com
-ag-base	44283	ubo	REGEX	regex rules are not fast-native	@@||copilog2.jp/*/webroot/ad_img/$domain=ikkaku.net
-ag-base	44284	ubo	REGEX	regex rules are not fast-native	@@||core.windows.net^*/annonser/$image,domain=kmauto.no
-ag-base	44292	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*%2Flemino_instr%$domain=imasdk.googleapis.com
-ag-base	44298	ubo	REGEX	regex rules are not fast-native	@@||i.cdn.bg/js/nuevo/*/videojs8/plugins/videojs-contrib-ads.min.js$script,~3p
-ag-base	44308	ubo	REGEX	regex rules are not fast-native	@@||kanalfrederikshavn.dk^*/jquery.openx.js?
-ag-base	44313	ubo	REGEX	regex rules are not fast-native	@@||minigame.aeriagames.jp/*/ae-tpgs-$~3p
-ag-base	44316	ubo	REGEX	regex rules are not fast-native	@@||mssl.fwmrm.net/libs/adm/*/AdManager.js$script,domain=ruutu.fi
-ag-base	44331	ubo	REGEX	regex rules are not fast-native	@@||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv$xhr,domain=imasdk.googleapis.com
-ag-base	44355	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/av/gemini-ui/*/advertiser/$domain=gemini.yahoo.com
-ag-base	44359	ubo	REGEX	regex rules are not fast-native	@@||47news.jp/static/special/*/300x250_640x480.webp$~3p
-ag-base	44367	ubo	REGEX	regex rules are not fast-native	@@||img.cf.47news.jp/static/*/300x250$~3p
-ag-base	44368	ubo	REGEX	regex rules are not fast-native	@@||img.tile.expert/*/*_300x600_$image,~3p
-ag-base	44369	ubo	REGEX	regex rules are not fast-native	@@||keibana.com/wp-content/uploads/*/300x250_$~3p
-ag-base	44373	ubo	REGEX	regex rules are not fast-native	@@||nihasi.ru/upload/resize_cache/*/300_250_$image,~3p
-ag-base	44376	ubo	REGEX	regex rules are not fast-native	@@||wavepc.pl/wp-content/*-500x100.png$image,~3p
-ag-base	44378	ubo	PARSE_ERROR	network filter error: unrecognised option	@@^utm_source=aff^$popup,domain=gamble.co.uk|gokkeninonlinecasino.nl|top5casinosites.co.uk
-ag-base	44379	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||accounts.google.com^$popup
-ag-base	44380	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/clk*&destinationURL=$popup
-ag-base	44381	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/$popup,domain=billiger.de|creditcard.com.au|debitcards.com.au|finder.com|finder.com.au|findershopping.com.au|guide-epargne.be|legacy.com|mail.yahoo.com|nytimes.com|spaargids.be|whatphone.com.au
-ag-base	44382	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/clk/*http$popup
-ag-base	44383	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/trackclk/*http$popup
-ag-base	44384	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.atmosphere.copernicus.eu^$popup
-ag-base	44385	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.cs.washington.edu^$popup
-ag-base	44386	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.doordash.com^$popup
-ag-base	44387	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.elevateplatform.co.uk^$popup
-ag-base	44388	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.emarketer.com/redirect.spark?$popup,domain=emarketer.com
-ag-base	44389	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.google.com^$popup
-ag-base	44390	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.listonic.com^$popup
-ag-base	44391	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.microsoft.com^$popup
-ag-base	44392	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.midwayusa.com^$popup
-ag-base	44393	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.openai.com^$popup
-ag-base	44394	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.pinterest.com^$popup
-ag-base	44395	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.shopee.*/$popup
-ag-base	44396	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.snapchat.com^$popup
-ag-base	44397	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.spotify.com^$popup
-ag-base	44398	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.taboola.com^$popup
-ag-base	44399	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.temu.com^$popup
-ag-base	44400	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.tiktok.com^$popup
-ag-base	44401	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.twitter.com^$popup
-ag-base	44402	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.com^$popup
-ag-base	44403	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.ru^$popup
-ag-base	44404	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.x.com^$popup
-ag-base	44405	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.gg^$popup
-ag-base	44406	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.welaika.com^$popup
-ag-base	44407	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||biz.yelp.com/ads?$popup
-ag-base	44408	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||doubleclick.net/clk;$popup,domain=3g.co.uk|4g.co.uk|hotukdeals.com|jobamatic.com|play.google.com|santander.co.uk|techrepublic.com
-ag-base	44409	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||g.doubleclick.net/aclk?$popup,domain=bodas.com.mx|bodas.net|casamentos.com.br|casamentos.pt|casamiento.com.uy|casamientos.com.ar|mariages.net|matrimonio.com|matrimonio.com.co|matrimonio.com.pe|matrimonios.cl|pianobuyer.com|weddingspot.co.uk|zillow.com
-ag-base	44410	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||hutchgo.advertserve.com^$popup,domain=hutchgo.com|hutchgo.com.cn|hutchgo.com.hk|hutchgo.com.sg|hutchgo.com.tw
-ag-base	44411	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||lulustream.com^$popup,domain=luluvdo.com
-ag-base	44412	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||streamtape.com^$popup,domain=streamtape.to
-ag-base	44413	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.google.*/search?q=*&oq=*&aqs=chrome.*&sourceid=chrome&$popup,3p
-ag-base	44414	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.ticketmaster.$popup,domain=adclick.g.doubleclick.net
-ag-base	44421	ubo	REGEX	regex rules are not fast-native	@@||inporn.com/*/embed.js$script,~3p
-ag-base	44422	ubo	REGEX	regex rules are not fast-native	@@||spankbang.com^*/prebid-ads.js$domain=spankbang.com
+ag-base	31941	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=12244340895086756087)	||monetag.com^
+ag-base	39194	ubo	REGEX	regex rules are not fast-native	||opera.com^*PWNgames$document
+ag-base	39205	ubo	REGEX	regex rules are not fast-native	||stake.com/*&clickId=$document
+ag-base	39210	ubo	REGEX	regex rules are not fast-native	||warthunder.com/*&utm_id=$document
+ag-base	39619	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/[a-z]{10,}\.(cfd|click|cyou|online|pro|qpon|rest|shop|site|space|store|top|website|xyz)\/\d{6,}\/\d{6,}\/[a-z]$/$media,3p
+ag-base	39626	ubo	PARSE_ERROR	network filter error: unrecognised option	||24click.top^$popup
+ag-base	39627	ubo	PARSE_ERROR	network filter error: unrecognised option	||adfractal.com^$popup
+ag-base	39628	ubo	PARSE_ERROR	network filter error: unrecognised option	||adnxs-simple.com^$popup
+ag-base	39629	ubo	PARSE_ERROR	network filter error: unrecognised option	||animeapp.org^$popup
+ag-base	39630	ubo	PARSE_ERROR	network filter error: unrecognised option	||asiafilm.org^$popup
+ag-base	39631	ubo	PARSE_ERROR	network filter error: unrecognised option	||bbcwebhosting.com^$popup
+ag-base	39632	ubo	PARSE_ERROR	network filter error: unrecognised option	||betshucklean.com^$popup
+ag-base	39633	ubo	PARSE_ERROR	network filter error: unrecognised option	||bufingarribes.com^$popup
+ag-base	39634	ubo	PARSE_ERROR	network filter error: unrecognised option	||cactusheadroomscaling.com^$popup
+ag-base	39635	ubo	PARSE_ERROR	network filter error: unrecognised option	||celestialtechdev.surf^$popup
+ag-base	39636	ubo	PARSE_ERROR	network filter error: unrecognised option	||childrendreami.com^$popup
+ag-base	39637	ubo	PARSE_ERROR	network filter error: unrecognised option	||condles-temark.com^$popup
+ag-base	39638	ubo	PARSE_ERROR	network filter error: unrecognised option	||cr-brands.net^$popup
+ag-base	39639	ubo	PARSE_ERROR	network filter error: unrecognised option	||crdefault1.com^$popup
+ag-base	39640	ubo	PARSE_ERROR	network filter error: unrecognised option	||crn77.com^$popup
+ag-base	39641	ubo	PARSE_ERROR	network filter error: unrecognised option	||diagramjawlineunhappy.com^$popup
+ag-base	39642	ubo	PARSE_ERROR	network filter error: unrecognised option	||doubleclick.net^$popup
+ag-base	39643	ubo	PARSE_ERROR	network filter error: unrecognised option	||drinvexis.com^$popup
+ag-base	39644	ubo	PARSE_ERROR	network filter error: unrecognised option	||effectiveratecpm.com^$popup
+ag-base	39645	ubo	PARSE_ERROR	network filter error: unrecognised option	||erlclick.com^$popup
+ag-base	39646	ubo	PARSE_ERROR	network filter error: unrecognised option	||eshkol.io^$popup
+ag-base	39647	ubo	PARSE_ERROR	network filter error: unrecognised option	||faitournibbler.rest^$popup
+ag-base	39648	ubo	PARSE_ERROR	network filter error: unrecognised option	||fractionfridgejudiciary.com^$popup
+ag-base	39649	ubo	PARSE_ERROR	network filter error: unrecognised option	||gadssystems.com^$popup
+ag-base	39650	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamebassadors.network^$popup
+ag-base	39651	ubo	PARSE_ERROR	network filter error: unrecognised option	||gamerhit.co^$popup
+ag-base	39652	ubo	PARSE_ERROR	network filter error: unrecognised option	||gml-grp.com^$popup
+ag-base	39653	ubo	PARSE_ERROR	network filter error: unrecognised option	||goaffnk.com^$popup
+ag-base	39654	ubo	PARSE_ERROR	network filter error: unrecognised option	||goosebomb.com^$popup
+ag-base	39655	ubo	PARSE_ERROR	network filter error: unrecognised option	||hai8g.com^$popup
+ag-base	39656	ubo	PARSE_ERROR	network filter error: unrecognised option	||html-load.com^$popup
+ag-base	39657	ubo	PARSE_ERROR	network filter error: unrecognised option	||imghst-de.com^$popup
+ag-base	39658	ubo	PARSE_ERROR	network filter error: unrecognised option	||madurird.com^$popup
+ag-base	39659	ubo	PARSE_ERROR	network filter error: unrecognised option	||mgw5jk0m.xyz^$popup
+ag-base	39660	ubo	PARSE_ERROR	network filter error: unrecognised option	||nekochat.cloud^$popup
+ag-base	39661	ubo	PARSE_ERROR	network filter error: unrecognised option	||ntesgsght.com^$popup
+ag-base	39662	ubo	PARSE_ERROR	network filter error: unrecognised option	||osarmapa.net^$popup
+ag-base	39663	ubo	PARSE_ERROR	network filter error: unrecognised option	||pemsrv.com^$popup
+ag-base	39664	ubo	PARSE_ERROR	network filter error: unrecognised option	||perispro.com^$popup
+ag-base	39665	ubo	PARSE_ERROR	network filter error: unrecognised option	||playerhit.co^$popup
+ag-base	39666	ubo	PARSE_ERROR	network filter error: unrecognised option	||playhere.win^$popup
+ag-base	39667	ubo	PARSE_ERROR	network filter error: unrecognised option	||rabon.org^$popup
+ag-base	39668	ubo	PARSE_ERROR	network filter error: unrecognised option	||riskaudioblinked.com^$popup
+ag-base	39669	ubo	PARSE_ERROR	network filter error: unrecognised option	||searchapp.website^$popup
+ag-base	39670	ubo	PARSE_ERROR	network filter error: unrecognised option	||she-want-fuck.com^$popup
+ag-base	39671	ubo	PARSE_ERROR	network filter error: unrecognised option	||shuanshu.com.com^$popup
+ag-base	39672	ubo	PARSE_ERROR	network filter error: unrecognised option	||sowve.com^$popup
+ag-base	39673	ubo	PARSE_ERROR	network filter error: unrecognised option	||tcliktrc.online^$popup
+ag-base	39674	ubo	PARSE_ERROR	network filter error: unrecognised option	||thebrowsergame.com^$popup
+ag-base	39675	ubo	PARSE_ERROR	network filter error: unrecognised option	||tnkexchange.com^$popup
+ag-base	39676	ubo	PARSE_ERROR	network filter error: unrecognised option	||tsyndicate.com^$popup
+ag-base	39677	ubo	PARSE_ERROR	network filter error: unrecognised option	||twigwisp.com^$popup
+ag-base	39678	ubo	PARSE_ERROR	network filter error: unrecognised option	||twinrdengine.com^$popup
+ag-base	39679	ubo	PARSE_ERROR	network filter error: unrecognised option	||u5s5.com^$popup
+ag-base	39680	ubo	PARSE_ERROR	network filter error: unrecognised option	||upuplet.net^$popup
+ag-base	39681	ubo	PARSE_ERROR	network filter error: unrecognised option	||uspiix.com^$popup
+ag-base	39682	ubo	PARSE_ERROR	network filter error: unrecognised option	||warthunder.com/*utm_id=$popup
+ag-base	39683	ubo	PARSE_ERROR	network filter error: unrecognised option	||xtendmedia.com^$popup
+ag-base	39684	ubo	PARSE_ERROR	network filter error: unrecognised option	||23.109.150.208^$popup
+ag-base	39839	ubo	REGEX	regex rules are not fast-native	||google.*/pagead/lvz?
+ag-base	39864	ubo	REGEX	regex rules are not fast-native	||jwpcdn.com/player/*/googima.js
+ag-base	39923	ubo	REGEX	regex rules are not fast-native	||ssl-images-amazon.com/images/*/DAsf-
+ag-base	39978	ubo	REGEX	regex rules are not fast-native	||z3x-team.com/wp-content/*-banner-
+ag-base	39986	ubo	REGEX	regex rules are not fast-native	||cloudfront.net/*.min.css$script,3p
+ag-base	40308	ubo	PARSE_ERROR	network filter error: unrecognised option	||s.click.aliexpress.com/e/*?dp=$popup
+ag-base	40309	ubo	PARSE_ERROR	network filter error: unrecognised option	||stake.com/*&clickId=$popup
+ag-base	40412	ubo	REGEX	regex rules are not fast-native	||api.coinmarketcap.com/content/*/ad-banner/
+ag-base	40416	ubo	REGEX	regex rules are not fast-native	||aps.dz/en/_next/*banner$image
+ag-base	40438	ubo	REGEX	regex rules are not fast-native	||chatgpt.com/backend-api/bazaar/*/ads
+ag-base	40440	ubo	REGEX	regex rules are not fast-native	||cloudfront.net^*/sponsors/$domain=pbs.org
+ag-base	40444	ubo	REGEX	regex rules are not fast-native	||dailymail.co.uk^*/linkListItem-$domain=thisismoney.co.uk
+ag-base	40445	ubo	REGEX	regex rules are not fast-native	||dev.to^*/billboards/post_body_bottom^
+ag-base	40453	ubo	REGEX	regex rules are not fast-native	||ebaystatic.com^*/ScandalJS-
+ag-base	40461	ubo	REGEX	regex rules are not fast-native	||filemoon.*/js/baf.js
+ag-base	40477	ubo	REGEX	regex rules are not fast-native	||igg-games.*/maven/
+ag-base	40480	ubo	REGEX	regex rules are not fast-native	||immoweb.be/*/dpg/
+ag-base	40505	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/dash.mpd^$domain=cnn.com
+ag-base	40506	ubo	REGEX	regex rules are not fast-native	||media.max.com/*/main.mpd^$domain=cnn.com
+ag-base	40512	ubo	REGEX	regex rules are not fast-native	||nrl.com^*/sponsors/
+ag-base	40513	ubo	REGEX	regex rules are not fast-native	||numista.com/*/banners/$image
+ag-base	40522	ubo	REGEX	regex rules are not fast-native	||paypalobjects.com/web/res/*/js/ad.js
+ag-base	40525	ubo	REGEX	regex rules are not fast-native	||pexels.com^*/sponsored-media/
+ag-base	40532	ubo	REGEX	regex rules are not fast-native	||prd.media.cnn.com/global/*/dash.mpd$domain=cnn.com
+ag-base	40538	ubo	REGEX	regex rules are not fast-native	||putlocker.*/banner/static/
+ag-base	40539	ubo	REGEX	regex rules are not fast-native	||putlocker.*/sab_
+ag-base	40545	ubo	REGEX	regex rules are not fast-native	||s-opgg-kit.op.gg/gnb/config/*/lol.ads.json
+ag-base	40553	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
+ag-base	40561	ubo	REGEX	regex rules are not fast-native	||startpage.com^*/afs/
+ag-base	40576	ubo	REGEX	regex rules are not fast-native	||truthsocial.com^*/ads^
+ag-base	40590	ubo	REGEX	regex rules are not fast-native	||x.com/*/videoads/
+ag-base	40597	ubo	REGEX	regex rules are not fast-native	/\/[0-9a-f]{32}\/invoke\.js/$script,3p
+ag-base	40618	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=1337x.buzz|adblockeronstape.me|adblockeronstreamtape.me|adblockeronstrtape.xyz|adblockplustape.com|adblockplustape.xyz|adblockstreamtape.art|adblockstreamtape.fr|adblockstreamtape.site|adblocktape.online|adblocktape.store|adblocktape.wiki|advertisertape.com|animeworld.biz|antiadtape.com|atrocidades18.net|cloudemb.com|cloudvideo.tv|d000d.com|databasegdriveplayer.xyz|datanodes.to|dembed1.com|diampokusy.com|dirproxy.info|dood.la|dood.li|dood.pm|dood.re|dood.sh|dood.so|dood.to|dood.watch|dood.wf|dood.ws|dood.yt|doods.pro|dooood.com|ds2play.com|embedsito.com|fembed-hd.com|file-upload.com|filemoon.sx|geoip.redirect-ads.com|gettapeads.com|gogoanime.lol|gogoanime.nl|haes.tech|hubfiles.ws|hydrax.xyz|katfile.com|kissanime.lol|livetv498.me|loader.to|luluvdo.com|mega4upload.net|mixdroop.co|mixdrop.ag|mixdrop.bz|mixdrop.click|mixdrop.club|mixdrop.nu|mixdrop.ps|mixdrop.si|mixdrop.sx|mixdrop.to|mixdrp.co|mixdrp.to|noblocktape.com|okru.link|oneproxy.org|piracyproxy.biz|piraproxy.info|pixroute.com|playtube.ws|sbfast.com|sbplay2.xyz|sbthe.com|scloud.online|shavetape.cash|slmaxed.com|ssbstream.net|stapadblockuser.info|stapadblockuser.xyz|stape.fun|stape.me|stapewithadblock.beauty|stapewithadblock.monster|stapewithadblock.xyz|strcloud.in|streamadblocker.cc|streamadblocker.com|streamadblocker.store|streamadblocker.xyz|streamlare.com|streamnoads.com|streamta.pe|streamtape.cc|streamtape.com|streamtape.to|streamtape.xyz|streamtapeadblock.art|streamtapeadblockuser.art|streamtapeadblockuser.homes|streamtapeadblockuser.monster|streamtapeadblockuser.xyz|strtape.cloud|strtapeadblocker.xyz|strtapewithadblock.art|strtapewithadblock.xyz|strtpe.link|supervideo.tv|suzihaza.com|tapeadsenjoyer.com|tapeadvertisement.com|tapeantiads.com|tapeblocker.com|tapelovesads.org|tapenoads.com|tapepops.com|tapewithadblock.com|tapewithadblock.org|theproxy.ws|trafficdepot.xyz|tubeload.co|un-block-voe.net|uproxy.co|upstream.to|upvid.biz|userload.co|vanfem.com|vgfplay.com|vidcloud9.com|vidlox.me|viewsb.com|vivo.sx|voe-unblock.com|voe-unblock.net|voe.sx|voeunblock1.com|voeunblock2.com|voiranime.com|watchsb.com|wiztube.xyz|wootly.ch|y2mate.is|ytmp3.sh
+ag-base	40619	ubo	PARSE_ERROR	network filter error: unrecognised option	||amazon-adsystem.com^$popup,domain=twitch.tv
+ag-base	40620	ubo	PARSE_ERROR	network filter error: unrecognised option	||bitskins.com^$popup,domain=hltv.org
+ag-base	40621	ubo	PARSE_ERROR	network filter error: unrecognised option	||facebook.com/ads/ig_redirect/$popup,domain=instagram.com
+ag-base	40622	ubo	PARSE_ERROR	network filter error: unrecognised option	||gg.bet^$popup,domain=cq-esports.com
+ag-base	40623	ubo	PARSE_ERROR	network filter error: unrecognised option	||notube.*/p/$popup
+ag-base	40624	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,domain=07c225f3.online|content-loader.com|css-load.com|html-load.cc|html-load.com|img-load.com
+ag-base	40629	ubo	REGEX	regex rules are not fast-native	||123av.*/assets/ad/
+ag-base	40716	ubo	REGEX	regex rules are not fast-native	||otomi-games.com/wp-content/uploads/*-Ad-728-
+ag-base	40725	ubo	REGEX	regex rules are not fast-native	||pornhub.*/_xa/ads
+ag-base	40755	ubo	REGEX	regex rules are not fast-native	||tube8.*/_xa/ads
+ag-base	40767	ubo	REGEX	regex rules are not fast-native	||xhaccess.com^*/vast?
+ag-base	40768	ubo	REGEX	regex rules are not fast-native	||xhamster.com*/vast?
+ag-base	40769	ubo	REGEX	regex rules are not fast-native	||xhamster.desi*/vast?
+ag-base	40770	ubo	REGEX	regex rules are not fast-native	||xhamster2.com*/vast?
+ag-base	40771	ubo	REGEX	regex rules are not fast-native	||xhamster3.com*/vast?
+ag-base	40772	ubo	REGEX	regex rules are not fast-native	||xhcdn.com/site/*/ntvb.gif
+ag-base	40783	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\.(club|news|live|online|store|tech|guru|cloud|bid|xyz|site|pro|info|online|icu|monster|buzz|fun|website|photos|re|casa|top|today|space|network|live|work|systems|ml|world|life)\/.*/$~media,domain=1vag.com|4tube.com|asianpornmovies.com|getsex.xxx|glam0ur.com|hclips.com|hdzog.com|homemadevids.org|hotmovs.com|justthegays.com|milfzr.com|porn555.com|pornforrelax.com|pornj.com|pornl.com|puporn.com|see.xxx|shemalez.com|sss.xxx|streanplay.cc|thegay.com|thegay.porn|tits-guru.com|tubepornclassic.com|tuberel.com|txxx.com|txxx.tube|upornia.com|vjav.com|voyeurhit.com|xozilla.com
+ag-base	40784	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/.*sw[0-9._].*/$script,xhr,domain=1vag.com|4tube.com|adult-channels.com|analdin.com|biguz.net|bogrodius.com|chikiporn.com|fantasti.cc|fuqer.com|fux.com|hclips.com|heavy-r.com|hog.tv|megapornx.com|milfzr.com|mypornhere.com|porn555.com|pornchimp.com|pornerbros.com|pornj.com|pornl.com|pornototale.com|porntube.com|sexu.com|sss.xxx|thisav.com|titkino.net|tubepornclassic.com|tuberel.com|tubev.sex|txxx.com|vidmo.org|vpornvideos.com|xozilla.com|youporn.lc|youpornhub.it|yourdailypornstars.com
+ag-base	40785	ubo	REGEX	regex rules are not fast-native	/^https?:\/\/.*\/[a-z0-9A-Z_]{2,15}\.(php|jx|jsx|1ph|jsf|jz|jsm|j$)/$script,subdocument,domain=3movs.com|4kporn.xxx|4tube.com|alotporn.com|alphaporno.com|alrincon.com|amateur8.com|anyporn.com|badjojo.com|bdsmstreak.com|bestfreetube.xxx|bigtitslust.com|bravotube.net|cockmeter.com|crazyporn.xxx|daftporn.com|ebony8.com|erome.com|exoav.com|fantasti.cc|fapality.com|fapnado.com|fetishshrine.com|freeporn8.com|gfsvideos.com|gotporn.com|hdporn24.org|hdpornmax.com|hdtube.porn|hellporno.com|hentai2w.com|hottorrent.org|hqsextube.xxx|hqtube.xxx|iceporn.com|imgderviches.work|imx.to|its.porn|katestube.com|lesbian8.com|love4porn.com|lustypuppy.com|manga18fx.com|manhwa18.cc|maturetubehere.com|megatube.xxx|milffox.com|momxxxfun.com|openloadporn.co|orsm.net|pervclips.com|porn-plus.com|porndr.com|pornicom.com|pornid.xxx|pornotrack.net|pornrabbit.com|pornwatchers.com|pornwhite.com|pussy.org|redhdtube.xxx|rule34.art|rule34pornvids.com|runporn.com|sexvid.porn|sexvid.pro|sexvid.xxx|sexytorrents.info|shameless.com|sleazyneasy.com|sortporn.com|stepmom.one|stileproject.com|str8ongay.com|tnaflix.com|urgayporn.com|vikiporn.com|wankoz.com|xbabe.com|xcafe.com|xhqxmovies.com|xxx-torrent.net|xxxdessert.com|xxxextreme.org|xxxonxxx.com|yourlust.com|youx.xxx|zbporn.com|zbporn.tv
+ag-base	40786	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
+ag-base	40787	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
+ag-base	40788	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/jwplayer.js|$domain=thegay.com
+ag-base	40789	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets//jwplayer-*/provider.hlsjs.js|$domain=thegay.com
+ag-base	40790	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.html5.js|$domain=thegay.com
+ag-base	40791	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.core.controls.js|$domain=thegay.com
+ag-base	40792	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/jwplayer.js|$domain=thegay.com
+ag-base	40793	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/assets/jwplayer-*/provider.hlsjs.js|$domain=thegay.com
+ag-base	40794	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/assets/preview*.js|$domain=thegay.com
+ag-base	40795	ubo	REGEX	regex rules are not fast-native	@@||thegay.com/upd/*/static/js/*.js|$domain=thegay.com
+ag-base	40798	ubo	PARSE_ERROR	network filter error: unrecognised option	|http*://*?$popup,3p,domain=forums.socialmediagirls.com|pornhub.com|redtube.com|tube8.com|youporn.com|youporngay.com
+ag-base	40799	ubo	PARSE_ERROR	network filter error: unrecognised option	||ashemaletube.com/o7x/$popup
+ag-base	40800	ubo	PARSE_ERROR	network filter error: unrecognised option	||nhentai.net/api/_/popunder?$popup
+ag-base	40801	ubo	PARSE_ERROR	network filter error: unrecognised option	||temu.com^$popup,domain=pornproxy.art
+ag-base	40802	ubo	PARSE_ERROR	network filter error: unrecognised option	$popup,3p,domain=hentai2read.com|porn-tube-club.com
+ag-base	43275	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	agoda.com##.PropertyCardItem:has(div:contains(Promoted))
+ag-base	43277	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	atlanticsuperstore.ca,fortinos.ca,loblaws.ca,maxi.ca,newfoundlandgrocerystores.ca,nofrills.ca,provigo.ca,realcanadiansuperstore.ca,valumart.ca,yourindependentgrocer.ca,zehrs.ca##.indiana-scroll-container > ul > li:has(.chakra-badge:contains(/Sponsorisé|Sponsored/))
+ag-base	43278	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	autotrader.co.uk##[data-testid="desktop-search"] li:has(span:contains(Ad))
+ag-base	43288	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	bleepingcomputer.com##.bc-heading:contains(ponsor Posts) + ul
+ag-base	43290	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	coolors.co##a:has(div:last-child:contains(Hide))
+ag-base	43292	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	dev.to##div[data-display-unit]:has(span:contains(Promoted))
+ag-base	43299	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	euronews.com##.m-object:has(.m-object__quote:contains(/In partnership with|En partenariat avec|Mit Unterstützung von|In collaborazione con|En colaboración con|Em parceria com|Совместно с|ile birlikte|Σε συνεργασία με|Együttműködésben a|با همکاری|بالمشاركة مع/))
+ag-base	43301	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	flipkart.com##.grid-formation:has(div:contains(AD))
+ag-base	43302	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	gamepadla.com##.pMain:has(> .relative > script:contains(gpdl_hb_all))
+ag-base	43304	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="Carousel_wrapper"]:contains(Promoted))
+ag-base	43305	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	heb.com##div:has(> div > div[class^="ModuleSet_moduleSetContainer"]:contains(Promoted))
+ag-base	43306	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	instagram.com##div[style="max-height: inherit; max-width: inherit; display: none !important;"]:has(span:contains(Paid partnership))
+ag-base	43307	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43308	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RECENT"] > div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43309	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43310	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	linkedin.com##[componentkey*="MAIN_FEED_RELEVANCE"]> div[role="listitem"] > [data-display-contents]:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/)
+ag-base	43311	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
+ag-base	43312	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div.feed-shared-update-v2:has(span.update-components-actor__sub-description:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
+ag-base	43313	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	linkedin.com##div[data-testid="mainFeed"] > div[data-display-contents="true"]:has(p:contains(/Anzeige|Sponsored|Promoted|Dipromosikan|Propagováno|Promoveret|Gesponsert|Promocionado|促銷內容|Post sponsorisé|프로모션|Post sponsorizzato|广告|プロモーション|Treść promowana|Patrocinado|Promovat|Продвигается|Marknadsfört|Nai-promote|ได้รับการโปรโมท|Öne çıkarılan içerik|Gepromoot|الترويج/))
+ag-base	43317	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nextdoor.com##[data-v3-view-type="V3Wrapper"]:has(> [data-testid="feed-item-visibility-tracker"]:contains(Sponsored))
+ag-base	43318	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	nordstrom.com##article:has(.Yw5es:contains(Sponsored))
+ag-base	43321	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	pinterest.com##div[data-grid-item]:has(a:contains(/(Ad|Sponsored|Sponsorisé|Gesponsert|Gesponsord|Promocionado|Patrocinado|Sponsorizzato|Sponsorowane|広告|贊助內容|赞助的 Pin 图|후원 핀|ממומן|قيد الدعم|Được tài trợ|प्रायोजित|স্পনসর করা|స్పాన్సర్ చేసారు|Спонсорований)[\u200B-\u200D\uFEFF]*$/))
+ag-base	43322	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	priceline.com##[data-testid="carousel-container"] > li:has(span:contains(/^Ad$/))
+ag-base	43328	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	search.yahoo.com##div.mb-28:has(span:contains(Ads))
+ag-base	43329	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	sephora.com##div[class^="css-"]:has(>a:has(span:contains(Sponsored)))
+ag-base	43333	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[class^="styles_productCardVariantMiniWrapper_"]:has(div.h-text-sm:contains(Sponsored))
+ag-base	43334	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="ListingPageProductListing"]:has(span:contains(Sponsored))
+ag-base	43335	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	target.com##div[data-test="addToCartSuccessModalRecommendationsTile"]:has(p.h-text-xs:contains(Sponsored))
+ag-base	43336	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.autoFitGoodsList > div:has(._2QlTgZaA:contains(/^AD$/))
+ag-base	43337	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##.mainContent div:has(> .goods-container ._2QlTgZaA:contains(/^AD$/))
+ag-base	43338	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	temu.com##li.splide__slide:has(._2QlTgZaA:contains(/^AD$/))
+ag-base	43339	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	timesofindia.indiatimes.com##div[data-type="in_view"]:has(> div > span:contains(Tired of too many ads?))
+ag-base	43341	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	twitter.com,x.com##h2[role="heading"]:contains(/Promoted|Gesponsert|Promocionado|Sponsorisé|Sponsorizzato|Promowane|Promovido|Реклама|Uitgelicht|Sponsorlu|Promotert|Promoveret|Sponsrad|Mainostettu|Sponzorováno|Promovat|Ajánlott|Προωθημένο|Dipromosikan|Được quảng bá|推廣|推广|推薦|推荐|プロモーション|프로모션|ประชาสมพนธ|परचरत|বজঞপত|تشہیر شدہ|مروج|تبلیغی|מקודם/)
+ag-base	43347	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	bing.com##li.b_algo:has(.rms_img[src*="id=ODLS.A2450BEC-5595-40BA-9F13-D9EC6AB74B9F"]):has(.tptt:contains(/^([Aa]mazon(\.[acdefinps][aeglnorst]m?\.?[abjmtu]?[kprux]?)?|Best Buy|Booking\.com|eBay|eDreams|Lenovo US|Trip\.com|Tripadvisor|Walmart)$/))
+ag-base	43348	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	tripadvisor.*##[data-automation="crossSellShelf"] div:has(> span:contains(Sponsored))
+ag-base	43350	ubo	UNSUPPORTED_SYNTAX	procedural operator nested inside another functional pseudo-class is not engine-native	walmart.*##div[role="group"]:has(div:contains(/Sponsored|Commandité/))
+ag-base	43352	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	yts.*##.col-lg-12:contains(/Please enable|indirirken/)
+ag-base	43353	ubo	ACTION_OPERATOR	DOM action operators are excluded	6abc.com,abc11.com,abc13.com,abc30.com,abc7.com,abc7chicago.com,abc7news.com,abc7ny.com,abcotvs.net##.nav.sticky:style(top:0px;)
+ag-base	43354	ubo	ACTION_OPERATOR	DOM action operators are excluded	dailystar.co.uk##[data-testid="commercial-above-header-box-1"]:remove()
+ag-base	43355	ubo	ACTION_OPERATOR	DOM action operators are excluded	distrowatch.com##.TablesTitle > div:not([style="padding"]):style(width:100%;)
+ag-base	43356	ubo	ACTION_OPERATOR	DOM action operators are excluded	euronews.com###o-site-hr__leaderboard-wallpaper.u-show-for-xlarge:remove()
+ag-base	43357	ubo	ACTION_OPERATOR	DOM action operators are excluded	ilmeteo.it###banner-mnz-topleft:style(height:80px;)
+ag-base	43358	ubo	ACTION_OPERATOR	DOM action operators are excluded	twitch.tv##.video-player--stream-display-ad_lower-third:style(height:100% !important;)
+ag-base	43798	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	reddxxx.com##.items-center:contains(/^ad$/)
+ag-base	43799	ubo	PARSE_ERROR	cosmetic filter error: invalid css selector	ashemaletube.com,boyfriendtv.com##head > style:contains(page-shell):remove()
+ag-base	43800	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com##body:style(cursor:default;)
+ag-base	43801	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell > *:style(pointer-events:auto;)
+ag-base	43802	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com###page-shell:style(padding-top:0;background-image:none;cursor:auto;pointer-events:none;)
+ag-base	43803	ubo	ACTION_OPERATOR	DOM action operators are excluded	boyfriendtv.com,ashemaletube.com,pornoxo.com##body:style(background-image:none;)
+ag-base	43804	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.content > div[class]:not([class*="-"]):style(min-height:40px !important;)
+ag-base	43805	ubo	ACTION_OPERATOR	DOM action operators are excluded	hitomi.la##.top-content > div[class]:not([class*="-"]):style(min-height:40px !important;)
+ag-base	43806	ubo	ACTION_OPERATOR	DOM action operators are excluded	otomi-games.com##.clean-grid-grid-post:has(> [id^="otomi-"] + .clean-grid-grid-post-details-full):remove()
+ag-base	43820	ubo	REGEX	regex rules are not fast-native	@@||adm.fwmrm.net^*/videoadrenderer.$object,domain=cnbc.com|go.com|nbc.com|nbcnews.com
+ag-base	43823	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/prebid.min.js$domain=laurelberninteriors.com
+ag-base	43824	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/builds/core/*/vendor/prebid/*/prebid.min.js$domain=laurelberninteriors.com
+ag-base	43826	ubo	REGEX	regex rules are not fast-native	@@||ads.adthrive.com/sites/*/ads.min.js$domain=laurelberninteriors.com
+ag-base	43837	ubo	REGEX	regex rules are not fast-native	@@||adsales.snidigital.com/*/ads-config.min.js$script
+ag-base	43839	ubo	REGEX	regex rules are not fast-native	@@||adswizz.com/adswizz/js/SynchroClient*.js$script,3p,domain=jjazz.net|lamusica.com
+ag-base	43855	ubo	REGEX	regex rules are not fast-native	@@||autotrader.co.uk^*/advert$~3p
+ag-base	43856	ubo	REGEX	regex rules are not fast-native	@@||avclub.com^*/adManager.$script,~3p
+ag-base	43857	ubo	REGEX	regex rules are not fast-native	@@||bankofamerica.com^*?adx=$~3p,xhr
+ag-base	43859	ubo	REGEX	regex rules are not fast-native	@@||bbc.co.uk^*/adverts.js
+ag-base	43882	ubo	REGEX	regex rules are not fast-native	@@||connatix.com*/connatix.player.$script,domain=ebaumsworld.com|funker530.com|pagesix.com|tvinsider.com|washingtonexaminer.com
+ag-base	43886	ubo	REGEX	regex rules are not fast-native	@@||delivery-cdn-cf.adswizz.com/adswizz/js/SynchroClient*.js$script,domain=tunein.com
+ag-base	43905	ubo	REGEX	regex rules are not fast-native	@@||fuseplatform.net^*/fuse.js$script,domain=broadsheet.com.au|friendcafe.jp
+ag-base	43907	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads*%20Web%20Player$domain=imasdk.googleapis.com
+ag-base	43908	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*%2Ftver.$xhr,domain=imasdk.googleapis.com
+ag-base	43909	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_Collapse_Autoplay_$xhr,domain=imasdk.googleapis.com
+ag-base	43910	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*&prev_scp=kw%3Diqdspiegel%2Cdigtransform%2Ciqadtile4%2$xhr,domain=spiegel.de
+ag-base	43911	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/ads?*.crunchyroll.com$xhr,domain=imasdk.googleapis.com
+ag-base	43913	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*tver.$xhr,domain=imasdk.googleapis.com
+ag-base	43915	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp$xhr,domain=imasdk.googleapis.com
+ag-base	43920	ubo	REGEX	regex rules are not fast-native	@@||global-uploads.webflow.com/*_dimensions-$image,domain=dimensions.com
+ag-base	43934	ubo	REGEX	regex rules are not fast-native	@@||htlbid.com^*/htlbid.js$domain=hodinkee.com
+ag-base	43942	ubo	REGEX	regex rules are not fast-native	@@||itv.com/itv/hserver/*/site=itv/$xhr
+ag-base	43943	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1910068404617880451)	@@||itv.com/itv/tserver/$~3p
+ag-base	43954	ubo	REGEX	regex rules are not fast-native	@@||lokopromo.com^*/adsimages/$~3p
+ag-base	43978	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/gampad/ads?*laurelberninteriors.com*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_In-Post_ClicktoPlay_$domain=imasdk.googleapis.com
+ag-base	43980	ubo	REGEX	regex rules are not fast-native	@@||patreonusercontent.com/*.gif?token-$image,domain=patreon.com
+ag-base	43995	ubo	REGEX	regex rules are not fast-native	@@||powersports.honda.com/js/*/Popup2.js$~3p
+ag-base	44008	ubo	REGEX	regex rules are not fast-native	@@||s.confluency.site/*.com/4/js/$script
+ag-base	44033	ubo	REGEX	regex rules are not fast-native	@@||tpc.googlesyndication.com/pagead/js/*/elements/html/interstitial_ad_frame_$script,domain=safeframe.googlesyndication.com
+ag-base	44040	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/*Nelonen$script
+ag-base	44042	ubo	REGEX	regex rules are not fast-native	@@||v.fwmrm.net/ad/g/1?*mtv_desktop$xhr
+ag-base	44051	ubo	REGEX	regex rules are not fast-native	@@||widgets.jobbio.com^*/display.min.js$domain=interestingengineering.com
+ag-base	44054	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$xhr,domain=google.ae|google.at|google.be|google.bg|google.by|google.ca|google.ch|google.cl|google.co.id|google.co.il|google.co.in|google.co.jp|google.co.ke|google.co.kr|google.co.nz|google.co.th|google.co.uk|google.co.ve|google.co.za|google.com|google.com.ar|google.com.au|google.com.br|google.com.co|google.com.ec|google.com.eg|google.com.hk|google.com.mx|google.com.my|google.com.pe|google.com.ph|google.com.pk|google.com.py|google.com.sa|google.com.sg|google.com.tr|google.com.tw|google.com.ua|google.com.uy|google.com.vn|google.cz|google.de|google.dk|google.dz|google.ee|google.es|google.fi|google.fr|google.gr|google.hr|google.hu|google.ie|google.it|google.lt|google.lv|google.nl|google.no|google.pl|google.pt|google.ro|google.rs|google.ru|google.se|google.sk
+ag-base	44056	ubo	REGEX	regex rules are not fast-native	@@||yaytrade.com^*/chunks/pages/advert/$~3p
+ag-base	44058	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/rq/darla/*/g-r-min.js$domain=yahoo.com
+ag-base	44060	ubo	REGEX	regex rules are not fast-native	@@||zohopublic.com^*/ADManager_$subdocument,xhr,domain=manageengine.com|zohopublic.com
+ag-base	44062	ubo	PARSE_ERROR	network filter error: csp with content type	@@||google.com/recaptcha/$csp,subdocument
+ag-base	44069	ubo	REGEX	regex rules are not fast-native	@@||hcaptcha.com^*/api.js
+ag-base	44125	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=11619413723560312377)	@@||disneyplus.com^$generichide
+ag-base	44128	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=13073950604734542908)	@@||dropbox.com^$generichide
+ag-base	44129	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=5127862511533993872)	@@||facebook.com^$generichide
+ag-base	44135	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6880916937312072113)	@@||github.io^$generichide
+ag-base	44157	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15474154011984812486)	@@||notion.so^$generichide
+ag-base	44171	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=6795327026117918126)	@@||reddit.com^$generichide
+ag-base	44189	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15010022528755240817)	@@||whatsapp.com^$generichide
+ag-base	44204	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=3657177204796304470)	@@||succeedscene.com^$script
+ag-base	44220	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=15491594735974073776)	@@||sonichits.com^$generichide
+ag-base	44223	ubo	REGEX	regex rules are not fast-native	@@||taboolanews.com/summary-page/*_samsung-carnival-$generichide
+ag-base	44229	ubo	REGEX	regex rules are not fast-native	@@||www.google.*/search?$generichide
+ag-base	44232	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=1075914163187651768)	@@||adtng.com/get/$subdocument,domain=hanime.tv
+ag-base	44255	ubo	REGEX	regex rules are not fast-native	@@||imasdk.googleapis.com/js/core/bridge*.html$subdocument,domain=~airtelxstream.in|~danet.vn|~einthusan.tv|~sonyliv.com|~spotify.com
+ag-base	44264	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/pagead/managed/js/gpt/*/pubads_impl.js$domain=blog.nicovideo.jp|laurelberninteriors.com|metropcs.mobi
+ag-base	44265	ubo	REGEX	regex rules are not fast-native	@@||googleads.g.doubleclick.net/pagead/html/*/zrt_lookup_$subdocument,domain=ycp.synk-casualgames.com
+ag-base	44267	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/*/show_ads_impl$script,domain=battlecats-db.com|game.anymanager.io|games.wkb.jp|sudokugame.org
+ag-base	44268	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/adsense/*/slotcar_library_$script,domain=game.anymanager.io|sudokugame.org
+ag-base	44269	ubo	REGEX	regex rules are not fast-native	@@||pagead2.googlesyndication.com/pagead/managed/js/gpt/*/pubads_impl.js?$script,domain=wunderground.com
+ag-base	44284	ubo	REGEX	regex rules are not fast-native	@@||astatic.ccmbg.com^*/prebid$script,domain=linternaute.com
+ag-base	44285	ubo	REGEX	regex rules are not fast-native	@@||banki.ru/bitrix/*/advertising.block/$stylesheet
+ag-base	44290	ubo	REGEX	regex rules are not fast-native	@@||cdn.jsdelivr.net/npm/*/videojs-contrib-ads.min.js$domain=24ur.com
+ag-base	44292	ubo	REGEX	regex rules are not fast-native	@@||clj.valuecommerce.com/*/vcushion.min.js
+ag-base	44293	ubo	REGEX	regex rules are not fast-native	@@||cloudflare.com^*/videojs-contrib-ads.js$domain=wtk.pl|zeam.com
+ag-base	44294	ubo	REGEX	regex rules are not fast-native	@@||copilog2.jp/*/webroot/ad_img/$domain=ikkaku.net
+ag-base	44295	ubo	REGEX	regex rules are not fast-native	@@||core.windows.net^*/annonser/$image,domain=kmauto.no
+ag-base	44303	ubo	REGEX	regex rules are not fast-native	@@||g.doubleclick.net/gampad/live/ads?*%2Flemino_instr%$domain=imasdk.googleapis.com
+ag-base	44309	ubo	REGEX	regex rules are not fast-native	@@||i.cdn.bg/js/nuevo/*/videojs8/plugins/videojs-contrib-ads.min.js$script,~3p
+ag-base	44319	ubo	REGEX	regex rules are not fast-native	@@||kanalfrederikshavn.dk^*/jquery.openx.js?
+ag-base	44324	ubo	REGEX	regex rules are not fast-native	@@||minigame.aeriagames.jp/*/ae-tpgs-$~3p
+ag-base	44327	ubo	REGEX	regex rules are not fast-native	@@||mssl.fwmrm.net/libs/adm/*/AdManager.js$script,domain=ruutu.fi
+ag-base	44342	ubo	REGEX	regex rules are not fast-native	@@||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv$xhr,domain=imasdk.googleapis.com
+ag-base	44366	ubo	REGEX	regex rules are not fast-native	@@||yimg.com/av/gemini-ui/*/advertiser/$domain=gemini.yahoo.com
+ag-base	44370	ubo	REGEX	regex rules are not fast-native	@@||47news.jp/static/special/*/300x250_640x480.webp$~3p
+ag-base	44378	ubo	REGEX	regex rules are not fast-native	@@||img.cf.47news.jp/static/*/300x250$~3p
+ag-base	44379	ubo	REGEX	regex rules are not fast-native	@@||img.tile.expert/*/*_300x600_$image,~3p
+ag-base	44380	ubo	REGEX	regex rules are not fast-native	@@||keibana.com/wp-content/uploads/*/300x250_$~3p
+ag-base	44384	ubo	REGEX	regex rules are not fast-native	@@||nihasi.ru/upload/resize_cache/*/300_250_$image,~3p
+ag-base	44387	ubo	REGEX	regex rules are not fast-native	@@||wavepc.pl/wp-content/*-500x100.png$image,~3p
+ag-base	44389	ubo	PARSE_ERROR	network filter error: unrecognised option	@@^utm_source=aff^$popup,domain=gamble.co.uk|gokkeninonlinecasino.nl|top5casinosites.co.uk
+ag-base	44390	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||accounts.google.com^$popup
+ag-base	44391	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/clk*&destinationURL=$popup
+ag-base	44392	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/$popup,domain=billiger.de|creditcard.com.au|debitcards.com.au|finder.com|finder.com.au|findershopping.com.au|guide-epargne.be|legacy.com|mail.yahoo.com|nytimes.com|spaargids.be|whatphone.com.au
+ag-base	44393	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/clk/*http$popup
+ag-base	44394	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ad.doubleclick.net/ddm/trackclk/*http$popup
+ag-base	44395	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.atmosphere.copernicus.eu^$popup
+ag-base	44396	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.cs.washington.edu^$popup
+ag-base	44397	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.doordash.com^$popup
+ag-base	44398	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.elevateplatform.co.uk^$popup
+ag-base	44399	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.emarketer.com/redirect.spark?$popup,domain=emarketer.com
+ag-base	44400	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.google.com^$popup
+ag-base	44401	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.listonic.com^$popup
+ag-base	44402	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.microsoft.com^$popup
+ag-base	44403	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.midwayusa.com^$popup
+ag-base	44404	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.openai.com^$popup
+ag-base	44405	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.pinterest.com^$popup
+ag-base	44406	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.shopee.*/$popup
+ag-base	44407	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.snapchat.com^$popup
+ag-base	44408	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.spotify.com^$popup
+ag-base	44409	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.taboola.com^$popup
+ag-base	44410	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.temu.com^$popup
+ag-base	44411	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.tiktok.com^$popup
+ag-base	44412	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.twitter.com^$popup
+ag-base	44413	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.com^$popup
+ag-base	44414	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.vk.ru^$popup
+ag-base	44415	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||ads.x.com^$popup
+ag-base	44416	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.gg^$popup
+ag-base	44417	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||adv.welaika.com^$popup
+ag-base	44418	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||biz.yelp.com/ads?$popup
+ag-base	44419	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||doubleclick.net/clk;$popup,domain=3g.co.uk|4g.co.uk|hotukdeals.com|jobamatic.com|play.google.com|santander.co.uk|techrepublic.com
+ag-base	44420	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||g.doubleclick.net/aclk?$popup,domain=bodas.com.mx|bodas.net|casamentos.com.br|casamentos.pt|casamiento.com.uy|casamientos.com.ar|mariages.net|matrimonio.com|matrimonio.com.co|matrimonio.com.pe|matrimonios.cl|pianobuyer.com|weddingspot.co.uk|zillow.com
+ag-base	44421	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||hutchgo.advertserve.com^$popup,domain=hutchgo.com|hutchgo.com.cn|hutchgo.com.hk|hutchgo.com.sg|hutchgo.com.tw
+ag-base	44422	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||lulustream.com^$popup,domain=luluvdo.com
+ag-base	44423	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||streamtape.com^$popup,domain=streamtape.to
+ag-base	44424	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.google.*/search?q=*&oq=*&aqs=chrome.*&sourceid=chrome&$popup,3p
+ag-base	44425	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||www.ticketmaster.$popup,domain=adclick.g.doubleclick.net
+ag-base	44432	ubo	REGEX	regex rules are not fast-native	@@||inporn.com/*/embed.js$script,~3p
+ag-base	44433	ubo	REGEX	regex rules are not fast-native	@@||spankbang.com^*/prebid-ads.js$domain=spankbang.com
 ag-tracking	9	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	www.youtube.com##+js(no-xhr-if, /\/api\/stats\/atr\?.+?&rt=\d+\.\d+.+?&volume=\d+&cbr=.+?&fexp=v1%[-%0-9C]{300\,}&.+?&muted=\d(&vis=3)?&docid=/ method:POST)
 ag-tracking	10	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	slobodnadalmacija.hr,meconomynews.com,brandbrief.co.kr,motorgraph.com##+js(abort-current-script, atob, eval(decodeURIComponent(escape(window.atob("KCgpPT5)
 ag-tracking	11	ubo	DETECTABLE_FORMAT	scriptlet injection is fingerprintable in page context	slobodnadalmacija.hr,meconomynews.com,brandbrief.co.kr,motorgraph.com##+js(noeval-if, /07c225f3\.online|content-loader\.com|css-load\.com|html-load\.com/)
@@ -44728,10 +44728,558 @@ ubo-privacy-removeparam	4068	ubo	PARSE_ERROR	network filter error: empty removep
 ubo-privacy-removeparam	4070	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||fakt.pl/*&srcc=ucs$removeparam
 ubo-privacy-removeparam	4071	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||przegladsportowy.pl/*&srcc=ucs$removeparam
 stevenblack-fakenews-gambling	43830	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=9403888846855457092)	0.0.0.0 totaladblock.com
-oisd-big	66169	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
-oisd-big	72499	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
-oisd-big	163282	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
+oisd-big	66168	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
+oisd-big	72498	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
+oisd-big	163281	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
 dan-pollock-hosts	77	hosts	PARSE_ERROR	unsupported	::1  ip6-localhost ip6-loopback
 dan-pollock-hosts	1913	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 dig
 dan-pollock-hosts	2540	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 millida.net/
 dan-pollock-hosts	3309	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 wpad # For reference: https://www.youtube.com/watch?v=uwsykPWa5Lc
+plugin:anti-bait-bare-rules.ad-link	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.ad-link`: bare rule defeats upstream ##.ad-link:not(.adsbox)	##.ad-link
+plugin:anti-bait-bare-rules.ad-slot	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.ad-slot`: bare rule defeats upstream ##.ad-slot:not(.adsbox):not(.adsbygoogle)	##.ad-slot
+plugin:anti-bait-bare-rules.ad-space	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.ad-space`: bare rule defeats upstream ##.ad-space:not(.textads)	##.ad-space
+plugin:anti-bait-bare-rules.ad_slot	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.ad_slot`: bare rule defeats upstream ##.ad_slot:not(.text-ad)	##.ad_slot
+plugin:anti-bait-bare-rules.ad_unit	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.ad_unit`: bare rule defeats upstream ##.ad_unit:not(.text-ad, .adsbox)	##.ad_unit
+plugin:anti-bait-bare-rules.adslot_1	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.adslot_1`: bare rule defeats upstream ##.adslot_1:not(.text-ad)	##.adslot_1
+plugin:anti-bait-bare-rules.adunit	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.adunit`: bare rule defeats upstream ##.adunit:not(.text-ad)	##.adunit
+plugin:anti-bait-bare-rules.google-ad	0	ubo	PLUGIN_EXCLUDED	plugin `anti-bait-bare-rules.google-ad`: bare rule defeats upstream ##.google-ad:not(.testAd)	##.google-ad
+plugin:sextb-anti-detection.div-data-spots	0	ubo	PLUGIN_EXCLUDED	plugin `sextb-anti-detection.div-data-spots`: sextb.js checks a synthetic div[data-spots] bait for computed display:none	sextb.cc,sextb.date,sextb.net##div[data-spots]
+plugin:sextb-anti-detection.right-div-data-asg-ins	0	ubo	PLUGIN_EXCLUDED	plugin `sextb-anti-detection.right-div-data-asg-ins`: sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none	sextb.cc,sextb.date,sextb.net##.right div[data-asg-ins]
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$csp=child-src 'none'; frame-src 'self' *; worker-src 'none',domain=fileone.tv|theappguruz.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$csp=child-src 'none'; frame-src *; worker-src 'none',domain=thepiratebay.org|vidoza.net
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=163.com|douban.com,removeparam=dt_dapp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=2chblog.jp|animember.net|bipblog.com|blog.jp|blog.livedoor.jp|coincards.com|jin115.com|sbbit.jp|startmail.com,removeparam=ref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=affiliate.privatevpn.com|expressvpn.com|vpnarea.com|wook.pt,removeparam=a_aid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=aliyun.com|sohu.com,removeparam=spm
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=anime.nicovideo.jp|dic.nicovideo.jp,removeparam=from
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=bbc.co.uk|bbc.com,removeparam=ns_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=bbc.co.uk|bbc.com,removeparam=ns_fee
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=bbc.co.uk|bbc.com,removeparam=ns_linkname
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=bbc.co.uk|bbc.com,removeparam=ns_mchannel
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=bbc.co.uk|bbc.com,removeparam=ns_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=bbc.co.uk|bbc.com,removeparam=ocid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=defenseone.com|govexec.com|nextgov.com|route-fifty.com,removeparam=oref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=instagram.com|threads.net,removeparam=igshid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=acm
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=clickTrackInfo
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=laz_trackid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=mkttid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=scm
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=spm
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=lazada.com.ph|lazada.vn,removeparam=trafficFrom
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=nikki.ne.jp|rakuten.co.jp|rebates.jp,removeparam=l-id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=oko.sh|tii.la,redirect-rule=noop.js,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=otto.de|ottoversand.at,removeparam=ActionID
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=otto.de|ottoversand.at,removeparam=AffiliateID
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=otto.de|ottoversand.at,removeparam=campid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=pornhub-sexfilme.net|pornojenny.net|pornoleon.com,first-party,subdocument
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=pornhub.com|redtube.com|redtube.com.br|tube8.com|tube8.es|tube8.fr|xtube.com|youporn.com|youporngay.com,websocket
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=pussyspace.com|pussyspace.net,redirect=noop.html,subdocument,~third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=rakuten-wallet.co.jp|rakuten.co.jp,removeparam=scid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=taobao.com|tmall.com,removeparam=union_lens
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=twitter.com|x.com,removeparam=cxt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=twitter.com|x.com,removeparam=ref_src
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=twitter.com|x.com,removeparam=ref_url
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=twitter.com|x.com,removeparam=refsrc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=twitter.com|x.com,removeparam=s
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$domain=vidmoly.biz|vidmoly.me|vidmoly.net|vidmoly.to,redirect-rule=noop.js,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=OutLink,to=sedaily.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=Tcsack
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=__hsfp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=__hssc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=__hstc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=__io_lv
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_bdadid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_bhlid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_branch_match_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_branch_referrer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_clde
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_cldee
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_ga,to=~login.aliexpress.com|~login.aliexpress.us
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_gl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_hsenc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_hsmi
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_io_session_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_ly_c
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_ly_r
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_ope
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_openstat
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_sgm_action
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_sgm_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_sgm_pinned
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_sgm_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_sgm_term
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=_zucks_suid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=a8,to=~a8cv.amiami.jp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=action_object_map
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=action_ref_map
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=action_type_map
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adc_publisher
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adc_token
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adcref,to=fafit24.de
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adfrom
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adj_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adj_creative
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adj_label
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adj_t,to=~adj.st|~dermanostic.go.link|~jfc.go.link|~yandex.go.link
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adjust_adgroup
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adjust_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adjust_creative
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adjust_referrer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adjust_tracker
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adjust_tracker_limit
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=admitad_uid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adobe_mc_ref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adobe_mc_sdid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adsterra_clid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=adsterra_placement_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=af_ad
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=af_adset
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=af_click_lookback
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=af_force_deeplink
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=af_xp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=aiad_clid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=analytics_context
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=analytics_trace_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=asgtbndr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_campaign_type
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_creation
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_emailtype
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_link
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_link_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_link_origin
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_link_type
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_ptr_name
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_recipient_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_recipient_list
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=at_send_date
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=awc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bance_xuid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bbeml
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bemobdata
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=beyond_uzcvid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=beyond_uzmcvid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bid,to=fafit24.de
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bsft_aaid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bsft_clkid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bsft_eid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bsft_ek
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bsft_mid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=bsft_uid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=btag
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cjdata
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cjevent
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=clckid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cm_cr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cm_me
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cmpid,to=~cleviationly.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cooper,to=sbs.co.kr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cstrackid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cuid,to=~em.dynamicyield.com|~iforms.americanexpress.com|~mootoon.co.kr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cvrid,to=decathlon.pl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cvrpid,to=decathlon.pl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cvrsid,to=decathlon.pl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cx_click
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cx_recsOrder
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=cx_recsWidget
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=dclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=dpg_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=dpg_content
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=dpg_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=dpg_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ebisAdID
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ebisOther1
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ebisOther2
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ebisOther3
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ebisOther4
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ebisOther5
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=elq,to=~app.econnect.utexas.edu|~clk.texaslonghorns.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=elqCampaignId,to=~app.econnect.utexas.edu|~clk.texaslonghorns.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=elqTrackId,to=~app.econnect.utexas.edu|~clk.texaslonghorns.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=elqaid,to=~app.econnect.utexas.edu|~clk.texaslonghorns.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=elqak,to=~app.econnect.utexas.edu|~clk.texaslonghorns.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=elqat,to=~app.econnect.utexas.edu|~clk.texaslonghorns.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=emcs_t
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=eml-mediaplan
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=eml-name
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=eml-publisher
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ems_dl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=erid,to=~forbes.ru|~kommersant.ru|~lifehacker.ru
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=et_rid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=eurl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=external_click_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=famad_xuid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fb_action_ids
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fb_action_types
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fb_comment_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fb_ref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fb_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fbadid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=fbclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ftag
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gad_campaignid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gad_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gbraid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gci
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gclsrc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=googsrc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=gps_adid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=guccounter
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=guce_referrer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=guce_referrer_sig
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsCtaTracking
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_acc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_ad
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_cam
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_grp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_kw
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_la
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_mt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_net
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_ol
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_src
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_tgt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hsa_ver
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=hss_channel
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=iclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=igsh
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=int_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=int_content
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=int_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=int_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=int_term
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ir_adid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ir_campaignid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ir_partnerid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=irclickid,to=~tix.axs.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=irgwc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=is_retargeting
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=itm_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=itm_content
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=itm_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=itm_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=itm_term
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=janet
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=jmtyClId
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ldtag_cl
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=line_uid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=link_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=loclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=lt_r
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=maf
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mc_cid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mc_eid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mindbox-click-id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mindbox-message-key
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mkt_tok
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ml_subscriber
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ml_subscriber_hash
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=msclkid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_adset
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_click_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_creative
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_link_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_network
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_sub1
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_sub2
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_sub3
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_sub4
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mt_sub5
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_cid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_content
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_group
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_keyword
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_placement
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=mtm_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=naver,to=dt.co.kr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=nb_expid_meta
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=nb_placement
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=nclid,to=microsoft.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=newsstand,to=sportalkorea.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=nv,to=khan.co.kr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=nx_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_c
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_ck
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_d
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_ids
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_k
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_lk
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oft_sk
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oly_anon_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oly_enc_id,to=~greenbuildingadvisor.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=oprtrack
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=personaclick_input_query
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=personaclick_search_query
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pg,to=fnnews.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pjclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pk_campaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pk_cid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pk_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pk_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=pk_vid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=plink,to=sbs.co.kr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ranEAID
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ranMID
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ranSiteID
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=rb_clickid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=recommended_by
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=recommended_code
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=rtkcid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=s_cid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sc,to=dailian.co.kr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sc_customer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sc_eh
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sc_uid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sfmc_activityid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sfmc_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sms_click
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sms_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sms_uph
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=spot_im_redirect_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=srclt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=srsltid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ss_email_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=sscid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=taid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=tduid,to=~tradedoubler.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=tgclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ttclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=tw_medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=tw_profile_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=tw_source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=twclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=unicorn_click_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=user_email_address
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=usqp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_ad
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_adgroup
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_adset
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_affiliate
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_brand
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_campaign,to=~glavnoe.life|~google.ad|~google.ae|~google.al|~google.am|~google.as|~google.at|~google.az|~google.ba|~google.be|~google.bf|~google.bg|~google.bi|~google.bj|~google.bs|~google.bt|~google.by|~google.ca|~google.cat|~google.cd|~google.cf|~google.cg|~google.ch|~google.ci|~google.cl|~google.cm|~google.cn|~google.co.ao|~google.co.bw|~google.co.ck|~google.co.cr|~google.co.id|~google.co.il|~google.co.in|~google.co.jp|~google.co.ke|~google.co.kr|~google.co.ls|~google.co.ma|~google.co.mz|~google.co.nz|~google.co.th|~google.co.tz|~google.co.ug|~google.co.uk|~google.co.uz|~google.co.ve|~google.co.vi|~google.co.za|~google.co.zm|~google.co.zw|~google.com|~google.com.af|~google.com.ag|~google.com.ai|~google.com.ar|~google.com.au|~google.com.bd|~google.com.bh|~google.com.bn|~google.com.bo|~google.com.br|~google.com.bz|~google.com.co|~google.com.cu|~google.com.cy|~google.com.do|~google.com.ec|~google.com.eg|~google.com.et|~google.com.fj|~google.com.gh|~google.com.gi|~google.com.gt|~google.com.hk|~google.com.jm|~google.com.kh|~google.com.kw|~google.com.lb|~google.com.ly|~google.com.mm|~google.com.mt|~google.com.mx|~google.com.my|~google.com.na|~google.com.nf|~google.com.ng|~google.com.ni|~google.com.np|~google.com.om|~google.com.pa|~google.com.pe|~google.com.pg|~google.com.ph|~google.com.pk|~google.com.pr|~google.com.py|~google.com.qa|~google.com.sa|~google.com.sb|~google.com.sg|~google.com.sl|~google.com.sv|~google.com.tj|~google.com.tr|~google.com.tw|~google.com.ua|~google.com.uy|~google.com.vc|~google.com.vn|~google.cv|~google.cz|~google.de|~google.dj|~google.dk|~google.dm|~google.dz|~google.ee|~google.es|~google.fi|~google.fm|~google.fr|~google.ga|~google.ge|~google.gg|~google.gl|~google.gm|~google.gp|~google.gr|~google.gy|~google.hn|~google.hr|~google.ht|~google.hu|~google.ie|~google.im|~google.iq|~google.is|~google.it|~google.je|~google.jo|~google.kg|~google.ki|~google.kz|~google.la|~google.li|~google.lk|~google.lt|~google.lu|~google.lv|~google.md|~google.me|~google.mg|~google.mk|~google.ml|~google.mn|~google.ms|~google.mu|~google.mv|~google.mw|~google.ne|~google.nl|~google.no|~google.nr|~google.nu|~google.pl|~google.pn|~google.ps|~google.pt|~google.ro|~google.rs|~google.ru|~google.rw|~google.sc|~google.se|~google.sh|~google.si|~google.sk|~google.sm|~google.sn|~google.so|~google.sr|~google.st|~google.td|~google.tg|~google.tk|~google.tl|~google.tm|~google.tn|~google.to|~google.tt|~google.vg|~google.vu|~google.ws|~hobbygames.ru|~rd.bizrate.com|~redirects.tradedoubler.com|~t.send.vt.edu|~usprobioticguide.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_campaign_name
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_campaignid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_channel
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_cid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_compaign
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_content,to=~app.plex.tv|~gaugau.futabanet.jp|~glavnoe.life|~reddit.app.link|~redirects.tradedoubler.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_creative
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_email
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_emailid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_emcid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_emmid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_id_
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_journey_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_keyword
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_lob
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_medium,to=~app.plex.tv|~glavnoe.life|~hobbygames.ru|~meishi.meituan.com|~mmcref.pl|~portal-portm.meituan.com|~rd.bizrate.com|~t.send.vt.edu
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_name
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_newsletterid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_place
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_prid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_product
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_pubreferrer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_reader
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_referrer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_referrer,to=~glavnoe.life
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_roistat
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_serial
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_servlet
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_session
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_siteid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_social
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_social-type
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_source,to=~3dnews.ru|~auto-swiat.pl|~businessinsider.com.pl|~canadacompanyregistry.com|~carrefourpl.snrpage.com|~eneba.com|~glavnoe.life|~hobbygames.ru|~insurancexblog.blogspot.com|~komputerswiat.pl|~lanacion.com.ar|~medonet.pl|~noizz.pl|~ofeminin.pl|~plejada.pl|~plex.tv|~sendgb.com|~t.send.vt.edu|~transfernow.net|~uploadnow.io|~video-shoper.ru
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_source_code
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_source_platform
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_supplier
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_swu
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_tag
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_term,to=~glavnoe.life|~metabase.com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_umguk
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_userid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_viz_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=utm_wave
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=uzcid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vc_lpp,to=~booklive.jp
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vero_conv
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vero_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vgo_ee
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vs_campaign_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vsm_cid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vsm_pid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=vsm_type
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=wbraid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=wickedid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=winflncrtag
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=wt_mc
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=x-a-medium
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=x-clickref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=x-source
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=xtor
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=yclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=yj_r
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ym_tracking_id
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ymclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ymid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	$removeparam=ysclid
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	&height=250&width=300&format=iframe^$subdocument,third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	&subAffId=tall^$script,subdocument,third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	&subAffId={SUBAFFID}^$script,subdocument,third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	*two-gun-volley.pages.dev^$third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-adrevenue.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-attr.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-cdn.consentmanager.net^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-chrome-chrome.com.cn^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-client-report.honkaiimpact3.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-datareceiver.aki-game.net^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-dingding.com.cn^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-events-collector.spot.im^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ez-pass.com^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ledger.live^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-logsdk.kwai-pro.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-pia.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-qishui.com.cn^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-rtb.gravite.net^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-s2s.sensic.net^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-skadsdkless.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-sogou.cn^$document,to=cn
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-sogou.com.cn^$document,to=com.cn
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-sogou.com^$document,to=com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-spiky.clevertap-prod.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-telemetry.officeapps.live.com.mcas.ms^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-telemetry.officeapps.live.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-todesk.com.cn^$document,to=com.cn
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-tracker.biliapi.net^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ulog.ksapisrv.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ulog.kwai-pro.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ulog.kwaipros.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ulog.region.kwai-pro.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ulogl2.kwai-pro.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-ulogl2.kwaipros.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-upaas.ucweb.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-wegame.com^$document,to=com
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-wps.com.cn^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	-youdao.com.cn^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.ay.delivery^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.com.br/cliente/trackRemote^|
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.com.br/tracking.set^|
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.com/add.php^$third-party,xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.demdex.net/id^$image,important,media,other,redirect=noop.txt,script,stylesheet,subdocument,xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.doublepimp.com^$third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.io/yndx^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.pstmrk.it/open^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.secure-copy-content-protection-public.css^$first-party,stylesheet
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.skadsdkless.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.tvp.tv^$third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	.usercentrics.eu^$third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	//t100.ru^$third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/12/3dsec.php^$document,to=~amendes.gouv.fr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/12/3dsece.php^$document,to=~amendes.gouv.fr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/12/infospage.php^$document,to=~amendes.gouv.fr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/12/paiement.php^$document,to=~amendes.gouv.fr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/2010/JS/AnalTrack.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/?pnoorg=1^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/IQWJDolx.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/JSKADull.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/Message%20Centre/mc.php^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/aclib.js^$script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/adrum.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/advertisement/video/static/advantage.xml^$xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/api-integration/ad-rotator/stats^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/api/css.js^$script,third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/api/site/tracking-config^$domain=filecrypt.cc|filecrypt.co,first-party,xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/apis-2.js^$first-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/assets/jquery/static.js?type=mainstream^$first-party,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/cf-check.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/copyprevention.js^$first-party,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/css/banr-adstera.html^$subdocument
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/css/jquerymin-adstera.js^$script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/dedicated-captcha-page.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/dist/resources/js/consent.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/final-step-to-continue.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/fingerprint.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/fingerprint2.min.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/fox/plugins/aoa/js/aoa-functions.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/frontend-metrics^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/google.funding.choices.js^$script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/hcaptcha-human-check.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/human-verify-system.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/icloud2022-esp.php^$document,to=~apple.com|~edu|~gov
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/isignesp.php^$document,to=~apple.com|~edu|~gov
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/js/aclb.js^$domain=anizle.com|anizm.net|puffytr.com,first-party,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/js/devtools-detector.js^$domain=rubystm.com|rubyvid.com,script,third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/local_p.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/mellowpresence.com^$script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/merrx01/^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/metrics^|$domain=anizle.com|anizm.net|puffytr.com,first-party,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/modi-cloudflare-update-new.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/modi-cloudflare-update.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/naLogImpressions^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/need-to-pass-step.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/openrtb2/auction^$xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/or/.espace-.client/(;authentication.htm^$document,to=~orange.fr
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/pixel/impression^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/please-verify-z.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/prove-human-recaptcha.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/public/assets/js/popunder.js^$script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/public/assets/js/popunderClickadu.js^$script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/public/js/dublocker.js^$first-party,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/recaptcha-verification.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/security-challenge-captcha.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/static/js/tracker.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/statistik/statistik.js^$domain=bwsb.at|enpopulersorular.com|greencare-oe.at|igwindkraft.at|koe-vip.com|lagerhaus-gleinstaetten.at|landforst.at|lfi.at|rwa.at|rwa.hu|sbl-mv.de|tirol.lko.at|wechselgau.at
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/tracking.jsp^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/unsub/unsub^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/vast-client-browser.min.js^$first-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/verify-human-recaptcha.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/views/go/start.php^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/werrx01/^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/wp-assets-optimizer.html^$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	/yorker-push-init.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	://a.klaviyo.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	://r.i.ua^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	://tru.am^$third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	://www3.doubleclick.net^|$redirect=noop.json,xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	?from=glia^$removeparam=from
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	?oo=1^$third-party,xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	?ref=upstract.com^$removeparam=ref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	?width=728&height=90&format=iframe^$subdocument,third-party
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	@@$domain=androidpolice.com|babygaga.com|backyardboss.net|carbuzz.com|cbr.com|collider.com|dualshockers.com|footballfancast.com|footballleagueworld.co.uk|gamerant.com|givemesport.com|hardcoregamer.com|hotcars.com|howtogeek.com|makeuseof.com|moms.com|movieweb.com|pocket-lint.com|pocketnow.com|screenrant.com|simpleflying.com|thegamer.com|therichest.com|thesportster.com|thethings.com|thetravel.com|topspeed.com|xda-developers.com,generichide
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	@@/sites/jquery.adx.js^$domain=beaumontenterprise.com|bigrapidsnews.com|ctinsider.com|ctpost.com|darientimes.com|greenwichtime.com|houstonchronicle.com|lmtonline.com|manisteenews.com|michigansthumb.com|middletownpress.com|milfordmirror.com|mrt.com|myjournalcourier.com|ncadvertiser.com|newstimes.com|nhregister.com|ourmidland.com|registercitizen.com|sfchronicle.com|sheltonherald.com|stamfordadvocate.com|statesman.com|theheraldreview.com|thehour.com|theintelligencer.com|theridgefieldpress.com|thetelegraph.com|timesunion.com|trumbulltimes.com|wiltonbulletin.com|yourconroenews.com,first-party,script
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	@@|https://$domain=depositfiles.com|depositfiles.org|dfiles.eu|dfiles.ru,xmlhttprequest
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	^Anph=(0101)-$document
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	^novobanco.pt-canais-digital-$document,to=~novobanco.pt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	^novobanco.pt-canais-digital/$document,to=~novobanco.pt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	^referrer=appmetrica_tracking_id=$removeparam=referrer
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	_social_tracking.js^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	charlestownwyllie.oaklawnnonantum.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	dlsdk.appsflyer.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	dlsdk.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	dynamic-report-api.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	gcdsdk.appsflyersdk.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=ad
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=c_ad
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=c_app
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=c_dt
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=c_sys
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=c_ver
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=c_wh
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=client_m
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=downloadmode
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	keepstreams.com^$removeparam=soft
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	prd.api.bleacherreport.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	ref=producthunt^$removeparam=ref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	ref=shadcn.com^$removeparam=ref
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	|a.klaviyo.com^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	|http://r.i.ua^
+plugin:index-efficiency	0	ubo	PLUGIN_EXCLUDED	plugin `index-efficiency`: rule has no index token or only broad $to=	|https://r.i.ua^

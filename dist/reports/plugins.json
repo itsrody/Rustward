@@ -1,8 +1,315 @@
 {
   "admitted_rules": 0,
-  "enabled": 0,
-  "exclusions_applied": 0,
-  "loaded": 0,
-  "plugins": [],
+  "enabled": 16,
+  "exclusions_applied": 548,
+  "loaded": 16,
+  "plugins": [
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad-link",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.ad-link:not(.adsbox)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.ad-link"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad-link",
+      "path": "plugins/anti-bait-bare-rules.ad-link.toml",
+      "rules": 0,
+      "sha256": "d2c72b49e8ef17f2c9426dae0287d24db6fc57e33bb2d7d59adf630983861a0d",
+      "title": "anti-bait-bare-rules.ad-link",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad-slot",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.ad-slot:not(.adsbox):not(.adsbygoogle)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.ad-slot"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad-slot",
+      "path": "plugins/anti-bait-bare-rules.ad-slot.toml",
+      "rules": 0,
+      "sha256": "f8b9f0659e4cde8bd23935fb4b2aa06077a98c9ab9b36cf425efd6d9141a426c",
+      "title": "anti-bait-bare-rules.ad-slot",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad-space",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.ad-space:not(.textads)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.ad-space"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad-space",
+      "path": "plugins/anti-bait-bare-rules.ad-space.toml",
+      "rules": 0,
+      "sha256": "38b6ab51c6320d07bddce63e906ceac04f8fae58f1c8480e5a950b43fa154940",
+      "title": "anti-bait-bare-rules.ad-space",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad_slot",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.ad_slot:not(.text-ad)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.ad_slot"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad_slot",
+      "path": "plugins/anti-bait-bare-rules.ad_slot.toml",
+      "rules": 0,
+      "sha256": "1eac4a95fb07fe59c0d8dbc14c875417bfaf1b6e52c3188778c157b6703acd92",
+      "title": "anti-bait-bare-rules.ad_slot",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad_unit",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.ad_unit:not(.text-ad, .adsbox)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.ad_unit"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad_unit",
+      "path": "plugins/anti-bait-bare-rules.ad_unit.toml",
+      "rules": 0,
+      "sha256": "98214f7d366f2a12430541715521eb0064d3ba0c689c251ae19d9e6cb0bfb4ec",
+      "title": "anti-bait-bare-rules.ad_unit",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.adslot_1",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.adslot_1:not(.text-ad)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.adslot_1"
+        }
+      ],
+      "id": "anti-bait-bare-rules.adslot_1",
+      "path": "plugins/anti-bait-bare-rules.adslot_1.toml",
+      "rules": 0,
+      "sha256": "1a9fee37abecb04912e67a2b169ad16f9e6b5aece6f8351b30a155508a52cb45",
+      "title": "anti-bait-bare-rules.adslot_1",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.adunit",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.adunit:not(.text-ad)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.adunit"
+        }
+      ],
+      "id": "anti-bait-bare-rules.adunit",
+      "path": "plugins/anti-bait-bare-rules.adunit.toml",
+      "rules": 0,
+      "sha256": "36e35eea8ff961c0764fb537bacb6ebcd39a21e857d7d81dab74615bb57a8661",
+      "title": "anti-bait-bare-rules.adunit",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.google-ad",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.google-ad:not(.testAd)",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.google-ad"
+        }
+      ],
+      "id": "anti-bait-bare-rules.google-ad",
+      "path": "plugins/anti-bait-bare-rules.google-ad.toml",
+      "rules": 0,
+      "sha256": "88ea6ad8310f6d90b15b1aeab30933c8b5ff3beefa3be4ab635ce29af3b7ef04",
+      "title": "anti-bait-bare-rules.google-ad",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "badfilter-barrier",
+      "enabled": true,
+      "exclusions": [],
+      "id": "badfilter-barrier",
+      "path": "plugins/badfilter-barrier.toml",
+      "rules": 0,
+      "sha256": "e9edbd18b4c343e471f312b9e6cb0d6f156260614154b5f43ba07e3f78d81f25",
+      "title": "badfilter-barrier",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "cosmetic-detectability-policy",
+      "enabled": true,
+      "exclusions": [],
+      "id": "cosmetic-detectability-policy",
+      "path": "plugins/cosmetic-detectability-policy.toml",
+      "rules": 0,
+      "sha256": "e2a29359b3a3d17a86946a8ab989679c7369d3e1442ac9945b59cc041d167df9",
+      "title": "cosmetic-detectability-policy",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "cosmetic-tier-guardian",
+      "enabled": true,
+      "exclusions": [],
+      "id": "cosmetic-tier-guardian",
+      "path": "plugins/cosmetic-tier-guardian.toml",
+      "rules": 0,
+      "sha256": "a5b5352147d68d08d06167996c3123e1662e6a54659f7dab417360aede15c1a4",
+      "title": "cosmetic-tier-guardian",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "determinism-guard",
+      "enabled": true,
+      "exclusions": [],
+      "id": "determinism-guard",
+      "path": "plugins/determinism-guard.toml",
+      "rules": 0,
+      "sha256": "41e759f602b453fdc6ab89bcfc5d20666e73782ffd72814d10a1b11d710dd049",
+      "title": "determinism-guard",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "index-efficiency",
+      "enabled": true,
+      "exclusions": [],
+      "id": "index-efficiency",
+      "path": "plugins/index-efficiency.toml",
+      "rules": 0,
+      "sha256": "3ce3574afcff859105d53beeced0ecf725567ab46985061f57bd4c71b58a3c73",
+      "title": "index-efficiency",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "resource-realization",
+      "enabled": true,
+      "exclusions": [],
+      "id": "resource-realization",
+      "path": "plugins/resource-realization.toml",
+      "rules": 0,
+      "sha256": "2fa1f8a048efe252015dee1922985fbc260334a8bade5e7c11a64bad40bcfb01",
+      "title": "resource-realization",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "sextb-anti-detection.div-data-spots",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "sextb.js checks a synthetic div[data-spots] bait for computed display:none",
+          "require_match": true,
+          "severity": 3,
+          "sources": [
+            "ag-base"
+          ],
+          "text": "sextb.cc,sextb.date,sextb.net##div[data-spots]"
+        }
+      ],
+      "id": "sextb-anti-detection.div-data-spots",
+      "path": "plugins/sextb-anti-detection.div-data-spots.toml",
+      "rules": 0,
+      "sha256": "dd303604fab18b1304dc5077a258c6e27ab333295b4df5789e33f65f271fb3d4",
+      "title": "sextb-anti-detection.div-data-spots",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "sextb-anti-detection.right-div-data-asg-ins",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none",
+          "require_match": true,
+          "severity": 3,
+          "sources": [
+            "ag-base"
+          ],
+          "text": "sextb.cc,sextb.date,sextb.net##.right div[data-asg-ins]"
+        }
+      ],
+      "id": "sextb-anti-detection.right-div-data-asg-ins",
+      "path": "plugins/sextb-anti-detection.right-div-data-asg-ins.toml",
+      "rules": 0,
+      "sha256": "d4f2e053699b61240127dc9edb2508183845ba53ac40029072199f5a2df52636",
+      "title": "sextb-anti-detection.right-div-data-asg-ins",
+      "version": 1
+    }
+  ],
   "rules": 0
 }

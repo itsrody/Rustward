@@ -5,7 +5,7 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 994393,
+    "network_rules_total": 994428,
     "network_rules_probed": 246373,
     "rewrite_receipts_total": 64320,
     "rewrite_receipts_exercised": 61297,
@@ -13,9 +13,9 @@
     "cosmetic_hosts_checked": 30977
   },
   "index": {
-    "rules": 833462,
+    "rules": 833487,
     "single_domain": 2721,
-    "pattern_token": 830282,
+    "pattern_token": 830307,
     "remove_param": 426,
     "multi_domain": 18,
     "to_domain": 1,
@@ -24,10 +24,10 @@
     "fallback_allowlisted": 3,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 673005,
+    "distinct_token_buckets": 673022,
     "max_token_bucket": 68,
-    "buckets_size_1": 599297,
-    "buckets_size_2_4": 62299,
+    "buckets_size_1": 599311,
+    "buckets_size_2_4": 62302,
     "buckets_size_5_16": 11058,
     "buckets_size_17_plus": 351,
     "fallback_samples": []

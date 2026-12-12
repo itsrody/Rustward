@@ -44732,9 +44732,9 @@ ubo-privacy-removeparam	4068	ubo	PARSE_ERROR	network filter error: empty removep
 ubo-privacy-removeparam	4070	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||fakt.pl/*&srcc=ucs$removeparam
 ubo-privacy-removeparam	4071	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||przegladsportowy.pl/*&srcc=ucs$removeparam
 stevenblack-fakenews-gambling	43830	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=9403888846855457092)	0.0.0.0 totaladblock.com
-oisd-big	66097	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
-oisd-big	72425	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
-oisd-big	163118	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
+oisd-big	66107	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
+oisd-big	72436	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
+oisd-big	163147	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
 dan-pollock-hosts	77	hosts	PARSE_ERROR	unsupported	::1  ip6-localhost ip6-loopback
 dan-pollock-hosts	1913	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 dig
 dan-pollock-hosts	2540	hosts	PARSE_ERROR	network filter error: failed to parse filter	127.0.0.1 millida.net/

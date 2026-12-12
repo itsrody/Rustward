@@ -114,9 +114,9 @@
     },
     "oisd-big": {
       "url": "https://big.oisd.nl/",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/3db26c0aa59519c003bece880278a4739bf41d4fa5c6f943f5f05702df462e31",
-      "sha256": "3db26c0aa59519c003bece880278a4739bf41d4fa5c6f943f5f05702df462e31",
-      "bytes": 4800359,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/832fed7978e78cb9d57849d066ce5870222a4a553b622f5b18dec61a67b357ac",
+      "sha256": "832fed7978e78cb9d57849d066ce5870222a4a553b622f5b18dec61a67b357ac",
+      "bytes": 4801224,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "abp",
       "format": "standard",
@@ -125,8 +125,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "oisd big; GPL-3.0 (https://github.com/sjhgvr/oisd/blob/main/LICENSE)",
-      "etag": "\"6b1cd5f4-493f67\"",
-      "last_modified": "Sat, 12 Dec 2026 05:04:52 GMT"
+      "etag": "\"6b1ce5d1-4942c8\"",
+      "last_modified": "Sat, 12 Dec 2026 06:12:33 GMT"
     },
     "peter-lowe-hosts": {
       "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext",

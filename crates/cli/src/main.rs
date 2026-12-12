@@ -53,13 +53,10 @@ enum Command {
         candidate: Option<PathBuf>,
     },
     Resources,
-    Addons {
-        #[arg(long)]
-        json: bool,
-    },
     UpdatePins,
 }
 
+#[allow(dead_code)]
 struct Pipeline {
     config: Config,
     sources: Vec<FetchedSource>,
@@ -70,7 +67,6 @@ struct Pipeline {
     build_id: String,
     last_modified: String,
     records: Vec<model::ParsedRecord>,
-    addon_report: addons::AddonReport,
     admission: AdmissionResultImpl,
     classify: ClassifyResultImpl,
     dedup: DedupResultImpl,
@@ -82,17 +78,20 @@ struct Pipeline {
 
 impl Pipeline {
     fn run(root: PathBuf, config_path: PathBuf, fetch_mode: FetchMode) -> Result<Self> {
-        let plugin_manager = PluginManager::new();
+        let mut plugin_manager = PluginManager::new();
 
         // ========== FETCH STAGE ==========
         let started = Instant::now();
         let config = Config::load(&config_path)?;
+        let config_hash = config.config_hash(&config_path)?;
+        let profile_hash = config.profile_hash(&root);
+        for plugin in addons::addon_plugins(&config, &root) {
+            plugin_manager.register(plugin);
+        }
         plugin_manager.before_stage(
             PipelineStage::Fetch,
             &mut PluginContext::new(config.clone()),
         )?;
-        let config_hash = config.config_hash(&config_path)?;
-        let profile_hash = config.profile_hash(&root);
         let (mut sources, lock) = fetch::fetch_all_with_mode(&config, &root, fetch_mode)?;
         plugin_manager.process(PipelineStage::Fetch, &mut sources)?;
         plugin_manager.after_stage(
@@ -132,20 +131,6 @@ impl Pipeline {
             .collect();
         timing("parse", started.elapsed());
 
-        // ========== ADDONS STAGE ==========
-        let started = Instant::now();
-        plugin_manager.before_stage(
-            PipelineStage::Addons,
-            &mut PluginContext::new(config.clone()),
-        )?;
-        let (mut records, mut addon_report) = addons::apply(records, &config, &root)?;
-        plugin_manager.process(PipelineStage::Addons, &mut records)?;
-        plugin_manager.after_stage(
-            PipelineStage::Addons,
-            &mut PluginContext::new(config.clone()),
-        )?;
-        timing("addons", started.elapsed());
-
         // ========== ADMIT STAGE ==========
         let started = Instant::now();
         plugin_manager.before_stage(
@@ -158,7 +143,6 @@ impl Pipeline {
             PipelineStage::Admit,
             &mut PluginContext::new(config.clone()),
         )?;
-        addons::finalize_rules(&mut addon_report, &admission)?;
         timing("admit", started.elapsed());
 
         // ========== CLASSIFY STAGE ==========
@@ -239,7 +223,6 @@ impl Pipeline {
             build_id,
             last_modified,
             records,
-            addon_report,
             admission,
             classify,
             dedup,
@@ -312,7 +295,6 @@ fn main() -> Result<()> {
         Command::Verify { candidate } => verify_command(&root, &config_path, candidate),
         Command::Bench { candidate } => bench_command(&root, &config_path, candidate),
         Command::Resources => resources_command(&root, &config_path),
-        Command::Addons { json } => addons_command(&config_path, json),
         Command::UpdatePins => update_pins(&config_path),
     }
 }
@@ -374,9 +356,39 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
         &staging.join("reports/admitted_resources.json"),
         &pipeline.admission.resource_decisions,
     )?;
-    write_json(&staging.join("reports/addons.json"), &pipeline.addon_report)?;
     write_json(&staging.join("reports/verify.json"), &verification)?;
     write_json(&staging.join("reports/bench.json"), &bench)?;
+    let mut addon_report = addons::addon_report(&pipeline.config);
+    addon_report.exclusions_applied = pipeline
+        .admission
+        .excluded
+        .iter()
+        .filter(|r| matches!(r.reason, model::ExclusionReason::AddonExcluded(_)))
+        .count();
+    // Count admitted addon rules per addon id
+    for entry in addon_report.addons.iter_mut() {
+        let source_id = format!("addon:{}", entry.id);
+        entry.admitted_rules = pipeline
+            .admission
+            .accepted
+            .iter()
+            .filter(|rule| rule.source_id() == source_id)
+            .count();
+        // Count matched exclusions per addon
+        for exclusion_report in entry.exclusions.iter_mut() {
+            exclusion_report.matched = pipeline
+                .admission
+                .excluded
+                .iter()
+                .filter(|r| {
+                    matches!(r.reason, model::ExclusionReason::AddonExcluded(_))
+                        && exclusion_report.text == r.text
+                })
+                .count();
+        }
+    }
+    addon_report.admitted_rules = addon_report.addons.iter().map(|e| e.admitted_rules).sum();
+    write_json(&staging.join("reports/addons.json"), &addon_report)?;
     write_tsv(
         &staging.join("reports/rewrites.tsv"),
         "id\tfamily\tbefore\tchecks\tafter",
@@ -529,42 +541,6 @@ fn resources_command(root: &Path, config_path: &Path) -> Result<()> {
         "{}",
         serde_json::to_string_pretty(&pipeline.admission.resource_decisions)?
     );
-    Ok(())
-}
-
-fn addons_command(config_path: &Path, json: bool) -> Result<()> {
-    let config = Config::load(config_path)?;
-    if json {
-        #[derive(Serialize)]
-        struct AddonsView<'a> {
-            dir: &'a Path,
-            addons: &'a [model::Addon],
-        }
-        println!(
-            "{}",
-            serde_json::to_string_pretty(&AddonsView {
-                dir: &config.addons.dir,
-                addons: &config.addons.loaded,
-            })?
-        );
-        return Ok(());
-    }
-    println!("id\tversion\tenabled\texcludes\trule_lines\ttitle");
-    for addon in &config.addons.loaded {
-        println!(
-            "{}\t{}\t{}\t{}\t{}\t{}",
-            addon.id,
-            addon.version,
-            addon.enabled,
-            addon.exclude.len(),
-            addon
-                .rules
-                .lines()
-                .filter(|line| !line.trim().is_empty())
-                .count(),
-            addon.title
-        );
-    }
     Ok(())
 }
 
@@ -784,18 +760,43 @@ fn build_report(
     report.metric("rewrites_applied", pipeline.rewrite.receipts.len());
     report.metric("output_lines", pipeline.emit.rules.len());
     report.metric("excluded_by_gate", pipeline.admission.excluded.len());
-    report.metric("addons_loaded", pipeline.addon_report.loaded);
-    report.metric("addons_enabled", pipeline.addon_report.enabled);
+    report.metric("addons_loaded", pipeline.config.addons.loaded.len());
+    report.metric(
+        "addons_enabled",
+        pipeline
+            .config
+            .addons
+            .loaded
+            .iter()
+            .filter(|a| a.enabled)
+            .count(),
+    );
     report.metric(
         "addon_exclusions_applied",
-        pipeline.addon_report.exclusions_applied,
+        pipeline
+            .admission
+            .excluded
+            .iter()
+            .filter(|r| matches!(r.reason, model::ExclusionReason::AddonExcluded(_)))
+            .count(),
     );
-    report.metric("addon_rules", pipeline.addon_report.rules);
-    report.metric("addon_rules_admitted", pipeline.addon_report.admitted_rules);
-    report.metric(
-        "golden_rule_violations",
-        verification.golden_rule_violations,
-    );
+    let mut addon_rules = 0usize;
+    let mut addon_rules_admitted = 0usize;
+    for entry in &pipeline.config.addons.loaded {
+        if !entry.enabled {
+            continue;
+        }
+        addon_rules += entry.rules.lines().filter(|l| !l.trim().is_empty()).count();
+        let source_id = format!("addon:{}", entry.id);
+        addon_rules_admitted += pipeline
+            .admission
+            .accepted
+            .iter()
+            .filter(|rule| rule.source_id() == source_id)
+            .count();
+    }
+    report.metric("addon_rules", addon_rules);
+    report.metric("addon_rules_admitted", addon_rules_admitted);
     report.metric("decision_mismatches", verification.mismatches.len());
     report.metric("verify_cases", verification.cases_checked);
     report.metric(
@@ -891,7 +892,7 @@ fn gap_rows(pipeline: &Pipeline) -> Vec<String> {
 
 fn build_markdown(
     report: &model::BuildReport,
-    analysis: &model::AnalysisReport,
+    _analysis: &model::AnalysisReport,
     verification: &model::VerifyReport,
     bench: &model::BenchReport,
 ) -> String {
@@ -906,51 +907,6 @@ fn build_markdown(
             .map(serialize_value)
             .unwrap_or_default()
     ));
-    output.push_str(&format!(
-        "- addons: `{}` enabled of `{}`; exclusions `{}`, rules `{}/{}` admitted\n",
-        report
-            .metrics
-            .get("addons_enabled")
-            .map(serialize_value)
-            .unwrap_or_default(),
-        report
-            .metrics
-            .get("addons_loaded")
-            .map(serialize_value)
-            .unwrap_or_default(),
-        report
-            .metrics
-            .get("addon_exclusions_applied")
-            .map(serialize_value)
-            .unwrap_or_default(),
-        report
-            .metrics
-            .get("addon_rules")
-            .map(serialize_value)
-            .unwrap_or_default(),
-        report
-            .metrics
-            .get("addon_rules_admitted")
-            .map(serialize_value)
-            .unwrap_or_default(),
-    ));
-    output.push_str(&format!(
-        "- parse errors: `{}`\n",
-        analysis
-            .metrics
-            .get("parse_errors")
-            .map(serialize_value)
-            .unwrap_or_default()
-    ));
-    output.push_str(&format!(
-        "- hosts skips: `{}`\n",
-        analysis
-            .metrics
-            .get("hosts_skips")
-            .map(serialize_value)
-            .unwrap_or_default()
-    ));
-    output.push_str(&format!("- rewrites: `{}`\n", report.receipts_total));
     output.push_str(&format!(
         "- mismatches: `{}`\n",
         verification.mismatches.len()
@@ -1001,6 +957,15 @@ fn serialize_value(value: &serde_json::Value) -> String {
     }
 }
 
+/// Convert classified rules back to Vec<Rule> for dedup/rewrite/emit.
+fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
+    classified
+        .classified
+        .iter()
+        .map(|cr| cr.rule.clone())
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1042,13 +1007,4 @@ mod tests {
         );
         assert!(capped.truncated);
     }
-}
-
-/// Convert classified rules back to Vec<Rule> for dedup/rewrite/emit.
-fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
-    classified
-        .classified
-        .iter()
-        .map(|cr| cr.rule.clone())
-        .collect()
 }

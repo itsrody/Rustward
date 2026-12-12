@@ -36,6 +36,7 @@ dependencies = [
  "fetch",
  "model",
  "parse",
+ "plugin",
  "serde",
 ]
 

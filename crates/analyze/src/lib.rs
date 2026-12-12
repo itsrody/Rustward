@@ -63,6 +63,16 @@ pub fn analyze(
             .count(),
     );
 
+    set(
+        &mut metrics,
+        "addon_excluded",
+        admission
+            .excluded
+            .iter()
+            .filter(|row| row.reason.code() == "ADDON_EXCLUDED")
+            .count(),
+    );
+
     for record in records {
         bump(&mut dialects, record.dialect.as_str());
         let gap_sources: &[model::DialectGap] = match &record.outcome {
@@ -100,11 +110,8 @@ pub fn analyze(
                 bump(&mut metrics, "hosts_skips");
                 bump(&mut metrics, format!("hosts_skips_{reason}"));
             }
-            // An addon exclusion removes an otherwise valid rule; it is not a parse failure.
-            ParsedOutcome::Unsupported {
-                reason: ExclusionReason::AddonExcluded(_),
-                ..
-            } => bump(&mut metrics, "addon_excluded"),
+            // An addon exclusion removes an otherwise valid rule during ADMIT (via plugin);
+            // it is counted from admission.excluded above, not here.
             ParsedOutcome::Unsupported { .. } => bump(&mut metrics, "parse_errors"),
         }
     }

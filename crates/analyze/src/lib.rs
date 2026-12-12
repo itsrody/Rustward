@@ -65,11 +65,11 @@ pub fn analyze(
 
     set(
         &mut metrics,
-        "addon_excluded",
+        "plugin_excluded",
         admission
             .excluded
             .iter()
-            .filter(|row| row.reason.code() == "ADDON_EXCLUDED")
+            .filter(|row| row.reason.code() == "PLUGIN_EXCLUDED")
             .count(),
     );
 

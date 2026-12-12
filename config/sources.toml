@@ -105,12 +105,14 @@ allow_vetted_scriptlets = false
 allow_css_injection = false
 allow_js_injection = false
 
-# Warden's Addons: normal addon filter lists loaded from this directory, relative to this config
-# file. Each `*.toml` addon is validated and sorted by id. An addon's `rules` are parsed as normal
-# synthetic-source rules, and `[[exclude]]` removes upstream rules by exact text. Both pass the same
-# PARSE/ADMIT/VERIFY gates. See config/addons/ and docs/ARCHITECTURE.md §Warden's Addons.
-[addons]
-dir = "addons"
+# Warden's Plugins: plugin declarations loaded from this directory, relative to this config
+# file. Each `*.toml` plugin is validated and sorted by name. A plugin with
+# `function = "exclusion"` removes upstream rules by exact text at ADMIT. A plugin with
+# `function = "injection"` parses its `rules` as synthetic source `plugin:<name>` at PARSE.
+# Both pass the same PARSE/ADMIT/VERIFY gates. See config/plugins/.
+
+[plugins]
+dir = "plugins"
 
 [rewrite]
 enabled = [

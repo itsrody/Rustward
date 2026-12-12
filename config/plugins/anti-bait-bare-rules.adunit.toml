@@ -1,0 +1,8 @@
+name = "anti-bait-bare-rules.adunit"
+stage = "admit"
+function = "exclusion"
+[exclusion]
+text = "##.adunit"
+mode = "exact"
+reason = "bare rule defeats upstream ##.adunit:not(.text-ad)"
+require_match = true

@@ -7,7 +7,6 @@ members = [
   "crates/analyze",
   "crates/classify",
   "crates/admit",
-  "crates/addons",
   "crates/plugin",
   "crates/dedup",
   "crates/rewrite",

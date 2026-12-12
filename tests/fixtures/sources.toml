@@ -58,8 +58,8 @@ allow_vetted_scriptlets = false
 allow_css_injection = false
 allow_js_injection = false
 
-[addons]
-dir = "addons"
+[plugins]
+dir = "plugins"
 
 [rewrite]
 enabled = [

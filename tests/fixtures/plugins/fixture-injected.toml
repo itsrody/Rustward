@@ -1,0 +1,6 @@
+name = "fixture-injected"
+stage = "parse"
+function = "injection"
+[injection]
+rules = "||addon-injected.example^$script\n"
+dialect = "ubo"

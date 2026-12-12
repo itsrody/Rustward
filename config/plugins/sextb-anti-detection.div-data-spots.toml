@@ -1,0 +1,9 @@
+name = "sextb-anti-detection.div-data-spots"
+stage = "admit"
+function = "exclusion"
+[exclusion]
+text = "sextb.cc,sextb.date,sextb.net##div[data-spots]"
+mode = "exact"
+sources = ["ag-base"]
+reason = "sextb.js checks a synthetic div[data-spots] bait for computed display:none"
+require_match = true

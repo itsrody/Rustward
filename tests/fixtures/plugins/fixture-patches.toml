@@ -1,0 +1,9 @@
+name = "fixture-patches"
+stage = "admit"
+function = "exclusion"
+[exclusion]
+text = "bait.example##div[data-bait-spot]"
+mode = "exact"
+sources = ["local-basic"]
+reason = "fixture anti-detection bait"
+require_match = true

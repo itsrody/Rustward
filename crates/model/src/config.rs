@@ -9,8 +9,8 @@ use std::{
 };
 
 use crate::{
-    addon::{Addon, AddonsConfig},
     model::{FastOperator, RuleFamily},
+    plugin::{Plugin, PluginFunction, PluginsConfig},
     util::sha256_hex,
 };
 
@@ -389,7 +389,7 @@ pub struct Config {
     #[serde(default)]
     pub admit: AdmitConfig,
     #[serde(default)]
-    pub addons: AddonsConfig,
+    pub plugins: PluginsConfig,
     #[serde(default)]
     pub source: Vec<SourceConfig>,
 }
@@ -403,7 +403,7 @@ impl Config {
         let mut config: Self = toml::from_str(&text)
             .with_context(|| format!("failed to parse config {}", path.display()))?;
         config.validate()?;
-        config.load_addons(path)?;
+        config.load_plugins(path)?;
         Ok(config)
     }
 
@@ -436,122 +436,125 @@ impl Config {
         Ok(())
     }
 
-    /// Load every `*.toml` under `addons.dir`, relative to the config file. The files are sorted by
-    /// id so reports and build ids are deterministic regardless of directory iteration order.
-    fn load_addons(&mut self, config_path: &Path) -> Result<()> {
+    /// Load every `*.toml` under `plugins.dir`, relative to the config file. The files are sorted by
+    /// name so reports and build ids are deterministic regardless of directory iteration order.
+    fn load_plugins(&mut self, config_path: &Path) -> Result<()> {
         let config_dir = config_path.parent().unwrap_or_else(|| Path::new("."));
-        let addon_dir = config_dir.join(&self.addons.dir);
-        if !addon_dir.is_dir() {
-            anyhow::bail!(
-                "addons.dir `{}` does not exist or is not a directory",
-                addon_dir.display()
-            );
+        let plugin_dir = config_dir.join(&self.plugins.dir);
+        if plugin_dir.is_dir() {
+            let mut paths: Vec<PathBuf> = fs::read_dir(&plugin_dir)
+                .with_context(|| format!("failed to read plugins dir {}", plugin_dir.display()))?
+                .filter_map(|entry| entry.ok())
+                .map(|entry| entry.path())
+                .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("toml"))
+                .collect();
+            paths.sort();
+            for path in paths {
+                let bytes = fs::read(&path)
+                    .with_context(|| format!("failed to read plugin {}", path.display()))?;
+                let text = String::from_utf8(bytes.clone())
+                    .with_context(|| format!("plugin {} is not UTF-8", path.display()))?;
+                let mut plugin: Plugin = toml::from_str(&text)
+                    .with_context(|| format!("failed to parse plugin {}", path.display()))?;
+                plugin.source_sha256 = sha256_hex(&bytes);
+                plugin.source_path = Some(PathBuf::from(
+                    path.strip_prefix(config_dir).unwrap_or(&path),
+                ));
+                self.plugins.loaded.push(plugin);
+            }
         }
-        let mut paths: Vec<PathBuf> = fs::read_dir(&addon_dir)
-            .with_context(|| format!("failed to read addons dir {}", addon_dir.display()))?
-            .filter_map(|entry| entry.ok())
-            .map(|entry| entry.path())
-            .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("toml"))
-            .collect();
-        paths.sort();
-        let mut loaded = Vec::new();
-        for path in paths {
-            let bytes = fs::read(&path)
-                .with_context(|| format!("failed to read addon {}", path.display()))?;
-            let text = String::from_utf8(bytes.clone())
-                .with_context(|| format!("addon {} is not UTF-8", path.display()))?;
-            let mut addon: Addon = toml::from_str(&text)
-                .with_context(|| format!("failed to parse addon {}", path.display()))?;
-            addon.source_sha256 = sha256_hex(&bytes);
-            // Keep the report path independent of the checkout location so `addons.json` is
-            // byte-identical across machines and CI workspaces.
-            addon.source_path = Some(PathBuf::from(
-                path.strip_prefix(config_dir).unwrap_or(&path),
-            ));
-            loaded.push(addon);
-        }
-        loaded.sort_by(|a, b| a.id.cmp(&b.id));
-        self.addons.loaded = loaded;
-        self.validate_addons()
+        self.plugins.loaded.sort_by(|a, b| a.name.cmp(&b.name));
+        self.validate_plugins()
     }
 
-    fn validate_addons(&self) -> Result<()> {
+    fn validate_plugins(&self) -> Result<()> {
         let source_ids: BTreeSet<&str> = self
             .source
             .iter()
             .map(|source| source.id.as_str())
             .collect();
-        let mut addon_ids = BTreeSet::new();
+        let mut plugin_names = BTreeSet::new();
         let mut exclusion_texts: BTreeMap<String, String> = BTreeMap::new();
 
-        for addon in &self.addons.loaded {
-            if !valid_addon_id(&addon.id) {
+        for plugin in &self.plugins.loaded {
+            if !valid_plugin_id(&plugin.name) {
                 anyhow::bail!(
-                    "addon id `{}` must be lowercase ASCII letters, digits, `.`, `_`, or `-`",
-                    addon.id
+                    "plugin name `{}` must be lowercase ASCII letters, digits, `.`, `_`, or `-`",
+                    plugin.name
                 );
             }
-            if addon.version == 0 {
-                anyhow::bail!("addon `{}` version must be at least 1", addon.id);
-            }
-            if addon.title.contains(['\n', '\r']) || addon.description.contains(['\n', '\r']) {
-                anyhow::bail!("addon `{}` title/description must be one line", addon.id);
-            }
-            if !addon_ids.insert(addon.id.clone()) {
-                anyhow::bail!("duplicate addon id `{}`", addon.id);
+            if !plugin_names.insert(plugin.name.clone()) {
+                anyhow::bail!("duplicate plugin name `{}`", plugin.name);
             }
 
-            let mut addon_exclusions = BTreeSet::new();
-            for exclusion in &addon.exclude {
-                if exclusion.text.trim() != exclusion.text
-                    || exclusion.text.is_empty()
-                    || exclusion.text.contains(['\n', '\r'])
-                {
-                    anyhow::bail!(
-                        "addon `{}` exclusion text must be one exact non-empty line; got {:?}",
-                        addon.id,
-                        exclusion.text
-                    );
-                }
-                if let Some(reason) = &exclusion.reason {
-                    if reason.contains(['\n', '\r']) {
-                        anyhow::bail!("addon `{}` exclusion reason must be one line", addon.id);
-                    }
-                }
-                if !addon_exclusions.insert(exclusion.text.clone()) {
-                    anyhow::bail!(
-                        "addon `{}` repeats exclusion text `{}`",
-                        addon.id,
-                        exclusion.text
-                    );
-                }
-                let mut seen_sources = BTreeSet::new();
-                for source in &exclusion.sources {
-                    if source.is_empty() || !source_ids.contains(source.as_str()) {
+            match &plugin.function {
+                PluginFunction::Exclusion => {
+                    let exclusion = plugin.exclusion.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `exclusion` but no exclusion fields",
+                            plugin.name
+                        )
+                    })?;
+                    if exclusion.text.trim() != exclusion.text
+                        || exclusion.text.is_empty()
+                        || exclusion.text.contains(['\n', '\r'])
+                    {
                         anyhow::bail!(
-                            "addon `{}` exclusion `{}` names unknown source `{}`",
-                            addon.id,
-                            exclusion.text,
-                            source
+                            "plugin `{}` exclusion text must be one exact non-empty line; got {:?}",
+                            plugin.name,
+                            exclusion.text
                         );
                     }
-                    if !seen_sources.insert(source) {
+                    if let Some(reason) = &exclusion.reason {
+                        if reason.contains(['\n', '\r']) {
+                            anyhow::bail!(
+                                "plugin `{}` exclusion reason must be one line",
+                                plugin.name
+                            );
+                        }
+                    }
+                    let mut seen_sources = BTreeSet::new();
+                    for source in &exclusion.sources {
+                        if source.is_empty() || !source_ids.contains(source.as_str()) {
+                            anyhow::bail!(
+                                "plugin `{}` exclusion `{}` names unknown source `{}`",
+                                plugin.name,
+                                exclusion.text,
+                                source
+                            );
+                        }
+                        if !seen_sources.insert(source) {
+                            anyhow::bail!(
+                                "plugin `{}` exclusion `{}` repeats source `{}`",
+                                plugin.name,
+                                exclusion.text,
+                                source
+                            );
+                        }
+                    }
+                    if let Some(other) =
+                        exclusion_texts.insert(exclusion.text.clone(), plugin.name.clone())
+                    {
                         anyhow::bail!(
-                            "addon `{}` exclusion `{}` repeats source `{}`",
-                            addon.id,
-                            exclusion.text,
-                            source
+                            "plugins `{other}` and `{}` both exclude `{}`",
+                            plugin.name,
+                            exclusion.text
                         );
                     }
                 }
-                if let Some(other) =
-                    exclusion_texts.insert(exclusion.text.clone(), addon.id.clone())
-                {
-                    anyhow::bail!(
-                        "addons `{other}` and `{}` both exclude `{}`",
-                        addon.id,
-                        exclusion.text
-                    );
+                PluginFunction::Injection => {
+                    let injection = plugin.injection.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `injection` but no injection fields",
+                            plugin.name
+                        )
+                    })?;
+                    if injection.rules.trim().is_empty() {
+                        anyhow::bail!(
+                            "plugin `{}` has function `injection` but empty rules",
+                            plugin.name
+                        );
+                    }
                 }
             }
         }
@@ -563,9 +566,9 @@ impl Config {
         let mut material = bytes;
         material.extend_from_slice(self.engine.adblock_version.as_bytes());
         material.extend_from_slice(self.output.emit_order.as_bytes());
-        for addon in &self.addons.loaded {
-            material.extend_from_slice(addon.id.as_bytes());
-            material.extend_from_slice(addon.source_sha256.as_bytes());
+        for plugin in &self.plugins.loaded {
+            material.extend_from_slice(plugin.name.as_bytes());
+            material.extend_from_slice(plugin.source_sha256.as_bytes());
         }
         Ok(sha256_hex(&material))
     }
@@ -588,7 +591,7 @@ impl Config {
     }
 }
 
-fn valid_addon_id(id: &str) -> bool {
+fn valid_plugin_id(id: &str) -> bool {
     let mut chars = id.chars();
     let Some(first) = chars.next() else {
         return false;
@@ -614,8 +617,9 @@ path = "Rustward.txt"
 [cosmetic]
 allow_vetted_scriptlets = false
 
-[addons]
-dir = "addons"
+[plugins]
+dir = "plugins"
+
 
 [[source]]
 id = "local"
@@ -636,7 +640,7 @@ license = "test"
             .expect("clock")
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "rustward-addon-config-{name}-{}-{unique}",
+            "rustward-plugin-config-{name}-{}-{unique}",
             std::process::id()
         ));
         fs::create_dir_all(&root).expect("create temp root");
@@ -644,10 +648,10 @@ license = "test"
         root
     }
 
-    fn write_addon(root: &Path, name: &str, body: &str) {
-        let dir = root.join("addons");
-        fs::create_dir_all(&dir).expect("create addons dir");
-        fs::write(dir.join(name), body).expect("write addon");
+    fn write_plugin(root: &Path, name: &str, body: &str) {
+        let dir = root.join("plugins");
+        fs::create_dir_all(&dir).expect("create plugins dir");
+        fs::write(dir.join(name), body).expect("write plugin");
     }
 
     fn load(root: &Path) -> Result<Config> {
@@ -655,83 +659,86 @@ license = "test"
     }
 
     #[test]
-    fn loads_addons_sorted_and_hashes_file_bytes() {
+    fn loads_plugins_sorted_and_hashes_file_bytes() {
         let root = temp_root("sorted");
-        write_addon(
+        write_plugin(
             &root,
             "b.toml",
             r#"
-id = "b"
-title = "B"
-[[exclude]]
+name = "b"
+stage = "admit"
+function = "exclusion"
+[exclusion]
 text = "b.example##.ad"
 sources = ["local"]
 "#,
         );
-        write_addon(
+        write_plugin(
             &root,
             "a.toml",
             r#"
-id = "a"
-title = "A"
+name = "a"
+stage = "parse"
+function = "injection"
+[injection]
 rules = "||a.example^"
 "#,
         );
 
         let config = load(&root).expect("load config");
         let ids: Vec<_> = config
-            .addons
+            .plugins
             .loaded
             .iter()
-            .map(|addon| addon.id.as_str())
+            .map(|plugin| plugin.name.as_str())
             .collect();
         assert_eq!(ids, ["a", "b"]);
         assert_eq!(
-            config.addons.loaded[0].source_path,
-            Some(PathBuf::from("addons/a.toml")),
+            config.plugins.loaded[0].source_path,
+            Some(PathBuf::from("plugins/a.toml")),
             "report paths must be checkout-relative"
         );
         assert_eq!(
-            config.addons.loaded[0].source_sha256,
-            sha256_hex(&fs::read(root.join("addons/a.toml")).expect("read addon"))
+            config.plugins.loaded[0].source_sha256,
+            sha256_hex(&fs::read(root.join("plugins/a.toml")).expect("read plugin"))
         );
         let before = config
             .config_hash(&root.join("sources.toml"))
             .expect("hash config");
         fs::write(
-            root.join("addons/a.toml"),
-            "id = \"a\"\ntitle = \"A\"\n# reviewed change\nrules = \"||a.example^\"\n",
+            root.join("plugins/a.toml"),
+            "name = \"a\"\nstage = \"parse\"\nfunction = \"injection\"\n\n[injection]\nrules = \"||a.example^\"\n# reviewed change\n",
         )
-        .expect("rewrite addon");
+        .expect("rewrite plugin");
         let after = load(&root)
             .expect("reload config")
             .config_hash(&root.join("sources.toml"))
             .expect("hash changed config");
-        assert_ne!(before, after, "addon bytes must affect the build id");
+        assert_ne!(before, after, "plugin bytes must affect the build id");
         fs::remove_dir_all(&root).ok();
     }
 
     #[test]
-    fn rejects_missing_addons_dir() {
+    fn missing_plugins_dir_is_ok() {
         let root = temp_root("missing-dir");
         assert!(
-            load(&root).is_err(),
-            "a configured addons.dir must exist so a typo cannot silently disable patches"
+            load(&root).is_ok(),
+            "a missing plugins.dir is OK when plugins are defined inline"
         );
         fs::remove_dir_all(&root).ok();
     }
 
     #[test]
-    fn rejects_duplicate_addon_ids() {
+    fn rejects_duplicate_plugin_names() {
         let root = temp_root("duplicate-id");
-        write_addon(&root, "a.toml", "id = \"same\"\n");
-        write_addon(&root, "b.toml", "id = \"same\"\n");
-        assert!(load(&root).is_err(), "duplicate ids must be rejected");
+        write_plugin(&root, "a.toml", "id = \"same\"\n");
+        write_plugin(&root, "b.toml", "id = \"same\"\n");
+        assert!(load(&root).is_err(), "duplicate names must be rejected");
         fs::remove_dir_all(&root).ok();
     }
 
     #[test]
-    fn rejects_malformed_addon_fields() {
+    fn rejects_malformed_plugin_fields() {
         for (name, body) in [
             ("uppercase", "id = \"Bad\"\n"),
             ("zero-version", "id = \"x\"\nversion = 0\n"),
@@ -749,26 +756,26 @@ rules = "||a.example^"
             ("unknown-field", "id = \"x\"\nnot_a_field = true\n"),
         ] {
             let root = temp_root(name);
-            write_addon(&root, "addon.toml", body);
+            write_plugin(&root, "addon.toml", body);
             assert!(load(&root).is_err(), "case `{name}` must be rejected");
             fs::remove_dir_all(&root).ok();
         }
     }
 
     #[test]
-    fn rejects_cross_addon_overlap() {
+    fn rejects_cross_plugin_overlap() {
         let root = temp_root("overlap");
-        write_addon(
+        write_plugin(
             &root,
             "a.toml",
             "id = \"a\"\n[[exclude]]\ntext = \"a##.ad\"\n",
         );
-        write_addon(
+        write_plugin(
             &root,
             "b.toml",
             "id = \"b\"\n[[exclude]]\ntext = \"a##.ad\"\n",
         );
-        assert!(load(&root).is_err(), "overlapping patches must be rejected");
+        assert!(load(&root).is_err(), "overlapping plugins must be rejected");
         fs::remove_dir_all(&root).ok();
     }
 }

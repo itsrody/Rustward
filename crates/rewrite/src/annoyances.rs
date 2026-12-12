@@ -30,7 +30,7 @@
 //!
 //! Rules classified as detectable (bare selectors without guards, common bait class names,
 //! no host restriction) are reported via the detectability module and can be excluded
-//! through Warden's Addons pattern-based exclusions.
+//! through Warden's Plugins pattern-based exclusions.
 
 use crate::{NetworkRule, Rule};
 use anyhow::Result;
@@ -382,7 +382,7 @@ pub fn rewrite_annoyances(
 
         let annoyance = rewrite_annoyance_rule(rule, &rule.source_id);
 
-        // If the rule is detectable and not already excluded by addons, exclude it
+        // If the rule is detectable and not already excluded by plugins, exclude it
         if annoyance.is_detectable && annoyance.severity >= SEVERITY_MEDIUM {
             excluded_rules.push(ModelRule::Network(rule.clone()));
             continue;

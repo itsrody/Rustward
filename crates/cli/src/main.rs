@@ -78,26 +78,15 @@ struct Pipeline {
 
 impl Pipeline {
     fn run(root: PathBuf, config_path: PathBuf, fetch_mode: FetchMode) -> Result<Self> {
-        let mut plugin_manager = PluginManager::new();
+        let plugin_manager = PluginManager::new();
 
         // ========== FETCH STAGE ==========
         let started = Instant::now();
         let config = Config::load(&config_path)?;
         let config_hash = config.config_hash(&config_path)?;
         let profile_hash = config.profile_hash(&root);
-        for plugin in addons::addon_plugins(&config, &root) {
-            plugin_manager.register(plugin);
-        }
-        plugin_manager.before_stage(
-            PipelineStage::Fetch,
-            &mut PluginContext::new(config.clone()),
-        )?;
-        let (mut sources, lock) = fetch::fetch_all_with_mode(&config, &root, fetch_mode)?;
-        plugin_manager.process(PipelineStage::Fetch, &mut sources)?;
-        plugin_manager.after_stage(
-            PipelineStage::Fetch,
-            &mut PluginContext::new(config.clone()),
-        )?;
+        // Plugins are applied directly at their pipeline stages below.
+        let (sources, lock) = fetch::fetch_all_with_mode(&config, &root, fetch_mode)?;
         timing("fetch", started.elapsed());
 
         let lock_bytes = lock.to_bytes()?;
@@ -119,8 +108,41 @@ impl Pipeline {
             PipelineStage::Parse,
             &mut PluginContext::new(config.clone()),
         )?;
-        let mut records = parse::parse_sources(&sources, &root, &config)?;
-        plugin_manager.process(PipelineStage::Parse, &mut records)?;
+        // Inject plugin rules as additional synthetic sources before parsing.
+        let mut all_sources = sources.clone();
+        for plugin in &config.plugins.loaded {
+            if !plugin.enabled {
+                continue;
+            }
+            if let model::PluginFunction::Injection = &plugin.function {
+                if let Some(injection) = &plugin.injection {
+                    if !injection.rules.trim().is_empty() {
+                        all_sources.push(fetch::FetchedSource {
+                            config: model::SourceConfig {
+                                id: format!("plugin:{}", plugin.name),
+                                url: format!("plugin://{}", plugin.name),
+                                path: None,
+                                sha256: None,
+                                include_sha256: BTreeMap::new(),
+                                dialect: injection.dialect,
+                                format: model::SourceFormat::Standard,
+                                priority: 0,
+                                enabled: true,
+                                trusted: false,
+                                permissions: 0,
+                                license: "Rustward plugin injection".to_string(),
+                                last_modified: None,
+                            },
+                            text: injection.rules.clone(),
+                            sha256: String::new(),
+                            final_url: String::new(),
+                            includes: BTreeMap::new(),
+                        });
+                    }
+                }
+            }
+        }
+        let records = parse::parse_sources(&all_sources, &root, &config)?;
         plugin_manager.after_stage(
             PipelineStage::Parse,
             &mut PluginContext::new(config.clone()),
@@ -138,7 +160,40 @@ impl Pipeline {
             &mut PluginContext::new(config.clone()),
         )?;
         let mut admission = admit::admit(&records, &config, &root)?;
-        plugin_manager.process(PipelineStage::Admit, &mut admission)?;
+        // Apply plugin exclusions: remove matching rules from accepted and baseline.
+        for plugin in &config.plugins.loaded {
+            if !plugin.enabled {
+                continue;
+            }
+            if let model::PluginFunction::Exclusion = &plugin.function {
+                if let Some(exclusion) = &plugin.exclusion {
+                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    admission.accepted.retain(|rule| {
+                        let excluded = exclusion.matches(rule.text());
+                        if excluded {
+                            excluded_texts.insert(rule.text().to_string());
+                        }
+                        !excluded
+                    });
+                    admission
+                        .baseline
+                        .retain(|rule| !exclusion.matches(rule.text()));
+                    for text in excluded_texts {
+                        admission.excluded.push(model::ExclusionRecord {
+                            source_id: format!("plugin:{}", plugin.name),
+                            line_no: 0,
+                            dialect: model::Dialect::Ubo,
+                            text,
+                            reason: model::ExclusionReason::PluginExcluded(format!(
+                                "plugin `{}`: {}",
+                                plugin.name,
+                                exclusion.reason.clone().unwrap_or_default()
+                            )),
+                        });
+                    }
+                }
+            }
+        }
         plugin_manager.after_stage(
             PipelineStage::Admit,
             &mut PluginContext::new(config.clone()),
@@ -358,37 +413,82 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
     )?;
     write_json(&staging.join("reports/verify.json"), &verification)?;
     write_json(&staging.join("reports/bench.json"), &bench)?;
-    let mut addon_report = addons::addon_report(&pipeline.config);
-    addon_report.exclusions_applied = pipeline
+    let exclusions_applied = pipeline
         .admission
         .excluded
         .iter()
-        .filter(|r| matches!(r.reason, model::ExclusionReason::AddonExcluded(_)))
+        .filter(|r| matches!(r.reason, model::ExclusionReason::PluginExcluded(_)))
         .count();
-    // Count admitted addon rules per addon id
-    for entry in addon_report.addons.iter_mut() {
-        let source_id = format!("addon:{}", entry.id);
-        entry.admitted_rules = pipeline
+    let mut plugin_entries = Vec::new();
+    let mut total_rules = 0usize;
+    let mut total_admitted = 0usize;
+    for plugin in &pipeline.config.plugins.loaded {
+        if !plugin.enabled {
+            continue;
+        }
+        let mut rules_count = 0usize;
+        if let model::PluginFunction::Injection = &plugin.function {
+            rules_count = plugin
+                .injection
+                .as_ref()
+                .map(|i| i.rules.lines().filter(|l| !l.trim().is_empty()).count())
+                .unwrap_or(0);
+        }
+        let source_id = format!("plugin:{}", plugin.name);
+        let admitted = pipeline
             .admission
             .accepted
             .iter()
             .filter(|rule| rule.source_id() == source_id)
             .count();
-        // Count matched exclusions per addon
-        for exclusion_report in entry.exclusions.iter_mut() {
-            exclusion_report.matched = pipeline
-                .admission
-                .excluded
-                .iter()
-                .filter(|r| {
-                    matches!(r.reason, model::ExclusionReason::AddonExcluded(_))
-                        && exclusion_report.text == r.text
-                })
-                .count();
+        total_rules += rules_count;
+        total_admitted += admitted;
+        let mut exclusion_entries = Vec::new();
+        if let model::PluginFunction::Exclusion = &plugin.function {
+            if let Some(exclusion) = &plugin.exclusion {
+                let matched = pipeline
+                    .admission
+                    .excluded
+                    .iter()
+                    .filter(|r| {
+                        matches!(r.reason, model::ExclusionReason::PluginExcluded(_))
+                            && exclusion.text == r.text
+                    })
+                    .count();
+                exclusion_entries.push(serde_json::json!({
+                    "text": exclusion.text,
+                    "mode": exclusion.mode.as_str(),
+                    "sources": exclusion.sources,
+                    "reason": exclusion.reason,
+                    "require_match": exclusion.require_match,
+                    "matched": matched,
+                    "detectability_class": exclusion.detectability_class.as_ref().map(|c| c.as_str()),
+                    "severity": exclusion.severity,
+                }));
+            }
         }
+        plugin_entries.push(serde_json::json!({
+            "id": plugin.name,
+            "title": plugin.name,
+            "description": plugin.name,
+            "version": 1,
+            "enabled": plugin.enabled,
+            "sha256": plugin.source_sha256,
+            "path": plugin.source_path.as_ref().map(|p| p.to_string_lossy().to_string()),
+            "rules": rules_count,
+            "admitted_rules": admitted,
+            "exclusions": exclusion_entries,
+        }));
     }
-    addon_report.admitted_rules = addon_report.addons.iter().map(|e| e.admitted_rules).sum();
-    write_json(&staging.join("reports/addons.json"), &addon_report)?;
+    let plugin_report = serde_json::json!({
+        "loaded": pipeline.config.plugins.loaded.len(),
+        "enabled": pipeline.config.plugins.loaded.iter().filter(|p| p.enabled).count(),
+        "exclusions_applied": exclusions_applied,
+        "rules": total_rules,
+        "admitted_rules": total_admitted,
+        "plugins": plugin_entries,
+    });
+    write_json(&staging.join("reports/plugins.json"), &plugin_report)?;
     write_tsv(
         &staging.join("reports/rewrites.tsv"),
         "id\tfamily\tbefore\tchecks\tafter",
@@ -625,7 +725,7 @@ struct Manifest {
     emit_order: String,
     last_modified: String,
     sources: Vec<String>,
-    addons: Vec<String>,
+    plugins: Vec<String>,
 }
 
 fn manifest(pipeline: &Pipeline) -> Manifest {
@@ -643,7 +743,7 @@ fn manifest(pipeline: &Pipeline) -> Manifest {
             .iter()
             .map(|source| source.config.id.clone())
             .collect(),
-        addons: pipeline.config.addons.enabled_ids(),
+        plugins: pipeline.config.plugins.enabled_names(),
     }
 }
 
@@ -760,43 +860,52 @@ fn build_report(
     report.metric("rewrites_applied", pipeline.rewrite.receipts.len());
     report.metric("output_lines", pipeline.emit.rules.len());
     report.metric("excluded_by_gate", pipeline.admission.excluded.len());
-    report.metric("addons_loaded", pipeline.config.addons.loaded.len());
+    report.metric("plugins_loaded", pipeline.config.plugins.loaded.len());
     report.metric(
-        "addons_enabled",
+        "plugins_enabled",
         pipeline
             .config
-            .addons
+            .plugins
             .loaded
             .iter()
             .filter(|a| a.enabled)
             .count(),
     );
     report.metric(
-        "addon_exclusions_applied",
+        "plugin_exclusions_applied",
         pipeline
             .admission
             .excluded
             .iter()
-            .filter(|r| matches!(r.reason, model::ExclusionReason::AddonExcluded(_)))
+            .filter(|r| matches!(r.reason, model::ExclusionReason::PluginExcluded(_)))
             .count(),
     );
-    let mut addon_rules = 0usize;
-    let mut addon_rules_admitted = 0usize;
-    for entry in &pipeline.config.addons.loaded {
+    let mut plugin_rules = 0usize;
+    let mut plugin_rules_admitted = 0usize;
+    for entry in &pipeline.config.plugins.loaded {
         if !entry.enabled {
             continue;
         }
-        addon_rules += entry.rules.lines().filter(|l| !l.trim().is_empty()).count();
-        let source_id = format!("addon:{}", entry.id);
-        addon_rules_admitted += pipeline
+        match &entry.function {
+            model::PluginFunction::Injection => {
+                plugin_rules += entry
+                    .injection
+                    .as_ref()
+                    .map(|i| i.rules.lines().filter(|l| !l.trim().is_empty()).count())
+                    .unwrap_or(0);
+            }
+            model::PluginFunction::Exclusion => {}
+        }
+        let source_id = format!("plugin:{}", entry.name);
+        plugin_rules_admitted += pipeline
             .admission
             .accepted
             .iter()
             .filter(|rule| rule.source_id() == source_id)
             .count();
     }
-    report.metric("addon_rules", addon_rules);
-    report.metric("addon_rules_admitted", addon_rules_admitted);
+    report.metric("plugin_rules", plugin_rules);
+    report.metric("plugin_rules_admitted", plugin_rules_admitted);
     report.metric("decision_mismatches", verification.mismatches.len());
     report.metric("verify_cases", verification.cases_checked);
     report.metric(

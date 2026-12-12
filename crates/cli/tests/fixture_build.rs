@@ -18,7 +18,8 @@ fn copy_fixture_tree(root: &Path) {
     let source = repo_root();
     for relative in [
         "tests/fixtures/sources.toml",
-        "tests/fixtures/addons/fixture-patches.toml",
+        "tests/fixtures/plugins/fixture-injected.toml",
+        "tests/fixtures/plugins/fixture-patches.toml",
         "config/profiles.toml",
         "config/resources/ubo-official.json",
         "config/resources/brave-official.json",
@@ -27,8 +28,8 @@ fn copy_fixture_tree(root: &Path) {
     ] {
         let destination_relative = if relative == "tests/fixtures/sources.toml" {
             "config/sources.toml".to_string()
-        } else if let Some(addon) = relative.strip_prefix("tests/fixtures/addons/") {
-            format!("config/addons/{addon}")
+        } else if let Some(plugin) = relative.strip_prefix("tests/fixtures/plugins/") {
+            format!("config/plugins/{plugin}")
         } else {
             relative.to_string()
         };
@@ -118,9 +119,9 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     assert!(excluded.contains("BATCH_EXCLUDED"));
     assert!(excluded.contains("redirect resource unknown-redirect"));
     assert!(excluded.contains("DETECTABLE_FORMAT"));
-    assert!(excluded.contains("ADDON_EXCLUDED"));
+    assert!(excluded.contains("PLUGIN_EXCLUDED"));
     assert!(excluded.contains("bait.example##div[data-bait-spot]"));
-    assert!(excluded.contains("addon `fixture-patches`: fixture anti-detection bait"));
+    assert!(excluded.contains("plugin `fixture-patches`: fixture anti-detection bait"));
     assert!(!excluded.contains("lookalike.example##div[data-bait-spot]"));
     assert!(excluded.contains("example.com##+js(abort-on-property-read, adblockWasFound)"));
     assert!(excluded.contains("example.com##+js(brave-fix)"));
@@ -148,29 +149,37 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
     )
     .expect("parse manifest");
     assert_eq!(manifest["last_modified"], "Sat, 14 Nov 2026 13:05:16 +0000");
-    assert_eq!(manifest["addons"], serde_json::json!(["fixture-patches"]));
+    assert_eq!(
+        manifest["plugins"],
+        serde_json::json!(["fixture-injected", "fixture-patches"])
+    );
 
-    let addons_report: Value = serde_json::from_slice(
-        &fs::read(root.join("reports/addons.json")).expect("read addons report"),
+    let plugins_report: Value = serde_json::from_slice(
+        &fs::read(root.join("reports/plugins.json")).expect("read plugins report"),
     )
-    .expect("parse addons report");
-    assert_eq!(addons_report["loaded"], 1);
-    assert_eq!(addons_report["enabled"], 1);
-    assert_eq!(addons_report["exclusions_applied"], 1);
-    assert_eq!(addons_report["rules"], 1);
-    assert_eq!(addons_report["admitted_rules"], 1);
-    let addon = &addons_report["addons"][0];
-    assert_eq!(addon["id"], "fixture-patches");
-    assert_eq!(addon["rules"], 1);
-    assert_eq!(addon["admitted_rules"], 1);
-    assert_eq!(addon["exclusions"][0]["matched"], 1);
+    .expect("parse plugins report");
+    assert_eq!(plugins_report["loaded"], 2);
+    assert_eq!(plugins_report["enabled"], 2);
+    assert_eq!(plugins_report["exclusions_applied"], 1);
+    assert_eq!(plugins_report["rules"], 1);
+    assert_eq!(plugins_report["admitted_rules"], 1);
+    let plugin = &plugins_report["plugins"][0];
+    assert_eq!(plugin["id"], "fixture-injected");
+    assert_eq!(plugin["rules"], 1);
+    assert_eq!(plugin["admitted_rules"], 1);
+    assert_eq!(plugin["exclusions"].as_array().unwrap().len(), 0);
+    let plugin = &plugins_report["plugins"][1];
+    assert_eq!(plugin["id"], "fixture-patches");
+    assert_eq!(plugin["rules"], 0);
+    assert_eq!(plugin["admitted_rules"], 0);
+    assert_eq!(plugin["exclusions"][0]["matched"], 1);
 
     let analysis: Value = serde_json::from_slice(
         &fs::read(root.join("reports/analysis.json")).expect("read analysis"),
     )
     .expect("parse analysis");
     assert_eq!(analysis["metrics"]["parse_errors"], 5);
-    assert_eq!(analysis["metrics"]["addon_excluded"], 1);
+    assert_eq!(analysis["metrics"]["plugin_excluded"], 1);
     assert!(analysis["metrics"]["hosts_skips"].as_u64().unwrap_or(0) >= 3);
     assert!(analysis["metrics"]["comments"].as_u64().unwrap_or(0) >= 3);
 
@@ -192,7 +201,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
         "reports/dropped.tsv",
         "reports/excluded.tsv",
         "reports/dialect_gaps.tsv",
-        "reports/addons.json",
+        "reports/plugins.json",
         "reports/verify.json",
         "reports/bench.json",
     ] {
@@ -241,11 +250,11 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
         serde_json::from_slice(&fs::read(root.join("reports/build.json")).expect("read build"))
             .expect("parse build");
     assert_eq!(build["metrics"]["rewrites_applied"], 9);
-    assert_eq!(build["metrics"]["addons_loaded"], 1);
-    assert_eq!(build["metrics"]["addons_enabled"], 1);
-    assert_eq!(build["metrics"]["addon_exclusions_applied"], 1);
-    assert_eq!(build["metrics"]["addon_rules"], 1);
-    assert_eq!(build["metrics"]["addon_rules_admitted"], 1);
+    assert_eq!(build["metrics"]["plugins_loaded"], 2);
+    assert_eq!(build["metrics"]["plugins_enabled"], 2);
+    assert_eq!(build["metrics"]["plugin_exclusions_applied"], 1);
+    assert_eq!(build["metrics"]["plugin_rules"], 1);
+    assert_eq!(build["metrics"]["plugin_rules_admitted"], 1);
     assert_eq!(build["metrics"]["badfilter_resolved"], 2);
     assert_eq!(build["metrics"]["badfilter_targets_pruned"], 2);
     assert_eq!(
@@ -287,7 +296,7 @@ fn fixture_build_is_verified_deterministic_and_golden_rule_clean() {
         "reports/dropped.tsv",
         "reports/excluded.tsv",
         "reports/dialect_gaps.tsv",
-        "reports/addons.json",
+        "reports/plugins.json",
         "reports/verify.json",
     ];
     let first_bytes: Vec<(&str, Vec<u8>)> = deterministic_artifacts

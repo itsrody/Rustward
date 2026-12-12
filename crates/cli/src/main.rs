@@ -565,6 +565,20 @@ impl Pipeline {
                         }
                     }));
 
+                    // Remove excluded rules from admission.baseline so VERIFY
+                    // doesn't compare them against the candidate.
+                    admission
+                        .baseline
+                        .retain(|rule| !excluded_texts.contains(rule.text()));
+
+                    // Remove receipts for excluded rules so VERIFY doesn't probe them.
+                    rewrite.receipts.retain(|receipt| {
+                        !receipt
+                            .before
+                            .iter()
+                            .any(|before| excluded_texts.contains(before))
+                    });
+
                     admission.excluded.extend(excluded_texts.iter().map(|text| {
                         model::ExclusionRecord {
                             source_id: format!("plugin:{}", plugin.name),
@@ -799,6 +813,12 @@ impl Pipeline {
                             true
                         }
                     });
+
+                    // Remove excluded rules from admission.baseline so VERIFY
+                    // doesn't compare them against the candidate.
+                    admission
+                        .baseline
+                        .retain(|rule| !excluded_texts.contains(rule.text()));
 
                     for text in &excluded_texts {
                         admission.excluded.push(model::ExclusionRecord {

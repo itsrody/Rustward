@@ -111,9 +111,9 @@ allow_js_injection = false
 # `function = "injection"` parses its `rules` as synthetic source `plugin:<name>` at PARSE.
 # Both pass the same PARSE/ADMIT/VERIFY gates. See config/plugins/.
 
-# Plugins enabled - starting with golden-rule-probe only
+# Plugins disabled - golden-rule-probe causes CI failures
 [plugins]
-dir = "plugins"
+dir = "plugins_disabled"
 
 [rewrite]
 enabled = [

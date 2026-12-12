@@ -137,8 +137,8 @@
     }
   ],
   "detectability": {
-    "total_scanned": 1087472,
-    "detectable_count": 1027242,
+    "total_scanned": 1087513,
+    "detectable_count": 1027280,
     "excluded_count": 0
   }
 }

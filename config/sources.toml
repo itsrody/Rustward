@@ -122,7 +122,6 @@ enabled = [
     "exception_type_union",
     "exception_domain_union",
     "to_domain_union",
-    "cosmetic_host_union",
     "mask_subsumption",
     "domain_subsumption",
     "hostname_subsumption",

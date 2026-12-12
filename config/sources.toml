@@ -117,7 +117,6 @@ dir = "plugins"
 [rewrite]
 enabled = [
     "network_canonicalization",
-    "type_union",
     "domain_union",
     "exception_type_union",
     "exception_domain_union",

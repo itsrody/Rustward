@@ -133,7 +133,7 @@ regex_fusion = false
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
-sha256 = "332d632cde4a2852cd186a6c52ad68e7ee55b2a6c9d65a46e123652033a00f8a"
+sha256 = "f23d51f02496065bfb8c886f26481bf7d28d366f27c7f1f641d1506b4b6511ea"
 dialect = "ubo"
 format = "standard"
 priority = 100
@@ -172,7 +172,7 @@ license = "AdGuard Annoyances; see upstream ! Title/! Description metadata"
 [[source]]
 id = "easyprivacy"
 url = "https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt"
-sha256 = "86e512747de8d93ecdb3a1a894b9a894c52a62838f7941abf081edc8bbfb295e"
+sha256 = "6300cce6df11f8fef4c37c9bcb8474d9900d4b8039ac57858e153f8b2b91da86"
 dialect = "ubo"
 format = "standard"
 priority = 94
@@ -185,7 +185,7 @@ license = "EasyPrivacy; see upstream ! Title/! Description metadata"
 [[source]]
 id = "fanboy-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/122_optimized.txt"
-sha256 = "1ecb554bed185ee0b49e8221f797c73f71206e94c0dcc9454ae95ebdd2554805"
+sha256 = "5f7482b50bd7f30f61d7b651d6cb38f0387efe32a6a57e40b4a37bb915730ca5"
 dialect = "ubo"
 format = "standard"
 priority = 92

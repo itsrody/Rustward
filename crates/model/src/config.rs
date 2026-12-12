@@ -556,6 +556,38 @@ impl Config {
                         );
                     }
                 }
+                PluginFunction::DetectabilityPolicy => {
+                    let policy = plugin.detectability_policy.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `detectability_policy` but no policy fields",
+                            plugin.name
+                        )
+                    })?;
+                    if policy.min_severity > 5 {
+                        anyhow::bail!(
+                            "plugin `{}` detectability min_severity must be 1-5, got {}",
+                            plugin.name,
+                            policy.min_severity
+                        );
+                    }
+                    let mut seen_sources = BTreeSet::new();
+                    for source in &policy.sources {
+                        if source.is_empty() || !source_ids.contains(source.as_str()) {
+                            anyhow::bail!(
+                                "plugin `{}` policy source `{}` is unknown",
+                                plugin.name,
+                                source
+                            );
+                        }
+                        if !seen_sources.insert(source) {
+                            anyhow::bail!(
+                                "plugin `{}` policy repeats source `{}`",
+                                plugin.name,
+                                source
+                            );
+                        }
+                    }
+                }
             }
         }
         Ok(())

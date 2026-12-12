@@ -4,6 +4,7 @@
 //! Plugin functions are built into the `plugin` crate:
 //!   - `exclusion`: removes upstream rules matching a pattern at ADMIT
 //!   - `injection`: injects synthetic rules at PARSE
+//!   - `detectability_policy`: applies detectability-based exclusion policy at ADMIT/DEDUP
 //!
 //! The engine remains the oracle; a plugin never gets a private matching or
 //! rewriting path. Plugin exclusions are recorded as `PLUGIN_EXCLUDED`.
@@ -22,7 +23,7 @@ pub struct Plugin {
     pub name: String,
     /// Pipeline stage this plugin hooks into (`parse`, `admit`, `dedup`, `rewrite`, `emit`).
     pub stage: PipelineStage,
-    /// Plugin function: `exclusion` or `injection`.
+    /// Plugin function: `exclusion`, `injection`, or `detectability_policy`.
     pub function: PluginFunction,
     #[serde(default = "default_true")]
     pub enabled: bool,
@@ -32,6 +33,9 @@ pub struct Plugin {
     /// Fields for `function = "injection"`.
     #[serde(default)]
     pub injection: Option<PluginInjection>,
+    /// Fields for `function = "detectability_policy"`.
+    #[serde(default)]
+    pub detectability_policy: Option<PluginDetectabilityPolicy>,
     /// SHA-256 of the plugin file bytes. Filled by `Config::load`; part of the build ID.
     #[serde(skip)]
     pub source_sha256: String,
@@ -48,6 +52,7 @@ impl Default for Plugin {
             enabled: true,
             exclusion: None,
             injection: None,
+            detectability_policy: None,
             source_sha256: String::new(),
             source_path: None,
         }
@@ -87,6 +92,38 @@ pub enum PluginFunction {
     #[default]
     Exclusion,
     Injection,
+    /// Applies a detectability-based exclusion policy at stage 2 (ADMIT/DEDUP).
+    /// Detectable cosmetic rules that cannot be safely rewritten are excluded;
+    /// rules that can be rewritten to a non-detectable form are kept for
+    /// classification and rewriting at stages 3 & 4.
+    DetectabilityPolicy,
+}
+
+/// Fields for `function = "detectability_policy"`.
+///
+/// Applies a detectability policy to cosmetic rules at stage 2:
+///   - Rules classified as detectable AND ineligible for rewrite → excluded
+///   - Rules classified as detectable AND rewritable → kept (for stage 3/4 rewrite)
+///   - Rules not classified as detectable → kept unchanged
+///   - `min_severity` sets the minimum severity threshold for exclusion (default: medium=3).
+///   - `sources` optionally restricts the policy to named source ids.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginDetectabilityPolicy {
+    /// Minimum detectability severity for exclusion (1=info, 5=critical).
+    #[serde(default = "default_medium_severity")]
+    pub min_severity: u8,
+    /// Optional source IDs to restrict the policy to.
+    #[serde(default)]
+    pub sources: Vec<String>,
+    /// Exclude rules even if they could be rewritten (default: false,
+    /// meaning rewritable detectable rules are kept for stage 3/4).
+    #[serde(default)]
+    pub exclude_rewritable: bool,
+    /// Fail the build when no detectable rule matches (default: false,
+    /// since this is a general policy, not a targeted patch).
+    #[serde(default)]
+    pub require_match: bool,
 }
 
 /// Fields for `function = "exclusion"`.

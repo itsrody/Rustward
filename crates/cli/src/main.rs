@@ -194,6 +194,61 @@ impl Pipeline {
                 }
             }
         }
+        // Apply detectability policy plugin: exclude detectable non-rewritable rules,
+        // keep rewritable detectable rules for stage 3/4 rewrite.
+        for plugin in &config.plugins.loaded {
+            if !plugin.enabled {
+                continue;
+            }
+            if let model::PluginFunction::DetectabilityPolicy = &plugin.function {
+                if let Some(policy) = &plugin.detectability_policy {
+                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    admission.accepted.retain(|rule| {
+                        if let model::Rule::Cosmetic(cosmetic) = rule {
+                            let has_host =
+                                !cosmetic.hosts.is_empty() || !cosmetic.entities.is_empty();
+                            let report = model::detectability::classify_cosmetic_detectability(
+                                &cosmetic.text,
+                                &cosmetic.source_id,
+                                cosmetic.line_no,
+                                has_host,
+                            );
+                            if report.is_detectable && report.max_severity >= policy.min_severity {
+                                // Check source restriction.
+                                if !policy.sources.is_empty()
+                                    && !policy.sources.iter().any(|s| s == &cosmetic.source_id)
+                                {
+                                    return true;
+                                }
+                                let rewritable = plugin::DetectabilityPolicyPlugin::is_rewritable(
+                                    &cosmetic.text,
+                                );
+                                if policy.exclude_rewritable || !rewritable {
+                                    excluded_texts.insert(cosmetic.text.clone());
+                                    return false;
+                                }
+                            }
+                        }
+                        true
+                    });
+                    admission
+                        .baseline
+                        .retain(|rule| !excluded_texts.contains(rule.text()));
+                    for text in excluded_texts {
+                        admission.excluded.push(model::ExclusionRecord {
+                            source_id: format!("plugin:{}", plugin.name),
+                            line_no: 0,
+                            dialect: model::Dialect::Ubo,
+                            text,
+                            reason: model::ExclusionReason::PluginExcluded(format!(
+                                "plugin `{}`: detectable cosmetic rule excluded by detectability policy",
+                                plugin.name
+                            )),
+                        });
+                    }
+                }
+            }
+        }
         plugin_manager.after_stage(
             PipelineStage::Admit,
             &mut PluginContext::new(config.clone()),
@@ -895,6 +950,7 @@ fn build_report(
                     .unwrap_or(0);
             }
             model::PluginFunction::Exclusion => {}
+            model::PluginFunction::DetectabilityPolicy => {}
         }
         let source_id = format!("plugin:{}", entry.name);
         plugin_rules_admitted += pipeline

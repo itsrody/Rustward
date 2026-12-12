@@ -4,6 +4,7 @@
 //! with a name, stage, and function:
 //!   - `exclusion`: removes upstream rules matching a pattern at ADMIT
 //!   - `injection`: injects synthetic rules at PARSE
+//!   - `detectability_policy`: applies detectability-based exclusion policy at ADMIT/DEDUP
 //!
 //! The engine remains the oracle; a plugin never gets a private matching or
 //! rewriting path. Plugin exclusions are recorded as `PLUGIN_EXCLUDED`.
@@ -13,6 +14,7 @@
 //! simple and the data flow one-directional.
 
 use anyhow::Result;
+use model::{Dialect, ExclusionReason, detectability::classify_cosmetic_detectability};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -167,6 +169,128 @@ impl PluginManager {
         self.plugins_for_stage(stage)
             .iter()
             .any(|p| p.should_skip(stage))
+    }
+}
+
+/// Built-in plugin: applies a detectability-based exclusion policy at stage 2 (ADMIT/DEDUP).
+///
+/// The plugin scans all admitted cosmetic rules for detectability:
+/// - Detectable AND NOT rewritable → excluded as `PLUGIN_EXCLUDED`
+/// - Detectable AND rewritable → kept (will be classified + rewritten at stages 3 & 4)
+/// - Not detectable → kept unchanged
+///
+/// A rule is considered "rewritable" if its detectability can be removed by a safe
+/// transformation (e.g. adding `:not()` guard to a bare selector). Rules that cannot
+/// be safely rewritten (scriptlets, action operators) are excluded.
+#[derive(Debug, Clone)]
+pub struct DetectabilityPolicyPlugin {
+    name: String,
+    policy: model::PluginDetectabilityPolicy,
+}
+
+impl DetectabilityPolicyPlugin {
+    pub fn new(name: String, policy: model::PluginDetectabilityPolicy) -> Self {
+        Self { name, policy }
+    }
+
+    /// Determines whether a detectable cosmetic rule can be safely rewritten to
+    /// a non-detectable form.
+    pub fn is_rewritable(rule_text: &str) -> bool {
+        // Scriptlet injection cannot be rewritten to native CSS.
+        if rule_text.contains("+js(") || rule_text.contains("#?#") {
+            return false;
+        }
+        // Action operators cannot be rewritten.
+        if rule_text.contains(":style(") || rule_text.contains(":remove(") {
+            return false;
+        }
+        // Bare selector without :not() guard can have a guard added → rewritable.
+        if rule_text.contains("##") {
+            let selector = rule_text.split("##").nth(1).unwrap_or("");
+            if !selector.contains(":not(") && !selector.contains(":has(") {
+                return true;
+            }
+        }
+        // Other detectable patterns: conservative → not rewritable.
+        false
+    }
+
+    fn apply_policy(&self, admission: &mut model::AdmissionResult) -> Result<()> {
+        let mut excluded_texts = std::collections::BTreeSet::new();
+        let mut kept_detectable = 0usize;
+
+        admission.accepted.retain(|rule| {
+            if let model::Rule::Cosmetic(cosmetic) = rule {
+                // Only apply to cosmetic rules.
+                let has_host = !cosmetic.hosts.is_empty() || !cosmetic.entities.is_empty();
+                let report = classify_cosmetic_detectability(
+                    &cosmetic.text,
+                    &cosmetic.source_id,
+                    cosmetic.line_no,
+                    has_host,
+                );
+
+                if report.is_detectable && report.max_severity >= self.policy.min_severity {
+                    // Check source restriction.
+                    if !self.policy.sources.is_empty()
+                        && !self.policy.sources.iter().any(|s| s == &cosmetic.source_id)
+                    {
+                        return true;
+                    }
+
+                    let rewritable = Self::is_rewritable(&cosmetic.text);
+
+                    if self.policy.exclude_rewritable || !rewritable {
+                        // Exclude this detectable rule.
+                        excluded_texts.insert(cosmetic.text.clone());
+                        return false;
+                    }
+
+                    // Rewritable detectable rule: keep for stage 3/4 rewrite.
+                    kept_detectable += 1;
+                }
+            }
+            true
+        });
+
+        admission
+            .baseline
+            .retain(|rule| !excluded_texts.contains(rule.text()));
+
+        for text in excluded_texts {
+            admission.excluded.push(model::ExclusionRecord {
+                source_id: format!("plugin:{}", self.name),
+                line_no: 0,
+                dialect: Dialect::Ubo,
+                text,
+                reason: ExclusionReason::PluginExcluded(format!(
+                    "plugin `{}`: detectable cosmetic rule excluded by detectability policy",
+                    self.name
+                )),
+            });
+        }
+
+        Ok(())
+    }
+}
+
+impl Plugin for DetectabilityPolicyPlugin {
+    fn id(&self) -> &str {
+        &self.name
+    }
+
+    fn stages(&self) -> Vec<PipelineStage> {
+        vec![PipelineStage::Admit]
+    }
+
+    fn process(&self, stage: PipelineStage, data: &mut dyn std::any::Any) -> Result<()> {
+        if stage != PipelineStage::Admit {
+            return Ok(());
+        }
+        if let Some(admission) = data.downcast_mut::<model::AdmissionResult>() {
+            self.apply_policy(admission)?;
+        }
+        Ok(())
     }
 }
 

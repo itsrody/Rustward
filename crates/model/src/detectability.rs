@@ -415,7 +415,8 @@ pub struct DetectabilityScanResult {
     pub total_scanned: usize,
     /// Rules classified as detectable.
     pub detectable_count: usize,
-    /// All findings across all rules.
+    /// All findings across all rules (not serialized to keep report size manageable).
+    #[serde(skip)]
     pub findings: Vec<DetectabilityFinding>,
     /// Rules that were excluded due to detectability.
     pub excluded_count: usize,

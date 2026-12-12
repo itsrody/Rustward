@@ -1,8 +1,9 @@
 use anyhow::Result;
 use clap::{Parser, Subcommand};
+use classify::ClassificationReport as ClassifyResultImpl;
 use model::{
     AdmissionResult as AdmissionResultImpl, AnalysisReport as AnalysisReportImpl, BuildReport,
-    Config, PayloadTruncation, ReportReceipt,
+    Config, PayloadTruncation, ReportReceipt, Rule,
 };
 use serde::Serialize;
 use std::{
@@ -112,7 +113,10 @@ impl Pipeline {
         addons::finalize_rules(&mut addon_report, &admission)?;
         timing("admit", started.elapsed());
         let started = Instant::now();
-        let dedup = dedup::dedup(admission.accepted.clone())?;
+        let classify = classify::classify_rules(&admission.accepted, "rustward")?;
+        timing("classify", started.elapsed());
+        let started = Instant::now();
+        let dedup = dedup::dedup(classify_rules_to_vec(&classify))?;
         timing("dedup", started.elapsed());
         let started = Instant::now();
         let mut rewrite = rewrite::rewrite(dedup.rules.clone(), &config)?;
@@ -966,4 +970,13 @@ mod tests {
         );
         assert!(capped.truncated);
     }
+}
+
+/// Convert classified rules back to Vec<Rule> for dedup/rewrite/emit.
+fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
+    classified
+        .classified
+        .iter()
+        .map(|cr| cr.rule.clone())
+        .collect()
 }

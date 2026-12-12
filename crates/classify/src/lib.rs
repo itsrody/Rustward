@@ -14,12 +14,7 @@
 //! routes and indexes filters. No dialect emulation or intent bridges.
 
 use anyhow::Result;
-use model::{
-    NetworkRule, Rule,
-    detectability::{
-        DetectabilityFinding,
-    },
-};
+use model::{NetworkRule, Rule, detectability::DetectabilityFinding};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -144,6 +139,8 @@ pub struct ClassificationReport {
     pub findings: Vec<DetectabilityFinding>,
     /// Whether the classification is clean (no detectable rules)
     pub is_clean: bool,
+    /// Classified rules
+    pub classified: Vec<ClassifiedRule>,
 }
 
 impl ClassificationReport {
@@ -222,9 +219,7 @@ fn classify_network_index(rule: &NetworkRule) -> IndexClass {
     }
 
     // Hostname or pattern token
-    if rule.hostname.as_deref().is_some_and(|h| !h.is_empty())
-        || !rule.body.is_empty()
-    {
+    if rule.hostname.as_deref().is_some_and(|h| !h.is_empty()) || !rule.body.is_empty() {
         return IndexClass::PatternToken;
     }
 
@@ -255,7 +250,12 @@ fn classify_cosmetic_rule(rule: &model::CosmeticRule, source_id: &str) -> Result
 fn classify_cosmetic_tier(
     rule: &model::CosmeticRule,
     source_id: &str,
-) -> (CosmeticTier, bool, u8, Vec<model::detectability::DetectabilityFinding>) {
+) -> (
+    CosmeticTier,
+    bool,
+    u8,
+    Vec<model::detectability::DetectabilityFinding>,
+) {
     let text = &rule.text;
     let has_host = !rule.hosts.is_empty() || !rule.entities.is_empty();
 
@@ -270,26 +270,30 @@ fn classify_cosmetic_tier(
             if rule.selector_ops == ["css-selector"]
     ) {
         CosmeticTier::NativeCss
-    } else if matches!(
-        rule.payload,
-        model::CosmeticPayload::LightProcedural { .. }
-    ) {
+    } else if matches!(rule.payload, model::CosmeticPayload::LightProcedural { .. }) {
         CosmeticTier::LightProcedural
     } else {
         CosmeticTier::ActionOperator
     };
 
     // Classify detectability using the detectability module
-    let report = model::detectability::classify_cosmetic_detectability(text, source_id, rule.line_no, has_host);
+    let report = model::detectability::classify_cosmetic_detectability(
+        text,
+        source_id,
+        rule.line_no,
+        has_host,
+    );
 
-    (tier, report.is_detectable, report.max_severity, report.findings)
+    (
+        tier,
+        report.is_detectable,
+        report.max_severity,
+        report.findings,
+    )
 }
 
 /// Classify a batch of rules.
-pub fn classify_rules(
-    rules: &[Rule],
-    source_id: &str,
-) -> Result<ClassificationReport> {
+pub fn classify_rules(rules: &[Rule], source_id: &str) -> Result<ClassificationReport> {
     let mut classified: Vec<ClassifiedRule> = Vec::new();
     let mut network_rules = 0usize;
     let mut cosmetic_rules = 0usize;
@@ -312,7 +316,9 @@ pub fn classify_rules(
         }
 
         if let Some(cosmetic_tier) = &classified_rule.cosmetic_tier {
-            *cosmetic_tier_counts.entry(cosmetic_tier.clone()).or_insert(0) += 1;
+            *cosmetic_tier_counts
+                .entry(cosmetic_tier.clone())
+                .or_insert(0) += 1;
         }
 
         if classified_rule.is_detectable {
@@ -332,18 +338,15 @@ pub fn classify_rules(
         detectable_count,
         findings,
         is_clean: detectable_count == 0,
+        classified,
     })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use model::{
-        Dialect, EngineId,
-    };
-    use model::detectability::{
-        DetectabilityClass, SEVERITY_MEDIUM,
-    };
+    use model::detectability::{DetectabilityClass, SEVERITY_MEDIUM};
+    use model::{Dialect, EngineId};
 
     fn make_network_rule(text: &str, hostname: Option<&str>, domains: Vec<String>) -> Rule {
         Rule::Network(model::NetworkRule {
@@ -393,7 +396,11 @@ mod tests {
 
     #[test]
     fn classify_single_domain_rule() {
-        let rule = make_network_rule("||ads.example^$domain=site.example", None, vec!["site.example".to_string()]);
+        let rule = make_network_rule(
+            "||ads.example^$domain=site.example",
+            None,
+            vec!["site.example".to_string()],
+        );
         let classified = classify_rule(&rule, "test").unwrap();
         assert_eq!(classified.family, RuleFamily::Network);
         assert_eq!(classified.network_type, Some(NetworkType::Block));
@@ -452,10 +459,12 @@ mod tests {
         assert_eq!(classified.cosmetic_tier, Some(CosmeticTier::NativeCss));
         // Bare class selector is detectable even with host restriction
         assert!(classified.is_detectable);
-        assert!(classified
-            .detectability
-            .iter()
-            .any(|f| matches!(f.class, DetectabilityClass::BareClassSelector)));
+        assert!(
+            classified
+                .detectability
+                .iter()
+                .any(|f| matches!(f.class, DetectabilityClass::BareClassSelector))
+        );
     }
 
     #[test]
@@ -487,9 +496,11 @@ mod tests {
         let classified = classify_rule(&rule, "test").unwrap();
         assert!(classified.is_detectable);
         assert!(classified.max_severity >= SEVERITY_MEDIUM);
-        assert!(classified
-            .detectability
-            .iter()
-            .any(|f| matches!(f.class, DetectabilityClass::BareClassSelector)));
+        assert!(
+            classified
+                .detectability
+                .iter()
+                .any(|f| matches!(f.class, DetectabilityClass::BareClassSelector))
+        );
     }
 }

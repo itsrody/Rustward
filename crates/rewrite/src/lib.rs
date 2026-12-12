@@ -1,5 +1,7 @@
 //! Conservative rewrite catalog with structural, reparse, and differential checks.
+mod annoyances;
 
+use crate::annoyances::rewrite_annoyances;
 use adblock::{
     filters::network::NetworkFilterMask as Mask,
     lists::{FilterFormat, ParseOptions, parse_filter},
@@ -79,6 +81,31 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
     }
     if config.rewrite_enabled("cosmetic_host_union") {
         rewrite_cosmetic(&mut rules, config, &mut receipts)?;
+    }
+    // Annoyance rewriting: classify, normalize, and union cosmetic rules that target
+    // UI elements users find intrusive (cookie banners, overlays, sticky headers, etc.).
+    // Every rewrite is held to the engine differential equivalence gate.
+    if config.rewrite_enabled("annoyance_normalize") {
+        let cosmetic_rules: Vec<NetworkRule> = rules
+            .iter()
+            .filter_map(|rule| match rule {
+                Rule::Network(network) if network.text.contains("##") => Some(network.clone()),
+                _ => None,
+            })
+            .collect();
+        if !cosmetic_rules.is_empty() {
+            let result = rewrite_annoyances(&cosmetic_rules, config)?;
+            // Rebuild rules: non-cosmetic rules + rewritten + passthrough (excluded are dropped)
+            let mut new_rules: Vec<Rule> = rules
+                .iter()
+                .filter(|rule| !matches!(rule, Rule::Network(n) if n.text.contains("##")))
+                .cloned()
+                .collect();
+            new_rules.extend(result.rewritten_rules);
+            new_rules.extend(result.passthrough_rules);
+            rules = new_rules;
+            receipts.extend(result.receipts);
+        }
     }
     for family in [
         "mask_subsumption",

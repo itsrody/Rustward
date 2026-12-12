@@ -141,7 +141,9 @@ impl Eligibility {
 /// Opaque identifier for a network rule as assigned by the adblock-rust engine.
 /// Wraps `u64` to prevent mixing with other numeric identifiers and to document
 /// engine-facing intent at call sites.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd, Default, Serialize, Deserialize,
+)]
 pub struct EngineId(pub u64);
 
 impl EngineId {

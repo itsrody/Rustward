@@ -38,6 +38,7 @@ toml = "0.8"
 regex = "1"
 
 model = { path = "crates/model" }
+classify = { path = "crates/classify" }
 fetch = { path = "crates/fetch" }
 parse = { path = "crates/parse" }
 analyze = { path = "crates/analyze" }

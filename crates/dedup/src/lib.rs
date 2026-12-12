@@ -1,4 +1,7 @@
 //! Exact and semantic deduplication with source-priority resolution.
+//!
+//! Rules can be pre-filtered for exclusion (e.g. detectable anti-adblock rules)
+//! before deduplication to avoid wasting work on rules that will be dropped anyway.
 
 use anyhow::Result;
 use model::{DroppedRecord, Origin, Rule, util::semantic_key};
@@ -11,10 +14,32 @@ pub struct DedupResult {
     pub duplicate_semantic: usize,
     /// The losing rule for every exact or semantic duplicate, in deterministic order.
     pub dropped: Vec<DroppedRecord>,
+    /// Rules excluded before dedup (e.g. detectable anti-adblock rules).
+    pub pre_dedup_excluded: Vec<DroppedRecord>,
 }
 
 #[must_use = "ignoring dedup result silently drops deduplicated rules"]
 pub fn dedup(rules: Vec<Rule>) -> Result<DedupResult> {
+    dedup_with_exclusion(rules, Vec::new())
+}
+
+/// Deduplicate rules with pre-dedup exclusion.
+///
+/// Rules matching the exclusion criteria are removed before dedup, so they
+/// don't waste cycles in exact/semantic matching.
+pub fn dedup_with_exclusion(rules: Vec<Rule>, pre_excluded: Vec<Rule>) -> Result<DedupResult> {
+    let mut pre_excluded_records: Vec<DroppedRecord> = Vec::new();
+    for rule in &pre_excluded {
+        pre_excluded_records.push(DroppedRecord {
+            source_id: rule.source_id().to_string(),
+            line_no: rule.line_no(),
+            dialect: rule.dialect(),
+            reason: "PRE_DEDUP_EXCLUDE".to_string(),
+            detail: "rule excluded before dedup (e.g. detectable anti-adblock rule)".to_string(),
+            text: rule.text().to_string(),
+        });
+    }
+
     let mut by_exact: BTreeMap<String, Rule> = BTreeMap::new();
     let mut by_semantic: BTreeMap<String, Rule> = BTreeMap::new();
     let mut duplicate_exact = 0usize;
@@ -89,6 +114,7 @@ pub fn dedup(rules: Vec<Rule>) -> Result<DedupResult> {
         duplicate_exact,
         duplicate_semantic,
         dropped,
+        pre_dedup_excluded: pre_excluded_records,
     })
 }
 

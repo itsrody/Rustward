@@ -1,0 +1,5 @@
+name = "fixture-cosmetic-tier-guardian"
+stage = "emit"
+function = "cosmetic_tier_guardian"
+[cosmetic_tier_guardian]
+require_match = false

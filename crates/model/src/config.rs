@@ -619,6 +619,103 @@ impl Config {
                         }
                     }
                 }
+                PluginFunction::IndexEfficiency => {
+                    let policy = plugin.index_efficiency.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `index_efficiency` but no policy fields",
+                            plugin.name
+                        )
+                    })?;
+                    if policy.min_match_cases == 0 {
+                        anyhow::bail!(
+                            "plugin `{}` index_efficiency min_match_cases must be at least 1",
+                            plugin.name
+                        );
+                    }
+                    let mut seen_sources = BTreeSet::new();
+                    for source in &policy.sources {
+                        if source.is_empty() || !source_ids.contains(source.as_str()) {
+                            anyhow::bail!(
+                                "plugin `{}` index_efficiency source `{}` is unknown",
+                                plugin.name,
+                                source
+                            );
+                        }
+                        if !seen_sources.insert(source) {
+                            anyhow::bail!(
+                                "plugin `{}` index_efficiency repeats source `{}`",
+                                plugin.name,
+                                source
+                            );
+                        }
+                    }
+                }
+                PluginFunction::CosmeticTierGuardian => {
+                    let policy = plugin.cosmetic_tier_guardian.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `cosmetic_tier_guardian` but no policy fields",
+                            plugin.name
+                        )
+                    })?;
+                    let mut seen_sources = BTreeSet::new();
+                    for source in &policy.sources {
+                        if source.is_empty() || !source_ids.contains(source.as_str()) {
+                            anyhow::bail!(
+                                "plugin `{}` cosmetic_tier_guardian source `{}` is unknown",
+                                plugin.name,
+                                source
+                            );
+                        }
+                        if !seen_sources.insert(source) {
+                            anyhow::bail!(
+                                "plugin `{}` cosmetic_tier_guardian repeats source `{}`",
+                                plugin.name,
+                                source
+                            );
+                        }
+                    }
+                }
+                PluginFunction::ResourceRealization => {
+                    let policy = plugin.resource_realization.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `resource_realization` but no policy fields",
+                            plugin.name
+                        )
+                    })?;
+                    let mut seen_sources = BTreeSet::new();
+                    for source in &policy.sources {
+                        if source.is_empty() || !source_ids.contains(source.as_str()) {
+                            anyhow::bail!(
+                                "plugin `{}` resource_realization source `{}` is unknown",
+                                plugin.name,
+                                source
+                            );
+                        }
+                        if !seen_sources.insert(source) {
+                            anyhow::bail!(
+                                "plugin `{}` resource_realization repeats source `{}`",
+                                plugin.name,
+                                source
+                            );
+                        }
+                    }
+                }
+                PluginFunction::BadfilterBarrier => {
+                    let _ = plugin.badfilter_barrier.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `badfilter_barrier` but no barrier fields",
+                            plugin.name
+                        )
+                    })?;
+                }
+                PluginFunction::DeterminismGuard => {
+                    let _ = plugin.determinism_guard.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `determinism_guard` but no guard fields",
+                            plugin.name
+                        )
+                    })?;
+                }
             }
         }
         Ok(())

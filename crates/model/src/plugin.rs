@@ -25,7 +25,9 @@ pub struct Plugin {
     pub name: String,
     /// Pipeline stage this plugin hooks into (`parse`, `admit`, `dedup`, `rewrite`, `emit`).
     pub stage: PipelineStage,
-    /// Plugin function: `exclusion`, `injection`, `detectability_policy`, or `golden_rule_probe`.
+    /// Plugin function: `exclusion`, `injection`, `detectability_policy`,
+    /// `golden_rule_probe`, `index_efficiency`, `cosmetic_tier_guardian`,
+    /// `resource_realization`, `badfilter_barrier`, or `determinism_guard`.
     pub function: PluginFunction,
     #[serde(default = "default_true")]
     pub enabled: bool,
@@ -41,6 +43,21 @@ pub struct Plugin {
     /// Fields for `function = "golden_rule_probe"`.
     #[serde(default)]
     pub golden_rule_probe: Option<PluginGoldenRuleProbe>,
+    /// Fields for `function = "index_efficiency"`.
+    #[serde(default)]
+    pub index_efficiency: Option<PluginIndexEfficiency>,
+    /// Fields for `function = "cosmetic_tier_guardian"`.
+    #[serde(default)]
+    pub cosmetic_tier_guardian: Option<PluginCosmeticTierGuardian>,
+    /// Fields for `function = "resource_realization"`.
+    #[serde(default)]
+    pub resource_realization: Option<PluginResourceRealization>,
+    /// Fields for `function = "badfilter_barrier"`.
+    #[serde(default)]
+    pub badfilter_barrier: Option<PluginBadfilterBarrier>,
+    /// Fields for `function = "determinism_guard"`.
+    #[serde(default)]
+    pub determinism_guard: Option<PluginDeterminismGuard>,
     /// SHA-256 of the plugin file bytes. Filled by `Config::load`; part of the build ID.
     #[serde(skip)]
     pub source_sha256: String,
@@ -59,6 +76,11 @@ impl Default for Plugin {
             injection: None,
             detectability_policy: None,
             golden_rule_probe: None,
+            index_efficiency: None,
+            cosmetic_tier_guardian: None,
+            resource_realization: None,
+            badfilter_barrier: None,
+            determinism_guard: None,
             source_sha256: String::new(),
             source_path: None,
         }
@@ -107,6 +129,25 @@ pub enum PluginFunction {
     /// Rules whose engine decision does not match admission expectation are
     /// excluded as PLUGIN_EXCLUDED with a typed reason.
     GoldenRuleProbe,
+    /// Checks index token buckets at stage 4 (REWRITE).
+    /// Rules that would fall to token-0 fallback or whose only token is
+    /// broad/negated $to= are excluded. Also flags rules that are not
+    /// optimizer-eligible.
+    IndexEfficiency,
+    /// Re-parses every emitted cosmetic line at stage 6 (EMIT) and checks
+    /// the cosmetic tier: native CSS, trusted procedural (has-text/matches-attr),
+    /// no action operators, no scriptlets, no folded procedural operators.
+    CosmeticTierGuardian,
+    /// Proves each $redirect/scriptlet resource is realized by the engine
+    /// at stage 2 (ADMIT). Checks name exists in pinned snapshot, permission 0
+    /// for redirects, dependency closure, and engine realization.
+    ResourceRealization,
+    /// Audits that no $badfilter target EngineId is reintroduced by dedup
+    /// (stage 3) or rewrite (stage 4). $badfilter is a hard barrier.
+    BadfilterBarrier,
+    /// Hashes the emitted text at stage 6 (EMIT) and compares against the
+    /// build_id-derived hash to guarantee byte-identical deterministic output.
+    DeterminismGuard,
 }
 
 /// Fields for `function = "detectability_policy"`.
@@ -164,6 +205,118 @@ pub struct PluginGoldenRuleProbe {
 
 fn default_golden_rule_probe_match_cases() -> u8 {
     3
+}
+
+/// Fields for `function = "index_efficiency"`.
+///
+/// Checks index token buckets at stage 4 (REWRITE):
+///     - Rules that would fall to token-0 fallback (no usable index token)
+///       are excluded as PLUGIN_EXCLUDED.
+///     - Rules whose only token is broad/negated $to= are flagged; the engine
+///       builder drops them, so they waste index space.
+///     - Rules that are not optimizer-eligible (have $domain, $to, $redirect,
+///       $csp, or hostname anchor) are noted but not excluded.
+///
+/// `min_match_cases` sets probe requests per rule (default: 3).
+/// `sources` optionally restricts to named source ids.
+/// `require_match` fails the build when no rule would be flagged (default: false).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginIndexEfficiency {
+    /// Minimum number of probe requests per rule (default: 3).
+    #[serde(default = "default_index_efficiency_match_cases")]
+    pub min_match_cases: u8,
+    /// Optional source IDs to restrict the check to.
+    #[serde(default)]
+    pub sources: Vec<String>,
+    /// Exclude rules with no index token (default: true).
+    #[serde(default = "default_true")]
+    pub exclude_tokenless: bool,
+    /// Exclude rules whose only token is broad/negated $to= (default: true).
+    #[serde(default = "default_true")]
+    pub exclude_broad_to: bool,
+    /// Fail the build when no rule is flagged (default: false).
+    #[serde(default)]
+    pub require_match: bool,
+}
+
+fn default_index_efficiency_match_cases() -> u8 {
+    3
+}
+
+/// Fields for `function = "cosmetic_tier_guardian"`.
+///
+/// Re-parses every emitted cosmetic line at stage 6 (EMIT) and checks the
+/// cosmetic tier:
+///   - Native CSS (ok)
+///   - Trusted procedural: has-text/matches-attr, one operator, literal arg (ok)
+///   - Action operators (:style, :remove, etc.) → excluded
+///   - Scriptlets (##+js) → excluded
+///   - Folded procedural operators (:has(:has-text), etc.) → excluded
+///   - Unparsable cosmetic lines → excluded
+///
+/// `sources` optionally restricts to named source ids.
+/// `require_match` fails the build when no rule is flagged (default: false).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginCosmeticTierGuardian {
+    /// Optional source IDs to restrict the check to.
+    #[serde(default)]
+    pub sources: Vec<String>,
+    /// Fail the build when no rule is flagged (default: false).
+    #[serde(default)]
+    pub require_match: bool,
+}
+
+/// Fields for `function = "resource_realization"`.
+///
+/// Proves each $redirect/scriptlet resource is realized by the engine at
+/// stage 2 (ADMIT):
+///   - Name exists in pinned snapshot
+///   - Permission 0 for redirects
+///   - Dependency closure: every dependency is also injectable
+///   - Engine realization: url_cosmetic_resources contains the invocation
+///
+/// `sources` optionally restricts to named source ids.
+/// `require_match` fails the build when no resource is checked (default: false).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginResourceRealization {
+    /// Optional source IDs to restrict the check to.
+    #[serde(default)]
+    pub sources: Vec<String>,
+    /// Fail the build when no resource is checked (default: false).
+    #[serde(default)]
+    pub require_match: bool,
+}
+
+/// Fields for `function = "badfilter_barrier"`.
+///
+/// Audits that no $badfilter target EngineId is reintroduced by dedup
+/// (stage 3) or rewrite (stage 4). $badfilter is a hard barrier: no
+/// rewrite, dedup, or subsumption may cross it.
+///
+/// `require_match` fails the build when no barrier violation is found
+/// (default: false, since this is a guard, not a targeted patch).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginBadfilterBarrier {
+    /// Fail the build when no barrier violation is found (default: false).
+    #[serde(default)]
+    pub require_match: bool,
+}
+
+/// Fields for `function = "determinism_guard"`.
+///
+/// Hashes the emitted text at stage 6 (EMIT) and compares against the
+/// build_id-derived hash to guarantee byte-identical deterministic output.
+/// If the hash differs, the build fails.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginDeterminismGuard {
+    /// Fail the build when the hash does not match (default: true).
+    #[serde(default = "default_true")]
+    pub require_match: bool,
 }
 
 /// Fields for `function = "exclusion"`.

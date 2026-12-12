@@ -26,7 +26,7 @@ pub struct Plugin {
     /// Pipeline stage this plugin hooks into (`parse`, `admit`, `dedup`, `rewrite`, `emit`).
     pub stage: PipelineStage,
     /// Plugin function: `exclusion`, `injection`, `detectability_policy`,
-    /// `golden_rule_probe`, `index_efficiency`, `cosmetic_tier_guardian`,
+    /// `index_efficiency`, `cosmetic_tier_guardian`,
     /// `resource_realization`, `badfilter_barrier`, or `determinism_guard`.
     pub function: PluginFunction,
     #[serde(default = "default_true")]
@@ -40,9 +40,6 @@ pub struct Plugin {
     /// Fields for `function = "detectability_policy"`.
     #[serde(default)]
     pub detectability_policy: Option<PluginDetectabilityPolicy>,
-    /// Fields for `function = "golden_rule_probe"`.
-    #[serde(default)]
-    pub golden_rule_probe: Option<PluginGoldenRuleProbe>,
     /// Fields for `function = "index_efficiency"`.
     #[serde(default)]
     pub index_efficiency: Option<PluginIndexEfficiency>,
@@ -75,7 +72,6 @@ impl Default for Plugin {
             exclusion: None,
             injection: None,
             detectability_policy: None,
-            golden_rule_probe: None,
             index_efficiency: None,
             cosmetic_tier_guardian: None,
             resource_realization: None,
@@ -125,10 +121,6 @@ pub enum PluginFunction {
     /// rules that can be rewritten to a non-detectable form are kept for
     /// classification and rewriting at stages 3 & 4.
     DetectabilityPolicy,
-    /// Probes each admitted rule against the real engine at ADMIT.
-    /// Rules whose engine decision does not match admission expectation are
-    /// excluded as PLUGIN_EXCLUDED with a typed reason.
-    GoldenRuleProbe,
     /// Checks index token buckets at stage 4 (REWRITE).
     /// Rules that would fall to token-0 fallback or whose only token is
     /// broad/negated $to= are excluded. Also flags rules that are not
@@ -175,36 +167,6 @@ pub struct PluginDetectabilityPolicy {
     /// since this is a general policy, not a targeted patch).
     #[serde(default)]
     pub require_match: bool,
-}
-
-/// Fields for `function = "golden_rule_probe"`.
-///
-/// Probes each admitted network/cosmetic rule against the real adblock-rust engine
-/// at ADMIT. A rule is excluded when its engine decision (should_block, important,
-/// exception presence, redirect, rewritten_url) does not match its admission expectation,
-/// or when the rule is not engine-realizable. Excluded rules are recorded as
-/// `PLUGIN_EXCLUDED` with a typed reason, so VERIFY never sees a rule it cannot
-/// reproduce.
-///
-/// `min_match_cases` sets how many probe requests per rule (default: 3). Higher
-/// values probe more URL/type/method combinations but increase admission time.
-/// `require_match` fails the build when no rule is probed (default: false).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct PluginGoldenRuleProbe {
-    /// Number of probe requests per admitted rule (default: 3).
-    #[serde(default = "default_golden_rule_probe_match_cases")]
-    pub min_match_cases: u8,
-    /// Optional source IDs to restrict probing to.
-    #[serde(default)]
-    pub sources: Vec<String>,
-    /// Fail the build when no rule matches the probe (default: false).
-    #[serde(default)]
-    pub require_match: bool,
-}
-
-fn default_golden_rule_probe_match_cases() -> u8 {
-    3
 }
 
 /// Fields for `function = "index_efficiency"`.

@@ -1,6 +1,0 @@
-name = "golden-rule-probe"
-stage = "admit"
-function = "golden_rule_probe"
-[golden_rule_probe]
-min_match_cases = 3
-require_match = false

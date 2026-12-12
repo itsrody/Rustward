@@ -1,0 +1,8 @@
+name = "anti-bait-bare-rules.ad-link"
+stage = "admit"
+function = "exclusion"
+[exclusion]
+text = "##.ad-link"
+mode = "exact"
+reason = "bare rule defeats upstream ##.ad-link:not(.adsbox)"
+require_match = true

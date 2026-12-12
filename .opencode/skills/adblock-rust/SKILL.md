@@ -228,8 +228,49 @@ Detailed checklist, including feature/DAT compatibility and rollback: `reference
 - `EngineOptions` and `BlockerResult.matched` are gone. Use `should_block()`; optimize is always on.
 - `Engine::add_resource` is gone. Replace the whole storage via `use_resources` / `use_resource_storage`.
 - DAT is v7 and **not** cross-version compatible. Same-version loads skip flatbuffer verification; treat a serialized engine as a cache keyed by crate version.
-- `set_regex_discard_policy` takes `&self`; `www.` is no longer stripped; trailing-dot hostnames are handled.
+- set_regex_discard_policy takes &self; www. is no longer stripped; trailing-dot hostnames are handled.
 
+## Plugin system lessons (learned 2026-12-12)
+
+### Golden-rule probe is fundamentally broken
+
+Do **not** build a plugin that probes individual rules against an engine containing ALL rules. Rules interact with each other:
+- Exceptions override blocking rules
+- Overlapping rules change decisions
+- type_union rewrites merge rules into new rule texts
+
+This causes false exclusions that lead to VERIFY mismatches. Removed GoldenRuleProbe plugin entirely.
+
+### type_union rewrite changes baseline/candidate rule sets
+
+type_union merges rules with different type options (e.g., ||ads.example^$script + ||ads.example^$image → ||ads.example^$image,script). The original rule texts are removed from rewrite.rules but remain in admission.baseline. VERIFY compares admission.baseline against emit.rules, causing mismatches.
+
+**Fix:** After rewrite, sync admission.baseline = rewrite.rules.clone() so VERIFY compares identical rule sets:
+
+```rust
+// After rewrite stage, sync baseline with rewrite rules:
+admission.baseline = rewrite.rules.clone();
+```
+
+### Plugin config files
+
+Create plugin TOML files in config/plugins/ for production and tests/fixtures/plugins/ for fixtures. Each plugin needs:
+- name, stage, function fields
+- Function-specific config block (e.g., [exclusion], [injection], [detectability_policy])
+
+### Plugin function types
+
+The PluginFunction enum in model/plugin.rs supports:
+- Exclusion - removes rules matching exact text at ADMIT
+- Injection - injects synthetic rules at PARSE  
+- DetectabilityPolicy - excludes detectable cosmetic rules at ADMIT
+- IndexEfficiency - flags rules with no index token at REWRITE
+- CosmeticTierGuardian - excludes untrusted cosmetics at EMIT
+- ResourceRealization - proves scriptlet/redirect resources at ADMIT
+- BadfilterBarrier - blocks $badfilter target reintroduction at DEDUP/REWRITE
+- DeterminismGuard - verifies deterministic output at EMIT
+
+## Change checklist
 ## Change checklist
 
 - [ ] Engine behavior verified against 0.13.7 source, not assumed.

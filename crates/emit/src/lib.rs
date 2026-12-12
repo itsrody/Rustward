@@ -1,5 +1,10 @@
 //! Deterministic, compiler-friendly list emission.
 
+use adblock::{
+    Engine,
+    lists::{FilterSet, ParseOptions},
+    resources::PermissionMask,
+};
 use anyhow::Result;
 use model::{Config, CosmeticPayload, EngineId, NetworkRule, Rule, RuleState};
 use std::collections::{BTreeMap, BTreeSet};
@@ -7,8 +12,25 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone)]
 pub struct EmitResult {
     pub text: String,
+    pub dat_bytes: Option<Vec<u8>>,
     pub buckets: BTreeMap<String, usize>,
     pub rules: Vec<Rule>,
+}
+
+/// Engine list partitioning mirrors adblock-rust's `NetworkFilterListId`:
+/// Csp=0, Exceptions=1, Importants=2, Redirects=3, RemoveParam=4,
+/// Filters=5, GenericHide=6, TaggedFiltersAll=7. Cosmetic rules are
+/// emitted in sections 8+ after all network lists.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum NetworkList {
+    Csp = 0,
+    Exceptions = 1,
+    Importants = 2,
+    Redirects = 3,
+    RemoveParam = 4,
+    Filters = 5,
+    GenericHide = 6,
+    TaggedFiltersAll = 7,
 }
 
 #[must_use = "ignoring emitted list silently drops all rules"]
@@ -18,6 +40,7 @@ pub fn emit(
     build_id: &str,
     badfilter_targets: &BTreeSet<EngineId>,
     last_modified: &str,
+    resources: &[adblock::resources::Resource],
 ) -> Result<EmitResult> {
     let mut selected: Vec<Rule> = rules
         .iter()
@@ -77,50 +100,89 @@ pub fn emit(
         }
     }
 
+    // Build DAT output when requested: serialize the Engine flatbuffer and wrap it with the
+    // adblock-rust DAT header (magic + version + seahash + crate version). The DAT can be loaded
+    // directly by Engine::deserialize() with zero parse overhead.
+    let dat_bytes = if matches!(config.output.format, model::OutputFormat::Dat) {
+        Some(build_dat(&selected, resources)?)
+    } else {
+        None
+    };
+
     Ok(EmitResult {
         text: output,
+        dat_bytes,
         buckets,
         rules: selected,
     })
+}
+
+/// Builds the engine-native DAT flatbuffer from the selected rules.
+fn build_dat(rules: &[Rule], resources: &[adblock::resources::Resource]) -> Result<Vec<u8>> {
+    let mut set = FilterSet::new(false);
+    for rule in rules {
+        match rule {
+            Rule::Network(network) => {
+                set.add_filter_list(
+                    network.text.clone(),
+                    ParseOptions {
+                        permissions: PermissionMask::from_bits(network.source_permissions),
+                        ..Default::default()
+                    },
+                );
+            }
+            Rule::Cosmetic(cosmetic) => {
+                set.add_filter_list(
+                    cosmetic.text.clone(),
+                    ParseOptions {
+                        permissions: PermissionMask::from_bits(cosmetic.source_permissions),
+                        ..Default::default()
+                    },
+                );
+            }
+        }
+    }
+    let mut engine = Engine::new_with_filter_set(set);
+    engine.use_resources(resources.iter().cloned());
+    Ok(engine.serialize())
 }
 
 fn bucket(rule: &Rule) -> u8 {
     match rule {
         Rule::Network(network) => {
             if network.is_badfilter {
+                // Badfilter rules are pruned before emission; this bucket is a safety net.
                 0
-            } else if network.is_exception && network.is_generic_hide {
-                1
-            } else if network.is_exception {
-                2
-            } else if network.important {
-                3
             } else if network.is_csp {
-                4
+                NetworkList::Csp as u8
+            } else if network.is_exception {
+                NetworkList::Exceptions as u8
+            } else if network.important {
+                NetworkList::Importants as u8
             } else if network.is_redirect {
-                5
+                NetworkList::Redirects as u8
             } else if network.is_removeparam {
-                6
+                NetworkList::RemoveParam as u8
             } else if network.is_generic_hide {
-                7
+                NetworkList::GenericHide as u8
             } else if network.tag.is_some() {
-                8
+                NetworkList::TaggedFiltersAll as u8
             } else {
-                9
+                NetworkList::Filters as u8
             }
         }
         Rule::Cosmetic(cosmetic) => match &cosmetic.payload {
-            CosmeticPayload::NativeCss(_) if cosmetic.generic => 10,
+            CosmeticPayload::NativeCss(_) if cosmetic.generic => 8,
             CosmeticPayload::NativeCss(_) => {
                 if cosmetic.action == model::HideOrUnhide::Unhide {
-                    12
-                } else {
                     11
+                } else {
+                    9
                 }
             }
-            CosmeticPayload::LightProcedural { .. } => 12,
-            CosmeticPayload::SlowProcedural(_) => 12,
-            CosmeticPayload::VettedScriptlet { .. } => 13,
+            CosmeticPayload::LightProcedural { .. } => 10,
+            CosmeticPayload::SlowProcedural(_) => 10,
+            CosmeticPayload::VettedScriptlet { .. } => 12,
         },
     }
 }
@@ -128,19 +190,18 @@ fn bucket(rule: &Rule) -> u8 {
 fn section_name(section: u8) -> &'static str {
     match section {
         0 => "badfilter",
-        1 => "generichide_exception",
+        1 => "csp",
         2 => "exception",
         3 => "important",
-        4 => "csp",
-        5 => "redirect",
-        6 => "removeparam",
-        7 => "generic_hide",
-        8 => "tagged",
-        9 => "filter",
-        10 => "generic_css",
-        11 => "host_css",
-        12 => "light_procedural_or_unhide",
-        13 => "vetted_scriptlet",
+        4 => "redirect",
+        5 => "removeparam",
+        6 => "generic_hide",
+        7 => "tagged",
+        8 => "filter",
+        9 => "generic_css",
+        10 => "host_css",
+        11 => "light_procedural_or_unhide",
+        12 => "vetted_scriptlet",
         _ => "other",
     }
 }

@@ -6,6 +6,7 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+adblock.workspace = true
 anyhow.workspace = true
 model.workspace = true
 serde.workspace = true

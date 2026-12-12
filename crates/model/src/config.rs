@@ -58,6 +58,8 @@ pub struct OutputConfig {
     pub path: PathBuf,
     #[serde(default = "default_emit_order")]
     pub emit_order: String,
+    #[serde(default = "default_output_format")]
+    pub format: OutputFormat,
     #[serde(default)]
     pub inline_audit_comments: bool,
     #[serde(default = "default_list_title")]
@@ -74,6 +76,21 @@ pub struct OutputConfig {
 
 fn default_emit_order() -> String {
     "compiler-friendly-v1".to_string()
+}
+
+fn default_output_format() -> OutputFormat {
+    OutputFormat::Text
+}
+
+/// Output format for the published list. `Text` emits the human-readable
+/// `Rustward.txt` filter list. `Dat` additionally emits the engine-native
+/// flatbuffer-serialized `Rustward.dat` that can be loaded directly by
+/// `Engine::deserialize()` with zero parse overhead.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OutputFormat {
+    Text,
+    Dat,
 }
 
 fn default_list_title() -> String {

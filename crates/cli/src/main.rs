@@ -123,17 +123,18 @@ impl Pipeline {
         }
         timing("rewrite", started.elapsed());
         let started = Instant::now();
+        let resources = engine_resources(&config, &root);
+        timing("resources", started.elapsed());
+        let started = Instant::now();
         let emit = emit::emit(
             &rewrite.rules,
             &config,
             &build_id,
             &admission.badfilter_targets,
             &last_modified,
+            &resources,
         )?;
         timing("emit", started.elapsed());
-        let started = Instant::now();
-        let resources = engine_resources(&config, &root);
-        timing("resources", started.elapsed());
         Ok(Self {
             config,
             sources,
@@ -270,6 +271,16 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
             sha256_hex(pipeline.emit.text.as_bytes())
         ),
     )?;
+    // Emit the engine-native DAT flatbuffer when the output format is Dat. The DAT can be
+    // loaded directly by Engine::deserialize() with zero parse overhead.
+    if let Some(dat_bytes) = &pipeline.emit.dat_bytes {
+        let dat_path = staging.join("Rustward.dat");
+        fs::write(&dat_path, dat_bytes)?;
+        write_text(
+            &staging.join("Rustward.dat.sha256"),
+            &format!("{}  Rustward.dat\n", sha256_hex(dat_bytes)),
+        )?;
+    }
     write_json(&staging.join("reports/manifest.json"), &manifest(&pipeline))?;
     write_json(&staging.join("reports/build.json"), &report)?;
     write_json(&staging.join("reports/analysis.json"), &analysis)?;
@@ -370,6 +381,16 @@ fn publish(root: &Path, staging: &Path, output_path: &Path) -> Result<()> {
         staging.join(format!("{name}.sha256")),
         output_root.join(format!("{name}.sha256")),
     )?;
+    // Publish the engine-native DAT flatbuffer alongside the text list when present.
+    let dat_staging = staging.join("Rustward.dat");
+    if dat_staging.exists() {
+        let dat_output = output_root.join("Rustward.dat");
+        fs::rename(&dat_staging, &dat_output)?;
+        let dat_sha_staging = staging.join("Rustward.dat.sha256");
+        if dat_sha_staging.exists() {
+            fs::rename(&dat_sha_staging, output_root.join("Rustward.dat.sha256"))?;
+        }
+    }
 
     let reports = output_root.join("reports");
     if reports.exists() {

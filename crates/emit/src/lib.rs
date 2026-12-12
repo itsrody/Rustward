@@ -206,11 +206,15 @@ fn section_name(section: u8) -> &'static str {
     }
 }
 
-fn emit_key(rule: &Rule) -> (u8, u8, u32, u32, String, String, String, String) {
+/// Index-aware emit key: groups rules by their primary engine token so rules sharing the same
+/// token bucket are adjacent, mirroring adblock-rust's `NetworkFilterListBuilder` which files
+/// filters under token buckets for locality at load time.
+fn emit_key(rule: &Rule) -> (u8, u8, String, u32, u32, String, String, String, String) {
     match rule {
         Rule::Network(network) => (
             bucket(rule),
             index_class(network),
+            primary_token(network),
             network.mask,
             network.features,
             network.hostname.clone().unwrap_or_default(),
@@ -225,6 +229,7 @@ fn emit_key(rule: &Rule) -> (u8, u8, u32, u32, String, String, String, String) {
         Rule::Cosmetic(cosmetic) => (
             bucket(rule),
             0,
+            String::new(),
             0,
             0,
             cosmetic.hosts.join(","),
@@ -233,6 +238,73 @@ fn emit_key(rule: &Rule) -> (u8, u8, u32, u32, String, String, String, String) {
             cosmetic.text.clone(),
         ),
     }
+}
+
+/// Returns the most selective index token value for a network rule, used to cluster rules that
+/// share an engine token bucket together at emission time. Mirrors the token selection in
+/// `verify::index::tokens_for`.
+///
+/// - Single positive `$domain=` → that domain
+/// - Pattern/hostname body → first alphanumeric token
+/// - `$removeparam=` → the parameter name
+/// - Multi-domain `$domain=` → first domain
+/// - `$to=` → first destination
+/// - Tokenless → empty string (no grouping benefit)
+fn primary_token(network: &NetworkRule) -> String {
+    // Single positive $domain= is the most selective key (OptDomains single token).
+    if network.domains.len() == 1 && network.not_domains.is_empty() {
+        return network.domains[0].clone();
+    }
+    // Hostname-anchored rules: first hostname label is a strong token.
+    if let Some(host) = &network.hostname {
+        if !host.is_empty() && !host.contains('*') {
+            if let Some(first_label) = host.split('.').next() {
+                if !first_label.is_empty() {
+                    return first_label.to_string();
+                }
+            }
+        }
+    }
+    // Body pattern: first alphanumeric run.
+    let body = network.body.trim_matches(|c: char| c == '|' || c == '^');
+    if !body.is_empty() {
+        let mut start = None;
+        for (i, ch) in body.char_indices() {
+            if ch.is_alphanumeric() {
+                if start.is_none() {
+                    start = Some(i);
+                }
+            } else if let Some(s) = start {
+                if i - s > 1 {
+                    return body[s..i].to_string();
+                }
+                start = None;
+            }
+        }
+        if let Some(s) = start {
+            if body.len() - s > 1 {
+                return body[s..].to_string();
+            }
+        }
+    }
+    // $removeparam= name.
+    if network.is_removeparam {
+        if let Some(modifier) = &network.modifier_option {
+            if let Some(name) = modifier.strip_prefix("removeparam=") {
+                if !name.is_empty() {
+                    return name.to_string();
+                }
+            }
+        }
+    }
+    // Multi-domain $domain= or $to=: first value.
+    if !network.domains.is_empty() {
+        return network.domains[0].clone();
+    }
+    if !network.to_domains.is_empty() {
+        return network.to_domains[0].clone();
+    }
+    String::new()
 }
 
 fn index_class(rule: &NetworkRule) -> u8 {

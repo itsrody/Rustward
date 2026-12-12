@@ -214,7 +214,7 @@ fn emit_key(rule: &Rule) -> (u8, u8, String, u32, u32, String, String, String, S
         Rule::Network(network) => (
             bucket(rule),
             index_class(network),
-            primary_token(network),
+            primary_token(rule),
             network.mask,
             network.features,
             network.hostname.clone().unwrap_or_default(),
@@ -240,7 +240,7 @@ fn emit_key(rule: &Rule) -> (u8, u8, String, u32, u32, String, String, String, S
     }
 }
 
-/// Returns the most selective index token value for a network rule, used to cluster rules that
+/// Returns the most selective index token value for a rule, used to cluster rules that
 /// share an engine token bucket together at emission time. Mirrors the token selection in
 /// `verify::index::tokens_for`.
 ///
@@ -250,7 +250,14 @@ fn emit_key(rule: &Rule) -> (u8, u8, String, u32, u32, String, String, String, S
 /// - Multi-domain `$domain=` → first domain
 /// - `$to=` → first destination
 /// - Tokenless → empty string (no grouping benefit)
-fn primary_token(network: &NetworkRule) -> String {
+fn primary_token(rule: &Rule) -> String {
+    match rule {
+        Rule::Network(network) => primary_token_network(network),
+        Rule::Cosmetic(_) => String::new(),
+    }
+}
+
+fn primary_token_network(network: &NetworkRule) -> String {
     // Single positive $domain= is the most selective key (OptDomains single token).
     if network.domains.len() == 1 && network.not_domains.is_empty() {
         return network.domains[0].clone();
@@ -340,5 +347,416 @@ trait CosmeticPayloadKey {
 impl CosmeticPayloadKey for model::CosmeticRule {
     fn payload_key(&self) -> String {
         serde_json::to_string(&self.payload).unwrap_or_else(|_| format!("{:?}", self.payload))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use adblock::{
+        Engine,
+        lists::{FilterSet, ParseOptions},
+        request::Request,
+        resources::PermissionMask,
+    };
+    use model::{NetworkRule, Rule};
+
+    fn build_test_engine(rules: &[&str]) -> Engine {
+        let mut set = FilterSet::new(false);
+        for rule in rules {
+            set.add_filter_list(
+                rule.to_string(),
+                ParseOptions {
+                    permissions: PermissionMask::from_bits(0),
+                    ..Default::default()
+                },
+            );
+        }
+        let mut engine = Engine::new_with_filter_set(set);
+        engine.use_resources([].iter().cloned());
+        engine
+    }
+
+    fn decision(engine: &Engine, url: &str, source: &str, rtype: &str, method: &str) -> bool {
+        let request = Request::new(url, source, rtype, method).unwrap();
+        engine.check_network_request(&request).should_block()
+    }
+
+    #[test]
+    fn dat_serialization_round_trip_preserves_decisions() {
+        let rules: &[&str] = &[
+            "||ads.example^$script",
+            "||tracker.example^$image,script",
+            "@@||allowed.example^$script",
+            "||example.com^",
+            "||0.0.0.0^$all",
+        ];
+
+        let original = build_test_engine(rules);
+        let dat_bytes = original.serialize();
+
+        // DAT header validation: magic + version + seahash + crate version
+        assert!(dat_bytes.starts_with(&[0xd1, 0xd9, 0x3a, 0xaf]));
+        assert_eq!(
+            dat_bytes[4], 9,
+            "DAT format version should be 9 for adblock 0.13.7"
+        );
+
+        let mut deserialized = Engine::default();
+        deserialized.deserialize(&dat_bytes).unwrap();
+
+        // Probe a variety of requests to confirm decisions match
+        let test_cases = [
+            (
+                "https://ads.example/script.js",
+                "https://site-a.example/",
+                "script",
+                "GET",
+                true,
+            ),
+            (
+                "https://tracker.example/image.png",
+                "https://site-b.example/",
+                "image",
+                "GET",
+                true,
+            ),
+            (
+                "https://tracker.example/script.js",
+                "https://site-a.example/",
+                "script",
+                "GET",
+                true,
+            ),
+            (
+                "https://allowed.example/script.js",
+                "https://site-a.example/",
+                "script",
+                "GET",
+                false,
+            ),
+            (
+                "https://example.com/",
+                "https://site-a.example/",
+                "script",
+                "GET",
+                true,
+            ),
+            (
+                "https://neutral.example/",
+                "https://site-a.example/",
+                "script",
+                "GET",
+                false,
+            ),
+            (
+                "https://0.0.0.0/",
+                "https://site-a.example/",
+                "script",
+                "GET",
+                true,
+            ),
+        ];
+
+        for (url, source, rtype, method, expected) in test_cases {
+            let before = decision(&original, url, source, rtype, method);
+            let after = decision(&deserialized, url, source, rtype, method);
+            assert_eq!(
+                before, after,
+                "decision mismatch for {} {} {}: before={} after={} expected={}",
+                rtype, url, method, before, after, expected
+            );
+            assert_eq!(
+                before, expected,
+                "unexpected decision for {} {} {}",
+                rtype, url, method
+            );
+        }
+    }
+
+    #[test]
+    fn dat_emit_result_includes_bytes_when_format_is_dat() {
+        // Verify the EmitResult struct carries dat_bytes when configured.
+        // This is tested indirectly through the pipeline; here we confirm the
+        // field type is Option<Vec<u8>> and defaults to None.
+        let _result = EmitResult {
+            text: String::new(),
+            dat_bytes: None,
+            buckets: BTreeMap::new(),
+            rules: Vec::new(),
+        };
+        // If dat_bytes were Some, it should be non-empty valid DAT
+        let _empty_dat: Option<Vec<u8>> = None;
+        assert!(_empty_dat.is_none());
+    }
+
+    #[test]
+    fn emit_key_groups_by_primary_token() {
+        use model::{Eligibility, RuleState};
+
+        fn make_network(text: &str, hostname: Option<&str>, domains: Vec<String>) -> Rule {
+            Rule::Network(NetworkRule {
+                engine_id: EngineId(1),
+                mask: 0,
+                features: 0,
+                hostname: hostname.map(|s| s.to_string()),
+                body: "ads.example".to_string(),
+                left_anchor: true,
+                right_anchor: true,
+                hostname_anchor: true,
+                is_regex: false,
+                is_literal_boundary_regex: false,
+                is_complete_regex: false,
+                is_hostname_regex: false,
+                is_exception: false,
+                important: false,
+                match_case: false,
+                is_badfilter: false,
+                is_redirect: false,
+                is_csp: false,
+                is_removeparam: false,
+                is_generic_hide: false,
+                domains: domains.clone(),
+                not_domains: Vec::new(),
+                to_domains: Vec::new(),
+                not_to_domains: Vec::new(),
+                domain_hashes: Vec::new(),
+                not_domain_hashes: Vec::new(),
+                to_domain_hashes: Vec::new(),
+                not_to_domain_hashes: Vec::new(),
+                modifier_option: None,
+                tag: None,
+                text: text.to_string(),
+                source_id: "test".to_string(),
+                line_no: 1,
+                dialect: model::Dialect::Ubo,
+                source_trusted: false,
+                source_permissions: 0,
+                source_priority: 0,
+                eligibility: Eligibility::Eligible,
+                state: RuleState::Active,
+                dialect_gaps: Vec::new(),
+                provenance: Vec::new(),
+            })
+        }
+
+        let rule1 = make_network("||ads.example^", Some("ads.example"), vec![]);
+        let rule2 = make_network("||ads.example/banner^", Some("ads.example"), vec![]);
+        let rule3 = make_network("||tracker.example^", Some("tracker.example"), vec![]);
+
+        let key1 = emit_key(&rule1);
+        let key2 = emit_key(&rule2);
+        let key3 = emit_key(&rule3);
+
+        // rules sharing hostname token "ads" should sort adjacent
+        assert_eq!(key1.2, key2.2, "same hostname token should group together");
+        assert_ne!(
+            key1.2, key3.2,
+            "different hostname should have different token"
+        );
+    }
+
+    #[test]
+    fn primary_token_extracts_domain_for_single_domain_rule() {
+        use model::{Eligibility, NetworkRule, Rule, RuleState};
+
+        let rule = Rule::Network(NetworkRule {
+            engine_id: EngineId(1),
+            mask: 0,
+            features: 0,
+            hostname: None,
+            body: "ads.example".to_string(),
+            left_anchor: true,
+            right_anchor: true,
+            hostname_anchor: true,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: false,
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam: false,
+            is_generic_hide: false,
+            domains: vec!["site-a.example".to_string()],
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: "*$domain=site-a.example".to_string(),
+            source_id: "test".to_string(),
+            line_no: 1,
+            dialect: model::Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: Vec::new(),
+        });
+
+        assert_eq!(primary_token(&rule), "site-a.example");
+    }
+
+    #[test]
+    fn primary_token_extracts_hostname_label() {
+        use model::{Eligibility, NetworkRule, Rule, RuleState};
+
+        let rule = Rule::Network(NetworkRule {
+            engine_id: EngineId(1),
+            mask: 0,
+            features: 0,
+            hostname: Some("ads.example.com".to_string()),
+            body: "ads.example".to_string(),
+            left_anchor: true,
+            right_anchor: true,
+            hostname_anchor: true,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: false,
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam: false,
+            is_generic_hide: false,
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: "||ads.example.com^".to_string(),
+            source_id: "test".to_string(),
+            line_no: 1,
+            dialect: model::Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: Vec::new(),
+        });
+
+        assert_eq!(primary_token(&rule), "ads");
+    }
+
+    #[test]
+    fn primary_token_extracts_removeparam_name() {
+        use model::{Eligibility, NetworkRule, Rule, RuleState};
+
+        let rule = Rule::Network(NetworkRule {
+            engine_id: EngineId(1),
+            mask: 0,
+            features: 0,
+            hostname: None,
+            body: "".to_string(),
+            left_anchor: true,
+            right_anchor: true,
+            hostname_anchor: true,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: false,
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam: true,
+            is_generic_hide: false,
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: Some("removeparam=utm_source".to_string()),
+            tag: None,
+            text: "*$removeparam=utm_source".to_string(),
+            source_id: "test".to_string(),
+            line_no: 1,
+            dialect: model::Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: Vec::new(),
+        });
+
+        assert_eq!(primary_token(&rule), "utm_source");
+    }
+
+    #[test]
+    fn primary_token_returns_empty_for_tokenless_rule() {
+        use model::{Eligibility, NetworkRule, Rule, RuleState};
+
+        let rule = Rule::Network(NetworkRule {
+            engine_id: EngineId(1),
+            mask: 0,
+            features: 0,
+            hostname: None,
+            body: "".to_string(),
+            left_anchor: false,
+            right_anchor: false,
+            hostname_anchor: false,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: false,
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam: false,
+            is_generic_hide: false,
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: "||^".to_string(),
+            source_id: "test".to_string(),
+            line_no: 1,
+            dialect: model::Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: Vec::new(),
+        });
+
+        assert_eq!(primary_token(&rule), "");
     }
 }

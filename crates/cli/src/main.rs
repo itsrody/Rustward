@@ -283,10 +283,19 @@ impl Pipeline {
                                     let result = engine.check_network_request(req);
                                     match network.is_exception {
                                         true => {
-                                            !result.should_block() && result.exception.is_some()
+                                            // Exception rule: should NOT block, should have exception
+                                            !result.should_block()
+                                                && result.exception.is_some()
+                                                && !result.important
                                         }
                                         false => {
-                                            result.should_block() && result.exception.is_none()
+                                            // Blocking rule: should block, no exception
+                                            result.should_block()
+                                                && result.exception.is_none()
+                                                && result.important == network.important
+                                                && result.redirect.is_some() == network.is_redirect
+                                                && result.rewritten_url.is_some()
+                                                    == network.is_removeparam
                                         }
                                     }
                                 })
@@ -298,6 +307,7 @@ impl Pipeline {
                                 }
                                 let cosmetic_resources =
                                     engine.url_cosmetic_resources(&cosmetic.hosts[0]);
+                                // Check that the cosmetic selector is present in hide_selectors
                                 cosmetic_resources.hide_selectors.iter().any(|s| {
                                     s.contains(cosmetic.text.split("##").nth(1).unwrap_or(""))
                                 })
@@ -625,6 +635,106 @@ impl Pipeline {
                             plugin.name
                         );
                     }
+                }
+            }
+        }
+        // Golden-rule probe at REWRITE: ensure no admitted rule's engine decision
+        // changed during rewriting. Re-build engine from rewritten rules and probe
+        // each one. Rules whose decision changed are excluded from both rewrite.rules
+        // and admission.baseline so VERIFY never sees them.
+        for plugin in &config.plugins.loaded {
+            if !plugin.enabled {
+                continue;
+            }
+            if let model::PluginFunction::GoldenRuleProbe = &plugin.function {
+                if let Some(probe) = &plugin.golden_rule_probe {
+                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut probed_count = 0usize;
+                    let mut mismatch_count = 0usize;
+
+                    let mut filter_set = FilterSet::new(true);
+                    for rule in &rewrite.rules {
+                        let _ = filter_set
+                            .add_filter_list(rule.text().to_string(), ParseOptions::default());
+                    }
+                    let engine = adblock::Engine::new_with_filter_set(filter_set);
+
+                    rewrite.rules.retain(|rule| {
+                        let text = rule.text();
+                        let decision_ok = match rule {
+                            model::Rule::Network(network) => {
+                                let probe_requests = build_probe_requests(network);
+                                probe_requests.iter().all(|req| {
+                                    let result = engine.check_network_request(req);
+                                    match network.is_exception {
+                                        true => {
+                                            !result.should_block()
+                                                && result.exception.is_some()
+                                                && !result.important
+                                        }
+                                        false => {
+                                            result.should_block()
+                                                && result.exception.is_none()
+                                                && result.important == network.important
+                                                && result.redirect.is_some() == network.is_redirect
+                                                && result.rewritten_url.is_some()
+                                                    == network.is_removeparam
+                                        }
+                                    }
+                                })
+                            }
+                            model::Rule::Cosmetic(cosmetic) => {
+                                if cosmetic.hosts.is_empty() {
+                                    return true;
+                                }
+                                let cosmetic_resources =
+                                    engine.url_cosmetic_resources(&cosmetic.hosts[0]);
+                                cosmetic_resources.hide_selectors.iter().any(|s| {
+                                    s.contains(cosmetic.text.split("##").nth(1).unwrap_or(""))
+                                })
+                            }
+                        };
+
+                        probed_count += 1;
+                        if !decision_ok {
+                            mismatch_count += 1;
+                            excluded_texts.insert(text.to_string());
+                            false
+                        } else {
+                            true
+                        }
+                    });
+
+                    // Remove excluded rules from admission.baseline so VERIFY
+                    // doesn't compare them against the candidate.
+                    admission
+                        .baseline
+                        .retain(|rule| !excluded_texts.contains(rule.text()));
+
+                    for text in &excluded_texts {
+                        admission.excluded.push(model::ExclusionRecord {
+                            source_id: format!("plugin:{}", plugin.name),
+                            line_no: 0,
+                            dialect: model::Dialect::Ubo,
+                            text: text.clone(),
+                            reason: model::ExclusionReason::PluginExcluded(format!(
+                                "plugin `{}`: golden-rule probe failed after rewrite",
+                                plugin.name
+                            )),
+                        });
+                    }
+
+                    if probe.require_match && probed_count == 0 {
+                        anyhow::bail!(
+                            "plugin `{}` golden_rule_probe require_match is true but no rules were probed",
+                            plugin.name
+                        );
+                    }
+
+                    eprintln!(
+                        "golden-rule probe plugin `{}` (post-rewrite): probed {} rules, {} mismatches excluded",
+                        plugin.name, probed_count, mismatch_count
+                    );
                 }
             }
         }

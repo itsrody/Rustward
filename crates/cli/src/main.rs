@@ -440,6 +440,13 @@ impl Pipeline {
             &mut PluginContext::new(config.clone()),
         )?;
         let mut dedup = dedup::dedup(classify_rules_to_vec(&classify))?;
+        // Remove dedup'd rules from admission.baseline so VERIFY doesn't
+        // compare them against the candidate.
+        let deduped_texts: std::collections::BTreeSet<String> =
+            dedup.dropped.iter().map(|d| d.text.clone()).collect();
+        admission
+            .baseline
+            .retain(|rule| !deduped_texts.contains(rule.text()));
         // Badfilter-barrier plugin at DEDUP: ensure no $badfilter target is reintroduced.
         for plugin in &config.plugins.loaded {
             if !plugin.enabled {

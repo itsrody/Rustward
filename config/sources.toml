@@ -6,7 +6,7 @@ permissions = 0
 [output]
 path = "dist/Rustward.txt"
 emit_order = "compiler-friendly-v1"
-format = "dat"
+format = "text"
 inline_audit_comments = false
 title = "Rustward"
 # Omitted: derived from the newest parseable pinned `last_modified` value in lists.lock.

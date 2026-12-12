@@ -449,7 +449,7 @@ pub fn current_sha256(url: &str) -> Result<String> {
     Ok(sha256_hex(&bytes))
 }
 
-#[must_use]
+#[must_use = "ignoring fetch result silently drops all sources"]
 pub fn fetch_all(config: &Config, root: &Path) -> Result<(Vec<FetchedSource>, ListsLock)> {
     fetch_all_with_mode(config, root, FetchMode::Online)
 }

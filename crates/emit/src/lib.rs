@@ -11,7 +11,7 @@ pub struct EmitResult {
     pub rules: Vec<Rule>,
 }
 
-#[must_use]
+#[must_use = "ignoring emitted list silently drops all rules"]
 pub fn emit(
     rules: &[Rule],
     config: &Config,

@@ -168,7 +168,7 @@ fn eval_atom(atom: &str, env: &[String]) -> bool {
     false
 }
 
-#[must_use]
+#[must_use = "ignoring parse result silently drops all parsed records"]
 pub fn parse_sources(
     sources: &[FetchedSource],
     root: &Path,

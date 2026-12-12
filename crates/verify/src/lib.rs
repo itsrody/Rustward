@@ -77,7 +77,7 @@ pub fn candidate_lists(text: &str, permissions: u8) -> Vec<(String, u8)> {
     vec![(text.to_string(), permissions)]
 }
 
-#[must_use]
+#[must_use = "ignoring verify result silently skips differential verification"]
 pub fn verify(
     config: &Config,
     admitted_rules: &[Rule],

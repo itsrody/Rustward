@@ -14,7 +14,7 @@ use model::{
 };
 use std::{collections::BTreeSet, path::Path};
 
-#[must_use]
+#[must_use = "ignoring admission result silently drops accepted rules"]
 pub fn admit(records: &[ParsedRecord], config: &Config, root: &Path) -> Result<AdmissionResult> {
     let catalog = load_catalog(config, root)?;
     let engine_resources = catalog.engine_resources();

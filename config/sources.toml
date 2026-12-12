@@ -45,8 +45,10 @@ queryprune_alias = true
 exclude_families = ["nested_procedural"]
 # `$all` is intentionally accepted: rust-adblock narrows its popup/inline bits but the remaining
 # type bits are useful. Partially dropped method/scheme values stay accepted for the same reason.
-# Every other SemanticGap (entity domains, bare hostnames, match-case) is excluded.
-accepted_semantic_gaps = ["all", "dropped_method", "dropped_scheme"]
+# Bare UBO hostnames are admitted as engine-native substring patterns (the engine treats them as
+# substring matches, not hostname anchors — they are NOT rewritten to `||host^`). Every other
+# SemanticGap (entity domains, match-case) is excluded.
+accepted_semantic_gaps = ["all", "dropped_method", "dropped_scheme", "ubo_bare_hostname"]
 
 [directives]
 enabled = true

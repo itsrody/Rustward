@@ -1,12 +1,12 @@
 {
-  "build_id": "9404233cb3883f10dc216cba6b7e3d746073820b66cb6a41e08acb7c8fd32567",
-  "config_hash": "56575091d2337c736312f12411da86a3e11bdd14f749fbeca08732d0bee8630d",
+  "build_id": "ba40eabf75ccd7e7aef0378da4bcad9fa136f8bcf519ad1a19d709ab52b25eae",
+  "config_hash": "ee4d3524a3d8c8a3991c332d8261020ddbdd9f4efaf038329d6a0f3124e719c2",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "0d3e93d90bac755b4349100ed840f9111a04c3ab3f9a04ae2e7fa8bede83986d",
+  "lists_lock_hash": "605a132e3d63186b421e226541604aca63906bd1aceb6bd6139c8b84a469c030",
   "adblock_version": "=0.13.7",
   "engine_profile": "desktop",
   "emit_order": "compiler-friendly-v1",
-  "last_modified": "Sat, 12 Dec 2026 13:50:24 +0000",
+  "last_modified": "Sat, 12 Dec 2026 14:18:33 +0000",
   "sources": [
     "ag-base",
     "ag-tracking",
@@ -28,17 +28,5 @@
     "peter-lowe-hosts",
     "dan-pollock-hosts"
   ],
-  "plugins": [
-    "anti-bait-bare-rules.ad-link",
-    "anti-bait-bare-rules.ad-slot",
-    "anti-bait-bare-rules.ad-space",
-    "anti-bait-bare-rules.ad_slot",
-    "anti-bait-bare-rules.ad_unit",
-    "anti-bait-bare-rules.adslot_1",
-    "anti-bait-bare-rules.adunit",
-    "anti-bait-bare-rules.google-ad",
-    "cosmetic-detectability-policy",
-    "sextb-anti-detection.div-data-spots",
-    "sextb-anti-detection.right-div-data-asg-ins"
-  ]
+  "plugins": []
 }

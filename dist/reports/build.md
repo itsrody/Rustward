@@ -1,10 +1,10 @@
 # Rustward build
 
-- build id: `9404233cb3883f10dc216cba6b7e3d746073820b66cb6a41e08acb7c8fd32567`
-- emitted rules: `879085`
+- build id: `ba40eabf75ccd7e7aef0378da4bcad9fa136f8bcf519ad1a19d709ab52b25eae`
+- emitted rules: `881621`
 - mismatches: `0`
-- verification cases: `500000` (network rules `246106`/`994503`, receipts `61298`/`64324`, cosmetic hosts `30995`/`43861`)
-- index buckets: `673045` distinct, largest `68`; fallback `3` (`3` allowlisted, `0` violations), optimizer-fused `11`, builder-dropped `0`
-- cosmetic tiers: native CSS `45295` (unhide `3598`), trusted procedural `276`, scriptlets `0` (must be 0), violations `0`
-- flatbuffer bytes: admitted `54257349`, candidate `47126901`
-- engine build ms: admitted `774`, candidate `659`
+- verification cases: `500000` (network rules `246106`/`994579`, receipts `60859`/`62972`, cosmetic hosts `2048`/`43013`)
+- index buckets: `673102` distinct, largest `68`; fallback `3` (`3` allowlisted, `0` violations), optimizer-fused `11`, builder-dropped `0`
+- cosmetic tiers: native CSS `47754` (unhide `3598`), trusted procedural `278`, scriptlets `0` (must be 0), violations `0`
+- flatbuffer bytes: admitted `54260757`, candidate `47192925`
+- engine build ms: admitted `614`, candidate `533`

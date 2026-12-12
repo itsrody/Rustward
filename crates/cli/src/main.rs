@@ -1,3 +1,5 @@
+use adblock::lists::{FilterSet, ParseOptions};
+use adblock::request::Request;
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use classify::ClassificationReport as ClassifyResultImpl;
@@ -246,6 +248,99 @@ impl Pipeline {
                             )),
                         });
                     }
+                }
+            }
+        }
+        // Apply golden-rule probe plugin: probe each admitted rule against the real engine
+        // at ADMIT. Rules whose engine decision does not match admission expectation are
+        // excluded as PLUGIN_EXCLUDED with a typed reason, so VERIFY never sees a rule it
+        // cannot reproduce.
+        for plugin in &config.plugins.loaded {
+            if !plugin.enabled {
+                continue;
+            }
+            if let model::PluginFunction::GoldenRuleProbe = &plugin.function {
+                if let Some(probe) = &plugin.golden_rule_probe {
+                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut probed_count = 0usize;
+                    let mut mismatch_count = 0usize;
+
+                    // Build an engine from all admitted rules.
+                    let mut filter_set = FilterSet::new(true);
+                    for rule in &admission.accepted {
+                        let _ = filter_set
+                            .add_filter_list(rule.text().to_string(), ParseOptions::default());
+                    }
+                    let engine = adblock::Engine::new_with_filter_set(filter_set);
+
+                    admission.accepted.retain(|rule| {
+                        let text = rule.text();
+                        let decision_ok = match rule {
+                            model::Rule::Network(network) => {
+                                // Build probe requests from the rule's properties.
+                                let probe_requests = build_probe_requests(network);
+                                probe_requests.iter().all(|req| {
+                                    let result = engine.check_network_request(req);
+                                    match network.is_exception {
+                                        true => {
+                                            !result.should_block() && result.exception.is_some()
+                                        }
+                                        false => {
+                                            result.should_block() && result.exception.is_none()
+                                        }
+                                    }
+                                })
+                            }
+                            model::Rule::Cosmetic(cosmetic) => {
+                                // Probe cosmetic hosts via url_cosmetic_resources.
+                                if cosmetic.hosts.is_empty() {
+                                    return true;
+                                }
+                                let cosmetic_resources =
+                                    engine.url_cosmetic_resources(&cosmetic.hosts[0]);
+                                cosmetic_resources.hide_selectors.iter().any(|s| {
+                                    s.contains(cosmetic.text.split("##").nth(1).unwrap_or(""))
+                                })
+                            }
+                        };
+
+                        probed_count += 1;
+                        if !decision_ok {
+                            mismatch_count += 1;
+                            excluded_texts.insert(text.to_string());
+                            false
+                        } else {
+                            true
+                        }
+                    });
+
+                    admission
+                        .baseline
+                        .retain(|rule| !excluded_texts.contains(rule.text()));
+                    for text in excluded_texts {
+                        admission.excluded.push(model::ExclusionRecord {
+                            source_id: format!("plugin:{}", plugin.name),
+                            line_no: 0,
+                            dialect: model::Dialect::Ubo,
+                            text,
+                            reason: model::ExclusionReason::PluginExcluded(format!(
+                                "plugin `{}`: golden-rule probe failed for rule",
+                                plugin.name
+                            )),
+                        });
+                    }
+
+                    if probe.require_match && probed_count == 0 {
+                        anyhow::bail!(
+                            "plugin `{}` golden_rule_probe require_match is true but no rules were probed",
+                            plugin.name
+                        );
+                    }
+
+                    eprintln!(
+                        "golden-rule probe plugin `{}`: probed {} rules, {} mismatches excluded",
+                        plugin.name, probed_count, mismatch_count
+                    );
                 }
             }
         }
@@ -951,6 +1046,7 @@ fn build_report(
             }
             model::PluginFunction::Exclusion => {}
             model::PluginFunction::DetectabilityPolicy => {}
+            model::PluginFunction::GoldenRuleProbe => {}
         }
         let source_id = format!("plugin:{}", entry.name);
         plugin_rules_admitted += pipeline
@@ -1129,6 +1225,39 @@ fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
         .iter()
         .map(|cr| cr.rule.clone())
         .collect()
+}
+
+/// Build probe requests for a network rule, probing multiple URL/type combinations
+/// so the golden-rule probe can verify the rule's engine decision.
+fn build_probe_requests(network: &model::NetworkRule) -> Vec<Request> {
+    let mut requests = Vec::new();
+
+    let source_url = network
+        .domains
+        .first()
+        .map(|d| format!("https://{}", d))
+        .unwrap_or_else(|| "https://neutral.example".to_string());
+
+    let urls: Vec<String> = if let Some(hostname) = &network.hostname {
+        vec![format!("https://{}", hostname)]
+    } else if network.hostname_anchor {
+        vec![format!("https://{}", network.body)]
+    } else {
+        vec![
+            format!("https://{}", network.body),
+            format!("https://www.{}/", network.body),
+        ]
+    };
+
+    for url in urls {
+        for rtype in ["script", "image", "document", "stylesheet"] {
+            if let Ok(req) = Request::new(&url, &source_url, rtype, "GET") {
+                requests.push(req);
+            }
+        }
+    }
+
+    requests
 }
 
 #[cfg(test)]

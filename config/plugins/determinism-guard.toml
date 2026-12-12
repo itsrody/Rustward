@@ -1,5 +1,0 @@
-name = "determinism-guard"
-stage = "emit"
-function = "determinism_guard"
-[determinism_guard]
-require_match = true

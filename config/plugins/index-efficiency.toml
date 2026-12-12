@@ -1,8 +1,0 @@
-name = "index-efficiency"
-stage = "rewrite"
-function = "index_efficiency"
-[index_efficiency]
-min_match_cases = 3
-exclude_tokenless = true
-exclude_broad_to = true
-require_match = false

@@ -1,7 +1,0 @@
-name = "cosmetic-detectability-policy"
-stage = "admit"
-function = "detectability_policy"
-[detectability_policy]
-min_severity = 4
-exclude_rewritable = false
-require_match = false

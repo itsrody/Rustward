@@ -1,9 +1,0 @@
-name = "sextb-anti-detection.right-div-data-asg-ins"
-stage = "admit"
-function = "exclusion"
-[exclusion]
-text = "sextb.cc,sextb.date,sextb.net##.right div[data-asg-ins]"
-mode = "exact"
-sources = ["ag-base"]
-reason = "sextb.js checks a synthetic .right > div[data-asg-ins] bait for computed display:none"
-require_match = true

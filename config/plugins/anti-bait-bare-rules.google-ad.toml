@@ -1,8 +1,0 @@
-name = "anti-bait-bare-rules.google-ad"
-stage = "admit"
-function = "exclusion"
-[exclusion]
-text = "##.google-ad"
-mode = "exact"
-reason = "bare rule defeats upstream ##.google-ad:not(.testAd)"
-require_match = true

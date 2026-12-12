@@ -1,5 +1,0 @@
-name = "badfilter-barrier"
-stage = "rewrite"
-function = "badfilter_barrier"
-[badfilter_barrier]
-require_match = false

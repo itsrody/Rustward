@@ -1,8 +1,0 @@
-name = "anti-bait-bare-rules.adslot_1"
-stage = "admit"
-function = "exclusion"
-[exclusion]
-text = "##.adslot_1"
-mode = "exact"
-reason = "bare rule defeats upstream ##.adslot_1:not(.text-ad)"
-require_match = true

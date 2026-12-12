@@ -1,5 +1,0 @@
-name = "resource-realization"
-stage = "admit"
-function = "resource_realization"
-[resource_realization]
-require_match = false

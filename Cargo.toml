@@ -5,6 +5,7 @@ members = [
   "crates/fetch",
   "crates/parse",
   "crates/analyze",
+  "crates/classify",
   "crates/admit",
   "crates/addons",
   "crates/dedup",

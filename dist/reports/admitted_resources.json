@@ -726,6 +726,17 @@
     "reason": null
   },
   {
+    "name": "noop.js",
+    "canonical_name": "noop.js",
+    "grade": "standard",
+    "digest": "929e84bf81a4405a37972eed1b48c1b17d0daf791edc404b7d73f4aed0d128f2",
+    "permission": 0,
+    "source_id": "ag-base",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "google-ima.js",
     "canonical_name": "google-ima.js",
     "grade": "standard",
@@ -1390,17 +1401,6 @@
     "canonical_name": "amazon_apstag.js",
     "grade": "standard",
     "digest": "1521e3c583ea1b9eb60b6af227a4b1f9fd62a7f239864eff967a7e22c001299b",
-    "permission": 0,
-    "source_id": "ag-base",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "noop.js",
-    "canonical_name": "noop.js",
-    "grade": "standard",
-    "digest": "929e84bf81a4405a37972eed1b48c1b17d0daf791edc404b7d73f4aed0d128f2",
     "permission": 0,
     "source_id": "ag-base",
     "source_permissions": 0,
@@ -5933,6 +5933,17 @@
     "canonical_name": "noop.js",
     "grade": "standard",
     "digest": "929e84bf81a4405a37972eed1b48c1b17d0daf791edc404b7d73f4aed0d128f2",
+    "permission": 0,
+    "source_id": "ubo-filters-min",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "googletagservices_gpt.js",
+    "canonical_name": "googletagservices_gpt.js",
+    "grade": "standard",
+    "digest": "9a2b591a0ebbaf3d358166f24f21648177e10b7121f7081a03af6753cc19f195",
     "permission": 0,
     "source_id": "ubo-filters-min",
     "source_permissions": 0,

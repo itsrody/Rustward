@@ -12,7 +12,10 @@ use model::equivalence::{cosmetic_equivalence, network_equivalence};
 use model::{
     Config, CosmeticPayload, Eligibility, EngineId, NetworkRule, Origin, RewriteId, RewriteReceipt,
     Rule, RuleState,
-    util::{canonical_network_text, sha256_hex, unescape_literal_body},
+    util::{
+        EngineIndexClass, canonical_network_text, engine_index_class, sha256_hex,
+        unescape_literal_body,
+    },
 };
 use std::collections::{BTreeMap, HashSet};
 
@@ -300,6 +303,40 @@ const TYPE_OPTIONS: &[&str] = &[
     "other",
 ];
 
+/// Counts positive content-type options. Negated or valued type options are rejected because the
+/// engine's mask union would not preserve their meaning.
+fn type_option_count(options: &[String]) -> Option<usize> {
+    let mut count = 0;
+    for option in options {
+        let key = option.split('=').next().unwrap_or("").to_ascii_lowercase();
+        if TYPE_OPTIONS.contains(&key.as_str()) {
+            if option.starts_with('~') || option.contains('=') {
+                return None;
+            }
+            count += 1;
+        } else if key.starts_with('~')
+            && TYPE_OPTIONS.contains(&key[1..].to_ascii_lowercase().as_str())
+        {
+            return None;
+        }
+    }
+    (count > 0).then_some(count)
+}
+
+/// Stable key for every option that a type union must keep byte-identical.
+fn invariant_options_key(options: &[String]) -> String {
+    let mut invariant: Vec<&str> = options
+        .iter()
+        .map(String::as_str)
+        .filter(|option| {
+            let key = option.split('=').next().unwrap_or("").to_ascii_lowercase();
+            !TYPE_OPTIONS.contains(&key.as_str())
+        })
+        .collect();
+    invariant.sort_unstable();
+    invariant.join(",")
+}
+
 fn rewrite_network(
     rules: &mut Vec<Rule>,
     config: &Config,
@@ -326,11 +363,7 @@ fn rewrite_network(
         let accepted = match family {
             "type_union" | "exception_type_union" => {
                 let is_exception = matches!(family, "exception_type_union");
-                split.is_exception == is_exception
-                    && split.options.iter().all(|option| {
-                        let key = option.split('=').next().unwrap_or("");
-                        TYPE_OPTIONS.contains(&key.to_ascii_lowercase().as_str())
-                    })
+                split.is_exception == is_exception && type_option_count(&split.options).is_some()
             }
             "domain_union" | "exception_domain_union" => {
                 let is_exception = matches!(family, "exception_domain_union");
@@ -372,16 +405,19 @@ fn rewrite_network(
         };
         let key = match family {
             "type_union" | "exception_type_union" => format!(
-                "{}|{}|{}|{:?}|{:?}|{:?}|{:?}|{}",
+                "{}|{}|{}|{:?}|{:?}|{:?}|{:?}|{:?}|{:?}|{}|{}",
                 prefix_key,
                 network.mask
                     & !adblock::filters::network::NetworkFilterMask::FROM_NETWORK_TYPES.bits(),
                 network.features,
                 network.domain_hashes,
+                network.not_domain_hashes,
                 network.to_domain_hashes,
+                network.not_to_domain_hashes,
                 network.modifier_option,
                 network.tag,
                 network.source_permissions,
+                invariant_options_key(&split.options),
             ),
             "domain_union" | "exception_domain_union" => format!(
                 "{}|{}|{}|{:?}|{:?}|{:?}|{:?}|{}",
@@ -435,6 +471,12 @@ fn rewrite_network(
             continue;
         }
         let before: Vec<String> = group.iter().map(|rule| rule.text.clone()).collect();
+        if !preserves_engine_index_class(&before, &candidate) {
+            if debug {
+                eprintln!("[{family_name}] index-class check failed");
+            }
+            continue;
+        }
         if !network_equivalence(&before, &candidate, group[0].source_permissions)? {
             if debug {
                 eprintln!("[{family_name}] engine equivalence failed");
@@ -478,6 +520,7 @@ fn rewrite_network(
             checks: vec![
                 "structural-equality".to_string(),
                 "reparse-equal".to_string(),
+                "index-class-preserved".to_string(),
                 "engine-differential".to_string(),
                 "golden-rule-postcondition".to_string(),
             ],
@@ -1042,6 +1085,46 @@ fn sorted(values: Option<&[u64]>) -> Vec<u64> {
     values
 }
 
+/// Rejects a union that would lose a selective engine token or fall into token-0.
+///
+/// The full token census lives in `verify::index`; this narrow gate compares the engine's bucket
+/// *class* for the exact before/after texts. A single `$domain=` or `$to=` is a domain-map fast
+/// path; a multi-value domain list can be promoted to a hostname/pattern token. Both are
+/// selective, so `Domains`/`ToDomains` -> `Pattern` is allowed. Any other class change, any move
+/// into `Fallback`, and any unparsable rule are rejected.
+fn preserves_engine_index_class(before: &[String], candidate: &str) -> bool {
+    let Some(after) = engine_index_class(candidate) else {
+        return false;
+    };
+    let classes: Vec<EngineIndexClass> = before
+        .iter()
+        .filter_map(|text| engine_index_class(text))
+        .collect();
+    if classes.len() != before.len() || classes.is_empty() {
+        return false;
+    }
+    if classes.contains(&EngineIndexClass::Fallback) {
+        return classes
+            .iter()
+            .all(|class| *class == EngineIndexClass::Fallback)
+            && after == EngineIndexClass::Fallback;
+    }
+    if after == EngineIndexClass::Fallback {
+        return false;
+    }
+    classes.iter().all(|class| {
+        matches!(
+            (class, after),
+            (EngineIndexClass::Pattern, EngineIndexClass::Pattern)
+                | (EngineIndexClass::RemoveParam, EngineIndexClass::RemoveParam)
+                | (EngineIndexClass::Domains, EngineIndexClass::Domains)
+                | (EngineIndexClass::ToDomains, EngineIndexClass::ToDomains)
+                | (EngineIndexClass::Domains, EngineIndexClass::Pattern)
+                | (EngineIndexClass::ToDomains, EngineIndexClass::Pattern)
+        )
+    })
+}
+
 fn rewrite_cosmetic(
     rules: &mut Vec<Rule>,
     config: &Config,
@@ -1231,7 +1314,70 @@ fn merge_origins(existing: &[Origin], additional: &[Origin]) -> Vec<Origin> {
 
 #[cfg(test)]
 mod tests {
-    use super::{plain_body_subsumes_prefix, plain_body_subsumes_suffix};
+    use super::{
+        invariant_options_key, plain_body_subsumes_prefix, plain_body_subsumes_suffix,
+        preserves_engine_index_class, type_option_count,
+    };
+
+    #[test]
+    fn type_union_keeps_invariant_options_and_rejects_negated_types() {
+        assert_eq!(
+            type_option_count(&["script".into(), "image".into()]),
+            Some(2)
+        );
+        assert_eq!(
+            invariant_options_key(&["script".into(), "third-party".into(), "image".into()]),
+            "third-party"
+        );
+        assert_eq!(type_option_count(&["~script".into()]), None);
+        assert_eq!(type_option_count(&["domain=a.example".into()]), None);
+    }
+
+    #[test]
+    fn index_class_gate_rejects_fallback_downgrades() {
+        let type_before = vec![
+            "||ads.example^$script".to_string(),
+            "||ads.example^$image".to_string(),
+        ];
+        assert!(preserves_engine_index_class(
+            &type_before,
+            "||ads.example^$image,script"
+        ));
+        assert!(!preserves_engine_index_class(
+            &type_before,
+            "*$image,script"
+        ));
+
+        let domain_before = vec![
+            "*$domain=a.example".to_string(),
+            "*$domain=b.example".to_string(),
+        ];
+        assert!(preserves_engine_index_class(
+            &domain_before,
+            "*$domain=a.example|b.example"
+        ));
+        assert!(!preserves_engine_index_class(
+            &domain_before,
+            "*$to=a.example|b.example"
+        ));
+        assert!(preserves_engine_index_class(
+            &[
+                "||tracker.example^$domain=a.example".to_string(),
+                "||tracker.example^$domain=b.example".to_string(),
+            ],
+            "||tracker.example^$domain=a.example|b.example"
+        ));
+
+        let param_before = vec!["*$removeparam=utm_source".to_string()];
+        assert!(preserves_engine_index_class(
+            &param_before,
+            "*$removeparam=utm_source"
+        ));
+        assert!(!preserves_engine_index_class(
+            &param_before,
+            "||ads.example^$removeparam=utm_source"
+        ));
+    }
 
     #[test]
     fn plain_body_prefix_subsumption_requires_a_separator_boundary() {

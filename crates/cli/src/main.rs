@@ -344,13 +344,23 @@ impl Pipeline {
             &mut PluginContext::new(config.clone()),
         )?;
         let mut dedup = dedup::dedup(classify_rules_to_vec(&classify))?;
-        // Remove dedup'd rules from admission.baseline so VERIFY doesn't
-        // compare them against the candidate.
-        let deduped_texts: std::collections::BTreeSet<String> =
-            dedup.dropped.iter().map(|d| d.text.clone()).collect();
-        admission
-            .baseline
-            .retain(|rule| !deduped_texts.contains(rule.text()));
+        // Remove only the losing origins from the pre-rewrite baseline. Dropping every baseline
+        // rule with a duplicate text would also hide the retained winner when the same text came
+        // from several sources, turning the differential into a weaker test.
+        let deduped_origins: std::collections::BTreeSet<(&str, usize, &str)> = dedup
+            .dropped
+            .iter()
+            .map(|dropped| {
+                (
+                    dropped.source_id.as_str(),
+                    dropped.line_no,
+                    dropped.text.as_str(),
+                )
+            })
+            .collect();
+        admission.baseline.retain(|rule| {
+            !deduped_origins.contains(&(rule.source_id(), rule.line_no(), rule.text()))
+        });
         // Badfilter-barrier plugin at DEDUP: ensure no $badfilter target is reintroduced.
         for plugin in &config.plugins.loaded {
             if !plugin.enabled {
@@ -563,10 +573,9 @@ impl Pipeline {
                 }
             }
         }
-        // Sync admission.baseline with rewrite.rules so VERIFY compares identical
-        // rule sets. Rewrite (e.g., type_union) may merge or remove rules, and
-        // baseline must match exactly what's emitted.
-        admission.baseline = rewrite.rules.clone();
+        // Keep the pre-rewrite admitted baseline. Every rewrite is independently proven against
+        // the pinned engine, and VERIFY must still compare the emitted candidate against that
+        // baseline; replacing it here would make the differential and bench self-comparisons.
 
         plugin_manager.after_stage(
             PipelineStage::Rewrite,

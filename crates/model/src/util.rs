@@ -1,5 +1,12 @@
 //! Hashing, normalization, and small shared helpers.
 
+use adblock::{
+    filters::network::{
+        FilterPart, NetworkFilter, NetworkFilterMask as Mask, NetworkFilterMaskHelper,
+    },
+    lists::{ParseOptions, ParsedLine, parse_filter},
+    utils::fast_hash,
+};
 use anyhow::{Context, Result};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
@@ -136,6 +143,135 @@ pub fn canonical_network_text(text: &str) -> Option<String> {
     // `$all` already includes all network types plus document, so `$all,script` == `$all`.
     collapse_all_option(&mut canonical);
     Some(format!("{prefix}${}", canonical.join(",")))
+}
+
+/// Index bucket class chosen by the pinned engine for one network rule.
+///
+/// This mirrors `NetworkFilter::get_tokens` from adblock-rust 0.13.7. It is intentionally a
+/// classification only: the `TokenSelector` in `verify::index` still owns the full bucket census.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum EngineIndexClass {
+    Fallback,
+    RemoveParam,
+    ToDomains,
+    Domains,
+    Pattern,
+}
+
+/// Returns the engine index class for `text`, or `None` when the engine cannot parse it.
+pub fn engine_index_class(text: &str) -> Option<EngineIndexClass> {
+    let Ok(ParsedLine::Network(filter)) = parse_filter(text, false, ParseOptions::default()) else {
+        return None;
+    };
+    Some(classify_engine_filter(&filter))
+}
+
+const MAX_ENGINE_TOKENS: usize = 256;
+
+fn classify_engine_filter(filter: &NetworkFilter<'_>) -> EngineIndexClass {
+    let mut tokens = Vec::new();
+    let mut from_removeparam = false;
+
+    if filter.opt_not_domains.is_none()
+        && let Some(domains) = filter.opt_domains.as_ref()
+        && let [_] = domains.as_slice()
+    {
+        return EngineIndexClass::Domains;
+    }
+
+    if let FilterPart::Simple(part) = &filter.filter
+        && !filter.is_complete_regex()
+    {
+        let skip_last = (filter.is_plain() || filter.is_regex()) && !filter.is_right_anchor();
+        mirror_tokenize(
+            part.as_ref(),
+            filter.is_right_anchor(),
+            skip_last,
+            &mut tokens,
+        );
+    }
+
+    if !filter.mask.contains(Mask::IS_HOSTNAME_REGEX)
+        && let Some(hostname) = filter.hostname.as_ref()
+    {
+        mirror_tokenize(hostname, false, false, &mut tokens);
+    } else if filter.mask.contains(Mask::IS_HOSTNAME_REGEX)
+        && let Some(hostname) = filter.hostname.as_ref()
+        && let Some(last_dot) = hostname.rfind('.')
+    {
+        mirror_tokenize(&hostname[..last_dot], false, false, &mut tokens);
+    }
+
+    if tokens.is_empty()
+        && filter.is_removeparam()
+        && let Some(option) = filter.modifier_option
+        && option
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    {
+        mirror_tokenize(&option.to_ascii_lowercase(), false, false, &mut tokens);
+        from_removeparam = !tokens.is_empty();
+    }
+
+    if tokens.is_empty() {
+        if let Some(domains) = filter.opt_domains.as_ref()
+            && !domains.is_empty()
+            && domains.len() <= MAX_ENGINE_TOKENS
+        {
+            return EngineIndexClass::Domains;
+        }
+        if let Some(domains) = filter.opt_to_domains.as_ref()
+            && !domains.is_empty()
+            && domains.len() <= MAX_ENGINE_TOKENS
+        {
+            return EngineIndexClass::ToDomains;
+        }
+        return EngineIndexClass::Fallback;
+    }
+
+    if filter.for_http() && !filter.for_https() {
+        tokens.push(fast_hash("http"));
+    } else if filter.for_https() && !filter.for_http() {
+        tokens.push(fast_hash("https"));
+    }
+    if from_removeparam {
+        EngineIndexClass::RemoveParam
+    } else {
+        EngineIndexClass::Pattern
+    }
+}
+
+/// Mirrors `utils::fast_tokenizer_no_regex` token boundaries used by `get_tokens`.
+fn mirror_tokenize(pattern: &str, skip_first: bool, skip_last: bool, out: &mut Vec<u64>) {
+    let mut inside = false;
+    let mut start = 0;
+    let mut preceding = None;
+    for (index, ch) in pattern.char_indices() {
+        if out.len() + 1 >= MAX_ENGINE_TOKENS {
+            return;
+        }
+        if ch.is_alphanumeric() {
+            if !inside {
+                inside = true;
+                start = index;
+            }
+        } else if inside {
+            inside = false;
+            if (start != 0 || !skip_first)
+                && index - start > 1
+                && ch != '*'
+                && preceding != Some('*')
+            {
+                out.push(fast_hash(&pattern[start..index]));
+            }
+            preceding = Some(ch);
+        } else {
+            preceding = Some(ch);
+        }
+    }
+    if !skip_last && inside && pattern.len() - start > 1 && preceding != Some('*') {
+        out.push(fast_hash(&pattern[start..]));
+    }
 }
 
 /// If `$all` is present (positive, non-negated), drop all content-type options since `$all`
@@ -388,8 +524,8 @@ fn civil_from_days(days: i64) -> (i64, i64, i64) {
 #[cfg(test)]
 mod tests {
     use super::{
-        canonical_domain_list, canonical_network_text, format_rfc2822, is_literal_arg,
-        unescape_literal_body,
+        EngineIndexClass, canonical_domain_list, canonical_network_text, engine_index_class,
+        format_rfc2822, is_literal_arg, unescape_literal_body,
     };
 
     #[test]
@@ -444,6 +580,34 @@ mod tests {
         assert_eq!(
             canonical_domain_list("b.example|a.example|a.example"),
             "a.example|b.example"
+        );
+    }
+
+    #[test]
+    fn classifies_engine_index_buckets_from_rule_text() {
+        assert_eq!(
+            engine_index_class("||ads.example^$script"),
+            Some(EngineIndexClass::Pattern)
+        );
+        assert_eq!(
+            engine_index_class("*$domain=site.example"),
+            Some(EngineIndexClass::Domains)
+        );
+        assert_eq!(
+            engine_index_class("*$domain=a.example|b.example"),
+            Some(EngineIndexClass::Domains)
+        );
+        assert_eq!(
+            engine_index_class("*$to=site.example"),
+            Some(EngineIndexClass::ToDomains)
+        );
+        assert_eq!(
+            engine_index_class("*$removeparam=utm_source"),
+            Some(EngineIndexClass::RemoveParam)
+        );
+        assert_eq!(
+            engine_index_class("*$script"),
+            Some(EngineIndexClass::Fallback)
         );
     }
 

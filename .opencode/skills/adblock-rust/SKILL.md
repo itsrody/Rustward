@@ -171,12 +171,13 @@ Full signatures and semantics: `references/engine-api.md`.
 
 ## Verification contract
 
-- `verify::verify` builds exactly **two** optimized engines with the same feature profile: **admitted baseline** (`admission.baseline`, before dedup/rewrite, retaining original ABP forms for preparse rewrites) and **candidate** (`emit.rules` / emitted text). Benchmarks additionally build no-optimize variants; verification itself does not.
+- `verify::verify` builds exactly **two** optimized engines with the same feature profile: **admitted baseline** (post-admit, post-dedup, pre-rewrite; keeps typed plugin policy exclusions but never post-rewrite rule text) and **candidate** (`emit.rules` / emitted text). Benchmarks additionally build no-optimize variants; verification itself does not.
 - Compare `should_block`, `important`, exception (via `force_check_exceptions`), `redirect`, `rewritten_url`, and `get_csp_directives()`.
 - **Do not compare** `filter`/`exception` debug text: rewrites intentionally change which rule matches.
 - Cosmetics: over a sampled host set, compare sorted `hide_selectors`, sorted `procedural_actions`, `generichide`, and normalized `injected_script`. Scriptlet blocks are compared as a sorted multiset, because emit order changes concatenation order.
 - Re-check the golden rule on every emitted rule and compare candidate text to canonical `compiler-friendly-v1` text for emit-order violations.
 - A mismatch must produce a minimal reproducer and bisect the rewrite family. Never "fix" it by raising `max_mismatches` or deleting the failing probe.
+- Do not overwrite `admission.baseline` with rewritten/emitted rules. That collapses the differential and bench into a self-comparison. If a rewrite fails after a real baseline is restored, fix the rewrite family or add a typed exclusion/receipt-backed proof; do not resync the baseline.
 
 `docs/ARCHITECTURE.md` §8 describes a richer target design (extra baselines, no-optimize verification, seeded shuffle). The current `crates/verify` implements the two-engine differential described here; do not assume the extra controls exist.
 
@@ -241,16 +242,11 @@ Do **not** build a plugin that probes individual rules against an engine contain
 
 This causes false exclusions that lead to VERIFY mismatches. Removed GoldenRuleProbe plugin entirely.
 
-### type_union rewrite changes baseline/candidate rule sets
+### Baseline must stay pre-rewrite
 
-type_union merges rules with different type options (e.g., ||ads.example^$script + ||ads.example^$image → ||ads.example^$image,script). The original rule texts are removed from rewrite.rules but remain in admission.baseline. VERIFY compares admission.baseline against emit.rules, causing mismatches.
+`type_union` and other rewrites intentionally change rule text and can remove source rules. `admission.baseline` must remain the post-admit, post-dedup, pre-rewrite baseline (with only typed policy exclusions removed). VERIFY/BENCH build the "admitted" engine from that baseline and compare it against the emitted candidate.
 
-**Fix:** After rewrite, sync admission.baseline = rewrite.rules.clone() so VERIFY compares identical rule sets:
-
-```rust
-// After rewrite stage, sync baseline with rewrite rules:
-admission.baseline = rewrite.rules.clone();
-```
+**Do not fix rewrite mismatches by syncing baseline to rewritten rules.** That turns verification into a self-comparison. If a real baseline exposes a mismatch, narrow the rewrite family, preserve the engine index class, or exclude the rule with a typed reason and receipt.
 
 ### Plugin config files
 
@@ -270,7 +266,6 @@ The PluginFunction enum in model/plugin.rs supports:
 - BadfilterBarrier - blocks $badfilter target reintroduction at DEDUP/REWRITE
 - DeterminismGuard - verifies deterministic output at EMIT
 
-## Change checklist
 ## Change checklist
 
 - [ ] Engine behavior verified against 0.13.7 source, not assumed.

@@ -3,9 +3,9 @@
   "candidate_opt_bytes": 47957821,
   "admitted_noopt_bytes": 50580549,
   "candidate_noopt_bytes": 47957821,
-  "admitted_build_ms": 296,
-  "candidate_build_ms": 282,
-  "admitted_qps": 445010.7948493561,
-  "candidate_qps": 420280.3969930749,
+  "admitted_build_ms": 725,
+  "candidate_build_ms": 682,
+  "admitted_qps": 229441.05411431688,
+  "candidate_qps": 221555.70159883768,
   "emit_order": "compiler-friendly-v1"
 }

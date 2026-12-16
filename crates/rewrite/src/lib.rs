@@ -137,15 +137,20 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
 /// emitted because this is deduplication, not a rewrite.
 fn post_canonicalization_dedup(rules: &mut Vec<Rule>) {
     let mut seen: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
-    rules.retain(|rule| {
-        let text = rule.text().to_string();
-        if seen.contains(&text) {
-            false
-        } else {
-            seen.insert(text);
-            true
+    let mut origins: std::collections::BTreeMap<String, Vec<Origin>> =
+        std::collections::BTreeMap::new();
+    for rule in rules.iter() {
+        origins
+            .entry(rule.text().to_string())
+            .or_default()
+            .extend(rule.provenance().iter().cloned());
+    }
+    rules.retain(|rule| seen.insert(rule.text().to_string()));
+    for rule in rules.iter_mut() {
+        if let Some(origins) = origins.get(rule.text()) {
+            merge_provenance_into(rule, origins);
         }
-    });
+    }
 }
 
 /// D3/D4: normalize option aliases and ordering before the union passes. Every change is held to
@@ -692,7 +697,7 @@ fn rewrite_subsumption(
     }
 
     let mut verified: Vec<usize> = Vec::new();
-    for (removed, subsumer) in removals {
+    for (&removed, &subsumer) in &removals {
         let before = vec![
             network_at(rules, subsumer).text.clone(),
             network_at(rules, removed).text.clone(),
@@ -725,6 +730,22 @@ fn rewrite_subsumption(
     if remove_set.is_empty() {
         return Ok(());
     }
+
+    // A survivor may itself be removed by a broader rule. Resolve the final root first so every
+    // removed origin reaches the rule that actually remains in the candidate.
+    let mut subsumer_of: BTreeMap<usize, usize> = BTreeMap::new();
+    for (removed, subsumer) in removals {
+        subsumer_of.insert(removed, subsumer);
+    }
+    for removed in remove_set.iter().copied() {
+        let mut root = removed;
+        while let Some(&next) = subsumer_of.get(&root) {
+            root = next;
+        }
+        let origins = rules[removed].provenance().to_vec();
+        merge_provenance_into(&mut rules[root], &origins);
+    }
+
     let mut remaining = Vec::with_capacity(rules.len() - remove_set.len());
     for (index, rule) in rules.drain(..).enumerate() {
         if !remove_set.contains(&index) {
@@ -1301,7 +1322,6 @@ fn split_cosmetic(text: &str) -> Option<(&str, &str, &str)> {
     None
 }
 
-#[allow(dead_code)]
 fn merge_origins(existing: &[Origin], additional: &[Origin]) -> Vec<Origin> {
     let mut origins = existing.to_vec();
     for origin in additional {
@@ -1309,15 +1329,138 @@ fn merge_origins(existing: &[Origin], additional: &[Origin]) -> Vec<Origin> {
             origins.push(origin.clone());
         }
     }
+    origins.sort_by(|a, b| {
+        a.source_id
+            .cmp(&b.source_id)
+            .then(a.line_no.cmp(&b.line_no))
+            .then(a.text.cmp(&b.text))
+    });
     origins
+}
+
+/// Transfer the upstream identities of removed rules onto their survivor.
+///
+/// Subsumption and duplicate elimination do not create a new rule text, so without this the
+/// survivor carries only its own origin. A later typed exclusion (for example, index efficiency)
+/// would prune that one baseline origin and leave the removed rules in the admitted baseline,
+/// turning a safe rewrite into a false differential mismatch.
+fn merge_provenance_into(rule: &mut Rule, additional: &[Origin]) {
+    let merged = match rule {
+        Rule::Network(network) => merge_origins(&network.provenance, additional),
+        Rule::Cosmetic(cosmetic) => merge_origins(&cosmetic.provenance, additional),
+    };
+    match rule {
+        Rule::Network(network) => network.provenance = merged,
+        Rule::Cosmetic(cosmetic) => cosmetic.provenance = merged,
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::{
         invariant_options_key, plain_body_subsumes_prefix, plain_body_subsumes_suffix,
-        preserves_engine_index_class, type_option_count,
+        post_canonicalization_dedup, preserves_engine_index_class, rewrite_subsumption,
+        type_option_count,
     };
+    use model::{Dialect, Eligibility, EngineId, NetworkRule, Origin, Rule, RuleState};
+    use std::collections::HashSet;
+
+    fn plain_rule(text: &str, body: &str, id: u64, source_id: &str) -> Rule {
+        Rule::Network(NetworkRule {
+            engine_id: EngineId(id),
+            mask: 0,
+            features: 0,
+            hostname: None,
+            body: body.to_string(),
+            left_anchor: false,
+            right_anchor: false,
+            hostname_anchor: false,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: false,
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam: false,
+            is_generic_hide: false,
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: text.to_string(),
+            source_id: source_id.to_string(),
+            line_no: 1,
+            dialect: Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: vec![Origin {
+                source_id: source_id.to_string(),
+                line_no: 1,
+                text: text.to_string(),
+            }],
+        })
+    }
+
+    #[test]
+    fn subsumption_transfers_removed_origin_to_survivor() {
+        let mut rules = vec![
+            plain_rule("/r?e=$image", "/r?e=", 1, "broad"),
+            plain_rule(
+                "/wizrocketmail.net/r?e=$image",
+                "/wizrocketmail.net/r?e=",
+                2,
+                "narrow",
+            ),
+        ];
+        let mut receipts = Vec::new();
+
+        rewrite_subsumption(
+            &mut rules,
+            "pattern_subsumption",
+            &HashSet::new(),
+            &mut receipts,
+        )
+        .unwrap();
+
+        assert_eq!(rules.len(), 1);
+        assert!(
+            rules[0]
+                .provenance()
+                .iter()
+                .any(|origin| origin.source_id == "narrow"),
+            "survivor must carry the subsumed rule's origin"
+        );
+    }
+
+    #[test]
+    fn post_canonical_dedup_keeps_all_origins() {
+        let text = "||ads.example^$script,third-party";
+        let mut rules = vec![
+            plain_rule(text, "ads.example", 1, "source-a"),
+            plain_rule(text, "ads.example", 2, "source-b"),
+        ];
+
+        post_canonicalization_dedup(&mut rules);
+
+        assert_eq!(rules.len(), 1);
+        let origins = rules[0].provenance();
+        assert!(origins.iter().any(|origin| origin.source_id == "source-a"));
+        assert!(origins.iter().any(|origin| origin.source_id == "source-b"));
+    }
 
     #[test]
     fn type_union_keeps_invariant_options_and_rejects_negated_types() {

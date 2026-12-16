@@ -7,7 +7,7 @@ use model::{
 use plugin::{PipelineStage, PluginContext, PluginManager};
 use serde::Serialize;
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
     time::Instant,
@@ -16,7 +16,9 @@ use std::{
 use dedup::DedupResult as DedupResultImpl;
 use emit::EmitResult as EmitResultImpl;
 use fetch::{FetchMode, FetchedSource, ListsLock};
-use model::util::{sha256_hex, write_json, write_text, write_tsv};
+use model::util::{
+    EngineIndexClass, engine_index_class, sha256_hex, write_json, write_text, write_tsv,
+};
 use rewrite::RewriteResult as RewriteResultImpl;
 
 /// Bounds for the machine-readable receipt payload in `build.json`. Full receipts remain available
@@ -167,17 +169,23 @@ impl Pipeline {
             }
             if let model::PluginFunction::Exclusion = &plugin.function {
                 if let Some(exclusion) = &plugin.exclusion {
-                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut excluded_texts = BTreeSet::new();
+                    let mut excluded_origins = BTreeSet::new();
                     admission.accepted.retain(|rule| {
                         let excluded = exclusion.matches(rule.text());
                         if excluded {
                             excluded_texts.insert(rule.text().to_string());
+                            excluded_origins.extend(baseline_origins(rule));
                         }
                         !excluded
                     });
-                    admission
+                    let baseline_texts: BTreeSet<String> = admission
                         .baseline
-                        .retain(|rule| !exclusion.matches(rule.text()));
+                        .iter()
+                        .filter(|rule| exclusion.matches(rule.text()))
+                        .map(|rule| rule.text().to_string())
+                        .collect();
+                    prune_baseline(&mut admission.baseline, &baseline_texts, &excluded_origins);
                     for text in excluded_texts {
                         admission.excluded.push(model::ExclusionRecord {
                             source_id: format!("plugin:{}", plugin.name),
@@ -202,7 +210,8 @@ impl Pipeline {
             }
             if let model::PluginFunction::DetectabilityPolicy = &plugin.function {
                 if let Some(policy) = &plugin.detectability_policy {
-                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut excluded_texts = BTreeSet::new();
+                    let mut excluded_origins = BTreeSet::new();
                     admission.accepted.retain(|rule| {
                         if let model::Rule::Cosmetic(cosmetic) = rule {
                             let has_host =
@@ -225,15 +234,14 @@ impl Pipeline {
                                 );
                                 if policy.exclude_rewritable || !rewritable {
                                     excluded_texts.insert(cosmetic.text.clone());
+                                    excluded_origins.extend(baseline_origins(rule));
                                     return false;
                                 }
                             }
                         }
                         true
                     });
-                    admission
-                        .baseline
-                        .retain(|rule| !excluded_texts.contains(rule.text()));
+                    prune_baseline(&mut admission.baseline, &excluded_texts, &excluded_origins);
                     for text in excluded_texts {
                         admission.excluded.push(model::ExclusionRecord {
                             source_id: format!("plugin:{}", plugin.name),
@@ -347,20 +355,12 @@ impl Pipeline {
         // Remove only the losing origins from the pre-rewrite baseline. Dropping every baseline
         // rule with a duplicate text would also hide the retained winner when the same text came
         // from several sources, turning the differential into a weaker test.
-        let deduped_origins: std::collections::BTreeSet<(&str, usize, &str)> = dedup
+        let deduped_origins: BTreeSet<BaselineOrigin> = dedup
             .dropped
             .iter()
-            .map(|dropped| {
-                (
-                    dropped.source_id.as_str(),
-                    dropped.line_no,
-                    dropped.text.as_str(),
-                )
-            })
+            .map(|dropped| (dropped.source_id.clone(), dropped.line_no))
             .collect();
-        admission.baseline.retain(|rule| {
-            !deduped_origins.contains(&(rule.source_id(), rule.line_no(), rule.text()))
-        });
+        prune_baseline(&mut admission.baseline, &BTreeSet::new(), &deduped_origins);
         // Badfilter-barrier plugin at DEDUP: ensure no $badfilter target is reintroduced.
         for plugin in &config.plugins.loaded {
             if !plugin.enabled {
@@ -368,7 +368,8 @@ impl Pipeline {
             }
             if let model::PluginFunction::BadfilterBarrier = &plugin.function {
                 if let Some(_policy) = &plugin.badfilter_barrier {
-                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut excluded_texts = BTreeSet::new();
+                    let mut excluded_origins = BTreeSet::new();
                     dedup.rules.retain(|rule| {
                         let is_badfilter_target = match rule {
                             model::Rule::Network(network) => {
@@ -378,11 +379,13 @@ impl Pipeline {
                         };
                         if is_badfilter_target {
                             excluded_texts.insert(rule.text().to_string());
+                            excluded_origins.extend(baseline_origins(rule));
                             false
                         } else {
                             true
                         }
                     });
+                    prune_baseline(&mut admission.baseline, &BTreeSet::new(), &excluded_origins);
                     for text in &excluded_texts {
                         dedup.dropped.push(model::DroppedRecord {
                             source_id: "badfilter-barrier".to_string(),
@@ -443,34 +446,18 @@ impl Pipeline {
             }
             if let model::PluginFunction::IndexEfficiency = &plugin.function {
                 if let Some(policy) = &plugin.index_efficiency {
-                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut excluded_texts = BTreeSet::new();
+                    let mut excluded_origins = BTreeSet::new();
+                    let mut excluded_before_texts = BTreeSet::new();
                     rewrite.rules.retain(|rule| {
-                        if let model::Rule::Network(network) = rule {
-                            let has_hostname = network.hostname.is_some();
-                            let has_single_domain = network.domains.len() == 1;
-                            let has_to_domain = !network.to_domains.is_empty();
-                            let has_pattern = !network.body.is_empty()
-                                && !network.is_regex
-                                && !network.is_hostname_regex;
-                            let has_token =
-                                has_hostname || has_single_domain || has_to_domain || has_pattern;
-
-                            if !has_token && policy.exclude_tokenless {
-                                excluded_texts.insert(network.text.clone());
-                                return false;
-                            }
-
-                            // Check for broad/negated $to= only
-                            if policy.exclude_broad_to
-                                && !has_hostname
-                                && !has_single_domain
-                                && !has_pattern
-                                && network.to_domains.len() == 1
-                            {
-                                // Only a $to= token, possibly broad
-                                excluded_texts.insert(network.text.clone());
-                                return false;
-                            }
+                        if let model::Rule::Network(network) = rule
+                            && index_efficiency_excludes(network, policy)
+                        {
+                            excluded_texts.insert(network.text.clone());
+                            excluded_origins.extend(baseline_origins(rule));
+                            excluded_before_texts
+                                .extend(rule.provenance().iter().map(|origin| origin.text.clone()));
+                            return false;
                         }
                         true
                     });
@@ -486,18 +473,24 @@ impl Pipeline {
                         }
                     }));
 
-                    // Remove excluded rules from admission.baseline so VERIFY
-                    // doesn't compare them against the candidate.
-                    admission
-                        .baseline
-                        .retain(|rule| !excluded_texts.contains(rule.text()));
+                    // Remove excluded rules from admission.baseline. Rewrites can change the
+                    // text that reaches this stage, so match the upstream origins as well.
+                    prune_baseline(&mut admission.baseline, &BTreeSet::new(), &excluded_origins);
 
-                    // Remove receipts for excluded rules so VERIFY doesn't probe them.
+                    // Remove receipts for excluded rules so VERIFY doesn't probe them. A
+                    // canonicalization receipt records the pre-rewrite text in `before` and the
+                    // post-rewrite text in `after`, so both forms must be considered.
+                    let excluded_sources: BTreeSet<String> = excluded_origins
+                        .iter()
+                        .map(|(source_id, _)| source_id.clone())
+                        .collect();
                     rewrite.receipts.retain(|receipt| {
-                        !receipt
-                            .before
-                            .iter()
-                            .any(|before| excluded_texts.contains(before))
+                        !(excluded_texts.contains(&receipt.after)
+                            || (excluded_sources.contains(&receipt.source_id)
+                                && receipt
+                                    .before
+                                    .iter()
+                                    .any(|before| excluded_before_texts.contains(before))))
                     });
 
                     admission.excluded.extend(excluded_texts.iter().map(|text| {
@@ -528,7 +521,8 @@ impl Pipeline {
                 continue;
             }
             if let model::PluginFunction::BadfilterBarrier = &plugin.function {
-                let mut excluded_texts = std::collections::BTreeSet::new();
+                let mut excluded_texts = BTreeSet::new();
+                let mut excluded_origins = BTreeSet::new();
                 rewrite.rules.retain(|rule| {
                     let is_badfilter_target = match rule {
                         model::Rule::Network(network) => {
@@ -538,11 +532,13 @@ impl Pipeline {
                     };
                     if is_badfilter_target {
                         excluded_texts.insert(rule.text().to_string());
+                        excluded_origins.extend(baseline_origins(rule));
                         false
                     } else {
                         true
                     }
                 });
+                prune_baseline(&mut admission.baseline, &BTreeSet::new(), &excluded_origins);
                 for text in &excluded_texts {
                     dedup.dropped.push(model::DroppedRecord {
                         source_id: "badfilter-barrier".to_string(),
@@ -609,7 +605,8 @@ impl Pipeline {
             }
             if let model::PluginFunction::CosmeticTierGuardian = &plugin.function {
                 if let Some(policy) = &plugin.cosmetic_tier_guardian {
-                    let mut excluded_texts = std::collections::BTreeSet::new();
+                    let mut excluded_texts = BTreeSet::new();
+                    let mut excluded_origins = BTreeSet::new();
                     emit.rules.retain(|rule| {
                         if let model::Rule::Cosmetic(cosmetic) = rule {
                             // Check source restriction
@@ -631,6 +628,7 @@ impl Pipeline {
                                 model::CosmeticPayload::SlowProcedural(_)
                                 | model::CosmeticPayload::VettedScriptlet { .. } => {
                                     excluded_texts.insert(cosmetic.text.clone());
+                                    excluded_origins.extend(baseline_origins(rule));
                                     false
                                 }
                             }
@@ -639,11 +637,9 @@ impl Pipeline {
                         }
                     });
 
-                    // Remove excluded rules from admission.baseline so VERIFY
-                    // doesn't compare them against the candidate.
-                    admission
-                        .baseline
-                        .retain(|rule| !excluded_texts.contains(rule.text()));
+                    // Remove excluded rules from admission.baseline. Emitted cosmetics may have
+                    // been rewritten, so match their upstream origins as well as their text.
+                    prune_baseline(&mut admission.baseline, &excluded_texts, &excluded_origins);
 
                     for text in &excluded_texts {
                         admission.excluded.push(model::ExclusionRecord {
@@ -1497,6 +1493,63 @@ fn serialize_value(value: &serde_json::Value) -> String {
 }
 
 /// Convert classified rules back to Vec<Rule> for dedup/rewrite/emit.
+type BaselineOrigin = (String, usize);
+
+/// Build the stable identity of a rule in the pre-rewrite baseline.
+///
+/// Text is deliberately absent: a rewrite can change the text while keeping the same upstream
+/// origin, and a baseline rule must still be pruned when the candidate rule derived from that
+/// origin is excluded later in the pipeline.
+fn baseline_origins(rule: &Rule) -> BTreeSet<BaselineOrigin> {
+    let mut origins = BTreeSet::new();
+    origins.insert((rule.source_id().to_string(), rule.line_no()));
+    origins.extend(
+        rule.provenance()
+            .iter()
+            .map(|origin| (origin.source_id.clone(), origin.line_no)),
+    );
+    origins
+}
+
+/// Remove baseline rules that correspond to rules dropped after a stage.
+///
+/// Text matching is retained for rules that are already in their final form at this stage, while
+/// origin matching covers rewrites whose pre-rewrite baseline text differs from the candidate.
+fn prune_baseline(
+    baseline: &mut Vec<Rule>,
+    excluded_texts: &BTreeSet<String>,
+    excluded_origins: &BTreeSet<BaselineOrigin>,
+) {
+    baseline.retain(|rule| {
+        !excluded_texts.contains(rule.text())
+            && baseline_origins(rule).is_disjoint(excluded_origins)
+    });
+}
+
+/// Decide whether the index-efficiency policy should drop one network rule.
+///
+/// Use the pinned engine's own token classification. A literal `^` boundary is a regex in the
+/// model but still yields a native token bucket, so structural fields must not be used to guess
+/// indexability here.
+fn index_efficiency_excludes(
+    network: &model::NetworkRule,
+    policy: &model::PluginIndexEfficiency,
+) -> bool {
+    let Some(index_class) = engine_index_class(&network.text) else {
+        return false;
+    };
+    if policy.exclude_tokenless && index_class == EngineIndexClass::Fallback {
+        return true;
+    }
+    policy.exclude_broad_to
+        && index_class == EngineIndexClass::ToDomains
+        && !network.to_domains.is_empty()
+        && network
+            .to_domains
+            .iter()
+            .all(|domain| !domain.contains('.'))
+}
+
 fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
     classified
         .classified
@@ -1508,6 +1561,137 @@ fn classify_rules_to_vec(classified: &ClassifyResultImpl) -> Vec<Rule> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn network_rule(text: &str, source_id: &str, line_no: usize, provenance_text: &str) -> Rule {
+        Rule::Network(model::NetworkRule {
+            engine_id: model::EngineId(0),
+            mask: 0,
+            features: 0,
+            hostname: None,
+            body: String::new(),
+            left_anchor: false,
+            right_anchor: false,
+            hostname_anchor: false,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: true,
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam: false,
+            is_generic_hide: true,
+            domains: vec!["example.com".to_string()],
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: text.to_string(),
+            source_id: source_id.to_string(),
+            line_no,
+            dialect: model::Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: model::Eligibility::Eligible,
+            state: model::RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: vec![model::Origin {
+                source_id: source_id.to_string(),
+                line_no,
+                text: provenance_text.to_string(),
+            }],
+        })
+    }
+
+    #[test]
+    fn baseline_prune_matches_canonicalized_rule_by_origin() {
+        let original = "@@$generichide,domain=example.com";
+        let canonical = "@@$domain=example.com,generichide";
+        let mut baseline = vec![network_rule(original, "source", 7, original)];
+        let removed = network_rule(canonical, "source", 7, original);
+
+        prune_baseline(&mut baseline, &BTreeSet::new(), &baseline_origins(&removed));
+
+        assert!(
+            baseline.is_empty(),
+            "canonical text must not hide the origin"
+        );
+    }
+
+    #[test]
+    fn baseline_prune_keeps_retained_duplicate_from_another_origin() {
+        let text = "@@$generichide,domain=example.com";
+        let mut baseline = vec![
+            network_rule(text, "source-a", 7, text),
+            network_rule(text, "source-b", 11, text),
+        ];
+        let removed = network_rule(text, "source-a", 7, text);
+
+        prune_baseline(&mut baseline, &BTreeSet::new(), &baseline_origins(&removed));
+
+        assert_eq!(baseline.len(), 1);
+        assert_eq!(baseline[0].source_id(), "source-b");
+    }
+
+    fn index_policy() -> model::PluginIndexEfficiency {
+        model::PluginIndexEfficiency {
+            min_match_cases: 3,
+            sources: Vec::new(),
+            exclude_tokenless: true,
+            exclude_broad_to: true,
+            require_match: false,
+        }
+    }
+
+    #[test]
+    fn index_efficiency_keeps_tokenized_literal_boundary_regex() {
+        let rule = network_rule("/fingerprint.js^", "source", 7, "/fingerprint.js^");
+        let model::Rule::Network(network) = &rule else {
+            unreachable!()
+        };
+        assert_eq!(
+            engine_index_class(&network.text),
+            Some(EngineIndexClass::Pattern)
+        );
+        assert!(!index_efficiency_excludes(network, &index_policy()));
+    }
+
+    #[test]
+    fn index_efficiency_drops_broad_to_only_rule() {
+        let mut rule = network_rule("*$to=com", "source", 7, "*$to=com");
+        let model::Rule::Network(network) = &mut rule else {
+            unreachable!()
+        };
+        network.to_domains = vec!["com".to_string()];
+        assert_eq!(
+            engine_index_class(&network.text),
+            Some(EngineIndexClass::ToDomains)
+        );
+        assert!(index_efficiency_excludes(network, &index_policy()));
+    }
+
+    #[test]
+    fn index_efficiency_keeps_specific_to_only_rule() {
+        let mut rule = network_rule("*$to=site-a.example", "source", 7, "*$to=site-a.example");
+        let model::Rule::Network(network) = &mut rule else {
+            unreachable!()
+        };
+        network.to_domains = vec!["site-a.example".to_string()];
+        assert_eq!(
+            engine_index_class(&network.text),
+            Some(EngineIndexClass::ToDomains)
+        );
+        assert!(!index_efficiency_excludes(network, &index_policy()));
+    }
 
     fn receipt(id: &str, after: &str) -> model::RewriteReceipt {
         model::RewriteReceipt {

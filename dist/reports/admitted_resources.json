@@ -1155,6 +1155,17 @@
     "reason": null
   },
   {
+    "name": "noop.txt",
+    "canonical_name": "noop.txt",
+    "grade": "standard",
+    "digest": "029c58a6f8077a578789dda5c5f9c05309def9806c7329850005862fd2db424a",
+    "permission": 0,
+    "source_id": "ag-base",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "noop.js",
     "canonical_name": "noop.js",
     "grade": "standard",

@@ -781,17 +781,6 @@
     "reason": null
   },
   {
-    "name": "google-ima3-dai",
-    "canonical_name": "google-ima-dai.js",
-    "grade": "standard",
-    "digest": "77338791aa3f44de0a3aafff976b7b4657e873e802a8507b055521d455243618",
-    "permission": 1,
-    "source_id": "ag-base",
-    "source_permissions": 0,
-    "decision": "excluded",
-    "reason": "ENGINE_TRUST: redirect resource google-ima-dai.js requires permission 1 but source grants PermissionMask(0)"
-  },
-  {
     "name": "google-ima.js",
     "canonical_name": "google-ima.js",
     "grade": "standard",
@@ -1445,6 +1434,17 @@
     "canonical_name": "noop-1s.mp4",
     "grade": "standard",
     "digest": "57aa7b7861f305f75f49d819148c4e2155bbc89b191964a35770fde22edff986",
+    "permission": 0,
+    "source_id": "ag-base",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "googletagservices_gpt.js",
+    "canonical_name": "googletagservices_gpt.js",
+    "grade": "standard",
+    "digest": "9a2b591a0ebbaf3d358166f24f21648177e10b7121f7081a03af6753cc19f195",
     "permission": 0,
     "source_id": "ag-base",
     "source_permissions": 0,

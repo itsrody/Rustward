@@ -1,8 +1,8 @@
 {
   "admitted_rules": 0,
-  "enabled": 16,
+  "enabled": 17,
   "exclusions_applied": 24,
-  "loaded": 16,
+  "loaded": 17,
   "plugins": [
     {
       "admitted_rules": 0,
@@ -234,6 +234,18 @@
       "rules": 0,
       "sha256": "41e759f602b453fdc6ab89bcfc5d20666e73782ffd72814d10a1b11d710dd049",
       "title": "determinism-guard",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "fallback-watchdog",
+      "enabled": true,
+      "exclusions": [],
+      "id": "fallback-watchdog",
+      "path": "plugins/fallback-watchdog.toml",
+      "rules": 0,
+      "sha256": "25abae23609d20f0392df2429635b74d858ab9e45377be4f4191121fcf6d119d",
+      "title": "fallback-watchdog",
       "version": 1
     },
     {

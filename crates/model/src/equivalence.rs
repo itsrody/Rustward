@@ -168,6 +168,11 @@ fn corpus_for_texts<'a>(texts: impl Iterator<Item = &'a str>) -> Vec<CorpusCase>
             "https://site-a.example/".to_string(),
             "https://site-b.example/".to_string(),
         ];
+        if let Some(host) = filter.hostname.as_deref() {
+            // Same-host provenance probes first-party matching. Without it, positive
+            // `$third-party`/`$first-party` options look equivalent to no option at all.
+            sources.push(format!("https://{host}/"));
+        }
         for domain in option_domain_values(text, &["domain", "from"]) {
             sources.push(format!("https://{domain}/"));
         }

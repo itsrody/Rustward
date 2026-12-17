@@ -123,6 +123,7 @@ enabled = [
     "exception_type_union",
     "exception_domain_union",
     "to_domain_union",
+    "inert_option_strip",
     "mask_subsumption",
     "domain_subsumption",
     "hostname_subsumption",

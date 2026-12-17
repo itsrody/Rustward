@@ -110,6 +110,13 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
             receipts.extend(result.receipts);
         }
     }
+    // Strip engine-default positive options ($third-party, $first-party) that do not
+    // change the mask or matching behavior. Smaller rule text dedups better and yields
+    // a smaller flatbuffer. Every strip is verified engine-equivalent.
+    if config.rewrite_enabled("inert_option_strip") {
+        rewrite_inert_option_strip(&mut rules, &badfilter_targets, &mut receipts)?;
+        post_canonicalization_dedup(&mut rules);
+    }
     for family in [
         "mask_subsumption",
         "domain_subsumption",
@@ -756,6 +763,111 @@ fn rewrite_subsumption(
     Ok(())
 }
 
+/// R12: strip redundant positive `$third-party`/`$first-party` options.
+///
+/// Both bits are in the engine's `DEFAULT_OPTIONS` mask, so a positive
+/// `$third-party` or `$first-party` does not change the mask or matching
+/// behavior. Negated forms (`~third-party`, `~first-party`) are kept because
+/// they clear the default bit and change semantics. Every strip is verified
+/// engine-equivalent via reparse + differential check.
+fn rewrite_inert_option_strip(
+    rules: &mut Vec<Rule>,
+    badfilter_targets: &HashSet<EngineId>,
+    receipts: &mut Vec<RewriteReceipt>,
+) -> Result<()> {
+    let mut planned: Vec<(usize, String, String)> = Vec::new();
+    for (index, rule) in rules.iter().enumerate() {
+        let Rule::Network(network) = rule else {
+            continue;
+        };
+        if network.is_badfilter
+            || badfilter_targets.contains(&network.engine_id)
+            || network.eligibility != Eligibility::Eligible
+            || network.state != RuleState::Active
+        {
+            continue;
+        }
+        let Some(candidate) = strip_inert_options(&network.text) else {
+            continue;
+        };
+        if candidate == network.text || !reparse_matches(network, &candidate) {
+            continue;
+        }
+        planned.push((index, network.text.clone(), candidate));
+    }
+
+    for (index, before, candidate) in planned {
+        let permissions = match &rules[index] {
+            Rule::Network(network) => network.source_permissions,
+            Rule::Cosmetic(_) => unreachable!(),
+        };
+        if !network_equivalence(std::slice::from_ref(&before), &candidate, permissions)? {
+            continue;
+        }
+        let id = format!(
+            "inert_option_strip-{}",
+            &sha256_hex(before.as_bytes())[..12]
+        );
+        let source_id = match &mut rules[index] {
+            Rule::Network(network) => {
+                network.text = candidate.clone();
+                network.state = RuleState::Rewritten(RewriteId(id.clone()));
+                network.source_id.clone()
+            }
+            Rule::Cosmetic(_) => unreachable!(),
+        };
+        receipts.push(RewriteReceipt {
+            id,
+            family: "inert_option_strip".to_string(),
+            before: vec![before],
+            after: candidate,
+            source_id,
+            checks: vec![
+                "reparse-equal".to_string(),
+                "engine-differential".to_string(),
+                "golden-rule-postcondition".to_string(),
+            ],
+        });
+    }
+    Ok(())
+}
+
+/// Removes positive `third-party` and `first-party` options from a network rule's
+/// option string. Both are engine defaults, so they are no-ops when positive.
+/// Negated forms are kept because they clear the default bit. Options are re-sorted
+/// for deterministic output.
+fn strip_inert_options(text: &str) -> Option<String> {
+    let (prefix, options) = text.rsplit_once('$')?;
+    if prefix.contains('$') || options.is_empty() || options.contains('$') {
+        return None;
+    }
+    let mut kept: Vec<&str> = Vec::new();
+    let mut changed = false;
+    for option in options.split(',') {
+        let is_negated = option.starts_with('~');
+        let name = option
+            .trim_start_matches('~')
+            .split_once('=')
+            .map(|(n, _)| n)
+            .unwrap_or(option.trim_start_matches('~'));
+        match name {
+            "third-party" | "first-party" if !is_negated => {
+                changed = true;
+            }
+            _ => kept.push(option),
+        }
+    }
+    if !changed {
+        return None;
+    }
+    kept.sort();
+    kept.dedup();
+    if kept.is_empty() {
+        return Some(prefix.to_string());
+    }
+    Some(format!("{prefix}${}", kept.join(",")))
+}
+
 fn network_at(rules: &[Rule], index: usize) -> &NetworkRule {
     match &rules[index] {
         Rule::Network(network) => network,
@@ -1360,7 +1472,7 @@ mod tests {
     use super::{
         invariant_options_key, plain_body_subsumes_prefix, plain_body_subsumes_suffix,
         post_canonicalization_dedup, preserves_engine_index_class, rewrite_subsumption,
-        type_option_count,
+        strip_inert_options, type_option_count,
     };
     use model::{Dialect, Eligibility, EngineId, NetworkRule, Origin, Rule, RuleState};
     use std::collections::HashSet;
@@ -1556,5 +1668,36 @@ mod tests {
         ));
         assert!(!plain_body_subsumes_suffix("ads.example", "ads.example"));
         assert!(!plain_body_subsumes_suffix("ads.example", "ads.example.au"));
+    }
+
+    #[test]
+    fn strip_inert_options_removes_positive_third_party_and_first_party() {
+        assert_eq!(
+            strip_inert_options("||example.com^$third-party"),
+            Some("||example.com^".to_string())
+        );
+        assert_eq!(
+            strip_inert_options("||example.com^$first-party"),
+            Some("||example.com^".to_string())
+        );
+        assert_eq!(
+            strip_inert_options("||example.com^$script,third-party"),
+            Some("||example.com^$script".to_string())
+        );
+        assert_eq!(
+            strip_inert_options("||example.com^$third-party,first-party"),
+            Some("||example.com^".to_string())
+        );
+        // Negated forms: nothing to strip, returns None (no change).
+        assert_eq!(strip_inert_options("||example.com^$~third-party"), None);
+        assert_eq!(strip_inert_options("||example.com^$~first-party"), None);
+        // Other options are untouched (sorted for determinism).
+        assert_eq!(
+            strip_inert_options("||example.com^$script,third-party,domain=a.com"),
+            Some("||example.com^$domain=a.com,script".to_string())
+        );
+        // No inert options: unchanged.
+        assert_eq!(strip_inert_options("||example.com^$script"), None);
+        assert_eq!(strip_inert_options("||example.com^"), None);
     }
 }

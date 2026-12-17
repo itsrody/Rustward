@@ -114,7 +114,7 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
     // change the mask or matching behavior. Smaller rule text dedups better and yields
     // a smaller flatbuffer. Every strip is verified engine-equivalent.
     if config.rewrite_enabled("inert_option_strip") {
-        rewrite_inert_option_strip(&mut rules, &badfilter_targets, &mut receipts)?;
+        rewrite_inert_option_strip(&mut rules[..], &badfilter_targets, &mut receipts)?;
         post_canonicalization_dedup(&mut rules);
     }
     for family in [
@@ -771,7 +771,7 @@ fn rewrite_subsumption(
 /// they clear the default bit and change semantics. Every strip is verified
 /// engine-equivalent via reparse + differential check.
 fn rewrite_inert_option_strip(
-    rules: &mut Vec<Rule>,
+    rules: &mut [Rule],
     badfilter_targets: &HashSet<EngineId>,
     receipts: &mut Vec<RewriteReceipt>,
 ) -> Result<()> {

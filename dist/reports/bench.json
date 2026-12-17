@@ -1,12 +1,12 @@
 {
-  "admitted_opt_bytes": 50646477,
-  "candidate_opt_bytes": 48024165,
-  "admitted_noopt_bytes": 50646477,
-  "candidate_noopt_bytes": 48024165,
-  "admitted_build_ms": 636,
-  "candidate_build_ms": 597,
-  "admitted_qps": 220379.63125954923,
-  "candidate_qps": 212135.98704557822,
+  "admitted_opt_bytes": 50651645,
+  "candidate_opt_bytes": 48029269,
+  "admitted_noopt_bytes": 50651645,
+  "candidate_noopt_bytes": 48029269,
+  "admitted_build_ms": 503,
+  "candidate_build_ms": 478,
+  "admitted_qps": 307188.4627838083,
+  "candidate_qps": 296115.1450706235,
   "emit_order": "compiler-friendly-v1",
   "per_family": [
     {
@@ -35,9 +35,9 @@
     },
     {
       "family": "hostname_subsumption",
-      "receipts": 52598,
-      "rules_removed": 52598,
-      "bytes_saved": 1299845
+      "receipts": 52599,
+      "rules_removed": 52599,
+      "bytes_saved": 1299899
     },
     {
       "family": "index_efficiency",

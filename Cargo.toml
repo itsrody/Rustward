@@ -49,3 +49,10 @@ dedup = { path = "crates/dedup" }
 rewrite = { path = "crates/rewrite" }
 emit = { path = "crates/emit" }
 verify = { path = "crates/verify" }
+
+[profile.release]
+# LTO across the whole workspace improves engine build time and match QPS for the
+# pinned adblock-rust crate. codegen-units = 1 gives the optimizer a full-program
+# view at the cost of longer compile times, which is acceptable for a release build.
+lto = true
+codegen-units = 1

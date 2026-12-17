@@ -685,6 +685,14 @@ impl Config {
                         )
                     })?;
                 }
+                PluginFunction::FallbackWatchdog => {
+                    let _ = plugin.fallback_watchdog.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "plugin `{}` has function `fallback_watchdog` but no watchdog fields",
+                            plugin.name
+                        )
+                    })?;
+                }
             }
         }
         Ok(())

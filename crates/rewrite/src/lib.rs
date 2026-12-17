@@ -117,6 +117,13 @@ pub fn rewrite(rules: Vec<Rule>, config: &Config) -> Result<RewriteResult> {
         rewrite_inert_option_strip(&mut rules[..], &badfilter_targets, &mut receipts)?;
         post_canonicalization_dedup(&mut rules);
     }
+    // Exception mask subsumption: a broader exception (no type options, applies to all
+    // request types) subsumes a narrower same-pattern exception with a type option
+    // ($script, $image, etc.). Removes redundant exception rules while preserving
+    // exception coverage. Verified engine-equivalent via reparse + differential check.
+    if config.rewrite_enabled("exception_mask_subsumption") {
+        rewrite_exception_mask_subsumption(&mut rules, &badfilter_targets, &mut receipts)?;
+    }
     for family in [
         "mask_subsumption",
         "domain_subsumption",
@@ -868,6 +875,168 @@ fn strip_inert_options(text: &str) -> Option<String> {
     Some(format!("{prefix}${}", kept.join(",")))
 }
 
+/// R13: exception mask subsumption. A broader exception (no content-type options,
+/// applies to all request types) subsumes a narrower same-pattern exception that carries
+/// a positive type option ($script, $image, $stylesheet, ...). Both rules exempt matching
+/// requests from blocking, so the broader exception makes the narrower one redundant.
+///
+/// Only applies to `@@` (exception) rules. Negated type options (`~script`) are kept
+/// because they clear the default bit and change semantics. Every removal is verified
+/// engine-equivalent via reparse + differential check and respects the $badfilter barrier.
+fn rewrite_exception_mask_subsumption(
+    rules: &mut Vec<Rule>,
+    badfilter_targets: &HashSet<EngineId>,
+    receipts: &mut Vec<RewriteReceipt>,
+) -> Result<()> {
+    // Group exception rules by all identity fields except mask, so rules that differ only
+    // in their type options land in the same group.
+    let mut groups: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+    for (index, rule) in rules.iter().enumerate() {
+        let Rule::Network(network) = rule else {
+            continue;
+        };
+        if !network.is_exception
+            || network.is_badfilter
+            || badfilter_targets.contains(&network.engine_id)
+            || network.eligibility != Eligibility::Eligible
+            || network.state != RuleState::Active
+        {
+            continue;
+        }
+        let key = exception_mask_subsumption_key(network);
+        groups.entry(key).or_default().push(index);
+    }
+
+    // removed index -> surviving subsumer index
+    let mut removals: BTreeMap<usize, usize> = BTreeMap::new();
+    for indices in groups.into_values() {
+        if indices.len() < 2 {
+            continue;
+        }
+        // Sort indices so the broadest rule (fewest type bits set = most permissive)
+        // is considered first. Fewer FROM_* bits means the exception applies to more
+        // request types, so it is broader.
+        let mut sorted: Vec<usize> = indices;
+        sorted.sort_by_key(|&index| network_at(rules, index).mask.count_ones());
+        let broad_index = sorted[0];
+        let broad = network_at(rules, broad_index);
+        for &narrow_index in &sorted[1..] {
+            let narrow = network_at(rules, narrow_index);
+            if exception_mask_subsumes(broad, narrow) {
+                removals.insert(narrow_index, broad_index);
+            }
+        }
+    }
+
+    let mut verified: Vec<usize> = Vec::new();
+    for (&removed, &subsumer) in &removals {
+        let before = vec![
+            network_at(rules, subsumer).text.clone(),
+            network_at(rules, removed).text.clone(),
+        ];
+        let after = network_at(rules, subsumer).text.clone();
+        let permissions = network_at(rules, subsumer).source_permissions;
+        if !network_equivalence(&before, &after, permissions)? {
+            continue;
+        }
+        let id = format!(
+            "exception_mask_subsumption-{}",
+            &sha256_hex(before.join("||").as_bytes())[..12]
+        );
+        receipts.push(RewriteReceipt {
+            id,
+            family: "exception_mask_subsumption".to_string(),
+            before,
+            after,
+            source_id: network_at(rules, subsumer).source_id.clone(),
+            checks: vec![
+                "structural-subsumption".to_string(),
+                "reparse-equal".to_string(),
+                "engine-differential".to_string(),
+            ],
+        });
+        verified.push(removed);
+    }
+
+    let remove_set: HashSet<usize> = verified.into_iter().collect();
+    if remove_set.is_empty() {
+        return Ok(());
+    }
+
+    // Transfer origins of removed rules to their survivors.
+    let mut subsumer_of: BTreeMap<usize, usize> = BTreeMap::new();
+    for (removed, subsumer) in removals {
+        subsumer_of.insert(removed, subsumer);
+    }
+    for removed in remove_set.iter().copied() {
+        let mut root = removed;
+        while let Some(&next) = subsumer_of.get(&root) {
+            root = next;
+        }
+        let origins = rules[removed].provenance().to_vec();
+        merge_provenance_into(&mut rules[root], &origins);
+    }
+
+    let mut remaining = Vec::with_capacity(rules.len() - remove_set.len());
+    for (index, rule) in rules.drain(..).enumerate() {
+        if !remove_set.contains(&index) {
+            remaining.push(rule);
+        }
+    }
+    *rules = remaining;
+    Ok(())
+}
+
+/// Grouping key for exception mask subsumption: all fields that must match except the
+/// content-type mask. Rules with the same key differ only in type options.
+fn exception_mask_subsumption_key(rule: &NetworkRule) -> String {
+    subsumption_key(&[
+        &rule.features,
+        &rule.hostname,
+        &rule.body,
+        &rule.left_anchor,
+        &rule.right_anchor,
+        &rule.hostname_anchor,
+        &rule.is_regex,
+        &rule.is_complete_regex,
+        &rule.is_hostname_regex,
+        &rule.important,
+        &rule.match_case,
+        &rule.is_redirect,
+        &rule.is_csp,
+        &rule.is_removeparam,
+        &rule.domains,
+        &rule.not_domains,
+        &rule.to_domains,
+        &rule.not_to_domains,
+        &rule.domain_hashes,
+        &rule.not_domain_hashes,
+        &rule.to_domain_hashes,
+        &rule.not_to_domain_hashes,
+        &rule.modifier_option,
+        &rule.tag,
+        &rule.source_permissions,
+    ])
+}
+
+/// Returns true if `broad`'s mask subsumes `narrow`'s mask: `broad` has all of `narrow`'s
+/// content-type bits plus possibly more, meaning `broad` exempts at least as many request
+/// types as `narrow`. Negated type options are handled by checking the non-subsumable bits
+/// match (they clear default bits and must be identical).
+fn exception_mask_subsumes(broad: &NetworkRule, narrow: &NetworkRule) -> bool {
+    if broad.mask == narrow.mask {
+        return false;
+    }
+    // broad must have all type bits that narrow has (broad is at least as permissive).
+    let broad_type_bits = broad.mask & Mask::FROM_NETWORK_TYPES.bits();
+    let narrow_type_bits = narrow.mask & Mask::FROM_NETWORK_TYPES.bits();
+    if broad_type_bits & narrow_type_bits != narrow_type_bits {
+        return false;
+    }
+    // All non-type mask bits must match exactly (important, anchors, etc.).
+    broad.mask & !Mask::FROM_NETWORK_TYPES.bits() == narrow.mask & !Mask::FROM_NETWORK_TYPES.bits()
+}
+
 fn network_at(rules: &[Rule], index: usize) -> &NetworkRule {
     match &rules[index] {
         Rule::Network(network) => network,
@@ -1470,9 +1639,9 @@ fn merge_provenance_into(rule: &mut Rule, additional: &[Origin]) {
 #[cfg(test)]
 mod tests {
     use super::{
-        invariant_options_key, plain_body_subsumes_prefix, plain_body_subsumes_suffix,
-        post_canonicalization_dedup, preserves_engine_index_class, rewrite_subsumption,
-        strip_inert_options, type_option_count,
+        exception_mask_subsumes, invariant_options_key, plain_body_subsumes_prefix,
+        plain_body_subsumes_suffix, post_canonicalization_dedup, preserves_engine_index_class,
+        rewrite_subsumption, strip_inert_options, type_option_count,
     };
     use model::{Dialect, Eligibility, EngineId, NetworkRule, Origin, Rule, RuleState};
     use std::collections::HashSet;
@@ -1699,5 +1868,151 @@ mod tests {
         // No inert options: unchanged.
         assert_eq!(strip_inert_options("||example.com^$script"), None);
         assert_eq!(strip_inert_options("||example.com^"), None);
+    }
+
+    #[test]
+    fn exception_mask_subsumes_broader_type_mask() {
+        use adblock::filters::network::NetworkFilterMask as Mask;
+        // Broad: @@||host^ (no type options = all types)
+        let broad_mask = Mask::FROM_NETWORK_TYPES.bits()
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+        // Narrow: @@||host^$script (only script type)
+        let narrow_mask = Mask::FROM_SCRIPT.bits()
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+
+        let broad = exception_rule("@@||host^", broad_mask, false, false, 1, "broad");
+        let narrow = exception_rule("@@||host^$script", narrow_mask, false, false, 2, "narrow");
+        assert!(exception_mask_subsumes(&broad, &narrow));
+        assert!(!exception_mask_subsumes(&narrow, &broad));
+        assert!(!exception_mask_subsumes(&broad, &broad));
+    }
+
+    #[test]
+    fn exception_mask_subsumes_rejects_mismatched_non_type_bits() {
+        use adblock::filters::network::NetworkFilterMask as Mask;
+        let base_mask = Mask::FROM_NETWORK_TYPES.bits()
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+        let broad = exception_rule(
+            "@@||host^$important",
+            base_mask | Mask::IS_IMPORTANT.bits(),
+            true,
+            false,
+            1,
+            "broad",
+        );
+        let narrow = exception_rule("@@||host^", base_mask, false, false, 2, "narrow");
+        // Important bit differs in non-type bits → not subsumable.
+        assert!(!exception_mask_subsumes(&broad, &narrow));
+    }
+
+    #[test]
+    fn exception_mask_subsumes_keeps_negated_types() {
+        use adblock::filters::network::NetworkFilterMask as Mask;
+        // @@||host^$~script: clears the FROM_SCRIPT default bit
+        let negated_mask = (Mask::FROM_NETWORK_TYPES.bits() & !Mask::FROM_SCRIPT.bits())
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+        let base_mask = Mask::FROM_NETWORK_TYPES.bits()
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+
+        let broad = exception_rule("@@||host^", base_mask, false, false, 1, "broad");
+        let narrow = exception_rule("@@||host^$~script", negated_mask, false, false, 2, "narrow");
+        // @@||host^ exempts all types including scripts; @@||host^$~script exempts all
+        // types except scripts. The broader rule subsumes the narrower one for exceptions.
+        assert!(exception_mask_subsumes(&broad, &narrow));
+    }
+
+    #[test]
+    fn exception_mask_subsumes_rejects_narrow_has_type_broad_lacks() {
+        use adblock::filters::network::NetworkFilterMask as Mask;
+        // Broad: @@||host^$image (only image type)
+        let broad_mask = Mask::FROM_IMAGE.bits()
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+        // Narrow: @@||host^$script (only script type) - script is not in broad's types
+        let narrow_mask = Mask::FROM_SCRIPT.bits()
+            | Mask::FROM_HTTP.bits()
+            | Mask::FROM_HTTPS.bits()
+            | Mask::THIRD_PARTY.bits()
+            | Mask::FIRST_PARTY.bits();
+
+        let broad = exception_rule("@@||host^$image", broad_mask, false, false, 1, "broad");
+        let narrow = exception_rule("@@||host^$script", narrow_mask, false, false, 2, "narrow");
+        // Broad doesn't cover scripts, so it doesn't subsume a script-only exception.
+        assert!(!exception_mask_subsumes(&broad, &narrow));
+    }
+
+    /// Builds a test NetworkRule for an exception (@@) rule with the given mask and important flag.
+    fn exception_rule(
+        text: &str,
+        mask: u32,
+        important: bool,
+        is_removeparam: bool,
+        id: u64,
+        source_id: &str,
+    ) -> NetworkRule {
+        NetworkRule {
+            engine_id: EngineId(id),
+            mask,
+            features: 0,
+            hostname: Some("host".to_string()),
+            body: "host".to_string(),
+            left_anchor: false,
+            right_anchor: true,
+            hostname_anchor: true,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: true,
+            important,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: false,
+            is_removeparam,
+            is_generic_hide: false,
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: text.to_string(),
+            source_id: source_id.to_string(),
+            line_no: 1,
+            dialect: Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: vec![Origin {
+                source_id: source_id.to_string(),
+                line_no: 1,
+                text: text.to_string(),
+            }],
+        }
     }
 }

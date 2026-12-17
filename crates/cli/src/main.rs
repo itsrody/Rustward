@@ -7,6 +7,7 @@ use model::{
 use plugin::{PipelineStage, PluginContext, PluginManager};
 use serde::Serialize;
 use std::{
+    borrow::Cow,
     collections::{BTreeMap, BTreeSet},
     fs,
     path::{Path, PathBuf},
@@ -709,7 +710,7 @@ impl Pipeline {
     }
 
     fn verify(&self, candidate_text: &str) -> Result<model::VerifyReport> {
-        verify::verify(
+        let mut report = verify::verify(
             &self.config,
             &self.admission.baseline,
             &self.emit.rules,
@@ -717,7 +718,41 @@ impl Pipeline {
             &self.emit.text,
             &self.resources,
             &self.rewrite.receipts,
-        )
+        )?;
+
+        // Fallback-watchdog plugin at VERIFY: guard against any admitted rule
+        // falling into the engine's token-0 fallback bucket.
+        for plugin in &self.config.plugins.loaded {
+            if !plugin.enabled {
+                continue;
+            }
+            if let model::PluginFunction::FallbackWatchdog = &plugin.function {
+                if let Some(policy) = &plugin.fallback_watchdog {
+                    let fallback_count = report.index.fallback;
+                    if fallback_count > 0 {
+                        report.mismatches.push(model::Mismatch {
+                            case: Cow::Borrowed("fallback-watchdog"),
+                            detail: format!(
+                                "fallback_watchdog: {} emitted network rule(s) fall into the \
+                                 token-0 fallback bucket (no usable index token)",
+                                fallback_count
+                            ),
+                        });
+                    }
+                    if policy.require_match && fallback_count > 0 {
+                        report.mismatches.push(model::Mismatch {
+                            case: Cow::Borrowed("fallback-watchdog-require-match"),
+                            detail: format!(
+                                "fallback_watchdog require_match: {} fallback rule(s) found",
+                                fallback_count
+                            ),
+                        });
+                    }
+                }
+            }
+        }
+
+        Ok(report)
     }
 
     fn bench(&self, candidate_text: &str) -> model::BenchReport {
@@ -1322,6 +1357,7 @@ fn build_report(
             model::PluginFunction::ResourceRealization => {}
             model::PluginFunction::BadfilterBarrier => {}
             model::PluginFunction::DeterminismGuard => {}
+            model::PluginFunction::FallbackWatchdog => {}
         }
         let source_id = format!("plugin:{}", entry.name);
         plugin_rules_admitted += pipeline

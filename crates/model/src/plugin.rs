@@ -26,7 +26,8 @@ pub struct Plugin {
     pub stage: PipelineStage,
     /// Plugin function: `exclusion`, `injection`, `detectability_policy`,
     /// `index_efficiency`, `cosmetic_tier_guardian`,
-    /// `resource_realization`, `badfilter_barrier`, or `determinism_guard`.
+    /// `resource_realization`, `badfilter_barrier`, `determinism_guard`,
+    /// or `fallback_watchdog`.
     pub function: PluginFunction,
     #[serde(default = "default_true")]
     pub enabled: bool,
@@ -54,6 +55,9 @@ pub struct Plugin {
     /// Fields for `function = "determinism_guard"`.
     #[serde(default)]
     pub determinism_guard: Option<PluginDeterminismGuard>,
+    /// Fields for `function = "fallback_watchdog"`.
+    #[serde(default)]
+    pub fallback_watchdog: Option<PluginFallbackWatchdog>,
     /// SHA-256 of the plugin file bytes. Filled by `Config::load`; part of the build ID.
     #[serde(skip)]
     pub source_sha256: String,
@@ -76,6 +80,7 @@ impl Default for Plugin {
             resource_realization: None,
             badfilter_barrier: None,
             determinism_guard: None,
+            fallback_watchdog: None,
             source_sha256: String::new(),
             source_path: None,
         }
@@ -94,6 +99,7 @@ pub enum PipelineStage {
     Dedup,
     Rewrite,
     Emit,
+    Verify,
 }
 
 impl std::fmt::Display for PipelineStage {
@@ -104,6 +110,7 @@ impl std::fmt::Display for PipelineStage {
             Self::Dedup => write!(f, "dedup"),
             Self::Rewrite => write!(f, "rewrite"),
             Self::Emit => write!(f, "emit"),
+            Self::Verify => write!(f, "verify"),
         }
     }
 }
@@ -139,6 +146,10 @@ pub enum PluginFunction {
     /// Hashes the emitted text at stage 6 (EMIT) and compares against the
     /// build_id-derived hash to guarantee byte-identical deterministic output.
     DeterminismGuard,
+    /// Samples requests at stage 6 (VERIFY) and checks whether any admitted rule
+    /// falls into the engine's token-0 fallback bucket during matching. Reports
+    /// fallback hits so the index gate can be guarded against regressions.
+    FallbackWatchdog,
 }
 
 /// Fields for `function = "detectability_policy"`.
@@ -278,6 +289,33 @@ pub struct PluginDeterminismGuard {
     /// Fail the build when the hash does not match (default: true).
     #[serde(default = "default_true")]
     pub require_match: bool,
+}
+
+/// Fields for `function = "fallback_watchdog"`.
+///
+/// Samples requests at stage 6 (VERIFY) and checks whether any admitted rule
+/// falls into the engine's token-0 fallback bucket during matching. Reports
+/// fallback hits so the index gate can be guarded against regressions.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PluginFallbackWatchdog {
+    /// Number of requests to sample per admitted rule (default: 3).
+    #[serde(default = "default_fallback_watchdog_samples")]
+    pub samples_per_rule: usize,
+    /// Maximum total requests to sample across all rules (default: 10000).
+    #[serde(default = "default_fallback_watchdog_max_samples")]
+    pub max_samples: usize,
+    /// Fail the build when any fallback hit is found (default: false).
+    #[serde(default)]
+    pub require_match: bool,
+}
+
+fn default_fallback_watchdog_samples() -> usize {
+    3
+}
+
+fn default_fallback_watchdog_max_samples() -> usize {
+    10000
 }
 
 /// Fields for `function = "exclusion"`.

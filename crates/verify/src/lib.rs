@@ -12,7 +12,7 @@ pub use model::equivalence::{
 };
 use model::{
     BenchReport, Config, CosmeticPayload, Eligibility, EngineId, ExclusionReason, Mismatch,
-    RewriteReceipt, Rule, VerifyCoverage, VerifyReport,
+    PerFamilyBench, RewriteReceipt, Rule, VerifyCoverage, VerifyReport,
 };
 use serde::Serialize;
 use std::{borrow::Cow, collections::BTreeSet, time::Instant};
@@ -230,6 +230,7 @@ pub fn bench(
     candidate_text: &str,
     resources: &[Resource],
     emit_order: &str,
+    receipts: &[RewriteReceipt],
 ) -> BenchReport {
     let admitted_lists = admitted_lists(admitted_rules);
     let candidate_lists = candidate_lists(candidate_text, config.engine.permissions);
@@ -248,6 +249,8 @@ pub fn bench(
     let admitted_qps = throughput(&admitted_opt, &corpus, iterations);
     let candidate_qps = throughput(&candidate_opt, &corpus, iterations);
 
+    let per_family = per_family_bench(receipts);
+
     BenchReport {
         admitted_opt_bytes: admitted_opt.serialize().len(),
         candidate_opt_bytes: candidate_opt.serialize().len(),
@@ -258,7 +261,36 @@ pub fn bench(
         admitted_qps,
         candidate_qps,
         emit_order: emit_order.to_string(),
+        per_family,
     }
+}
+
+/// Computes per-rewrite-family attribution from rewrite receipts. Each receipt records
+/// `before` (rule text(s) consumed) and `after` (replacement text), so we can count
+/// rules removed and bytes saved per family. Rules are grouped deterministically by
+/// family name.
+fn per_family_bench(receipts: &[RewriteReceipt]) -> Vec<PerFamilyBench> {
+    let mut families: std::collections::BTreeMap<String, PerFamilyBench> =
+        std::collections::BTreeMap::new();
+    for receipt in receipts {
+        let entry = families
+            .entry(receipt.family.clone())
+            .or_insert_with(|| PerFamilyBench {
+                family: receipt.family.clone(),
+                ..Default::default()
+            });
+        entry.receipts += 1;
+        let before_bytes: usize = receipt.before.iter().map(|t| t.len()).sum();
+        entry.bytes_saved = entry.bytes_saved.saturating_add(before_bytes);
+        entry.bytes_saved = entry.bytes_saved.saturating_sub(receipt.after.len());
+        // Each receipt consumes `before.len()` rules and produces 1 replacement rule.
+        // For exclusion receipts (after is empty), all before rules are removed.
+        let produced = if receipt.after.is_empty() { 0 } else { 1 };
+        entry.rules_removed = entry
+            .rules_removed
+            .saturating_add(receipt.before.len().saturating_sub(produced));
+    }
+    families.into_values().collect()
 }
 
 fn throughput(engine: &Engine, corpus: &[CorpusCase], iterations: usize) -> f64 {

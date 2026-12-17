@@ -825,6 +825,25 @@ pub struct BenchReport {
     pub admitted_qps: f64,
     pub candidate_qps: f64,
     pub emit_order: String,
+    /// Per-rewrite-family attribution: rules removed and bytes saved by each family,
+    /// computed from rewrite receipts. Explains bench deltas so a byte/QPS change can
+    /// be traced to a specific family.
+    #[serde(default)]
+    pub per_family: Vec<PerFamilyBench>,
+}
+
+/// Per-rewrite-family bench attribution. Computed from rewrite receipts: each receipt
+/// records `before` (the rule text(s) consumed) and `after` (the replacement text), so
+/// we can count rules removed and bytes saved per family.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct PerFamilyBench {
+    pub family: String,
+    /// Number of rewrite receipts for this family.
+    pub receipts: usize,
+    /// Rules consumed minus rules produced by this family (positive = net reduction).
+    pub rules_removed: usize,
+    /// Total bytes of `before` texts minus total bytes of `after` texts.
+    pub bytes_saved: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -727,6 +727,7 @@ impl Pipeline {
             candidate_text,
             &self.resources,
             &self.config.output.emit_order,
+            &self.rewrite.receipts,
         )
     }
 

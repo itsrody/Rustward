@@ -1,17 +1,17 @@
 {
-  "admitted_opt_bytes": 50651645,
-  "candidate_opt_bytes": 48029269,
-  "admitted_noopt_bytes": 50651645,
-  "candidate_noopt_bytes": 48029269,
-  "admitted_build_ms": 503,
-  "candidate_build_ms": 478,
-  "admitted_qps": 307188.4627838083,
-  "candidate_qps": 296115.1450706235,
+  "admitted_opt_bytes": 50646181,
+  "candidate_opt_bytes": 48009509,
+  "admitted_noopt_bytes": 50646181,
+  "candidate_noopt_bytes": 48009509,
+  "admitted_build_ms": 487,
+  "candidate_build_ms": 465,
+  "admitted_qps": 318616.8038063911,
+  "candidate_qps": 307915.28092696023,
   "emit_order": "compiler-friendly-v1",
   "per_family": [
     {
       "family": "d6_literal_contains",
-      "receipts": 176,
+      "receipts": 178,
       "rules_removed": 0,
       "bytes_saved": 0
     },
@@ -23,21 +23,21 @@
     },
     {
       "family": "domain_union",
-      "receipts": 29,
-      "rules_removed": 45,
-      "bytes_saved": 1366
+      "receipts": 30,
+      "rules_removed": 46,
+      "bytes_saved": 1381
     },
     {
       "family": "exception_domain_union",
-      "receipts": 222,
-      "rules_removed": 1584,
-      "bytes_saved": 71700
+      "receipts": 221,
+      "rules_removed": 1579,
+      "bytes_saved": 71472
     },
     {
       "family": "hostname_subsumption",
-      "receipts": 52599,
-      "rules_removed": 52599,
-      "bytes_saved": 1299899
+      "receipts": 53018,
+      "rules_removed": 53018,
+      "bytes_saved": 1306510
     },
     {
       "family": "index_efficiency",
@@ -47,21 +47,21 @@
     },
     {
       "family": "mask_subsumption",
-      "receipts": 1780,
-      "rules_removed": 1780,
-      "bytes_saved": 37171
+      "receipts": 1785,
+      "rules_removed": 1785,
+      "bytes_saved": 37280
     },
     {
       "family": "network_canonicalization",
-      "receipts": 7625,
+      "receipts": 7623,
       "rules_removed": 0,
       "bytes_saved": 0
     },
     {
       "family": "pattern_subsumption",
-      "receipts": 1581,
-      "rules_removed": 1581,
-      "bytes_saved": 61472
+      "receipts": 1582,
+      "rules_removed": 1582,
+      "bytes_saved": 61508
     },
     {
       "family": "type_union",

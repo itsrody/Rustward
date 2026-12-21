@@ -517,6 +517,17 @@
     "reason": null
   },
   {
+    "name": "googlesyndication_adsbygoogle.js",
+    "canonical_name": "googlesyndication_adsbygoogle.js",
+    "grade": "standard",
+    "digest": "b7789a92c04d7cdc596b3d7f940bec01a7d8382479aac6f0eebdbcc4d72b7c2e",
+    "permission": 0,
+    "source_id": "ag-base",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
     "name": "noop.js",
     "canonical_name": "noop.js",
     "grade": "standard",
@@ -774,6 +785,17 @@
     "canonical_name": "google-ima.js",
     "grade": "standard",
     "digest": "07337c867c40965ee6daedc0ad1adea6aef69a140ba43635124929be2af2fd22",
+    "permission": 0,
+    "source_id": "ag-base",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "googlesyndication_adsbygoogle.js",
+    "canonical_name": "googlesyndication_adsbygoogle.js",
+    "grade": "standard",
+    "digest": "b7789a92c04d7cdc596b3d7f940bec01a7d8382479aac6f0eebdbcc4d72b7c2e",
     "permission": 0,
     "source_id": "ag-base",
     "source_permissions": 0,
@@ -4175,6 +4197,17 @@
     "digest": "929e84bf81a4405a37972eed1b48c1b17d0daf791edc404b7d73f4aed0d128f2",
     "permission": 0,
     "source_id": "ag-annoyances",
+    "source_permissions": 0,
+    "decision": "admitted",
+    "reason": null
+  },
+  {
+    "name": "noop.js",
+    "canonical_name": "noop.js",
+    "grade": "standard",
+    "digest": "929e84bf81a4405a37972eed1b48c1b17d0daf791edc404b7d73f4aed0d128f2",
+    "permission": 0,
+    "source_id": "easyprivacy",
     "source_permissions": 0,
     "decision": "admitted",
     "reason": null

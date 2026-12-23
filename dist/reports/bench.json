@@ -1,25 +1,25 @@
 {
-  "admitted_opt_bytes": 50578997,
-  "candidate_opt_bytes": 47935517,
-  "admitted_noopt_bytes": 50578997,
-  "candidate_noopt_bytes": 47935517,
-  "admitted_build_ms": 692,
-  "candidate_build_ms": 644,
-  "admitted_qps": 198828.9092829109,
-  "candidate_qps": 187121.4034861132,
+  "admitted_opt_bytes": 50656933,
+  "candidate_opt_bytes": 48023501,
+  "admitted_noopt_bytes": 50656933,
+  "candidate_noopt_bytes": 48023501,
+  "admitted_build_ms": 571,
+  "candidate_build_ms": 560,
+  "admitted_qps": 273261.4227924726,
+  "candidate_qps": 265794.5956850287,
   "emit_order": "compiler-friendly-v1",
   "per_family": [
     {
       "family": "d6_literal_contains",
-      "receipts": 178,
+      "receipts": 179,
       "rules_removed": 0,
       "bytes_saved": 0
     },
     {
       "family": "domain_subsumption",
-      "receipts": 91,
-      "rules_removed": 91,
-      "bytes_saved": 5261
+      "receipts": 92,
+      "rules_removed": 92,
+      "bytes_saved": 5390
     },
     {
       "family": "domain_union",
@@ -29,15 +29,15 @@
     },
     {
       "family": "exception_domain_union",
-      "receipts": 221,
-      "rules_removed": 1577,
-      "bytes_saved": 71361
+      "receipts": 222,
+      "rules_removed": 1571,
+      "bytes_saved": 70968
     },
     {
       "family": "hostname_subsumption",
-      "receipts": 53163,
-      "rules_removed": 53163,
-      "bytes_saved": 1310998
+      "receipts": 52981,
+      "rules_removed": 52981,
+      "bytes_saved": 1304434
     },
     {
       "family": "index_efficiency",
@@ -49,11 +49,11 @@
       "family": "mask_subsumption",
       "receipts": 1788,
       "rules_removed": 1788,
-      "bytes_saved": 37290
+      "bytes_saved": 37284
     },
     {
       "family": "network_canonicalization",
-      "receipts": 7615,
+      "receipts": 7613,
       "rules_removed": 0,
       "bytes_saved": 0
     },

@@ -1,12 +1,12 @@
 {
-  "build_id": "a6956fba9b61ce0894264e96e8a57a6f48d1bb9b21634b67dfe8a222b9eb83da",
-  "config_hash": "693605a81500d0e8b7c4910a732d6fc4e8b45c6cc7338af0dd712005a841d54a",
+  "build_id": "2546ed158c18e6c9541b240643e214d62080df82c3a1cb4b46dbc5fba6712fbe",
+  "config_hash": "0170c04adc8dfc7d105bef35a93c99ae3c1fa1df019df4724e27fa48c48a5fc8",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "52b684bc3a9a3b8d15869112e62e25842941ffd426a48fc9750148e0511ae257",
+  "lists_lock_hash": "c0d9c9f31822d5d042726a02a66639036dfcb5d9193084a2cda747d1e20d40cf",
   "adblock_version": "=0.13.7",
   "engine_profile": "desktop",
   "emit_order": "compiler-friendly-v1",
-  "last_modified": "Wed, 23 Dec 2026 05:52:22 +0000",
+  "last_modified": "Fri, 25 Dec 2026 06:09:21 +0000",
   "sources": [
     "ag-base",
     "ag-tracking",

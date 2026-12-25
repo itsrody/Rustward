@@ -136,7 +136,7 @@ enabled = [
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
-sha256 = "f7a83ff5cca82aa2fa97ce1601af843f1699cc4b7a5c4e85168e0ab3e1351eb9"
+sha256 = "93886cb5cdd7a21cc2a5c785af72afeab04c195bdb8476be976d2dec09506dd6"
 dialect = "ubo"
 format = "standard"
 priority = 100

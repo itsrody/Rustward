@@ -584,6 +584,7 @@ mask_subsumption-fabfa08e5ef1	mask_subsumption	/vast.php?idzone= || /vast.php?id
 mask_subsumption-05b9e9163fa7	mask_subsumption	/ad-shield/e/* || /ad-shield/e/*$script,3p	structural-subsumption;reparse-equal;engine-differential	/ad-shield/e/*
 mask_subsumption-c1e95bc3c7a2	mask_subsumption	||demand.supply^ || ||demand.supply^$script	structural-subsumption;reparse-equal;engine-differential	||demand.supply^
 mask_subsumption-99bc6f5beee5	mask_subsumption	||adsgateway.net^ || ||adsgateway.net^$document	structural-subsumption;reparse-equal;engine-differential	||adsgateway.net^
+mask_subsumption-bea7cf30f365	mask_subsumption	||allblock.app^ || ||allblock.app^$document	structural-subsumption;reparse-equal;engine-differential	||allblock.app^
 mask_subsumption-a5a1db7a3461	mask_subsumption	||argrowlitheor.com^ || ||argrowlitheor.com^$document	structural-subsumption;reparse-equal;engine-differential	||argrowlitheor.com^
 mask_subsumption-ac04ecbcee97	mask_subsumption	||auctionr.org^ || ||auctionr.org^$document	structural-subsumption;reparse-equal;engine-differential	||auctionr.org^
 mask_subsumption-ff338b7afc2f	mask_subsumption	||bbcwebhosting.com^ || ||bbcwebhosting.com^$document	structural-subsumption;reparse-equal;engine-differential	||bbcwebhosting.com^
@@ -57010,6 +57011,7 @@ network_canonicalization-c4c31c2a3a8d	network_canonicalization	||adport.io^$3p	r
 network_canonicalization-9c843c441489	network_canonicalization	||adsquirrel.ai^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adsquirrel.ai^$third-party
 network_canonicalization-c4ed0911181f	network_canonicalization	||adstock.pro^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adstock.pro^$third-party
 network_canonicalization-d35cf5968d47	network_canonicalization	||adstudio.cloud^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adstudio.cloud^$third-party
+network_canonicalization-e85abe3d46ad	network_canonicalization	||adtasukaru.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adtasukaru.com^$third-party
 network_canonicalization-8fc31955e21b	network_canonicalization	||adtonos.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adtonos.com^$third-party
 network_canonicalization-65e806dd9c72	network_canonicalization	||adverge.ai^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adverge.ai^$third-party
 network_canonicalization-a60f3c3be95f	network_canonicalization	||advertise.sh^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||advertise.sh^$third-party
@@ -57054,6 +57056,7 @@ network_canonicalization-308baceae545	network_canonicalization	||evolvemediallc.
 network_canonicalization-c82c0007ea92	network_canonicalization	||exitbee.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||exitbee.com^$third-party
 network_canonicalization-7724ac6dd3ed	network_canonicalization	||exmarketplace.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||exmarketplace.com^$third-party
 network_canonicalization-43cf793c242c	network_canonicalization	||fapcat.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||fapcat.com^$third-party
+network_canonicalization-f5fa096c1ecc	network_canonicalization	||fidia-ads.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||fidia-ads.com^$third-party
 network_canonicalization-599cc4b424cb	network_canonicalization	||flashtalking.com^$3p,domain=~toggo.de	reparse-equal;engine-differential;golden-rule-postcondition	||flashtalking.com^$domain=~toggo.de,third-party
 network_canonicalization-aff9fcd35407	network_canonicalization	||flower-ads.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||flower-ads.com^$third-party
 network_canonicalization-8e86cc8a38ed	network_canonicalization	||floxis.tech^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||floxis.tech^$third-party
@@ -57447,7 +57450,6 @@ network_canonicalization-1e9012e84105	network_canonicalization	@@://xhamster.$sc
 network_canonicalization-7c61678eec3e	network_canonicalization	||tryvisitor.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||tryvisitor.com^$third-party
 network_canonicalization-60e17c5c296e	network_canonicalization	||ingest.statdive.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||ingest.statdive.com^$third-party
 network_canonicalization-82a195e2705c	network_canonicalization	||trueanthem.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||trueanthem.com^$third-party
-network_canonicalization-e85abe3d46ad	network_canonicalization	||adtasukaru.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||adtasukaru.com^$third-party
 network_canonicalization-417388f9e734	network_canonicalization	||trackhaven.com^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||trackhaven.com^$third-party
 network_canonicalization-729255ca882f	network_canonicalization	||xstats.st^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||xstats.st^$third-party
 network_canonicalization-6bc5e08be3c9	network_canonicalization	||fairanalytics.de^$3p	reparse-equal;engine-differential;golden-rule-postcondition	||fairanalytics.de^$third-party

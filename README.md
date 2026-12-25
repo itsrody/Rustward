@@ -12,12 +12,12 @@ policy, compiler-friendly output ordering, verification gates, and performance b
 
 ## Sources
 
-`config/sources.toml` pins 19 upstream lists by SHA-256:
+`config/sources.toml` pins 20 upstream lists by SHA-256:
 
 - AdGuard `extension/ublock` optimized filters: `2`, `3`, `14`, `118`, `122`, `208`, `255`, `256`,
   `257`
-- uBO lists: `filters.min.txt`, `badware.min.txt`, `privacy.min.txt`, `annoyances.min.txt`,
-  `annoyances-cookies.txt`, `privacy-removeparam.txt`
+- uBO lists: `quick-fixes.txt`, `filters.min.txt`, `badware.min.txt`, `privacy.min.txt`,
+  `annoyances.min.txt`, `annoyances-cookies.txt`, `privacy-removeparam.txt`
 - OISD `big` domain blocklist (ABP syntax)
 - Hosts lists: StevenBlack `alternates/fakenews-gambling/hosts`, Peter Lowe's ad server list,
   Dan Pollock's hosts file

@@ -410,6 +410,11 @@ const REQUEST_TYPE_BITS: [(&str, u32); 13] = [
 
 const METHOD_BITS: [(&str, u32); 3] = [("GET", 1 << 26), ("HEAD", 1 << 27), ("POST", 1 << 30)];
 
+// Engine `NetworkFilterMask` bits that control party, document, and method semantics.
+const THIRD_PARTY_BIT: u32 = 1 << 16;
+const FIRST_PARTY_BIT: u32 = 1 << 17;
+const FROM_ANY_METHODS_BITS: u32 = (1 << 26) | (1 << 27) | (1 << 30);
+
 fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize) {
     let max_cases = max_cases.max(1);
     let mut cases = Vec::new();
@@ -538,6 +543,30 @@ fn generate_corpus(rules: &[Rule], max_cases: usize) -> (Vec<CorpusCase>, usize)
                                     method,
                                 );
                             }
+                        }
+                    }
+                }
+            }
+
+            // Party, method, and document probes: `$third-party` and `$first-party` clear
+            // opposite engine bits, and method/document restrictions change which requests
+            // match. Generic sampling can miss all of these on a broad baseline, so emit
+            // explicit same-host/cross-host and method/document cases when a rule uses them.
+            if option_semantics_relevant(network.mask, &network.text) {
+                for (source_index, source) in sources.iter().take(2).enumerate() {
+                    for kind in ["document", "script"] {
+                        for method in ["GET", "HEAD", "POST"] {
+                            push_rule(
+                                format!(
+                                    "option:{}:{}:{source_index}:{source}:{kind}:{method}",
+                                    network.source_id, network.line_no
+                                )
+                                .into(),
+                                urls.first().cloned().unwrap_or_default().into(),
+                                source.clone().into(),
+                                kind,
+                                method,
+                            );
                         }
                     }
                 }
@@ -709,12 +738,41 @@ fn removeparam_params(rule: &model::NetworkRule) -> Vec<String> {
     params
 }
 
+/// True when a rule's options depend on party, explicit document, or method semantics.
+/// Such rules need explicit same-host and method/document probes; otherwise a broad
+/// sampling corpus can accept an option-stripping rewrite as equivalent. Note that
+/// `FROM_DOCUMENT` alone is not sufficient: the engine sets it implicitly on every
+/// `||host^` hostname-anchored rule.
+fn option_semantics_relevant(mask: u32, text: &str) -> bool {
+    let party_both = THIRD_PARTY_BIT | FIRST_PARTY_BIT;
+    mask & party_both != party_both
+        || mask & FROM_ANY_METHODS_BITS != 0
+        || text.rsplit_once('$').is_some_and(|(_, options)| {
+            options
+                .split(',')
+                .any(|option| matches!(option.trim(), "document" | "~document"))
+        })
+}
+
 fn rule_sources(rule: &model::NetworkRule) -> Vec<String> {
-    let mut sources = vec![
+    let mut sources = Vec::new();
+    if let Some(host) = &rule.hostname {
+        let scheme = if rule.mask & (1 << 12) != 0 {
+            "https"
+        } else if rule.mask & (1 << 11) != 0 {
+            "http"
+        } else {
+            "https"
+        };
+        // Same-host provenance probes first-party matching. Without one,
+        // `$third-party`/`$first-party` rewrites look equivalent to no option at all.
+        push_unique(&mut sources, format!("{scheme}://{host}/"));
+    }
+    sources.extend([
         "https://site-a.example/".to_string(),
         "https://site-b.example/".to_string(),
         "https://neutral.example/".to_string(),
-    ];
+    ]);
     for domain in rule.domains.iter().chain(rule.not_domains.iter()).take(6) {
         let domain = domain.trim_start_matches('~');
         push_unique(&mut sources, format!("https://{domain}/"));
@@ -1036,12 +1094,124 @@ fn unused_reason(_: ExclusionReason) {}
 
 #[cfg(test)]
 mod tests {
-    use super::{mask_types, normalize_csp};
+    use super::{
+        generate_corpus, mask_types, normalize_csp, option_semantics_relevant, rule_sources,
+    };
+    use adblock::{
+        filters::network::NetworkFilterMaskHelper,
+        lists::{ParseOptions, parse_filter},
+    };
+    use model::{Dialect, Eligibility, EngineId, NetworkRule, Origin, Rule, RuleState};
+
+    fn network_rule(text: &str) -> Rule {
+        let adblock::lists::ParsedLine::Network(filter) =
+            parse_filter(text, false, ParseOptions::default()).expect("parse filter")
+        else {
+            panic!("expected a network filter");
+        };
+        Rule::Network(NetworkRule {
+            engine_id: EngineId(1),
+            mask: filter.mask.bits(),
+            features: 0,
+            hostname: filter.hostname.as_deref().map(str::to_string),
+            body: filter.filter.string_view().unwrap_or_default().to_string(),
+            left_anchor: false,
+            right_anchor: false,
+            hostname_anchor: false,
+            is_regex: false,
+            is_literal_boundary_regex: false,
+            is_complete_regex: false,
+            is_hostname_regex: false,
+            is_exception: filter.is_exception(),
+            important: false,
+            match_case: false,
+            is_badfilter: false,
+            is_redirect: false,
+            is_csp: filter.is_csp(),
+            is_removeparam: false,
+            is_generic_hide: false,
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: Vec::new(),
+            not_domain_hashes: Vec::new(),
+            to_domain_hashes: Vec::new(),
+            not_to_domain_hashes: Vec::new(),
+            modifier_option: None,
+            tag: None,
+            text: text.to_string(),
+            source_id: "test".to_string(),
+            line_no: 1,
+            dialect: Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: vec![Origin {
+                source_id: "test".to_string(),
+                line_no: 1,
+                text: text.to_string(),
+            }],
+        })
+    }
 
     #[test]
     fn broad_rules_probe_subdocument() {
         let types = mask_types(0);
         assert!(types.contains(&"subdocument"));
+    }
+
+    #[test]
+    fn option_semantics_relevant_covers_party_method_and_document() {
+        let mask = |text: &str| {
+            let adblock::lists::ParsedLine::Network(filter) =
+                parse_filter(text, false, ParseOptions::default()).expect("parse filter")
+            else {
+                panic!("expected a network filter");
+            };
+            filter.mask.bits()
+        };
+        let relevant = |text: &str| option_semantics_relevant(mask(text), text);
+        assert!(!relevant("||ads.example^"));
+        assert!(relevant("||ads.example^$third-party"));
+        assert!(relevant("||ads.example^$first-party"));
+        assert!(relevant("||ads.example^$method=POST"));
+        assert!(relevant("||ads.example^$document"));
+    }
+
+    #[test]
+    fn corpus_probes_same_host_and_option_semantics() {
+        let rule = network_rule("||ads.example^$third-party");
+        let Rule::Network(network) = &rule else {
+            unreachable!()
+        };
+        assert_eq!(
+            rule_sources(network).first().map(String::as_str),
+            Some("https://ads.example/"),
+            "same-host source must be first so first/third-party probes fit the corpus budget"
+        );
+        let (cases, _) = generate_corpus(&[rule], 500);
+        assert!(
+            cases.iter().any(|case| {
+                case.label.starts_with("option:")
+                    && case.source_url == "https://ads.example/"
+                    && case.request_type == "script"
+                    && case.method == "GET"
+            }),
+            "party-specific probes must exercise the same-host negative case"
+        );
+        assert!(
+            cases.iter().any(|case| {
+                case.label.starts_with("option:")
+                    && case.source_url == "https://site-a.example/"
+                    && case.request_type == "document"
+                    && case.method == "POST"
+            }),
+            "option probes must also cover cross-host document and method combinations"
+        );
     }
 
     #[test]

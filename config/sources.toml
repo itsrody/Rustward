@@ -133,9 +133,21 @@ enabled = [
 # AdGuard's `extension/ublock` optimized lists are rolling upstream files. Each `sha256` pin makes
 # the build reproducible and turns upstream changes into an explicit review step.
 
-# Temporary breakage fixes carry the highest dedup priority so an exact or semantically
-# identical general block never overrides a quick fix. Scriptlets and action operators are
-# excluded by the normal admission gates.
+# Unbreak and quick-fix rules carry the highest dedup priorities so an exact or semantically
+# identical general block never overrides an intentional unbreak/quick fix. Scriptlets and
+# action operators are excluded by the normal admission gates.
+[[source]]
+id = "ubo-unbreak"
+url = "https://ublockorigin.pages.dev/filters/unbreak.txt"
+sha256 = "60edfa35915e7e8eb02aa51573490e542519317a905272204572a266309e3e0d"
+dialect = "ubo"
+format = "standard"
+priority = 102
+enabled = true
+trusted = false
+permissions = 0
+license = "uBlock filters - Unbreak; GPL-3.0-or-later (uBlock Origin uAssets)"
+
 [[source]]
 id = "ubo-quick-fixes"
 url = "https://ublockorigin.pages.dev/filters/quick-fixes.txt"

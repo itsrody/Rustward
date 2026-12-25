@@ -1,8 +1,8 @@
 {
-  "build_id": "576a60d0199af6963996f7377ea838c80f4839a00cbd5a56d2a828477d5f755f",
+  "build_id": "e4529a6cbdf5db7df9fb43b82d546a61447a4a5935d37567735349c90045a7c4",
   "config_hash": "48ad09fff74f6e18aef3781ea22b8b072eb681bc7fe2bfac70c3733929fbe294",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "a200404146c0c01a74ba4294fd540b6c63fbae69237d33de1869f8c4f87cfc7e",
+  "lists_lock_hash": "b7943a2e40f8d3f4144d7537866191c267a6e6b27a24ea64db1af6a7055d2a4c",
   "adblock_version": "=0.13.7",
   "engine_profile": "desktop",
   "emit_order": "compiler-friendly-v1",

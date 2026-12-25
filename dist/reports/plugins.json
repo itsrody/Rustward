@@ -244,7 +244,7 @@
       "id": "fallback-watchdog",
       "path": "plugins/fallback-watchdog.toml",
       "rules": 0,
-      "sha256": "25abae23609d20f0392df2429635b74d858ab9e45377be4f4191121fcf6d119d",
+      "sha256": "ea8e92de9bcd0dddd390f271f251b751311bd456c458672f86f5db0d61aa8a8e",
       "title": "fallback-watchdog",
       "version": 1
     },

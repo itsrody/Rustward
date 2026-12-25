@@ -801,11 +801,15 @@ fn rewrite_exception_mask_subsumption(
         if indices.len() < 2 {
             continue;
         }
-        // Sort indices so the broadest rule (fewest type bits set = most permissive)
-        // is considered first. Fewer FROM_* bits means the exception applies to more
-        // request types, so it is broader.
+        // The engine's `check_cpt_allowed` requires the request's type bit to be present in
+        // the filter's mask for both exceptions and blocking rules. More type/document bits
+        // therefore means a broader exception, so try the most bits first.
         let mut sorted: Vec<usize> = indices;
-        sorted.sort_by_key(|&index| network_at(rules, index).mask.count_ones());
+        sorted.sort_by_key(|&index| {
+            std::cmp::Reverse(
+                (network_at(rules, index).mask & exception_subsumable_mask()).count_ones(),
+            )
+        });
         let broad_index = sorted[0];
         let broad = network_at(rules, broad_index);
         for &narrow_index in &sorted[1..] {
@@ -846,15 +850,17 @@ fn rewrite_exception_mask_subsumption(
         verified.push(removed);
     }
 
-    let remove_set: HashSet<usize> = verified.into_iter().collect();
+    let remove_set: HashSet<usize> = verified.iter().copied().collect();
     if remove_set.is_empty() {
         return Ok(());
     }
 
-    // Transfer origins of removed rules to their survivors.
+    // Transfer origins of removed rules to their verified survivors.
     let mut subsumer_of: BTreeMap<usize, usize> = BTreeMap::new();
-    for (removed, subsumer) in removals {
-        subsumer_of.insert(removed, subsumer);
+    for &removed in &verified {
+        if let Some(&subsumer) = removals.get(&removed) {
+            subsumer_of.insert(removed, subsumer);
+        }
     }
     for removed in remove_set.iter().copied() {
         let mut root = removed;
@@ -907,22 +913,28 @@ fn exception_mask_subsumption_key(rule: &NetworkRule) -> String {
     ])
 }
 
+/// Type and document bits that control which requests an exception applies to. In the pinned
+/// engine `check_cpt_allowed` always allows document requests for exceptions, so
+/// `FROM_DOCUMENT` is inert on exception rules (and is set implicitly on `||host^` rules).
+fn exception_subsumable_mask() -> u32 {
+    Mask::FROM_NETWORK_TYPES.bits() | Mask::FROM_DOCUMENT.bits()
+}
+
 /// Returns true if `broad`'s mask subsumes `narrow`'s mask: `broad` has all of `narrow`'s
-/// content-type bits plus possibly more, meaning `broad` exempts at least as many request
-/// types as `narrow`. Negated type options are handled by checking the non-subsumable bits
-/// match (they clear default bits and must be identical).
+/// type/document bits plus possibly more, meaning `broad` exempts at least as many request
+/// types as `narrow`. Negated type options clear bits from this set and are therefore handled by
+/// the same check. All other mask bits (important, anchors, etc.) must match exactly.
 fn exception_mask_subsumes(broad: &NetworkRule, narrow: &NetworkRule) -> bool {
     if broad.mask == narrow.mask {
         return false;
     }
-    // broad must have all type bits that narrow has (broad is at least as permissive).
-    let broad_type_bits = broad.mask & Mask::FROM_NETWORK_TYPES.bits();
-    let narrow_type_bits = narrow.mask & Mask::FROM_NETWORK_TYPES.bits();
+    let subsumable = exception_subsumable_mask();
+    let broad_type_bits = broad.mask & subsumable;
+    let narrow_type_bits = narrow.mask & subsumable;
     if broad_type_bits & narrow_type_bits != narrow_type_bits {
         return false;
     }
-    // All non-type mask bits must match exactly (important, anchors, etc.).
-    broad.mask & !Mask::FROM_NETWORK_TYPES.bits() == narrow.mask & !Mask::FROM_NETWORK_TYPES.bits()
+    broad.mask & !subsumable == narrow.mask & !subsumable
 }
 
 fn network_at(rules: &[Rule], index: usize) -> &NetworkRule {
@@ -1529,7 +1541,12 @@ mod tests {
     use super::{
         exception_mask_subsumes, invariant_options_key, plain_body_subsumes_prefix,
         plain_body_subsumes_suffix, post_canonicalization_dedup, preserves_engine_index_class,
-        rewrite_subsumption, type_option_count,
+        rewrite_exception_mask_subsumption, rewrite_network, rewrite_subsumption,
+        type_option_count,
+    };
+    use adblock::{
+        filters::network::NetworkFilterMaskHelper,
+        lists::{ParseOptions, parse_filter},
     };
     use model::{Dialect, Eligibility, EngineId, NetworkRule, Origin, Rule, RuleState};
     use std::collections::HashSet;
@@ -1579,6 +1596,66 @@ mod tests {
             provenance: vec![Origin {
                 source_id: source_id.to_string(),
                 line_no: 1,
+                text: text.to_string(),
+            }],
+        })
+    }
+
+    /// Builds an IR rule from the pinned engine parse so option hashes and mask bits match
+    /// production inputs exactly. Used to probe zero-receipt rewrite families.
+    fn parsed_rule(text: &str, id: u64) -> Rule {
+        let adblock::lists::ParsedLine::Network(filter) =
+            parse_filter(text, false, ParseOptions::default()).expect("parse network filter")
+        else {
+            panic!("expected a network filter: {text}");
+        };
+        let hash_all = |values: Option<Vec<u64>>| values.unwrap_or_default();
+        Rule::Network(NetworkRule {
+            engine_id: EngineId(id),
+            mask: filter.mask.bits(),
+            features: filter.features_mask.bits(),
+            hostname: filter.hostname.as_deref().map(str::to_string),
+            body: filter.filter.string_view().unwrap_or_default().to_string(),
+            left_anchor: filter.is_left_anchor(),
+            right_anchor: filter.is_right_anchor(),
+            hostname_anchor: filter.is_hostname_anchor(),
+            is_regex: filter.is_regex(),
+            is_literal_boundary_regex: false,
+            is_complete_regex: filter.is_complete_regex(),
+            is_hostname_regex: filter
+                .mask
+                .contains(adblock::filters::network::NetworkFilterMask::IS_HOSTNAME_REGEX),
+            is_exception: filter.is_exception(),
+            important: filter.is_important(),
+            match_case: filter.match_case(),
+            is_badfilter: filter.is_badfilter(),
+            is_redirect: filter.is_redirect(),
+            is_csp: filter.is_csp(),
+            is_removeparam: filter.is_removeparam(),
+            is_generic_hide: filter.is_generic_hide(),
+            domains: Vec::new(),
+            not_domains: Vec::new(),
+            to_domains: Vec::new(),
+            not_to_domains: Vec::new(),
+            domain_hashes: hash_all(filter.opt_domains),
+            not_domain_hashes: hash_all(filter.opt_not_domains),
+            to_domain_hashes: hash_all(filter.opt_to_domains),
+            not_to_domain_hashes: hash_all(filter.opt_not_to_domains),
+            modifier_option: filter.modifier_option.map(str::to_string),
+            tag: None,
+            text: text.to_string(),
+            source_id: "fixture".to_string(),
+            line_no: id as usize,
+            dialect: Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: Eligibility::Eligible,
+            state: RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: vec![Origin {
+                source_id: "fixture".to_string(),
+                line_no: id as usize,
                 text: text.to_string(),
             }],
         })
@@ -1886,5 +1963,107 @@ mod tests {
                 text: text.to_string(),
             }],
         }
+    }
+
+    #[test]
+    fn exception_type_union_merges_compatible_exceptions_and_rejects_negated_lookalike() {
+        let mut rules = vec![
+            parsed_rule("@@||ads.example^$script,domain=site.example", 1),
+            parsed_rule("@@||ads.example^$image,domain=site.example", 2),
+            parsed_rule("@@||tracker.example^$~script", 3),
+            parsed_rule("@@||tracker.example^$~image", 4),
+        ];
+        let config: model::Config = serde_json::from_str(
+            r#"{"engine":{"profile":"desktop","adblock_version":"=0.13.7"},"output":{"path":"Rustward.txt"}}"#,
+        )
+        .expect("minimal test config");
+        let mut receipts = Vec::new();
+        rewrite_network(
+            &mut rules,
+            &config,
+            "exception_type_union",
+            &HashSet::new(),
+            &mut receipts,
+        )
+        .unwrap();
+
+        assert_eq!(receipts.len(), 1, "only the positive-type pair may union");
+        assert_eq!(
+            receipts[0].after,
+            "@@||ads.example^$domain=site.example,image,script"
+        );
+        assert_eq!(rules.len(), 3);
+    }
+
+    #[test]
+    fn to_domain_union_merges_pure_to_rules_and_rejects_mixed_options() {
+        let mut rules = vec![
+            parsed_rule("/api/widget/*$to=a.example", 1),
+            parsed_rule("/api/widget/*$to=b.example", 2),
+            parsed_rule("/api/mixed/*$to=a.example,script", 3),
+            parsed_rule("/api/mixed/*$to=b.example,script", 4),
+        ];
+        let config: model::Config = serde_json::from_str(
+            r#"{"engine":{"profile":"desktop","adblock_version":"=0.13.7"},"output":{"path":"Rustward.txt"}}"#,
+        )
+        .expect("minimal test config");
+        let mut receipts = Vec::new();
+        rewrite_network(
+            &mut rules,
+            &config,
+            "to_domain_union",
+            &HashSet::new(),
+            &mut receipts,
+        )
+        .unwrap();
+
+        assert_eq!(receipts.len(), 1, "mixed-option rules must not union");
+        assert_eq!(receipts[0].after, "/api/widget/*$to=a.example|b.example");
+        assert_eq!(rules.len(), 3);
+    }
+
+    #[test]
+    fn exception_mask_subsumption_removes_narrow_type_exception() {
+        let mut rules = vec![
+            parsed_rule("@@||ads.example^", 1),
+            parsed_rule("@@||ads.example^$script", 2),
+        ];
+        let mut receipts = Vec::new();
+        rewrite_exception_mask_subsumption(&mut rules, &HashSet::new(), &mut receipts).unwrap();
+
+        assert_eq!(receipts.len(), 1);
+        assert_eq!(receipts[0].after, "@@||ads.example^");
+        assert_eq!(rules.len(), 1);
+        assert_eq!(rules[0].text(), "@@||ads.example^");
+    }
+
+    #[test]
+    fn exception_mask_subsumption_rejects_disjoint_types_and_mismatched_non_type_bits() {
+        let mut disjoint = vec![
+            parsed_rule("@@||ads.example^$script", 1),
+            parsed_rule("@@||ads.example^$image", 2),
+        ];
+        let mut receipts = Vec::new();
+        rewrite_exception_mask_subsumption(&mut disjoint, &HashSet::new(), &mut receipts).unwrap();
+        assert!(
+            receipts.is_empty(),
+            "neither narrow exception subsumes the other"
+        );
+        assert_eq!(disjoint.len(), 2);
+
+        let mut mismatched = vec![
+            parsed_rule("@@||ads.example^$important", 1),
+            parsed_rule("@@||ads.example^$important,script", 2),
+            parsed_rule("@@||ads.example^", 3),
+        ];
+        let mut receipts = Vec::new();
+        rewrite_exception_mask_subsumption(&mut mismatched, &HashSet::new(), &mut receipts)
+            .unwrap();
+        assert_eq!(
+            receipts.len(),
+            1,
+            "only the important exception with all type bits may subsume its narrow sibling"
+        );
+        assert_eq!(receipts[0].after, "@@||ads.example^$important");
     }
 }

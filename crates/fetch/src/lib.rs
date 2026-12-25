@@ -428,8 +428,9 @@ fn resolve_include_url(base_url: &str, root: &Path, token: &str) -> Result<Strin
         .to_string())
 }
 
-/// Fetches the current raw bytes of a URL and returns their digest without consulting pins/cache.
-pub fn current_sha256(url: &str) -> Result<String> {
+/// Fetches the current raw bytes of a URL without consulting pins/cache. Used by `update-pins`
+/// and by read-only source audit dry-runs, which must not touch the production lockfile.
+pub fn fetch_current(url: &str) -> Result<Vec<u8>> {
     let client = Client::builder()
         .redirect(reqwest::redirect::Policy::limited(1))
         .timeout(Duration::from_secs(30))
@@ -443,10 +444,15 @@ pub fn current_sha256(url: &str) -> Result<String> {
     if !response.status().is_success() {
         bail!("fetch {url} returned HTTP {}", response.status());
     }
-    let bytes = response
+    Ok(response
         .bytes()
-        .with_context(|| format!("failed to read {url}"))?;
-    Ok(sha256_hex(&bytes))
+        .with_context(|| format!("failed to read {url}"))?
+        .to_vec())
+}
+
+/// Fetches the current raw bytes of a URL and returns their digest without consulting pins/cache.
+pub fn current_sha256(url: &str) -> Result<String> {
+    Ok(sha256_hex(&fetch_current(url)?))
 }
 
 #[must_use = "ignoring fetch result silently drops all sources"]

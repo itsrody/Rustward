@@ -103,6 +103,10 @@ cargo run -- addons
 cargo run -- addons --json
 cargo run -- analyze
 
+# Read-only admission/index dry-run of a candidate source (never touches dist/ or pins)
+cargo run -- audit-source --url https://example.org/list.txt --dialect ubo
+cargo run -- audit-source --file tests/fixtures/audit-candidate.txt --json
+
 # Refresh source pins after reviewing upstream changes
 cargo run -- update-pins
 
@@ -223,6 +227,7 @@ jq '{required, mismatch_count: (.mismatches | length), golden_rule_violations,
      emit_order_violations, cases_checked, index, coverage}' dist/reports/verify.json
 jq '{adblock_version, sources: (.sources | length), addons}' dist/reports/manifest.json
 jq '{loaded, enabled, exclusions_applied, rules, admitted_rules}' dist/reports/addons.json
+cat dist/reports/health.md
 cat dist/reports/bench.json
 grep -m1 '^! Rustward: rules=' dist/Rustward.txt
 ```

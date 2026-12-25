@@ -1,4 +1,4 @@
-use anyhow::Result;
+use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use classify::ClassificationReport as ClassifyResultImpl;
 use model::{
@@ -57,6 +57,23 @@ enum Command {
     },
     Resources,
     UpdatePins,
+    /// Read-only admission and index audit of one candidate source; never writes dist/ or pins.
+    AuditSource {
+        #[arg(long)]
+        url: Option<String>,
+        #[arg(long)]
+        file: Option<PathBuf>,
+        #[arg(long, default_value = "ubo")]
+        dialect: String,
+        #[arg(long, default_value = "standard")]
+        format: String,
+        #[arg(long, default_value = "candidate")]
+        id: String,
+        #[arg(long, default_value_t = 50)]
+        priority: i32,
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 #[allow(dead_code)]
@@ -813,6 +830,25 @@ fn main() -> Result<()> {
         Command::Bench { candidate } => bench_command(&root, &config_path, candidate),
         Command::Resources => resources_command(&root, &config_path),
         Command::UpdatePins => update_pins(&config_path),
+        Command::AuditSource {
+            url,
+            file,
+            dialect,
+            format,
+            id,
+            priority,
+            json,
+        } => audit_source_command(
+            &root,
+            &config_path,
+            url,
+            file,
+            &dialect,
+            &format,
+            &id,
+            priority,
+            json,
+        ),
     }
 }
 
@@ -1115,6 +1151,334 @@ fn resources_command(root: &Path, config_path: &Path) -> Result<()> {
         serde_json::to_string_pretty(&pipeline.admission.resource_decisions)?
     );
     Ok(())
+}
+
+fn parse_dialect_arg(value: &str) -> Result<model::Dialect> {
+    match value.to_ascii_lowercase().as_str() {
+        "ubo" => Ok(model::Dialect::Ubo),
+        "abp" => Ok(model::Dialect::Abp),
+        "adguard" => Ok(model::Dialect::Adguard),
+        "hosts" => Ok(model::Dialect::Hosts),
+        "auto" => Ok(model::Dialect::Auto),
+        other => {
+            anyhow::bail!("unknown dialect `{other}` (expected ubo, abp, adguard, hosts, auto)")
+        }
+    }
+}
+
+fn parse_format_arg(value: &str) -> Result<model::SourceFormat> {
+    match value.to_ascii_lowercase().as_str() {
+        "standard" => Ok(model::SourceFormat::Standard),
+        "hosts" => Ok(model::SourceFormat::Hosts),
+        other => anyhow::bail!("unknown format `{other}` (expected standard, hosts)"),
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn audit_source_command(
+    root: &Path,
+    config_path: &Path,
+    url: Option<String>,
+    file: Option<PathBuf>,
+    dialect: &str,
+    format: &str,
+    id: &str,
+    priority: i32,
+    json: bool,
+) -> Result<()> {
+    if url.is_some() == file.is_some() {
+        anyhow::bail!("provide exactly one of --url or --file");
+    }
+    let config = Config::load(config_path)?;
+    let dialect = parse_dialect_arg(dialect)?;
+    let format = parse_format_arg(format)?;
+    let (location, bytes) = match (url.as_deref(), file.as_deref()) {
+        (Some(url), None) => (url.to_string(), fetch::fetch_current(url)?),
+        (None, Some(file)) => (
+            format!("file://{}", file.display()),
+            fs::read(file).with_context(|| format!("failed to read {}", file.display()))?,
+        ),
+        _ => unreachable!(),
+    };
+    let audit = load_source_audit(
+        root,
+        &config,
+        &AuditSourceOptions {
+            location,
+            bytes: &bytes,
+            id,
+            priority,
+            dialect,
+            format,
+        },
+    )?;
+    if json {
+        println!("{}", serde_json::to_string_pretty(&audit)?);
+    } else {
+        print!("{}", source_audit_markdown(&audit));
+    }
+    Ok(())
+}
+
+struct AuditSourceOptions<'a> {
+    location: String,
+    bytes: &'a [u8],
+    id: &'a str,
+    priority: i32,
+    dialect: model::Dialect,
+    format: model::SourceFormat,
+}
+
+/// Builds the deterministic read-only audit without fetching includes or touching `dist/` or pins.
+fn load_source_audit(
+    root: &Path,
+    config: &Config,
+    options: &AuditSourceOptions<'_>,
+) -> Result<SourceAudit> {
+    let AuditSourceOptions {
+        location,
+        bytes,
+        id,
+        priority,
+        dialect,
+        format,
+    } = options;
+    let sha256 = sha256_hex(bytes);
+    let text = std::str::from_utf8(bytes).context("candidate source is not valid UTF-8")?;
+    // A dry-run must not resolve or fetch includes. Blank `!#include` lines while preserving
+    // line numbers, and report the tokens so pins can be reviewed before adding the source.
+    let mut include_tokens = BTreeSet::new();
+    let effective_text = text
+        .lines()
+        .map(|line| {
+            if let Some(token) = line.trim().strip_prefix("!#include") {
+                include_tokens.insert(token.trim().to_string());
+                String::new()
+            } else {
+                line.to_string()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let source = FetchedSource {
+        config: model::SourceConfig {
+            id: id.to_string(),
+            url: location.to_string(),
+            path: None,
+            sha256: Some(sha256.clone()),
+            include_sha256: BTreeMap::new(),
+            dialect: *dialect,
+            format: *format,
+            priority: *priority,
+            enabled: true,
+            trusted: false,
+            permissions: 0,
+            license: "read-only candidate audit".to_string(),
+            last_modified: None,
+        },
+        text: effective_text,
+        sha256: sha256.clone(),
+        final_url: location.to_string(),
+        includes: BTreeMap::new(),
+    };
+    let records = parse::parse_sources(&[source], root, config)?;
+    let admission = admit::admit(&records, config, root)?;
+    let audit = build_source_audit(
+        &records,
+        &admission,
+        &sha256,
+        *dialect,
+        *format,
+        *priority,
+        include_tokens,
+    );
+    Ok(audit)
+}
+
+#[derive(Debug, Clone, Serialize)]
+struct SourceAudit {
+    sha256: String,
+    dialect: String,
+    format: String,
+    priority: i32,
+    raw_lines: usize,
+    include_tokens: Vec<String>,
+    parsed: BTreeMap<String, usize>,
+    admitted: BTreeMap<String, usize>,
+    excluded_by_reason: BTreeMap<String, usize>,
+    cosmetic_tiers: BTreeMap<String, usize>,
+    index_classes: BTreeMap<String, usize>,
+    fallback_samples: Vec<String>,
+    excluded_samples: Vec<String>,
+    resource_decisions: BTreeMap<String, usize>,
+    warnings: Vec<String>,
+}
+
+fn bump(map: &mut BTreeMap<String, usize>, key: impl Into<String>) {
+    *map.entry(key.into()).or_default() += 1;
+}
+
+fn build_source_audit(
+    records: &[model::ParsedRecord],
+    admission: &AdmissionResultImpl,
+    sha256: &str,
+    dialect: model::Dialect,
+    format: model::SourceFormat,
+    priority: i32,
+    include_tokens: BTreeSet<String>,
+) -> SourceAudit {
+    let mut parsed = BTreeMap::new();
+    for record in records {
+        let key = match &record.outcome {
+            model::ParsedOutcome::Network(_) => "network",
+            model::ParsedOutcome::Cosmetic(_) => "cosmetic",
+            model::ParsedOutcome::Comment => "comment",
+            model::ParsedOutcome::Metadata => "metadata",
+            model::ParsedOutcome::Directive => "directive",
+            model::ParsedOutcome::Empty => "empty",
+            model::ParsedOutcome::Skipped { .. } => "skipped",
+            model::ParsedOutcome::Unsupported { reason, .. } => {
+                bump(&mut parsed, format!("unsupported_{}", reason.code()));
+                continue;
+            }
+        };
+        bump(&mut parsed, key);
+    }
+
+    let mut admitted = BTreeMap::new();
+    let mut cosmetic_tiers = BTreeMap::new();
+    let mut index_classes = BTreeMap::new();
+    let mut fallback_samples = Vec::new();
+    for rule in &admission.accepted {
+        match rule {
+            Rule::Network(network) => {
+                bump(&mut admitted, "network");
+                let class = engine_index_class(&network.text);
+                let key = match class {
+                    Some(class) => match class {
+                        EngineIndexClass::Fallback => "fallback",
+                        EngineIndexClass::RemoveParam => "remove_param",
+                        EngineIndexClass::ToDomains => "to_domains",
+                        EngineIndexClass::Domains => "domains",
+                        EngineIndexClass::Pattern => "pattern",
+                    },
+                    None => "unclassified",
+                };
+                bump(&mut index_classes, key);
+                if class == Some(EngineIndexClass::Fallback) && fallback_samples.len() < 10 {
+                    fallback_samples.push(network.text.clone());
+                }
+            }
+            Rule::Cosmetic(cosmetic) => {
+                bump(&mut admitted, "cosmetic");
+                let tier = match &cosmetic.payload {
+                    model::CosmeticPayload::NativeCss(_) => "native_css",
+                    model::CosmeticPayload::LightProcedural { .. } => "light_procedural",
+                    model::CosmeticPayload::SlowProcedural(_) => "slow_procedural",
+                    model::CosmeticPayload::VettedScriptlet { .. } => "vetted_scriptlet",
+                };
+                bump(&mut cosmetic_tiers, tier);
+            }
+        }
+    }
+
+    let mut excluded_by_reason = BTreeMap::new();
+    let mut excluded_samples = Vec::new();
+    for record in &admission.excluded {
+        bump(&mut excluded_by_reason, record.reason.code());
+        if excluded_samples.len() < 10 {
+            excluded_samples.push(format!("{} | {}", record.reason.code(), record.text));
+        }
+    }
+    let mut resource_decisions = BTreeMap::new();
+    for decision in &admission.resource_decisions {
+        bump(&mut resource_decisions, &decision.decision);
+    }
+
+    let mut warnings = Vec::new();
+    if !include_tokens.is_empty() {
+        warnings.push(format!(
+            "candidate uses !#include ({}) which the read-only dry-run does not resolve; \
+             pin includes before adding this source",
+            include_tokens
+                .iter()
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+
+    SourceAudit {
+        sha256: sha256.to_string(),
+        dialect: dialect.as_str().to_string(),
+        format: match format {
+            model::SourceFormat::Standard => "standard",
+            model::SourceFormat::Hosts => "hosts",
+        }
+        .to_string(),
+        priority,
+        raw_lines: records.len(),
+        include_tokens: include_tokens.into_iter().collect(),
+        parsed,
+        admitted,
+        excluded_by_reason,
+        cosmetic_tiers,
+        index_classes,
+        fallback_samples,
+        excluded_samples,
+        resource_decisions,
+        warnings,
+    }
+}
+
+fn source_audit_markdown(audit: &SourceAudit) -> String {
+    let mut out = String::new();
+    out.push_str("# Rustward source audit (dry-run)\n\n");
+    out.push_str(&format!("- sha256 pin candidate: `{}`\n", audit.sha256));
+    out.push_str(&format!(
+        "- dialect: `{}`, format: `{}`, priority: `{}`\n",
+        audit.dialect, audit.format, audit.priority
+    ));
+    out.push_str(&format!("- raw lines evaluated: `{}`\n", audit.raw_lines));
+
+    for (title, map) in [
+        ("Parsed outcomes", &audit.parsed),
+        ("Admitted rules", &audit.admitted),
+        ("Exclusions by reason", &audit.excluded_by_reason),
+        ("Cosmetic tiers", &audit.cosmetic_tiers),
+        ("Native index classes", &audit.index_classes),
+        ("Resource decisions", &audit.resource_decisions),
+    ] {
+        out.push_str(&format!("\n## {title}\n\n"));
+        if map.is_empty() {
+            out.push_str("(none)\n");
+            continue;
+        }
+        out.push_str("| Key | Count |\n| --- | ---: |\n");
+        for (key, count) in map {
+            out.push_str(&format!("| `{key}` | `{count}` |\n"));
+        }
+    }
+
+    if !audit.fallback_samples.is_empty() {
+        out.push_str("\n## Index fallback samples\n\n");
+        for sample in &audit.fallback_samples {
+            out.push_str(&format!("- `{sample}`\n"));
+        }
+    }
+    if !audit.excluded_samples.is_empty() {
+        out.push_str("\n## Exclusion samples\n\n");
+        for sample in &audit.excluded_samples {
+            out.push_str(&format!("- `{sample}`\n"));
+        }
+    }
+    if !audit.warnings.is_empty() {
+        out.push_str("\n## Warnings\n\n");
+        for warning in &audit.warnings {
+            out.push_str(&format!("- {warning}\n"));
+        }
+    }
+    out
 }
 
 fn update_pins(config_path: &Path) -> Result<()> {
@@ -2132,5 +2496,34 @@ mod tests {
         assert!(first.contains("| `ag-tracking` | `540120` |"));
         assert!(first.contains("census: pattern ``, domains ``, to_domains ``, remove_param ``, plain `$image` host enumerations `404727`"));
         assert!(first.contains("zero-receipt families: `type_union`"));
+    }
+
+    #[test]
+    fn audit_source_dry_run_reports_admission_without_resolving_includes() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let config = Config::load(&root.join("config/sources.toml")).unwrap();
+        let fixture = root.join("tests/fixtures/audit-candidate.txt");
+        let bytes = fs::read(&fixture).unwrap();
+        let audit = load_source_audit(
+            &root,
+            &config,
+            &AuditSourceOptions {
+                location: format!("file://{}", fixture.display()),
+                bytes: &bytes,
+                id: "candidate",
+                priority: 50,
+                dialect: model::Dialect::Ubo,
+                format: model::SourceFormat::Standard,
+            },
+        )
+        .unwrap();
+        assert_eq!(audit.sha256, sha256_hex(&bytes));
+        assert_eq!(audit.parsed.get("network"), Some(&3));
+        assert_eq!(audit.admitted.get("network"), Some(&2));
+        assert_eq!(audit.excluded_by_reason.get("REGEX"), Some(&1));
+        assert_eq!(audit.excluded_by_reason.get("DETECTABLE_FORMAT"), Some(&1));
+        assert_eq!(audit.include_tokens, vec!["https://example.org/other.txt"]);
+        assert_eq!(audit.warnings.len(), 1);
+        assert!(!source_audit_markdown(&audit).contains("## Index fallback samples"));
     }
 }

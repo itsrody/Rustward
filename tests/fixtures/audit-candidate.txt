@@ -1,0 +1,7 @@
+! Title: Candidate probe
+||ads.example^
+||tracker.example^$third-party
+/ads-banner-[0-9]+/$image
+example.com##.ad-banner
+example.com##+js(set-constant, foo, true)
+!#include https://example.org/other.txt

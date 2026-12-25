@@ -48,6 +48,22 @@
       "etag": "\"977674a2090ccfa6346d0da542fee94b\"",
       "last_modified": "Fri, 25 Dec 2026 08:51:09 GMT"
     },
+    "ag-url-tracking": {
+      "url": "https://filters.adtidy.org/extension/ublock/filters/17_optimized.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/a34d93f12697d04b7f366cdf78149d6d01a0d47aad3aeedd000710f82d1a6c7d",
+      "sha256": "a34d93f12697d04b7f366cdf78149d6d01a0d47aad3aeedd000710f82d1a6c7d",
+      "bytes": 109713,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 95,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "AdGuard URL Tracking; see upstream ! Title/! Description metadata",
+      "etag": "\"4d4ac901be0964f4038ccf50231b1e72\"",
+      "last_modified": "Fri, 25 Dec 2026 08:50:59 GMT"
+    },
     "dan-pollock-hosts": {
       "url": "https://someonewhocares.org/hosts/hosts",
       "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/1461fd000984774e6aa6e094600982f26897d62991e0dfec9ab0a43a53ca038d",
@@ -114,9 +130,9 @@
     },
     "oisd-big": {
       "url": "https://big.oisd.nl/",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/434f9f92f5c9f777ffa9c9861cfa5b82e16537153cb1e2ab5d64e9960fccd3ff",
-      "sha256": "434f9f92f5c9f777ffa9c9861cfa5b82e16537153cb1e2ab5d64e9960fccd3ff",
-      "bytes": 4908131,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/e9a48a6a73f51ac343550972a2414b6fe1878ada6a5b221ccfcdcdaff85234b6",
+      "sha256": "e9a48a6a73f51ac343550972a2414b6fe1878ada6a5b221ccfcdcdaff85234b6",
+      "bytes": 4909330,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "abp",
       "format": "standard",
@@ -125,8 +141,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "oisd big; GPL-3.0 (https://github.com/sjhgvr/oisd/blob/main/LICENSE)",
-      "etag": "\"6b2e2507-4ae463\"",
-      "last_modified": "Fri, 25 Dec 2026 08:10:47 GMT"
+      "etag": "\"6b2e409b-4ae912\"",
+      "last_modified": "Fri, 25 Dec 2026 10:08:27 GMT"
     },
     "peter-lowe-hosts": {
       "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext",
@@ -332,6 +348,7 @@
     "ag-annoyances": {},
     "ag-base": {},
     "ag-tracking": {},
+    "ag-url-tracking": {},
     "dan-pollock-hosts": {},
     "easyprivacy": {},
     "fanboy-annoyances": {},

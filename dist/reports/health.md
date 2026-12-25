@@ -1,6 +1,6 @@
 # Rustward rule health
 
-- build id: `e8968c1bddc2cf622865d7115405257a72a723dee67ff6f0f3dcb1b36e260ec8`
+- build id: `7fb355b464bb549f9e05925f9c866f8ec80f614df7d296c4c07534333af6a72d`
 - engine pin: `=0.13.7`
 
 ## Publish gates
@@ -20,17 +20,17 @@
 
 | Probe | Exercised | Total |
 | --- | ---: | ---: |
-| network rules | `249943` | `907694` |
-| rewrite receipts | `60872` | `64020` |
+| network rules | `249944` | `907831` |
+| rewrite receipts | `60857` | `64081` |
 | cosmetic hosts | `2048` | `43748` |
 | total cases | `500000` | — |
 
 ## Index health
 
-- emitted network rules: `850638`; distinct token buckets: `685298`; largest bucket: `69`
-- bucket sizes: 1 → `609603`, 2–4 → `64041`, 5–16 → `11288`, 17+ → `366`
-- native index classes: single_domain `3442`, pattern_token `846750`, remove_param `426`, multi_domain `19`, to_domain `1`, optimizer_fused `0`, fallback `0` (`0` allowlisted)
-- census: pattern `846750`, domains `3461`, to_domains `1`, remove_param `426`, plain `$image` host enumerations `404411`, `$to=` broad-only `14`, negative-only `79`
+- emitted network rules: `850770`; distinct token buckets: `685350`; largest bucket: `69`
+- bucket sizes: 1 → `609635`, 2–4 → `64060`, 5–16 → `11289`, 17+ → `366`
+- native index classes: single_domain `3456`, pattern_token `846825`, remove_param `469`, multi_domain `19`, to_domain `1`, optimizer_fused `0`, fallback `0` (`0` allowlisted)
+- census: pattern `846825`, domains `3475`, to_domains `1`, remove_param `469`, plain `$image` host enumerations `404411`, `$to=` broad-only `14`, negative-only `79`
 
 Largest token buckets (engine hash → filters):
 
@@ -40,12 +40,12 @@ Largest token buckets (engine hash → filters):
 | `409590361198618372` | `55` |
 | `15079471654539309368` | `46` |
 | `10704866345399413568` | `44` |
+| `10725157707449831131` | `38` |
 | `1297663995991446722` | `37` |
 | `5569953039464453881` | `36` |
-| `10725157707449831131` | `36` |
 | `12991495896069176398` | `36` |
+| `12945568846639626905` | `35` |
 | `14559643981168687497` | `35` |
-| `1008296413597696130` | `34` |
 
 ## Rewrite health
 
@@ -57,10 +57,10 @@ Largest token buckets (engine hash → filters):
 | `exception_domain_union` | `228` | `1585` | `71618` |
 | `exception_mask_subsumption` | `22` | `22` | `1188` |
 | `exception_type_union` | `0` | `0` | `0` |
-| `hostname_subsumption` | `51412` | `51412` | `1262469` |
+| `hostname_subsumption` | `51416` | `51416` | `1262628` |
 | `index_efficiency` | `14` | `14` | `342` |
-| `mask_subsumption` | `1749` | `1749` | `36185` |
-| `network_canonicalization` | `8712` | `0` | `0` |
+| `mask_subsumption` | `1750` | `1750` | `36226` |
+| `network_canonicalization` | `8768` | `0` | `0` |
 | `pattern_subsumption` | `1581` | `1581` | `61444` |
 | `to_domain_union` | `0` | `0` | `0` |
 | `type_union` | `3` | `3` | `73` |
@@ -72,10 +72,10 @@ Largest token buckets (engine hash → filters):
 | Reason | Count |
 | --- | ---: |
 | `DETECTABLE_FORMAT` | `28717` |
-| `REGEX` | `7952` |
+| `REGEX` | `8189` |
 | `ACTION_OPERATOR` | `6360` |
-| `PARSE_ERROR` | `1603` |
-| `SEMANTIC_GAP_POLICY` | `468` |
+| `PARSE_ERROR` | `1807` |
+| `SEMANTIC_GAP_POLICY` | `475` |
 | `BATCH_EXCLUDED` | `421` |
 | `UNSUPPORTED_SYNTAX` | `377` |
 | `BADFILTER_RESOLVED` | `304` |
@@ -90,8 +90,8 @@ Largest token buckets (engine hash → filters):
 
 | Reason | Count |
 | --- | ---: |
-| `DUPLICATE_EXACT` | `95252` |
-| `DUPLICATE_SEMANTIC` | `15393` |
+| `DUPLICATE_EXACT` | `97488` |
+| `DUPLICATE_SEMANTIC` | `15396` |
 
 ## Source contributions
 
@@ -100,29 +100,30 @@ Largest token buckets (engine hash → filters):
 | `ag-annoyances` | `23837` |
 | `ag-base` | `33540` |
 | `ag-tracking` | `540157` |
+| `ag-url-tracking` | `2314` |
 | `dan-pollock-hosts` | `17` |
 | `easyprivacy` | `4410` |
 | `fanboy-annoyances` | `9122` |
 | `malicious-url` | `24510` |
-| `oisd-big` | `156098` |
+| `oisd-big` | `156154` |
 | `peter-lowe-hosts` | `19` |
 | `phishing-url` | `37662` |
 | `scam-blocklist` | `888` |
 | `stevenblack-fakenews-gambling` | `50380` |
 | `ubo-annoyances-cookies` | `137` |
-| `ubo-annoyances-min` | `670` |
+| `ubo-annoyances-min` | `668` |
 | `ubo-badware` | `3820` |
 | `ubo-badware-min` | `1` |
 | `ubo-filters-min` | `9715` |
-| `ubo-privacy-min` | `839` |
-| `ubo-privacy-removeparam` | `2204` |
+| `ubo-privacy-min` | `718` |
+| `ubo-privacy-removeparam` | `89` |
 | `ubo-quick-fixes` | `116` |
 | `ubo-unbreak` | `1387` |
 
 ## Performance and compression ceiling
 
-- flatbuffer bytes: admitted `50723253`, candidate `48154645` (opt `-5.0640%`, noopt `-5.0640%`)
-- engine build ms: `-5.1485%`; match QPS: `-6.2758%`; emit order: `compiler-friendly-v1`
+- flatbuffer bytes: admitted `50729973`, candidate `48161061` (opt `-5.0639%`, noopt `-5.0639%`)
+- engine build ms: `-7.4468%`; match QPS: `-4.3605%`; emit order: `compiler-friendly-v1`
 - enumerated plain `$image` hostname rules dominate the remaining index and cannot be
 collapsed without regex/wildcard widening, which the native/indexable contract forbids
 (see `docs/QUALITY_BACKLOG.md` item 9).

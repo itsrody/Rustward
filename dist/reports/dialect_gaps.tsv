@@ -9891,6 +9891,13 @@ ag-annoyances	33846	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nest
 ag-annoyances	33852	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
 ag-annoyances	33869	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-annoyances	33877	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ag-url-tracking	1886	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-url-tracking	2180	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-url-tracking	2351	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-url-tracking	2352	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-url-tracking	2428	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-url-tracking	2429	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ag-url-tracking	2430	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 easyprivacy	5849	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
 easyprivacy	9877	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 easyprivacy	9878	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification

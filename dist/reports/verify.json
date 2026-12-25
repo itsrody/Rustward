@@ -5,18 +5,18 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 907694,
-    "network_rules_probed": 249943,
-    "rewrite_receipts_total": 64020,
-    "rewrite_receipts_exercised": 60872,
+    "network_rules_total": 907831,
+    "network_rules_probed": 249944,
+    "rewrite_receipts_total": 64081,
+    "rewrite_receipts_exercised": 60857,
     "cosmetic_hosts_total": 43748,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 850638,
-    "single_domain": 3442,
-    "pattern_token": 846750,
-    "remove_param": 426,
+    "rules": 850770,
+    "single_domain": 3456,
+    "pattern_token": 846825,
+    "remove_param": 469,
     "multi_domain": 19,
     "to_domain": 1,
     "optimizer_fused": 0,
@@ -24,11 +24,11 @@
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 685298,
+    "distinct_token_buckets": 685350,
     "max_token_bucket": 69,
-    "buckets_size_1": 609603,
-    "buckets_size_2_4": 64041,
-    "buckets_size_5_16": 11288,
+    "buckets_size_1": 609635,
+    "buckets_size_2_4": 64060,
+    "buckets_size_5_16": 11289,
     "buckets_size_17_plus": 366,
     "fallback_samples": [],
     "top_token_buckets": [
@@ -49,6 +49,10 @@
         "filters": 44
       },
       {
+        "token_hash": 10725157707449831131,
+        "filters": 38
+      },
+      {
         "token_hash": 1297663995991446722,
         "filters": 37
       },
@@ -57,20 +61,16 @@
         "filters": 36
       },
       {
-        "token_hash": 10725157707449831131,
-        "filters": 36
-      },
-      {
         "token_hash": 12991495896069176398,
         "filters": 36
       },
       {
-        "token_hash": 14559643981168687497,
+        "token_hash": 12945568846639626905,
         "filters": 35
       },
       {
-        "token_hash": 1008296413597696130,
-        "filters": 34
+        "token_hash": 14559643981168687497,
+        "filters": 35
       }
     ]
   },

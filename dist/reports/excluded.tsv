@@ -19495,6 +19495,454 @@ ag-annoyances	33877	ubo	BATCH_EXCLUDED	nested_procedural	gellerreport.com##.widg
 ag-annoyances	33888	ubo	ACTION_OPERATOR	DOM action operators are excluded	themoscowtimes.com##body:style(overflow: auto !important;)
 ag-annoyances	33889	ubo	ACTION_OPERATOR	DOM action operators are excluded	themoscowtimes.com##.contribute-popup:style(display: none !important;)
 ag-annoyances	33890	ubo	ACTION_OPERATOR	DOM action operators are excluded	hromadske.ua##body:style(overflow: visible !important;)
+ag-url-tracking	10	ubo	PARSE_ERROR	network filter error: unrecognised option	$removeparam=/^weekend-reading-link-\d{6}$/
+ag-url-tracking	80	ubo	REGEX	regex rules are not fast-native	/?affijet-click=$removeparam
+ag-url-tracking	89	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$removeparam=/^at_custom/
+ag-url-tracking	124	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$removeparam=/^cm_mmc/
+ag-url-tracking	127	ubo	REGEX	regex rules are not fast-native	rtkcid=*&clickid=$removeparam=clickid
+ag-url-tracking	135	ubo	REGEX	regex rules are not fast-native	^z=*&var=$removeparam=var
+ag-url-tracking	140	ubo	PARSE_ERROR	network filter error: empty removeparam	click_id=*_branch_referrer=$removeparam
+ag-url-tracking	148	ubo	PARSE_ERROR	network filter error: empty removeparam	?uclick=*&uclickhash=$removeparam
+ag-url-tracking	149	ubo	REGEX	regex rules are not fast-native	/?uclick=*;uclickhash=$removeparam
+ag-url-tracking	150	ubo	PARSE_ERROR	network filter error: empty removeparam	&uclick=*&uclickhash=$removeparam
+ag-url-tracking	151	ubo	REGEX	regex rules are not fast-native	/?r=dir&zoneid=$removeparam
+ag-url-tracking	152	ubo	REGEX	regex rules are not fast-native	/?rb=*&zoneid=$removeparam
+ag-url-tracking	179	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$removeparam=/referrer=appmetrica_tracking_id/
+ag-url-tracking	180	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$removeparam=referrer=appmetrica_tracking_id
+ag-url-tracking	185	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$removeparam=/^__s=[A-Za-z0-9]{6\,}/,domain=~univis.uni-erlangen.de|~univis.uni-bamberg.de|~univis.uni-luebeck.de|~univis.uni-kiel.de|~univis.th-koeln.de
+ag-url-tracking	404	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||bloomberg.com^$removeparam=amp;utm_medium
+ag-url-tracking	405	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||bloomberg.com^$removeparam=amp;utm_campaign
+ag-url-tracking	565	ubo	PARSE_ERROR	network filter error: empty removeparam	||777casino.top^$removeparam
+ag-url-tracking	566	ubo	PARSE_ERROR	network filter error: empty removeparam	||uatracer.link^$removeparam
+ag-url-tracking	567	ubo	PARSE_ERROR	network filter error: empty removeparam	||blogostoks.com$removeparam
+ag-url-tracking	647	ubo	PARSE_ERROR	network filter error: empty removeparam	||browsec-uninstall.s3-website.eu-central-1.amazonaws.com^$removeparam
+ag-url-tracking	724	ubo	PARSE_ERROR	network filter error: unrecognised option	||ad.doubleclick.net/ddm/clk/$removeparam=/^\\$ja=/
+ag-url-tracking	725	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||ad.doubleclick.net/ddm/clk/$removeparam=/^utm_custom\d+/
+ag-url-tracking	731	ubo	REGEX	regex rules are not fast-native	||notebooklm.google.*$removeparam=icid
+ag-url-tracking	732	ubo	REGEX	regex rules are not fast-native	||notebooklm.google.*$removeparam=original_referer
+ag-url-tracking	747	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||steiledema.boxnow.gr^$removeparam=/^lkws_/
+ag-url-tracking	748	ubo	PARSE_ERROR	network filter error: empty removeparam	||casino.ua/short-register/$removeparam
+ag-url-tracking	769	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||fnnews.com^$removeparam=response.session
+ag-url-tracking	770	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||fnnews.com^$removeparam=response.id
+ag-url-tracking	777	ubo	PARSE_ERROR	network filter error: empty removeparam	||ref.digital.pumb.ua^$removeparam
+ag-url-tracking	785	ubo	REGEX	regex rules are not fast-native	||clubi.cc/*?t=$removeparam=t
+ag-url-tracking	786	ubo	REGEX	regex rules are not fast-native	||clubi.cc/*?t=$removeparam=s
+ag-url-tracking	787	ubo	REGEX	regex rules are not fast-native	||clubi.cc/*?t=$removeparam=c
+ag-url-tracking	788	ubo	REGEX	regex rules are not fast-native	*$removeparam=channable,domain=easynotebooks.de|notebook.de
+ag-url-tracking	789	ubo	REGEX	regex rules are not fast-native	*$removeparam=sPartner,domain=easynotebooks.de|notebook.de
+ag-url-tracking	809	ubo	PARSE_ERROR	network filter error: empty removeparam	||buydomains.com/lander/*?domain=$removeparam
+ag-url-tracking	817	ubo	REGEX	regex rules are not fast-native	||duckduckgo.com/?q=*&t=$document,removeparam=t
+ag-url-tracking	818	ubo	REGEX	regex rules are not fast-native	||duckduckgo.com/?t=*&q=$document,removeparam=t
+ag-url-tracking	823	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||duckduckgo.com^$removeparam=/^experiment_/
+ag-url-tracking	830	ubo	REGEX	regex rules are not fast-native	*$removeparam=siteNo,domain=m-emart.ssg.com|emart.ssg.com
+ag-url-tracking	831	ubo	REGEX	regex rules are not fast-native	*$removeparam=ckwhere,domain=m-emart.ssg.com|emart.ssg.com
+ag-url-tracking	832	ubo	REGEX	regex rules are not fast-native	*$removeparam=appPopYn,domain=m-emart.ssg.com|emart.ssg.com
+ag-url-tracking	833	ubo	REGEX	regex rules are not fast-native	*$removeparam=service_id,domain=m-emart.ssg.com|emart.ssg.com
+ag-url-tracking	838	ubo	REGEX	regex rules are not fast-native	://youtube.com/@*?si=$removeparam=si
+ag-url-tracking	897	ubo	PARSE_ERROR	network filter error: empty removeparam	||d.ghostery.com^$removeparam
+ag-url-tracking	904	ubo	REGEX	regex rules are not fast-native	||practicum.yandex.*$removeparam=from
+ag-url-tracking	942	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_user
+ag-url-tracking	943	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_thread_id
+ag-url-tracking	944	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_outlook_origin
+ag-url-tracking	945	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_notif_id
+ag-url-tracking	946	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_network
+ag-url-tracking	947	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_event
+ag-url-tracking	948	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_email_type
+ag-url-tracking	949	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=trk_ecs_etag
+ag-url-tracking	950	ubo	REGEX	regex rules are not fast-native	||engage.cloud.microsoft/main/*thread$removeparam=allow_app_redirect
+ag-url-tracking	987	ubo	REGEX	regex rules are not fast-native	||luna.amazon.*^$removeparam=ingress
+ag-url-tracking	988	ubo	REGEX	regex rules are not fast-native	||luna.amazon.*^$removeparam=ref
+ag-url-tracking	989	ubo	REGEX	regex rules are not fast-native	||luna.amazon.*^$removeparam=yTwchPos
+ag-url-tracking	1017	ubo	REGEX	regex rules are not fast-native	||metro.*$removeparam=cnxclid
+ag-url-tracking	1019	ubo	REGEX	regex rules are not fast-native	||luisaviaroma.com/*/p$removeparam=lvrid
+ag-url-tracking	1067	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||americanas.com.br^$removeparam=DCSext.recom
+ag-url-tracking	1116	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||reddit.com^$removeparam=%243p
+ag-url-tracking	1117	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||reddit.com^$removeparam=%24deep_link
+ag-url-tracking	1136	ubo	PARSE_ERROR	network filter error: empty removeparam	||keepstreams.jp/thanks-for-using-$removeparam
+ag-url-tracking	1149	ubo	REGEX	regex rules are not fast-native	*$removeparam=from,domain=rbc.ru|rbclifemedia.ru
+ag-url-tracking	1167	ubo	REGEX	regex rules are not fast-native	||camp-fire.jp/projects/*/view$removeparam=list
+ag-url-tracking	1210	ubo	REGEX	regex rules are not fast-native	||audible.*/series/$removeparam=ref
+ag-url-tracking	1211	ubo	REGEX	regex rules are not fast-native	||audible.*/library/$removeparam=ref
+ag-url-tracking	1218	ubo	REGEX	regex rules are not fast-native	||go.xliirdr.com/?*&targetDomain=$removeparam=p
+ag-url-tracking	1219	ubo	REGEX	regex rules are not fast-native	||go.xliirdr.com/?*&targetDomain=$removeparam=userId
+ag-url-tracking	1220	ubo	REGEX	regex rules are not fast-native	||go.xliirdr.com/?*&targetDomain=$removeparam=campaignId
+ag-url-tracking	1234	ubo	PARSE_ERROR	network filter error: empty removeparam	||hoyoverse.com/branding$removeparam
+ag-url-tracking	1272	ubo	PARSE_ERROR	network filter error: empty removeparam	||videoproc.com/*install/$removeparam
+ag-url-tracking	1287	ubo	PARSE_ERROR	network filter error: empty removeparam	||plarium.com/landings/$removeparam
+ag-url-tracking	1334	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-id
+ag-url-tracking	1335	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_browse_type
+ag-url-tracking	1336	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_category_id
+ag-url-tracking	1337	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_page_type
+ag-url-tracking	1338	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_request_id
+ag-url-tracking	1339	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_search_query
+ag-url-tracking	1340	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_search_query_source
+ag-url-tracking	1341	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_sort_by
+ag-url-tracking	1342	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-referrer_source
+ag-url-tracking	1343	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-source
+ag-url-tracking	1344	ubo	REGEX	regex rules are not fast-native	||carousell.*$removeparam=t-tap_index
+ag-url-tracking	1352	ubo	PARSE_ERROR	network filter error: empty removeparam	||trck.wargaming.net^$removeparam
+ag-url-tracking	1353	ubo	PARSE_ERROR	network filter error: empty removeparam	||join.worldoftanks.eu^$removeparam
+ag-url-tracking	1385	ubo	REGEX	regex rules are not fast-native	||plus.yandex.*^$removeparam=source
+ag-url-tracking	1386	ubo	REGEX	regex rules are not fast-native	||plus.yandex.*^$removeparam=state
+ag-url-tracking	1387	ubo	REGEX	regex rules are not fast-native	||plus.yandex.*^$removeparam=origin
+ag-url-tracking	1416	ubo	REGEX	regex rules are not fast-native	||slickdeals.net/*&sdpid=$removeparam=sdpid
+ag-url-tracking	1417	ubo	REGEX	regex rules are not fast-native	||slickdeals.net/*&sdfid=$removeparam=sdfid
+ag-url-tracking	1418	ubo	REGEX	regex rules are not fast-native	||slickdeals.net/*&sdtrk=$removeparam=sdtrk
+ag-url-tracking	1427	ubo	REGEX	regex rules are not fast-native	||stacksocial.com/*/*&partnerid=$removeparam=partnerid
+ag-url-tracking	1476	ubo	REGEX	regex rules are not fast-native	||stvkr.com/v*/click-$removeparam=sa
+ag-url-tracking	1477	ubo	REGEX	regex rules are not fast-native	||stvkr.com/v*/click-$removeparam=rfr
+ag-url-tracking	1478	ubo	REGEX	regex rules are not fast-native	||stvkr.com/v*/click-$removeparam=widht
+ag-url-tracking	1479	ubo	REGEX	regex rules are not fast-native	||stvkr.com/v*/click-$removeparam=height
+ag-url-tracking	1480	ubo	REGEX	regex rules are not fast-native	||stvkr.com/v*/click-$removeparam=timezone
+ag-url-tracking	1493	ubo	REGEX	regex rules are not fast-native	||streamfab.*^$removeparam=_csrc_
+ag-url-tracking	1494	ubo	REGEX	regex rules are not fast-native	||streamfab.*^$removeparam=_cus_
+ag-url-tracking	1495	ubo	REGEX	regex rules are not fast-native	||streamfab.*^$removeparam=_cut_
+ag-url-tracking	1496	ubo	REGEX	regex rules are not fast-native	||streamfab.*^$removeparam=c_ad
+ag-url-tracking	1497	ubo	REGEX	regex rules are not fast-native	||streamfab.*^$removeparam=client_t
+ag-url-tracking	1498	ubo	REGEX	regex rules are not fast-native	||streamfab.*^$removeparam=client_m
+ag-url-tracking	1502	ubo	REGEX	regex rules are not fast-native	*$removeparam=t-src,domain=tutanota.com|tuta.com
+ag-url-tracking	1504	ubo	REGEX	regex rules are not fast-native	||t.adcell.com/*?$removeparam=subId
+ag-url-tracking	1541	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	mailchimp.com$removeparam=amp%3Butm_medium
+ag-url-tracking	1542	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	mailchimp.com$removeparam=amp%3Butm_campaign
+ag-url-tracking	1543	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	mailchimp.com$removeparam=amp%3Baid
+ag-url-tracking	1544	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	mailchimp.com$removeparam=amp%3Bafl
+ag-url-tracking	1552	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.com^$removeparam=amp;utm_campaign
+ag-url-tracking	1553	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.com^$removeparam=amp;utm_medium
+ag-url-tracking	1554	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.com^$removeparam=amp;utm_source
+ag-url-tracking	1555	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.zendesk.com^$removeparam=amp%3Btrk
+ag-url-tracking	1556	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.zendesk.com^$removeparam=amp%3Btoken
+ag-url-tracking	1557	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.zendesk.com^$removeparam=amp%3Butm_campaign
+ag-url-tracking	1558	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.zendesk.com^$removeparam=amp%3Butm_source
+ag-url-tracking	1559	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wetransfer.zendesk.com^$removeparam=amp%3Butm_medium
+ag-url-tracking	1628	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||middleware.p7s1.io/galileo/v1/tracking?device=*&country=*&path=$removeparam=/^(device|country|path)=/,xhr
+ag-url-tracking	1662	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||sciencedirect.com/*?via%3D$removeparam=/^via%3D/
+ag-url-tracking	1736	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||d.odsyms15.com/click$removeparam=ext.referrer
+ag-url-tracking	1737	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||d.odsyms15.com/click$removeparam=uid.p
+ag-url-tracking	1758	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||glami.cz^$removeparam=/ga[ct]id/
+ag-url-tracking	1794	ubo	REGEX	regex rules are not fast-native	||tiktok.com/@*/video/*$removeparam=is_from_webapp
+ag-url-tracking	1795	ubo	REGEX	regex rules are not fast-native	||tiktok.com/@*/video/*$removeparam=sender_device
+ag-url-tracking	1798	ubo	REGEX	regex rules are not fast-native	||tiktok.com/@*/video/*$removeparam=q
+ag-url-tracking	1799	ubo	REGEX	regex rules are not fast-native	||ads.tiktok.com/*/signup$removeparam=_source_
+ag-url-tracking	1800	ubo	REGEX	regex rules are not fast-native	||ads.tiktok.com/*/signup$removeparam=cacheSDK
+ag-url-tracking	1801	ubo	REGEX	regex rules are not fast-native	||ads.tiktok.com/*/signup$removeparam=region
+ag-url-tracking	1802	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||voicy.jp^$removeparam=share.ref
+ag-url-tracking	1803	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||chaturbate.com^$removeparam=/tour|campaign/,~3p
+ag-url-tracking	1811	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||megaknihy.cz^$removeparam=/param[0-9]{1}|utm_si|matchtype|device|creative|keyword|placement|adposition|campaignid|adgroupid|feeditemid|targetid|loc_|searchtype|network|search_pos|cat_pos|block|position/
+ag-url-tracking	1816	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||n11.com^$removeparam=/pfx|adj/
+ag-url-tracking	1841	ubo	PARSE_ERROR	network filter error: empty removeparam	||promo.korabli.su^$removeparam
+ag-url-tracking	1848	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||app.adjust.com^$removeparam=/^event_callback_/
+ag-url-tracking	1875	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wiley.com^$removeparam=/elq/
+ag-url-tracking	1876	ubo	REGEX	regex rules are not fast-native	||thumbs4.redgifs.com/*&for=$removeparam=for
+ag-url-tracking	1877	ubo	REGEX	regex rules are not fast-native	||thumbs4.redgifs.com/*&for=$image,removeparam=for
+ag-url-tracking	1886	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=clid,domain=adguard-vpn.*|adguardvpn-help.*
+ag-url-tracking	1891	ubo	PARSE_ERROR	network filter error: empty removeparam	||dzen.ru/api/*/launcher/stats/$image,xhr,removeparam
+ag-url-tracking	1907	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||store.udiscovermusic.com^$removeparam=/utm_/
+ag-url-tracking	1908	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||hktvmall.com/yuicombo?$script,removeparam=/_ui\/shared\/common\/js\/analytics\/with-intersection-track.js/
+ag-url-tracking	1909	ubo	PARSE_ERROR	network filter error: empty removeparam	||go.xlivrdr.com^$removeparam
+ag-url-tracking	1918	ubo	REGEX	regex rules are not fast-native	*$domain=fic.fan|fanfictionero.com|ficmania.com|ficbook.net,removeparam=premiumVisit
+ag-url-tracking	1919	ubo	PARSE_ERROR	network filter error: empty removeparam	||go.tscprts.com^$removeparam
+ag-url-tracking	1961	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||revolut.com^$removeparam=%7Ecampaign_id
+ag-url-tracking	1962	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||revolut.com^$removeparam=%7Eclick_id
+ag-url-tracking	1964	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||revolut.com^$removeparam=%7Esecondary_publisher
+ag-url-tracking	1965	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||revolut.com^$removeparam=%243p
+ag-url-tracking	1987	ubo	PARSE_ERROR	network filter error: empty removeparam	||mkaff.com/landings/$removeparam
+ag-url-tracking	1998	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||trib.al$removeparam=c[0]
+ag-url-tracking	2000	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$removeparam=/utm_partner_id|frommail/,domain=mail.ru|sportmail.ru
+ag-url-tracking	2001	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||pulse.mail.ru^$removeparam=/^(udid|DeviceID|ver|appbuild|vendor|model|device_name|device_type|instanceid|device_year|connection_class|appsflyerid)/
+ag-url-tracking	2007	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||use.typekit.net^$font,removeparam=~/^(primer|subset_id)=/,domain=~fonts.adobe.com
+ag-url-tracking	2008	ubo	PARSE_ERROR	network filter error: empty removeparam	||p.typekit.net^$stylesheet,removeparam
+ag-url-tracking	2009	ubo	REGEX	regex rules are not fast-native	||qcplay.co.jp/?shortlink=*&c=$removeparam=c
+ag-url-tracking	2037	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||zalando.$removeparam=/^cd\d+/
+ag-url-tracking	2061	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||microsoft.msafflnk.net^$removeparam=/^subid/
+ag-url-tracking	2066	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||go.mysku.ru^$removeparam=~r
+ag-url-tracking	2087	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	$domain=atlanticcouncil.org|digikey.com,removeparam=/^mkt_tok/
+ag-url-tracking	2121	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||editor.flixier.com^$removeparam=/fx_(source|medium|campaign)/
+ag-url-tracking	2123	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||github.com/signup$removeparam=/^ref_/
+ag-url-tracking	2125	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||api.cxense.com^$removeparam=/^cx_/
+ag-url-tracking	2126	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||api.cxense.com^$removeparam=/^pickup_list_click/
+ag-url-tracking	2171	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||data.alexa.com/data/$xhr,removeparam=/cdt|ref/
+ag-url-tracking	2180	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=aid,domain=adguard-vpn.*|adguard-dns.io|adguard.com|adguard.info|adgardvpn-help.*
+ag-url-tracking	2206	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=isshortened
+ag-url-tracking	2207	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=src
+ag-url-tracking	2208	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=spec
+ag-url-tracking	2209	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=addtag
+ag-url-tracking	2210	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=ctag
+ag-url-tracking	2211	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=lptag
+ag-url-tracking	2212	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=itime
+ag-url-tracking	2213	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=pageType
+ag-url-tracking	2214	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=pageValue
+ag-url-tracking	2215	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=redirect
+ag-url-tracking	2216	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=mcid
+ag-url-tracking	2217	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=sharesource
+ag-url-tracking	2218	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=style
+ag-url-tracking	2219	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=settlement
+ag-url-tracking	2220	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=adType
+ag-url-tracking	2221	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=sourceType
+ag-url-tracking	2222	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=wTrackId
+ag-url-tracking	2223	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=filterKey
+ag-url-tracking	2224	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=TrackId
+ag-url-tracking	2225	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=wEntrySource
+ag-url-tracking	2226	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=uriScheme
+ag-url-tracking	2227	ubo	REGEX	regex rules are not fast-native	||coupang.com/*/products/$removeparam=q
+ag-url-tracking	2233	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||weidian.com^$removeparam=/distributorid|wfr|ifr|share_relation/
+ag-url-tracking	2234	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||jasonsavard.com^$removeparam=/cUrl|ref/
+ag-url-tracking	2236	ubo	REGEX	regex rules are not fast-native	||hog.*^$removeparam=ad
+ag-url-tracking	2257	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||infoq.com^$removeparam=/topicPageSponsorship|^itm_/
+ag-url-tracking	2267	ubo	PARSE_ERROR	network filter error: empty removeparam	||ups.xplosion.de/ctx?event_id=$removeparam
+ag-url-tracking	2273	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||aufast.co^$removeparam=/^utm_/
+ag-url-tracking	2278	ubo	REGEX	regex rules are not fast-native	||dailymotion.com/embed/video/*?ads_params=*&origin=$removeparam=ads_params
+ag-url-tracking	2279	ubo	REGEX	regex rules are not fast-native	||dailymotion.com/embed/video/*?ads_params=*&origin=$removeparam=origin
+ag-url-tracking	2282	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||wikihow.com^$removeparam=?utm_source
+ag-url-tracking	2302	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||t.myvisualiq.net^$removeparam=~red
+ag-url-tracking	2319	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||linkedin.com^$removeparam=/^trk/
+ag-url-tracking	2320	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||digikey.com^$removeparam=/^utm_cid/
+ag-url-tracking	2351	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=search_source,domain=ya.ru|yandex.*
+ag-url-tracking	2352	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=search_domain,domain=ya.ru|yandex.*
+ag-url-tracking	2353	ubo	REGEX	regex rules are not fast-native	||yandex.*/search/$removeparam=banerid
+ag-url-tracking	2354	ubo	REGEX	regex rules are not fast-native	||yandex.*/search/$removeparam=suggest_reqid
+ag-url-tracking	2355	ubo	REGEX	regex rules are not fast-native	||yandex.*/search/$removeparam=did
+ag-url-tracking	2356	ubo	REGEX	regex rules are not fast-native	||yandex.*/promo/$removeparam=utm-term
+ag-url-tracking	2357	ubo	REGEX	regex rules are not fast-native	||yandex.*/news/$removeparam=from
+ag-url-tracking	2358	ubo	REGEX	regex rules are not fast-native	||yandex.*/news/$removeparam=persistent_id
+ag-url-tracking	2359	ubo	REGEX	regex rules are not fast-native	||yandex.*/sport/$removeparam=persistent_id
+ag-url-tracking	2360	ubo	REGEX	regex rules are not fast-native	||yandex.*/news/$removeparam=msid
+ag-url-tracking	2361	ubo	REGEX	regex rules are not fast-native	||yandex.*/sport/$removeparam=msid
+ag-url-tracking	2362	ubo	REGEX	regex rules are not fast-native	||yandex.*/news/$removeparam=mlid
+ag-url-tracking	2363	ubo	REGEX	regex rules are not fast-native	||yandex.*/sport/$removeparam=mlid
+ag-url-tracking	2364	ubo	REGEX	regex rules are not fast-native	||yandex.*/news/$removeparam=stid
+ag-url-tracking	2365	ubo	REGEX	regex rules are not fast-native	||yandex.*/sport/$removeparam=stid
+ag-url-tracking	2366	ubo	REGEX	regex rules are not fast-native	||yandex.*/images/$removeparam=source-serpid
+ag-url-tracking	2380	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||amc.yandex.ru^$removeparam=ad_type=banner
+ag-url-tracking	2388	ubo	REGEX	regex rules are not fast-native	||play.google.*^$removeparam=referrer
+ag-url-tracking	2389	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=gs_l
+ag-url-tracking	2390	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=gs_lp
+ag-url-tracking	2391	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=sca_esv
+ag-url-tracking	2392	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=sclient
+ag-url-tracking	2393	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=ved
+ag-url-tracking	2394	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=oe
+ag-url-tracking	2395	ubo	REGEX	regex rules are not fast-native	||google.*/websearch$removeparam=visit_id
+ag-url-tracking	2396	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=source
+ag-url-tracking	2397	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=aqs
+ag-url-tracking	2398	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=sourceid
+ag-url-tracking	2399	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=ei
+ag-url-tracking	2400	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=gs_lcp
+ag-url-tracking	2401	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=gs_lcrp
+ag-url-tracking	2402	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=uds
+ag-url-tracking	2403	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=fbs
+ag-url-tracking	2404	ubo	REGEX	regex rules are not fast-native	||google.*/search$removeparam=iflsig
+ag-url-tracking	2405	ubo	REGEX	regex rules are not fast-native	||google.*/webhp$removeparam=sca_esv
+ag-url-tracking	2406	ubo	REGEX	regex rules are not fast-native	||google.*/webhp$removeparam=ved
+ag-url-tracking	2407	ubo	REGEX	regex rules are not fast-native	||google.*/maps$removeparam=sca_esv
+ag-url-tracking	2408	ubo	REGEX	regex rules are not fast-native	||google.*/maps$removeparam=source
+ag-url-tracking	2409	ubo	REGEX	regex rules are not fast-native	||google.*/maps$removeparam=g_ep
+ag-url-tracking	2424	ubo	REGEX	regex rules are not fast-native	||ebay.*/itm$removeparam=customid
+ag-url-tracking	2425	ubo	REGEX	regex rules are not fast-native	||ebay.*/itm$removeparam=toolid
+ag-url-tracking	2426	ubo	REGEX	regex rules are not fast-native	||ebay.*/itm$removeparam=_skw
+ag-url-tracking	2427	ubo	REGEX	regex rules are not fast-native	||ebay.*/str$removeparam=_trksid
+ag-url-tracking	2428	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=asc_campaign,domain=aboutamazon.com|amazon.*|amzn.to
+ag-url-tracking	2429	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=asc_refurl,domain=aboutamazon.com|amazon.*|amzn.to
+ag-url-tracking	2430	ubo	SEMANTIC_GAP_POLICY	entity_domain	$removeparam=asc_source,domain=aboutamazon.com|amazon.*|amzn.to
+ag-url-tracking	2431	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=mcid
+ag-url-tracking	2432	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvpos
+ag-url-tracking	2433	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvpone
+ag-url-tracking	2434	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvptwo
+ag-url-tracking	2435	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvdvcmdl
+ag-url-tracking	2436	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvlocint
+ag-url-tracking	2437	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvcampaign
+ag-url-tracking	2438	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvocijid
+ag-url-tracking	2439	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvexpln
+ag-url-tracking	2440	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=content-id
+ag-url-tracking	2441	ubo	REGEX	regex rules are not fast-native	||amazon.*/stores/$removeparam=lp_asin
+ag-url-tracking	2442	ubo	REGEX	regex rules are not fast-native	||amazon.*/stores/$removeparam=store_ref
+ag-url-tracking	2443	ubo	REGEX	regex rules are not fast-native	||amazon.*&linkCode=*&tag=*&linkId=$removeparam=crid
+ag-url-tracking	2444	ubo	REGEX	regex rules are not fast-native	||amazon.*&linkCode=*&tag=*&linkId=$removeparam=sprefix
+ag-url-tracking	2445	ubo	REGEX	regex rules are not fast-native	||amazon.*&linkCode=*&tag=*&linkId=$removeparam=linkCode
+ag-url-tracking	2446	ubo	REGEX	regex rules are not fast-native	||amazon.*&linkCode=*&tag=*&linkId=$removeparam=tag
+ag-url-tracking	2447	ubo	REGEX	regex rules are not fast-native	||amazon.*&linkCode=*&tag=*&linkId=$removeparam=linkId
+ag-url-tracking	2448	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=ascsubtag
+ag-url-tracking	2449	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=isDramIntegrated
+ag-url-tracking	2450	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=shoppingPortalEnabled
+ag-url-tracking	2451	ubo	REGEX	regex rules are not fast-native	||amazon.*/*dp/$removeparam=dib
+ag-url-tracking	2452	ubo	REGEX	regex rules are not fast-native	||amazon.*/*dp/$removeparam=dib_tag
+ag-url-tracking	2453	ubo	REGEX	regex rules are not fast-native	||amazon.*/*dp/$removeparam=keywords
+ag-url-tracking	2454	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=tag
+ag-url-tracking	2455	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=adgrpid
+ag-url-tracking	2456	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=AssociateTag
+ag-url-tracking	2457	ubo	REGEX	regex rules are not fast-native	||amazon.*/gp/buyagain$removeparam=ats
+ag-url-tracking	2458	ubo	REGEX	regex rules are not fast-native	||amazon.*/dp/$removeparam=c
+ag-url-tracking	2459	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=camp
+ag-url-tracking	2460	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=creative
+ag-url-tracking	2461	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=creativeASIN
+ag-url-tracking	2462	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=dchild
+ag-url-tracking	2463	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=field-lbr_brands_browse-bin
+ag-url-tracking	2464	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvadid
+ag-url-tracking	2465	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvbmt
+ag-url-tracking	2466	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvdev
+ag-url-tracking	2467	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvlocphy
+ag-url-tracking	2468	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvnetw
+ag-url-tracking	2469	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvqmt
+ag-url-tracking	2470	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvrand
+ag-url-tracking	2471	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hvtargid
+ag-url-tracking	2472	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=hydadcr
+ag-url-tracking	2473	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=initialIssue
+ag-url-tracking	2474	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=linkCode
+ag-url-tracking	2475	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=linkId
+ag-url-tracking	2476	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pd_rd_i
+ag-url-tracking	2477	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pd_rd_r
+ag-url-tracking	2478	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pd_rd_w
+ag-url-tracking	2479	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pd_rd_wg
+ag-url-tracking	2480	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_i
+ag-url-tracking	2481	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_m
+ag-url-tracking	2482	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_p
+ag-url-tracking	2483	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_r
+ag-url-tracking	2484	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_s
+ag-url-tracking	2485	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_t
+ag-url-tracking	2486	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=pf_rd_w
+ag-url-tracking	2487	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=plattr
+ag-url-tracking	2488	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=qid
+ag-url-tracking	2489	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=rdc
+ag-url-tracking	2490	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=refRID
+ag-url-tracking	2491	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=th
+ag-url-tracking	2492	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=ts_id
+ag-url-tracking	2493	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=visitId
+ag-url-tracking	2494	ubo	REGEX	regex rules are not fast-native	||amazon.*$removeparam=vtr
+ag-url-tracking	2495	ubo	REGEX	regex rules are not fast-native	||amazon.*/aa$removeparam=bitCampaignCode
+ag-url-tracking	2496	ubo	REGEX	regex rules are not fast-native	||amazon.*/artists/$removeparam=tag
+ag-url-tracking	2497	ubo	REGEX	regex rules are not fast-native	||amazon.*/dp/$removeparam=pbs
+ag-url-tracking	2498	ubo	REGEX	regex rules are not fast-native	||amazon.*/dp/$removeparam=tag
+ag-url-tracking	2499	ubo	REGEX	regex rules are not fast-native	||amazon.*/gp/$removeparam=tag
+ag-url-tracking	2500	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||amazon.*/hz/contact-us/csp$removeparam=/entries/
+ag-url-tracking	2501	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||amazon.*/hz/contact-us/csp$removeparam=/Version/
+ag-url-tracking	2502	ubo	REGEX	regex rules are not fast-native	||amazon.*/hz/contact-us/csp$removeparam=from
+ag-url-tracking	2503	ubo	REGEX	regex rules are not fast-native	||amazon.*/hz/contact-us/csp$removeparam=source
+ag-url-tracking	2504	ubo	REGEX	regex rules are not fast-native	||amazon.*/message-us$removeparam=muClientName
+ag-url-tracking	2505	ubo	REGEX	regex rules are not fast-native	||app.mi.com/download/*?id=$removeparam=ref
+ag-url-tracking	2506	ubo	REGEX	regex rules are not fast-native	||app.mi.com/download/*?id=$removeparam=nonce
+ag-url-tracking	2507	ubo	REGEX	regex rules are not fast-native	||app.mi.com/download/*?id=$removeparam=appClientId
+ag-url-tracking	2508	ubo	REGEX	regex rules are not fast-native	||app.mi.com/download/*?id=$removeparam=appSignature
+ag-url-tracking	2546	ubo	REGEX	regex rules are not fast-native	.com/*/status/$removeparam=t,domain=twitter.com|x.com
+ag-url-tracking	2549	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||nbcume.sc.omtrdc.net/id?d_visid_ver=$removeparam=/mcorgid|mid|ts/,domain=nbcdfw.com
+ag-url-tracking	2560	ubo	REGEX	regex rules are not fast-native	||gmx.*/logoutlounge$removeparam=p
+ag-url-tracking	2562	ubo	REGEX	regex rules are not fast-native	||gmx.*^$removeparam=mc
+ag-url-tracking	2564	ubo	REGEX	regex rules are not fast-native	||lotto.gmx.*^$removeparam=partnerId
+ag-url-tracking	2565	ubo	REGEX	regex rules are not fast-native	||lotto.gmx.*^$removeparam=advertisementId
+ag-url-tracking	2568	ubo	REGEX	regex rules are not fast-native	||shopping.gmx.*^$removeparam=origin
+ag-url-tracking	2570	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||ad.doubleclick.net/ddm/trackclk/$removeparam=/^dc_trk_/
+ag-url-tracking	2571	ubo	REGEX	regex rules are not fast-native	||alza.de/*.htm$removeparam=kampan
+ag-url-tracking	2573	ubo	REGEX	regex rules are not fast-native	||idealo.de/*.html$removeparam=offerKey
+ag-url-tracking	2574	ubo	REGEX	regex rules are not fast-native	||idealo.de/*.html$removeparam=offerListId
+ag-url-tracking	2584	ubo	REGEX	regex rules are not fast-native	||boomstore.de/*.html$removeparam=campaign
+ag-url-tracking	2601	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||visit.digidip.net^$removeparam=/^(ppref|ref|pid)=/
+ag-url-tracking	2602	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||ad.admitad.com^$removeparam=/^subid/
+ag-url-tracking	2603	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||mvideo.ru^$removeparam=/^(_requestid|reff)=/
+ag-url-tracking	2605	ubo	REGEX	regex rules are not fast-native	||rakuten.co.jp^*&trflg=$removeparam=trflg
+ag-url-tracking	2608	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||flipkart.com^$removeparam=/^affExtParam/
+ag-url-tracking	2613	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||flipkart.com^$removeparam=/^otracker/
+ag-url-tracking	2618	ubo	PARSE_ERROR	network filter error: removeparam regex unsupported	||daraz.*$removeparam=/spm=|scm=|from=|keyori=|sugg=|search=|mp=|c=|^abtest|^abbucket|pos=|themeID=|algArgs=|clickTrackInfo=|acm=|item_id=|version=|up_id=|pvid=/
+ag-url-tracking	2650	ubo	REGEX	regex rules are not fast-native	||weibo.*^$removeparam=weibo_id
+ag-url-tracking	2651	ubo	REGEX	regex rules are not fast-native	||weibo.*^$removeparam=dt_dapp
+ag-url-tracking	2678	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||archiveiya74codqgiixo33q62qlrqtkgmcitqx5u2oeqnmn5bpcbiyd.onion^$removeparam
+ag-url-tracking	2679	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||archivecaslytosk.onion^$removeparam
+ag-url-tracking	2680	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||archive.*^$removeparam
+ag-url-tracking	2681	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||wayback.archive-it.org^$removeparam
+ag-url-tracking	2682	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||warp.ndl.go.jp^$removeparam
+ag-url-tracking	2683	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||gyo.tc^$removeparam
+ag-url-tracking	2684	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||megalodon.jp^$removeparam
+ag-url-tracking	2685	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||eneba.com^$removeparam=utm_source
+ag-url-tracking	2686	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@$removeparam=utm_medium,domain=hobbygames.ru
+ag-url-tracking	2687	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@$removeparam=utm_campaign,domain=hobbygames.ru
+ag-url-tracking	2688	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@$removeparam=utm_source,domain=hobbygames.ru
+ag-url-tracking	2689	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/authentication/login?analytics_trace_id=$removeparam=analytics_trace_id
+ag-url-tracking	2690	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||shopify.com/authentication/$removeparam=analytics_trace_id
+ag-url-tracking	2691	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/e/er?$removeparam=elqCampaignId,domain=s1740541080.t.eloqua.com|app.econnect.utexas.edu|clk.texaslonghorns.com
+ag-url-tracking	2692	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/e/er?$removeparam=elqTrackId,domain=s1740541080.t.eloqua.com|app.econnect.utexas.edu|clk.texaslonghorns.com
+ag-url-tracking	2693	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/e/er?$removeparam=elq,domain=s1740541080.t.eloqua.com|app.econnect.utexas.edu|clk.texaslonghorns.com
+ag-url-tracking	2694	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/e/er?$removeparam=elqaid,domain=s1740541080.t.eloqua.com|app.econnect.utexas.edu|clk.texaslonghorns.com
+ag-url-tracking	2695	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/e/er?$removeparam=elqat,domain=s1740541080.t.eloqua.com|app.econnect.utexas.edu|clk.texaslonghorns.com
+ag-url-tracking	2696	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@/e/er?$removeparam=elqak,domain=s1740541080.t.eloqua.com|app.econnect.utexas.edu|clk.texaslonghorns.com
+ag-url-tracking	2697	ubo	PARSE_ERROR	network filter error: unrecognised option	@@||msn.com^$app=msedgewebview2.exe,removeparam=ocid
+ag-url-tracking	2698	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||iforms.americanexpress.com^$removeparam=cuid
+ag-url-tracking	2699	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||canadacompanyregistry.com^$removeparam=utm_campaign
+ag-url-tracking	2700	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||usprobioticguide.com^$removeparam=utm_campaign
+ag-url-tracking	2701	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||metabase.com^$removeparam=utm_term
+ag-url-tracking	2702	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||adj.st^$removeparam=adj_t
+ag-url-tracking	2703	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||yandex.go.link^$removeparam=adj_t
+ag-url-tracking	2704	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||em.dynamicyield.com^$removeparam=cuid
+ag-url-tracking	2705	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||a8cv.amiami.jp/click/$removeparam=a8
+ag-url-tracking	2707	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||rpc.meituan.com/api/foodorder$removeparam,xhr,domain=awp.meituan.com
+ag-url-tracking	2708	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||apimeishi.meituan.com/meishi/poi$removeparam=utm_medium,xhr,domain=meishi.meituan.com
+ag-url-tracking	2709	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||portal-portm.meituan.com/horn$removeparam=utm_medium,xhr,domain=meishi.meituan.com
+ag-url-tracking	2710	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||tix.axs.com^$removeparam=irclickid
+ag-url-tracking	2712	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||m.maoyan.com/api/mtrade/mmcs/cinema/v2/select/movie/cinemas.json$removeparam,xhr
+ag-url-tracking	2713	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||rd.bizrate.com^$removeparam=utm_campaign
+ag-url-tracking	2714	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||rd.bizrate.com^$removeparam=utm_medium
+ag-url-tracking	2715	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||reddit.app.link^$removeparam=utm_content,domain=reddit.app.link
+ag-url-tracking	2716	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||video-shoper.ru^$removeparam=utm_source
+ag-url-tracking	2717	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||glavnoe.life^$removeparam=utm_campaign
+ag-url-tracking	2718	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||glavnoe.life^$removeparam=utm_content
+ag-url-tracking	2719	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||glavnoe.life^$removeparam=utm_medium
+ag-url-tracking	2720	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||glavnoe.life^$removeparam=utm_referrer
+ag-url-tracking	2721	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||glavnoe.life^$removeparam=utm_source
+ag-url-tracking	2722	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||glavnoe.life^$removeparam=utm_term
+ag-url-tracking	2723	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||booklive.jp/vcentry/landing?$removeparam=vc_lpp
+ag-url-tracking	2724	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||google.*/maps^$removeparam=utm_campaign
+ag-url-tracking	2725	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||uploadnow.*/share$removeparam=utm_source
+ag-url-tracking	2726	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||3dnews.ru/*?utm_source=^$removeparam=utm_source
+ag-url-tracking	2727	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||gaugau.futabanet.jp^$removeparam=utm_content
+ag-url-tracking	2728	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||lifehacker.ru^$removeparam=erid
+ag-url-tracking	2729	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||transfernow.net/*/*?utm_source=$removeparam=utm_source
+ag-url-tracking	2730	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||cleviationly.com/adServe/aff?cmpid=*mydealz*&dlink=$removeparam=cmpid
+ag-url-tracking	2731	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||pixel.adsafeprotected.com/services/pub?$xhr,removeparam=slot,domain=reuters.com
+ag-url-tracking	2732	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||pixel.adsafeprotected.com/services/pub?$xhr,removeparam=anId,domain=reuters.com
+ag-url-tracking	2733	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||mootoon.co.kr^$removeparam=cuid
+ag-url-tracking	2734	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||forbes.ru^$removeparam=erid
+ag-url-tracking	2735	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||greenbuildingadvisor.com^$removeparam=oly_enc_id
+ag-url-tracking	2736	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||login.aliexpress.*/sync_cookie_write.htm?*&_ga=$removeparam=_ga
+ag-url-tracking	2737	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||kommersant.ru^$removeparam=erid
+ag-url-tracking	2738	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||redirects.tradedoubler.com^$removeparam=utm_content
+ag-url-tracking	2739	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||redirects.tradedoubler.com^$removeparam=utm_campaign
+ag-url-tracking	2740	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||tradedoubler.com^$removeparam=tduid
+ag-url-tracking	2741	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||carrefourpl.snrpage.com^$removeparam=utm_source
+ag-url-tracking	2742	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||s.click.aliexpress.com/deep_link.htm?aff_short_key=$removeparam=aff_short_key
+ag-url-tracking	2743	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||transfernow.net/*/dltransfer$removeparam=utm_source
+ag-url-tracking	2744	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||assetstore.unity.com/packages/*?aid=*&utm_$removeparam
+ag-url-tracking	2745	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||mmcref.pl/?$removeparam=utm_medium
+ag-url-tracking	2746	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||lanacion.com.ar/*module$removeparam=utm_source
+ag-url-tracking	2747	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||t.send.vt.edu/r/?id=$removeparam=utm_source
+ag-url-tracking	2748	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||t.send.vt.edu/r/?id=$removeparam=utm_medium
+ag-url-tracking	2749	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||t.send.vt.edu/r/?id=$removeparam=utm_campaign
+ag-url-tracking	2750	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||lanacion.com.ar/?utm_source=navigation$removeparam
+ag-url-tracking	2751	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||ad.doubleclick.net/ddm/trackclk/*https://www.thegoodguys.com.au/*?utm_source=Partner$removeparam
+ag-url-tracking	2752	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||chaynikam.info^$removeparam
+ag-url-tracking	2753	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||fakt.pl/*?utm_source=$removeparam
+ag-url-tracking	2754	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||onet.pl/?utm_source=$removeparam
+ag-url-tracking	2755	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||empflix.com^$removeparam
+ag-url-tracking	2756	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||cdn-fck.tnaflix.com^$removeparam
+ag-url-tracking	2757	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||xe.com^$removeparam
+ag-url-tracking	2758	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||ofeminin.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2759	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||auto-swiat.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2760	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||komputerswiat.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2761	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||noizz.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2762	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||plejada.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2763	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||medonet.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2764	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||businessinsider.com.pl/*&srcc=ucs$removeparam=utm_source
+ag-url-tracking	2765	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||onet.pl/?utm_source=$removeparam
+ag-url-tracking	2766	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||tix.axs.com^$removeparam
+ag-url-tracking	2767	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||sendgb.com/*/?utm_source=$removeparam=utm_source
+ag-url-tracking	2768	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||mywot.com/*/confirmNewEmail/$removeparam
+ag-url-tracking	2769	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||app.plex.tv/auth-form/$removeparam=utm_source,domain=app.plex.tv
+ag-url-tracking	2770	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||app.plex.tv/auth-form/$removeparam=utm_content,domain=app.plex.tv
+ag-url-tracking	2771	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||app.plex.tv/auth-form/$removeparam=utm_medium,domain=app.plex.tv
+ag-url-tracking	2772	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||plex.tv/api/v*/users/*?utm_source=$removeparam=utm_source,domain=watch.plex.tv
+ag-url-tracking	2773	ubo	PARSE_ERROR	network filter error: empty removeparam	@@/embed/comments^$removeparam,~3p,domain=clickhole.com|lifehacker.com|splinternews.com|avclub.com|deadspin.com|gizmodo.com|jalopnik.com|jezebel.com|kotaku.com|qz.com|theinventory.com|theonion.com|theroot.com|thetakeout.com
+ag-url-tracking	2774	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||urldefense.com^$removeparam
+ag-url-tracking	2775	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||cdn.privatehost.com/videos*/$removeparam
+ag-url-tracking	2776	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||rightnowtech.com/engagement/api/consumer/nvidia/*/requestEngagement?pool=$removeparam
+ag-url-tracking	2777	ubo	PARSE_ERROR	network filter error: removeparam with exception	@@||insurancexblog.blogspot.com/?utm_source=$removeparam=utm_source
+ag-url-tracking	2778	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||gizmodo.com/embed/comments/$removeparam
+ag-url-tracking	2779	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||kotaku.com/embed/comments$removeparam
+ag-url-tracking	2780	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||fakt.pl/*&srcc=ucs$removeparam
+ag-url-tracking	2781	ubo	PARSE_ERROR	network filter error: empty removeparam	@@||przegladsportowy.pl/*&srcc=ucs$removeparam
 easyprivacy	12	ubo	REGEX	regex rules are not fast-native	&gtm=*&tag_exp=
 easyprivacy	36	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=13550337522826995705)	/1.gif?
 easyprivacy	40	ubo	BADFILTER_TARGET	cancelled by $badfilter (id=9466032564374206900)	/2.gif?
@@ -46490,38 +46938,38 @@ stevenblack-fakenews-gambling	98879	hosts	BADFILTER_TARGET	cancelled by $badfilt
 stevenblack-fakenews-gambling	99009	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=15022151034948379229)	0.0.0.0 trafic.ro
 stevenblack-fakenews-gambling	99089	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=12265003920811818561)	0.0.0.0 valuecommerce.com
 stevenblack-fakenews-gambling	99164	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=8869569398818046856)	0.0.0.0 wisepops.com
-oisd-big	11710	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12113816984141757790)	||ads.pinterest.com^
-oisd-big	11921	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12171427753948374319)	||ads.youtube.com^
-oisd-big	18689	abp	BADFILTER_TARGET	cancelled by $badfilter (id=11160902992423639704)	||analytics.google.com^
-oisd-big	26097	abp	BADFILTER_TARGET	cancelled by $badfilter (id=18211570485285243149)	||ba.afl.rakuten.co.jp^
-oisd-big	42431	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12115988965350561597)	||chartbeat.net^
-oisd-big	49713	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4397235777172827247)	||cpmstar.com^
-oisd-big	50016	abp	BADFILTER_TARGET	cancelled by $badfilter (id=17875492183347583229)	||crazyegg.com^
-oisd-big	50979	abp	BADFILTER_TARGET	cancelled by $badfilter (id=6663525955596766607)	||crypto-loot.org^
-oisd-big	54687	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7575358283789870497)	||data.bilibili.com^
-oisd-big	56812	abp	BADFILTER_TARGET	cancelled by $badfilter (id=5003614431376116268)	||dev.visualwebsiteoptimizer.com^
-oisd-big	66782	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
-oisd-big	68628	abp	BADFILTER_TARGET	cancelled by $badfilter (id=10901102644036760064)	||exoclick.com^
-oisd-big	73085	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
-oisd-big	76769	abp	BADFILTER_TARGET	cancelled by $badfilter (id=17276044042408554914)	||fullstory.com^
-oisd-big	87676	abp	BADFILTER_TARGET	cancelled by $badfilter (id=15282318026343508781)	||histats.com^
-oisd-big	126313	abp	BADFILTER_TARGET	cancelled by $badfilter (id=3539668102937277585)	||netaffiliation.com^
-oisd-big	130390	abp	BADFILTER_TARGET	cancelled by $badfilter (id=10293336465138734899)	||ntv.io^
-oisd-big	134390	abp	BADFILTER_TARGET	cancelled by $badfilter (id=9038426259230052303)	||opsktp.com^
-oisd-big	145543	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4580721573406564495)	||preview.studio.site^
-oisd-big	163991	abp	BADFILTER_TARGET	cancelled by $badfilter (id=18312030814681753432)	||sedoparking.com^
-oisd-big	166173	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
-oisd-big	168921	abp	BADFILTER_TARGET	cancelled by $badfilter (id=17651850012484823694)	||smartadserver.com^
-oisd-big	170808	abp	BADFILTER_TARGET	cancelled by $badfilter (id=8322226772852391055)	||sourcepoint.vice.com^
-oisd-big	172146	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4345069178896822543)	||sponsors.vuejs.org^
-oisd-big	172964	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4943330317718860363)	||st.dynamicyield.com^
-oisd-big	177766	abp	BADFILTER_TARGET	cancelled by $badfilter (id=16203661249334790714)	||sumo.com^
-oisd-big	180853	abp	BADFILTER_TARGET	cancelled by $badfilter (id=13225440031043043278)	||tapad.com^
-oisd-big	187050	abp	BADFILTER_TARGET	cancelled by $badfilter (id=6906939690324628325)	||top.mail.ru^
-oisd-big	189334	abp	BADFILTER_TARGET	cancelled by $badfilter (id=15022151034948379229)	||trafic.ro^
-oisd-big	196860	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12265003920811818561)	||valuecommerce.com^
-oisd-big	198248	abp	BADFILTER_TARGET	cancelled by $badfilter (id=10615043546667015054)	||vendigamus.com^
-oisd-big	206600	abp	BADFILTER_TARGET	cancelled by $badfilter (id=8869569398818046856)	||wisepops.com^
+oisd-big	11713	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12113816984141757790)	||ads.pinterest.com^
+oisd-big	11924	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12171427753948374319)	||ads.youtube.com^
+oisd-big	18695	abp	BADFILTER_TARGET	cancelled by $badfilter (id=11160902992423639704)	||analytics.google.com^
+oisd-big	26106	abp	BADFILTER_TARGET	cancelled by $badfilter (id=18211570485285243149)	||ba.afl.rakuten.co.jp^
+oisd-big	42442	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12115988965350561597)	||chartbeat.net^
+oisd-big	49725	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4397235777172827247)	||cpmstar.com^
+oisd-big	50027	abp	BADFILTER_TARGET	cancelled by $badfilter (id=17875492183347583229)	||crazyegg.com^
+oisd-big	50990	abp	BADFILTER_TARGET	cancelled by $badfilter (id=6663525955596766607)	||crypto-loot.org^
+oisd-big	54698	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7575358283789870497)	||data.bilibili.com^
+oisd-big	56823	abp	BADFILTER_TARGET	cancelled by $badfilter (id=5003614431376116268)	||dev.visualwebsiteoptimizer.com^
+oisd-big	66795	abp	BADFILTER_TARGET	cancelled by $badfilter (id=2593871603326549544)	||error-report.com^
+oisd-big	68640	abp	BADFILTER_TARGET	cancelled by $badfilter (id=10901102644036760064)	||exoclick.com^
+oisd-big	73099	abp	BADFILTER_TARGET	cancelled by $badfilter (id=7300835916805473212)	||fixtures.onet.pl^
+oisd-big	76784	abp	BADFILTER_TARGET	cancelled by $badfilter (id=17276044042408554914)	||fullstory.com^
+oisd-big	87694	abp	BADFILTER_TARGET	cancelled by $badfilter (id=15282318026343508781)	||histats.com^
+oisd-big	126343	abp	BADFILTER_TARGET	cancelled by $badfilter (id=3539668102937277585)	||netaffiliation.com^
+oisd-big	130420	abp	BADFILTER_TARGET	cancelled by $badfilter (id=10293336465138734899)	||ntv.io^
+oisd-big	134420	abp	BADFILTER_TARGET	cancelled by $badfilter (id=9038426259230052303)	||opsktp.com^
+oisd-big	145574	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4580721573406564495)	||preview.studio.site^
+oisd-big	164027	abp	BADFILTER_TARGET	cancelled by $badfilter (id=18312030814681753432)	||sedoparking.com^
+oisd-big	166210	abp	BADFILTER_TARGET	cancelled by $badfilter (id=14973843310358254074)	||shieldload.neoseeker.com^
+oisd-big	168960	abp	BADFILTER_TARGET	cancelled by $badfilter (id=17651850012484823694)	||smartadserver.com^
+oisd-big	170847	abp	BADFILTER_TARGET	cancelled by $badfilter (id=8322226772852391055)	||sourcepoint.vice.com^
+oisd-big	172185	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4345069178896822543)	||sponsors.vuejs.org^
+oisd-big	173003	abp	BADFILTER_TARGET	cancelled by $badfilter (id=4943330317718860363)	||st.dynamicyield.com^
+oisd-big	177806	abp	BADFILTER_TARGET	cancelled by $badfilter (id=16203661249334790714)	||sumo.com^
+oisd-big	180893	abp	BADFILTER_TARGET	cancelled by $badfilter (id=13225440031043043278)	||tapad.com^
+oisd-big	187092	abp	BADFILTER_TARGET	cancelled by $badfilter (id=6906939690324628325)	||top.mail.ru^
+oisd-big	189376	abp	BADFILTER_TARGET	cancelled by $badfilter (id=15022151034948379229)	||trafic.ro^
+oisd-big	196907	abp	BADFILTER_TARGET	cancelled by $badfilter (id=12265003920811818561)	||valuecommerce.com^
+oisd-big	198295	abp	BADFILTER_TARGET	cancelled by $badfilter (id=10615043546667015054)	||vendigamus.com^
+oisd-big	206649	abp	BADFILTER_TARGET	cancelled by $badfilter (id=8869569398818046856)	||wisepops.com^
 peter-lowe-hosts	92	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=7458562902476065331)	127.0.0.1 actonsoftware.com
 peter-lowe-hosts	531	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=12113816984141757790)	127.0.0.1 ads.pinterest.com
 peter-lowe-hosts	566	hosts	BADFILTER_TARGET	cancelled by $badfilter (id=14727289927327535240)	127.0.0.1 ads.tiktok.com

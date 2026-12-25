@@ -200,6 +200,19 @@ license = "AdGuard Annoyances; see upstream ! Title/! Description metadata"
 
 
 [[source]]
+id = "ag-url-tracking"
+url = "https://filters.adtidy.org/extension/ublock/filters/17_optimized.txt"
+sha256 = "a34d93f12697d04b7f366cdf78149d6d01a0d47aad3aeedd000710f82d1a6c7d"
+dialect = "ubo"
+format = "standard"
+priority = 95
+enabled = true
+trusted = false
+permissions = 0
+license = "AdGuard URL Tracking; see upstream ! Title/! Description metadata"
+
+
+[[source]]
 id = "easyprivacy"
 url = "https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt"
 sha256 = "6b0cebaeb53dbb507a1835b6b0bc658f98d1be9c243451f3252ecc4dffc6e3b8"

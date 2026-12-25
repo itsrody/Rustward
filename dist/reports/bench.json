@@ -1,17 +1,17 @@
 {
-  "admitted_opt_bytes": 50582213,
-  "candidate_opt_bytes": 47998285,
-  "admitted_noopt_bytes": 50582213,
-  "candidate_noopt_bytes": 47998285,
-  "admitted_build_ms": 629,
-  "candidate_build_ms": 604,
-  "admitted_qps": 245579.096242364,
-  "candidate_qps": 236927.01207322368,
+  "admitted_opt_bytes": 50583005,
+  "candidate_opt_bytes": 47999077,
+  "admitted_noopt_bytes": 50583005,
+  "candidate_noopt_bytes": 47999077,
+  "admitted_build_ms": 670,
+  "candidate_build_ms": 618,
+  "admitted_qps": 212584.9562827116,
+  "candidate_qps": 205198.1740996975,
   "emit_order": "compiler-friendly-v1",
-  "opt_bytes_delta_pct": -5.108372779182279,
-  "noopt_bytes_delta_pct": -5.108372779182279,
-  "build_ms_delta_pct": -3.97456279809221,
-  "qps_delta_pct": -3.5231354384501463,
+  "opt_bytes_delta_pct": -5.108292795178934,
+  "noopt_bytes_delta_pct": -5.108292795178934,
+  "build_ms_delta_pct": -7.761194029850746,
+  "qps_delta_pct": -3.474743609416363,
   "per_family": [
     {
       "family": "d6_literal_contains",
@@ -39,9 +39,9 @@
     },
     {
       "family": "exception_mask_subsumption",
-      "receipts": 0,
-      "rules_removed": 0,
-      "bytes_saved": 0
+      "receipts": 13,
+      "rules_removed": 13,
+      "bytes_saved": 727
     },
     {
       "family": "exception_type_union",
@@ -63,9 +63,9 @@
     },
     {
       "family": "mask_subsumption",
-      "receipts": 1788,
-      "rules_removed": 1788,
-      "bytes_saved": 37277
+      "receipts": 1775,
+      "rules_removed": 1775,
+      "bytes_saved": 36550
     },
     {
       "family": "network_canonicalization",

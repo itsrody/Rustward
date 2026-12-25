@@ -4,10 +4,10 @@
     "badfilter_targets_pruned": 29,
     "batch_excluded_nested_procedural": 394,
     "census_index_domains": 2701,
-    "census_index_pattern": 845835,
+    "census_index_pattern": 845855,
     "census_index_remove_param": 426,
     "census_index_to_domains": 1,
-    "census_network_rules": 848963,
+    "census_network_rules": 848983,
     "census_opt_csp": 72,
     "census_opt_document": 2550,
     "census_opt_domain": 3949,
@@ -26,20 +26,20 @@
     "cosmetic_rules": 48641,
     "directives": 101,
     "effective_cosmetic_rules": 85978,
-    "effective_network_rules": 1022223,
-    "eligible": 1065327,
+    "effective_network_rules": 1022262,
+    "eligible": 1065366,
     "empty_lines": 4078,
     "excluded_by_gate": 44872,
     "hosts_skips": 23,
     "hosts_skips_broadcast": 12,
     "hosts_skips_localhost": 11,
     "metadata": 38,
-    "network_rules": 848963,
+    "network_rules": 848983,
     "output_fast_native_css": 48350,
     "output_light_procedural": 291,
     "parse_errors": 1984,
     "plugin_excluded": 24,
-    "raw_lines": 1170876,
+    "raw_lines": 1170915,
     "semantic_gaps_accepted": 66620,
     "semantic_gaps_accepted_all": 66618,
     "semantic_gaps_accepted_ubo_bare_hostname": 2,
@@ -58,7 +58,7 @@
     "semantic_gaps_unresolved_xpath": 27
   },
   "dialects": {
-    "abp": 218062,
+    "abp": 218101,
     "hosts": 125223,
     "ubo": 827591
   },
@@ -78,7 +78,7 @@
     "xpath:SEMANTIC_GAP": 27
   },
   "eligibility": {
-    "ELIGIBLE": 1065327
+    "ELIGIBLE": 1065366
   },
   "source_counts": {
     "ag-annoyances": 23837,
@@ -88,7 +88,7 @@
     "easyprivacy": 4409,
     "fanboy-annoyances": 9119,
     "malicious-url": 24510,
-    "oisd-big": 156061,
+    "oisd-big": 156081,
     "peter-lowe-hosts": 20,
     "phishing-url": 37663,
     "scam-blocklist": 888,

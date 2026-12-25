@@ -16,7 +16,7 @@ use adblock::{
     lists::{ParseOptions, ParsedLine, parse_filter},
     utils::{fast_hash, to_short_hash},
 };
-use model::IndexCoverage;
+use model::{IndexCoverage, TokenBucket};
 use std::collections::{BTreeSet, HashMap};
 
 const CSP: usize = 0;
@@ -74,6 +74,7 @@ const WORST_TOKEN_USAGE: usize = usize::MAX / 2;
 const BAD_TOKEN_USAGE: usize = usize::MAX / 4;
 const MAX_TOKENS: usize = 256;
 const FALLBACK_SAMPLES: usize = 8;
+const TOP_TOKEN_BUCKETS: usize = 10;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Tokens {
@@ -417,6 +418,20 @@ pub fn coverage(candidate_text: &str, fallback_allowlist: &[String]) -> IndexCov
             _ => report.buckets_size_17_plus += 1,
         }
     }
+    let mut ranked: Vec<TokenBucket> = buckets
+        .into_iter()
+        .map(|(token_hash, filters)| TokenBucket {
+            token_hash,
+            filters,
+        })
+        .collect();
+    ranked.sort_by(|a, b| {
+        b.filters
+            .cmp(&a.filters)
+            .then(a.token_hash.cmp(&b.token_hash))
+    });
+    ranked.truncate(TOP_TOKEN_BUCKETS);
+    report.top_token_buckets = ranked;
     report
 }
 

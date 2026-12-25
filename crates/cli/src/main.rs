@@ -1509,6 +1509,23 @@ fn build_markdown(
         verification.index.optimizer_fused,
         verification.index.builder_dropped,
     ));
+    let metric = |key: &str| {
+        report
+            .metrics
+            .get(key)
+            .map(serialize_value)
+            .unwrap_or_default()
+    };
+    output.push_str(&format!(
+        "- index census: pattern `{}`, domains `{}`, to_domains `{}`, remove_param `{}`, fallback risk `{}`; `$to=` broad-only `{}`, negative-only `{}`\n",
+        metric("census_index_pattern"),
+        metric("census_index_domains"),
+        metric("census_index_to_domains"),
+        metric("census_index_remove_param"),
+        metric("census_fallback_risk"),
+        metric("census_to_broad_only"),
+        metric("census_to_negative_only"),
+    ));
     output.push_str(&format!(
         "- cosmetic tiers: native CSS `{}` (unhide `{}`), trusted procedural `{}`, scriptlets `{}` (must be 0), violations `{}`\n",
         verification.cosmetic.native_css,

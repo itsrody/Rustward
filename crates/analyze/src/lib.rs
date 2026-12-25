@@ -3,10 +3,16 @@
 use anyhow::Result;
 use model::{
     AdmissionResult, AnalysisReport, Config, CosmeticPayload, Dialect, Eligibility,
-    ExclusionReason, GapClass, ParsedOutcome, Rule, model::ParsedRecord,
+    ExclusionReason, GapClass, ParsedOutcome, Rule,
+    model::ParsedRecord,
+    util::{EngineIndexClass, engine_index_class},
 };
 use serde_json::json;
 use std::collections::BTreeMap;
+
+fn bump(map: &mut BTreeMap<String, usize>, key: impl Into<String>) {
+    *map.entry(key.into()).or_default() += 1;
+}
 
 pub fn analyze(
     records: &[ParsedRecord],
@@ -18,10 +24,6 @@ pub fn analyze(
     let mut metrics: BTreeMap<String, usize> = BTreeMap::new();
     let mut dialects: BTreeMap<String, usize> = BTreeMap::new();
     let mut gaps: BTreeMap<String, usize> = BTreeMap::new();
-
-    fn bump(map: &mut BTreeMap<String, usize>, key: impl Into<String>) {
-        *map.entry(key.into()).or_default() += 1;
-    }
 
     fn set(map: &mut BTreeMap<String, usize>, key: impl Into<String>, value: usize) {
         map.insert(key.into(), value);
@@ -151,7 +153,17 @@ pub fn analyze(
         }
     }
 
+    let allowlisted_fallback: std::collections::BTreeSet<&str> = config
+        .verify
+        .index_fallback_allowlist
+        .iter()
+        .map(String::as_str)
+        .collect();
     for rule in output_rules {
+        *report
+            .source_counts
+            .entry(rule.source_id().to_string())
+            .or_default() += 1;
         if let Rule::Cosmetic(cosmetic) = rule {
             match &cosmetic.payload {
                 CosmeticPayload::NativeCss(_) => bump(&mut metrics, "output_fast_native_css"),
@@ -163,8 +175,31 @@ pub fn analyze(
                     bump(&mut metrics, "output_vetted_scriptlet")
                 }
             }
+        } else if let Rule::Network(network) = rule {
+            if let Some(index_class) = engine_index_class(&network.text) {
+                if index_class == EngineIndexClass::Fallback {
+                    bump(&mut metrics, "census_fallback_risk");
+                    if allowlisted_fallback.contains(network.text.as_str()) {
+                        bump(&mut metrics, "census_fallback_allowlisted");
+                    }
+                }
+                bump(
+                    &mut metrics,
+                    format!("census_index_{}", index_class_key(index_class)),
+                );
+                census_to_options(&network.text, index_class, &mut metrics);
+                census_option_semantics(&network.text, &mut metrics);
+            }
         }
     }
+    set(
+        &mut metrics,
+        "census_network_rules",
+        output_rules
+            .iter()
+            .filter(|rule| matches!(rule, Rule::Network(_)))
+            .count(),
+    );
 
     report.metrics = metrics
         .into_iter()
@@ -188,4 +223,132 @@ pub fn analyze(
 
 pub fn addressable_dialects() -> Vec<Dialect> {
     vec![Dialect::Abp, Dialect::Adguard, Dialect::Ubo, Dialect::Hosts]
+}
+
+fn index_class_key(class: EngineIndexClass) -> &'static str {
+    match class {
+        EngineIndexClass::Fallback => "fallback",
+        EngineIndexClass::RemoveParam => "remove_param",
+        EngineIndexClass::ToDomains => "to_domains",
+        EngineIndexClass::Domains => "domains",
+        EngineIndexClass::Pattern => "pattern",
+    }
+}
+
+/// Counts `$to=` shapes that carry no selective index key in the pinned engine.
+/// Broad-only positive `$to=` lists and negative-only `$to=` lists are dead weight in the
+/// index; this census reports their prevalence without changing admission or rewriting.
+fn census_to_options(
+    text: &str,
+    index_class: EngineIndexClass,
+    metrics: &mut BTreeMap<String, usize>,
+) {
+    let Some((_, options)) = text.rsplit_once('$') else {
+        return;
+    };
+    let mut positive = 0usize;
+    let mut negative = 0usize;
+    let mut broad_only = true;
+    for option in options.split(',') {
+        let Some((key, value)) = option.split_once('=') else {
+            continue;
+        };
+        if !key.eq_ignore_ascii_case("to") {
+            continue;
+        }
+        for value in value.split('|') {
+            if value.starts_with('~') {
+                negative += 1;
+            } else {
+                positive += 1;
+                if value.contains('.') {
+                    broad_only = false;
+                }
+            }
+        }
+    }
+    if positive + negative == 0 {
+        return;
+    }
+    bump(metrics, "census_to_rules");
+    if positive == 0 {
+        bump(metrics, "census_to_negative_only");
+    }
+    if positive > 0 && broad_only {
+        bump(metrics, "census_to_broad_only");
+    }
+    if index_class == EngineIndexClass::ToDomains {
+        bump(metrics, "census_to_indexed");
+    }
+}
+
+/// Counts options that affect party, document, method, or index behavior. These are the
+/// shapes that a dead-rule cleanup must handle explicitly rather than strip as inert.
+fn census_option_semantics(text: &str, metrics: &mut BTreeMap<String, usize>) {
+    let Some((_, options)) = text.rsplit_once('$') else {
+        return;
+    };
+    for option in options.split(',') {
+        let option = option.trim();
+        let name = option.split_once('=').map_or(option, |(key, _)| key);
+        let key = match name.to_ascii_lowercase().as_str() {
+            "third-party" => "census_opt_third_party",
+            "first-party" => "census_opt_first_party",
+            "method" => "census_opt_method",
+            "document" => "census_opt_document",
+            "~document" => "census_opt_not_document",
+            "csp" => "census_opt_csp",
+            "removeparam" => "census_opt_removeparam",
+            "important" => "census_opt_important",
+            "badfilter" => "census_opt_badfilter",
+            "domain" | "from" => "census_opt_domain",
+            "tag" => "census_opt_tag",
+            _ => continue,
+        };
+        bump(metrics, key);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{census_option_semantics, census_to_options};
+    use model::util::EngineIndexClass;
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn census_detects_broad_only_and_negative_only_to_options() {
+        let mut metrics = BTreeMap::new();
+        census_to_options(
+            "||ads.example^$to=com|org",
+            EngineIndexClass::Pattern,
+            &mut metrics,
+        );
+        census_to_options(
+            "||ads.example^$to=~tracker.example",
+            EngineIndexClass::Fallback,
+            &mut metrics,
+        );
+        census_to_options(
+            "||ads.example^$to=site.example|~other.example",
+            EngineIndexClass::ToDomains,
+            &mut metrics,
+        );
+        assert_eq!(metrics.get("census_to_rules"), Some(&3));
+        assert_eq!(metrics.get("census_to_broad_only"), Some(&1));
+        assert_eq!(metrics.get("census_to_negative_only"), Some(&1));
+        assert_eq!(metrics.get("census_to_indexed"), Some(&1));
+    }
+
+    #[test]
+    fn census_counts_option_semantics() {
+        let mut metrics = BTreeMap::new();
+        census_option_semantics(
+            "||ads.example^$third-party,method=POST,domain=site.example",
+            &mut metrics,
+        );
+        assert_eq!(metrics.get("census_opt_third_party"), Some(&1));
+        assert_eq!(metrics.get("census_opt_method"), Some(&1));
+        assert_eq!(metrics.get("census_opt_domain"), Some(&1));
+        assert!(!metrics.contains_key("census_opt_first_party"));
+    }
 }

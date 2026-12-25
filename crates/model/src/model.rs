@@ -756,6 +756,16 @@ pub struct IndexCoverage {
     /// First few non-allowlisted fallback rules, for auditability.
     #[serde(default)]
     pub fallback_samples: Vec<String>,
+    /// Largest token buckets (hash and filter count), sorted deterministically.
+    #[serde(default)]
+    pub top_token_buckets: Vec<TokenBucket>,
+}
+
+/// One index bucket's hashed token and filter count, reported for index-pressure census.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TokenBucket {
+    pub token_hash: u64,
+    pub filters: usize,
 }
 
 /// Cosmetic tier coverage for the emitted list.
@@ -912,4 +922,7 @@ pub struct AnalysisReport {
     pub dialects: BTreeMap<String, usize>,
     pub gaps: BTreeMap<String, usize>,
     pub eligibility: BTreeMap<String, usize>,
+    /// Emitted rule counts per source id, sorted by key for deterministic reports.
+    #[serde(default)]
+    pub source_counts: BTreeMap<String, usize>,
 }

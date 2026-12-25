@@ -991,6 +991,17 @@ fn build(root: &Path, config_path: &Path, no_verify: bool, fetch_mode: FetchMode
         &staging.join("reports/build.md"),
         &build_markdown(&report, &analysis, &verification, &bench),
     )?;
+    write_text(
+        &staging.join("reports/health.md"),
+        &health_markdown(
+            &report,
+            &analysis,
+            &verification,
+            &bench,
+            &exclusion_rows,
+            &dropped_rows,
+        ),
+    )?;
 
     let blocked = verification.required
         && verification.mismatches.len() > pipeline.config.verify.max_mismatches;
@@ -1576,6 +1587,211 @@ fn serialize_value(value: &serde_json::Value) -> String {
     }
 }
 
+/// Counts TSV rows by their `reason` column (index 3), ordered by descending count and then
+/// ascending reason so the report is byte-deterministic regardless of input order.
+fn tsv_reason_counts(rows: &[String]) -> Vec<(String, usize)> {
+    let mut counts = std::collections::BTreeMap::new();
+    for row in rows {
+        if let Some(reason) = row.split('\t').nth(3)
+            && !reason.is_empty()
+        {
+            *counts.entry(reason.to_string()).or_default() += 1;
+        }
+    }
+    let mut ordered: Vec<(String, usize)> = counts.into_iter().collect();
+    ordered.sort_by(|left, right| right.1.cmp(&left.1).then_with(|| left.0.cmp(&right.0)));
+    ordered
+}
+
+/// Human-readable rule-health summary synthesized entirely from deterministic in-memory stage
+/// results. Complements `build.md` with index census, rewrite attribution, typed exclusion and
+/// dedup counts, source contributions, and the documented compression ceiling.
+fn health_markdown(
+    report: &model::BuildReport,
+    analysis: &model::AnalysisReport,
+    verification: &model::VerifyReport,
+    bench: &model::BenchReport,
+    exclusion_rows: &[String],
+    dropped_rows: &[String],
+) -> String {
+    let metric = |key: &str| {
+        report
+            .metrics
+            .get(key)
+            .map(serialize_value)
+            .unwrap_or_default()
+    };
+    let index = &verification.index;
+    let cosmetic = &verification.cosmetic;
+    let coverage = &verification.coverage;
+    let mut out = String::new();
+
+    out.push_str("# Rustward rule health\n\n");
+    out.push_str(&format!("- build id: `{}`\n", report.build_id));
+    out.push_str(&format!("- engine pin: `{}`\n", report.adblock_version));
+    out.push_str("\n## Publish gates\n\n");
+    out.push_str("| Gate | Value | Target |\n| --- | ---: | ---: |\n");
+    out.push_str(&format!(
+        "| verification required | `{}` | `true` |\n",
+        verification.required
+    ));
+    out.push_str(&format!(
+        "| mismatches | `{}` | `0` |\n",
+        verification.mismatches.len()
+    ));
+    out.push_str(&format!(
+        "| golden-rule violations | `{}` | `0` |\n",
+        verification.golden_rule_violations
+    ));
+    out.push_str(&format!(
+        "| emit-order violations | `{}` | `0` |\n",
+        verification.emit_order_violations
+    ));
+    out.push_str(&format!(
+        "| index fallback violations | `{}` | `0` |\n",
+        index.fallback_violations
+    ));
+    out.push_str(&format!(
+        "| cosmetic violations | `{}` | `0` |\n",
+        cosmetic.violations
+    ));
+    out.push_str(&format!(
+        "| emitted scriptlets | `{}` | `0` |\n",
+        cosmetic.trusted_scriptlet
+    ));
+    out.push_str(&format!(
+        "| builder-dropped network rules | `{}` | `0` |\n",
+        index.builder_dropped
+    ));
+
+    out.push_str("\n## Verification coverage\n\n");
+    out.push_str("| Probe | Exercised | Total |\n| --- | ---: | ---: |\n");
+    out.push_str(&format!(
+        "| network rules | `{}` | `{}` |\n",
+        coverage.network_rules_probed, coverage.network_rules_total
+    ));
+    out.push_str(&format!(
+        "| rewrite receipts | `{}` | `{}` |\n",
+        coverage.rewrite_receipts_exercised, coverage.rewrite_receipts_total
+    ));
+    out.push_str(&format!(
+        "| cosmetic hosts | `{}` | `{}` |\n",
+        coverage.cosmetic_hosts_checked, coverage.cosmetic_hosts_total
+    ));
+    out.push_str(&format!(
+        "| total cases | `{}` | — |\n",
+        verification.cases_checked
+    ));
+
+    out.push_str("\n## Index health\n\n");
+    out.push_str(&format!(
+        "- emitted network rules: `{}`; distinct token buckets: `{}`; largest bucket: `{}`\n",
+        index.rules, index.distinct_token_buckets, index.max_token_bucket
+    ));
+    out.push_str(&format!(
+        "- bucket sizes: 1 → `{}`, 2–4 → `{}`, 5–16 → `{}`, 17+ → `{}`\n",
+        index.buckets_size_1,
+        index.buckets_size_2_4,
+        index.buckets_size_5_16,
+        index.buckets_size_17_plus
+    ));
+    out.push_str(&format!(
+        "- native index classes: single_domain `{}`, pattern_token `{}`, remove_param `{}`, multi_domain `{}`, to_domain `{}`, optimizer_fused `{}`, fallback `{}` (`{}` allowlisted)\n",
+        index.single_domain,
+        index.pattern_token,
+        index.remove_param,
+        index.multi_domain,
+        index.to_domain,
+        index.optimizer_fused,
+        index.fallback,
+        index.fallback_allowlisted
+    ));
+    out.push_str(&format!(
+        "- census: pattern `{}`, domains `{}`, to_domains `{}`, remove_param `{}`, plain `$image` host enumerations `{}`, `$to=` broad-only `{}`, negative-only `{}`\n",
+        metric("census_index_pattern"),
+        metric("census_index_domains"),
+        metric("census_index_to_domains"),
+        metric("census_index_remove_param"),
+        metric("census_plain_image_hosts"),
+        metric("census_to_broad_only"),
+        metric("census_to_negative_only")
+    ));
+    if !index.top_token_buckets.is_empty() {
+        out.push_str("\nLargest token buckets (engine hash → filters):\n\n");
+        out.push_str("| Token hash | Filters |\n| ---: | ---: |\n");
+        for bucket in &index.top_token_buckets {
+            out.push_str(&format!(
+                "| `{}` | `{}` |\n",
+                bucket.token_hash, bucket.filters
+            ));
+        }
+    }
+
+    out.push_str("\n## Rewrite health\n\n");
+    out.push_str(
+        "| Family | Receipts | Rules removed | Bytes saved |\n| --- | ---: | ---: | ---: |\n",
+    );
+    let mut families = bench.per_family.clone();
+    families.sort_by(|left, right| left.family.cmp(&right.family));
+    for family in &families {
+        out.push_str(&format!(
+            "| `{}` | `{}` | `{}` | `{}` |\n",
+            family.family, family.receipts, family.rules_removed, family.bytes_saved
+        ));
+    }
+    let zero_receipt: Vec<&str> = families
+        .iter()
+        .filter(|family| family.receipts == 0)
+        .map(|family| family.family.as_str())
+        .collect();
+    out.push_str(&format!(
+        "\n- enabled families: `{}`; zero-receipt families: `{}`\n",
+        families.len(),
+        if zero_receipt.is_empty() {
+            "none".to_string()
+        } else {
+            zero_receipt.join("`, `")
+        }
+    ));
+
+    out.push_str("\n## Exclusions by typed reason\n\n");
+    out.push_str("| Reason | Count |\n| --- | ---: |\n");
+    for (reason, count) in tsv_reason_counts(exclusion_rows) {
+        out.push_str(&format!("| `{}` | `{}` |\n", reason, count));
+    }
+
+    out.push_str("\n## Dedup drops by reason\n\n");
+    out.push_str("| Reason | Count |\n| --- | ---: |\n");
+    for (reason, count) in tsv_reason_counts(dropped_rows) {
+        out.push_str(&format!("| `{}` | `{}` |\n", reason, count));
+    }
+
+    out.push_str("\n## Source contributions\n\n");
+    out.push_str("| Source | Emitted rules |\n| --- | ---: |\n");
+    for (source, count) in &analysis.source_counts {
+        out.push_str(&format!("| `{}` | `{}` |\n", source, count));
+    }
+
+    out.push_str("\n## Performance and compression ceiling\n\n");
+    out.push_str(&format!(
+        "- flatbuffer bytes: admitted `{}`, candidate `{}` (opt `{:.4}%`, noopt `{:.4}%`)\n",
+        bench.admitted_opt_bytes,
+        bench.candidate_opt_bytes,
+        bench.opt_bytes_delta_pct,
+        bench.noopt_bytes_delta_pct
+    ));
+    out.push_str(&format!(
+        "- engine build ms: `{:.4}%`; match QPS: `{:.4}%`; emit order: `{}`\n",
+        bench.build_ms_delta_pct, bench.qps_delta_pct, bench.emit_order
+    ));
+    out.push_str(
+        "- enumerated plain `$image` hostname rules dominate the remaining index and cannot be\n\
+         collapsed without regex/wildcard widening, which the native/indexable contract forbids\n\
+         (see `docs/QUALITY_BACKLOG.md` item 9).\n",
+    );
+    out
+}
+
 /// Convert classified rules back to Vec<Rule> for dedup/rewrite/emit.
 type BaselineOrigin = (String, usize);
 
@@ -1842,5 +2058,79 @@ mod tests {
             .expect("policy")
             .require_match = false;
         assert!(fallback_watchdog_mismatches(&[plugin], 2).is_empty());
+    }
+
+    #[test]
+    fn health_markdown_renders_deterministic_sections_and_typed_counts() {
+        let mut report = model::BuildReport::new(
+            "build-1".to_string(),
+            "cfg".to_string(),
+            "profile".to_string(),
+            "lock".to_string(),
+            &model::Config::load(
+                &Path::new(env!("CARGO_MANIFEST_DIR")).join("../../config/sources.toml"),
+            )
+            .unwrap(),
+        );
+        report.metrics.insert(
+            "census_plain_image_hosts".to_string(),
+            serde_json::json!(404727),
+        );
+        let mut analysis = model::AnalysisReport::default();
+        analysis
+            .source_counts
+            .insert("ag-tracking".to_string(), 540120);
+        let verification = model::VerifyReport {
+            required: true,
+            ..Default::default()
+        };
+        let bench = model::BenchReport {
+            per_family: vec![
+                model::PerFamilyBench {
+                    family: "type_union".to_string(),
+                    receipts: 0,
+                    ..Default::default()
+                },
+                model::PerFamilyBench {
+                    family: "hostname_subsumption".to_string(),
+                    receipts: 51948,
+                    ..Default::default()
+                },
+            ],
+            ..Default::default()
+        };
+        let exclusions = vec![
+            "s\t1\tubo\tREGEX_UNSAFE\tdetail\t/foo/".to_string(),
+            "s\t2\tubo\tREGEX_UNSAFE\tdetail\t/bar/".to_string(),
+            "s\t3\tubo\tDETECTABLE_FORMAT\tdetail\texample.com##+js(a)".to_string(),
+        ];
+        let drops = vec!["s\t4\tubo\tEXACT_DUP\tkept source\t||ads.example^".to_string()];
+
+        let first = health_markdown(
+            &report,
+            &analysis,
+            &verification,
+            &bench,
+            &exclusions,
+            &drops,
+        );
+        assert_eq!(
+            first,
+            health_markdown(
+                &report,
+                &analysis,
+                &verification,
+                &bench,
+                &exclusions,
+                &drops,
+            )
+        );
+        assert!(first.contains("# Rustward rule health"));
+        assert!(first.contains("| `REGEX_UNSAFE` | `2` |"));
+        assert!(first.contains("| `DETECTABLE_FORMAT` | `1` |"));
+        assert!(first.contains("| `EXACT_DUP` | `1` |"));
+        assert!(first.contains("| `ag-tracking` | `540120` |"));
+        assert!(first.contains("census: pattern ``, domains ``, to_domains ``, remove_param ``, plain `$image` host enumerations `404727`"));
+        assert!(first.contains("zero-receipt families: `type_union`"));
     }
 }

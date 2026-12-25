@@ -71,7 +71,6 @@ enabled = [
     "cosmetic_host_union",
     "pattern_subsumption",
 ]
-regex_fusion = false
 
 [[source]]
 id = "local-basic"

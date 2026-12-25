@@ -26,7 +26,7 @@ not lost.
    as the `network_canonicalization` rewrite pass; D6 literal `contains` normalization and D8 literal
    `queryprune` normalization are preparse passes (`d6_literal_contains`, `d8_queryprune`).
    The dead `host_semantics`/`ubo_host_semantics` intent-bridge scaffolding was removed.
-   `regex_fusion` and `:-abp-has` normalization remain open.
+   `:-abp-has` normalization remains open; the dead `regex_fusion` config knob was removed (regex fusion is not engine-safe to implement).
 8. **Semantic-gap acceptance policy** — done. `admit.accepted_semantic_gaps` accepts `$all` and
    partially dropped method/scheme values; entity-domain, bare-hostname, and match-case gaps are
    excluded as `SEMANTIC_GAP_POLICY`. Reports split accepted, unresolved, and excluded gaps.

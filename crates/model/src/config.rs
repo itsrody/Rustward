@@ -285,8 +285,6 @@ impl Default for CosmeticConfig {
 pub struct RewriteConfig {
     #[serde(default)]
     pub enabled: Vec<String>,
-    #[serde(default)]
-    pub regex_fusion: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

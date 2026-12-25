@@ -1166,7 +1166,6 @@ enabled = [
   "cosmetic_host_union",
   "pattern_subsumption",
 ]
-regex_fusion = false
 
 # Rolling upstream URLs are pinned by sha256; update-pins refreshes them in reviewed commits.
 [[source]]

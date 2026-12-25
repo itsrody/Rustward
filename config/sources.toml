@@ -129,7 +129,6 @@ enabled = [
     "hostname_subsumption",
     "pattern_subsumption",
 ]
-regex_fusion = false
 
 # AdGuard's `extension/ublock` optimized lists are rolling upstream files. Each `sha256` pin makes
 # the build reproducible and turns upstream changes into an explicit review step.

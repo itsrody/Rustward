@@ -1,4 +1,312 @@
 source	line	dialect	kind	class	detail
+ubo-quick-fixes	25	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	26	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	27	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	28	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	29	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	30	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	32	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	33	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	34	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	54	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	61	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	63	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	65	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	69	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	70	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	72	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	73	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	74	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	75	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	76	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	77	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	89	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	90	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	94	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	102	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	118	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	119	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	120	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	129	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	130	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	131	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	132	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	133	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	134	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	135	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	136	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	137	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	138	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	139	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	140	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	141	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	142	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	143	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	144	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	145	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	146	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	147	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	148	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	149	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	150	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	151	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	152	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	153	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	154	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	155	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	156	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	157	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	158	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	159	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	160	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	161	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	168	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	169	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	170	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	171	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	190	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	191	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	192	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	193	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ubo-quick-fixes	196	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	197	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	198	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	207	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	208	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	209	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	210	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	211	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	228	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	229	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	230	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	237	ubo	denyallow	UNSUPPORTED	engine rejects $denyallow
+ubo-quick-fixes	246	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	247	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	248	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	249	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	258	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	259	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	283	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-quick-fixes	296	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	297	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	299	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	300	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-quick-fixes	308	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	311	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-quick-fixes	319	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	320	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	321	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	322	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	323	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	324	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	325	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	326	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	327	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	328	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	329	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	330	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	339	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	340	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	341	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-quick-fixes	346	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	347	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	351	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	353	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	354	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	355	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	356	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	357	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	358	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	359	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	360	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	361	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	362	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	363	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	364	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	365	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	366	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	368	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	369	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	379	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	384	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	396	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
+ubo-quick-fixes	401	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	402	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	403	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	404	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	413	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	423	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	424	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	425	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	426	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	428	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	434	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	435	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	436	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	441	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	442	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	443	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	444	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	445	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	446	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	449	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	453	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	454	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	457	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	458	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	461	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	462	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	463	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	471	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	472	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	473	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	474	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	477	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	497	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	498	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	501	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	502	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	503	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	504	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	507	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	508	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	513	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	514	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	515	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	522	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	525	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	526	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	527	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	528	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	529	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	530	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	531	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	564	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	565	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	572	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	573	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	607	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	609	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	610	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	611	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	612	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	613	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	614	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	615	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	616	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	617	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	618	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	619	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	620	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	621	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	622	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	623	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	624	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	625	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	626	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	627	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	628	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	629	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	630	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	631	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	632	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	633	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	636	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	639	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	640	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	643	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	644	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	648	ubo	xpath	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	649	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	650	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	652	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	653	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	654	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	655	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	656	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	657	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	658	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	659	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	660	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	661	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	662	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	663	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	664	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	665	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	666	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	667	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	668	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	669	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	670	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	671	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	672	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	673	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	674	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	675	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	678	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	679	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	680	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	681	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	683	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	684	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	685	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	686	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	687	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	688	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	689	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	690	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	691	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	692	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	693	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	695	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	696	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	697	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	698	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	699	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	700	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	701	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	702	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	703	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	704	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	705	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	706	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	707	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	709	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	710	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	711	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	712	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	713	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	714	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	715	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	716	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	717	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	718	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	719	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	720	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	721	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	722	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	724	ubo	xpath	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	726	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-quick-fixes	727	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	728	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	729	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	730	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	731	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	732	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	733	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	734	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	735	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	736	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	737	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	738	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	740	ubo	matches-css	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	741	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-quick-fixes	742	ubo	matches-css	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	743	ubo	matches-css	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	743	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-quick-fixes	753	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	9	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ag-base	18	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ag-base	36	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits

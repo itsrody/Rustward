@@ -1,6 +1,6 @@
 # Rustward rule health
 
-- build id: `028cebec24a6f874ff5496fa57e214018bea660f52746e6f8b21316d705162cc`
+- build id: `d46b31388d47df721150940d474032177a4d02ee8a249959de5f442868e70b9d`
 - engine pin: `=0.13.7`
 
 ## Publish gates
@@ -20,17 +20,17 @@
 
 | Probe | Exercised | Total |
 | --- | ---: | ---: |
-| network rules | `249945` | `906173` |
-| rewrite receipts | `61023` | `63477` |
-| cosmetic hosts | `2048` | `43670` |
+| network rules | `249945` | `906217` |
+| rewrite receipts | `61024` | `63513` |
+| cosmetic hosts | `2048` | `43679` |
 | total cases | `500000` | — |
 
 ## Index health
 
-- emitted network rules: `849000`; distinct token buckets: `684962`; largest bucket: `69`
-- bucket sizes: 1 → `609389`, 2–4 → `63968`, 5–16 → `11250`, 17+ → `355`
-- native index classes: single_domain `2683`, pattern_token `845872`, remove_param `426`, multi_domain `18`, to_domain `1`, optimizer_fused `0`, fallback `0` (`0` allowlisted)
-- census: pattern `845872`, domains `2701`, to_domains `1`, remove_param `426`, plain `$image` host enumerations `404411`, `$to=` broad-only `14`, negative-only `79`
+- emitted network rules: `849036`; distinct token buckets: `684972`; largest bucket: `69`
+- bucket sizes: 1 → `609397`, 2–4 → `63969`, 5–16 → `11250`, 17+ → `356`
+- native index classes: single_domain `2693`, pattern_token `845897`, remove_param `426`, multi_domain `19`, to_domain `1`, optimizer_fused `0`, fallback `0` (`0` allowlisted)
+- census: pattern `845897`, domains `2712`, to_domains `1`, remove_param `426`, plain `$image` host enumerations `404411`, `$to=` broad-only `14`, negative-only `79`
 
 Largest token buckets (engine hash → filters):
 
@@ -59,8 +59,8 @@ Largest token buckets (engine hash → filters):
 | `exception_type_union` | `0` | `0` | `0` |
 | `hostname_subsumption` | `51948` | `51948` | `1274973` |
 | `index_efficiency` | `14` | `14` | `342` |
-| `mask_subsumption` | `1776` | `1776` | `36574` |
-| `network_canonicalization` | `7613` | `0` | `0` |
+| `mask_subsumption` | `1777` | `1777` | `36599` |
+| `network_canonicalization` | `7648` | `0` | `0` |
 | `pattern_subsumption` | `1581` | `1581` | `61444` |
 | `to_domain_union` | `0` | `0` | `0` |
 | `type_union` | `3` | `3` | `73` |
@@ -71,26 +71,26 @@ Largest token buckets (engine hash → filters):
 
 | Reason | Count |
 | --- | ---: |
-| `DETECTABLE_FORMAT` | `28144` |
-| `REGEX` | `7528` |
-| `ACTION_OPERATOR` | `6264` |
-| `PARSE_ERROR` | `1483` |
-| `SEMANTIC_GAP_POLICY` | `438` |
-| `BATCH_EXCLUDED` | `394` |
-| `UNSUPPORTED_SYNTAX` | `342` |
-| `BADFILTER_RESOLVED` | `115` |
-| `ENGINE_TRUST` | `52` |
-| `SLOW_COSMETIC_OPERATOR` | `50` |
-| `BADFILTER_TARGET` | `29` |
+| `DETECTABLE_FORMAT` | `28410` |
+| `REGEX` | `7545` |
+| `ACTION_OPERATOR` | `6286` |
+| `PARSE_ERROR` | `1509` |
+| `SEMANTIC_GAP_POLICY` | `450` |
+| `BATCH_EXCLUDED` | `414` |
+| `UNSUPPORTED_SYNTAX` | `346` |
+| `BADFILTER_RESOLVED` | `120` |
+| `SLOW_COSMETIC_OPERATOR` | `54` |
+| `ENGINE_TRUST` | `53` |
+| `BADFILTER_TARGET` | `31` |
 | `PLUGIN_EXCLUDED` | `24` |
-| `UNKNOWN_RESOURCE` | `7` |
+| `UNKNOWN_RESOURCE` | `8` |
 | `MATCH_CASE` | `2` |
 
 ## Dedup drops by reason
 
 | Reason | Count |
 | --- | ---: |
-| `DUPLICATE_EXACT` | `95310` |
+| `DUPLICATE_EXACT` | `95319` |
 | `DUPLICATE_SEMANTIC` | `15390` |
 
 ## Source contributions
@@ -98,15 +98,15 @@ Largest token buckets (engine hash → filters):
 | Source | Emitted rules |
 | --- | ---: |
 | `ag-annoyances` | `23837` |
-| `ag-base` | `33587` |
+| `ag-base` | `33580` |
 | `ag-tracking` | `540119` |
 | `dan-pollock-hosts` | `17` |
 | `easyprivacy` | `4409` |
 | `fanboy-annoyances` | `9119` |
 | `malicious-url` | `24510` |
-| `oisd-big` | `156081` |
+| `oisd-big` | `156078` |
 | `peter-lowe-hosts` | `20` |
-| `phishing-url` | `37663` |
+| `phishing-url` | `37662` |
 | `scam-blocklist` | `888` |
 | `stevenblack-fakenews-gambling` | `50009` |
 | `ubo-annoyances-cookies` | `137` |
@@ -116,11 +116,12 @@ Largest token buckets (engine hash → filters):
 | `ubo-filters-min` | `9715` |
 | `ubo-privacy-min` | `838` |
 | `ubo-privacy-removeparam` | `2205` |
+| `ubo-quick-fixes` | `116` |
 
 ## Performance and compression ceiling
 
-- flatbuffer bytes: admitted `50583957`, candidate `47999989` (opt `-5.1083%`, noopt `-5.1083%`)
-- engine build ms: `-4.6312%`; match QPS: `-0.9471%`; emit order: `compiler-friendly-v1`
+- flatbuffer bytes: admitted `50595093`, candidate `48011021` (opt `-5.1074%`, noopt `-5.1074%`)
+- engine build ms: `-4.7525%`; match QPS: `-3.6852%`; emit order: `compiler-friendly-v1`
 - enumerated plain `$image` hostname rules dominate the remaining index and cannot be
 collapsed without regex/wildcard widening, which the native/indexable contract forbids
 (see `docs/QUALITY_BACKLOG.md` item 9).

@@ -134,11 +134,18 @@ ag-base	2284	ubo	DUPLICATE_EXACT	kept ag-base:1552	||sponsors.salesforceben.com^
 ag-base	2291	ubo	DUPLICATE_EXACT	kept ag-base:1177	||w.love4porn.com^
 ag-base	2313	ubo	DUPLICATE_EXACT	kept ag-base:898	||ads.tvp.pl^
 ag-base	2927	ubo	DUPLICATE_EXACT	kept ag-base:2923	masrawytrend.com#@#.ad-unit:not(.textads)
+ag-base	3495	ubo	DUPLICATE_SEMANTIC	kept ubo-quick-fixes:350	@@||pvpoke-re.com^$generichide
 ag-base	3973	ubo	DUPLICATE_EXACT	kept ag-base:2496	@@||exeygo.com^$generichide
+ag-base	4198	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:96	youtube.com#@##player-ads
 ag-base	4389	ubo	DUPLICATE_EXACT	kept ag-base:4360	@@||www.pussyspace.com/favicon.ico|
 ag-base	4394	ubo	DUPLICATE_EXACT	kept ag-base:4371	@@||www.pussyspace.net/favicon.ico|
 ag-base	9489	ubo	DUPLICATE_EXACT	kept ag-base:9446	##.full-bns-block
 ag-base	9490	ubo	DUPLICATE_EXACT	kept ag-base:9447	##.video-brs
+ag-base	11117	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:287	||html-load.com/l/$xhr
+ag-base	11810	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:481	myanimelist.net###contentWrapper ~ div[class]:not([id]):has(a.ga-click img.ga-impression)
+ag-base	11811	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:482	myanimelist.net###headerSmall + div[class]:not([id]):has(a.ga-click img.ga-impression)
+ag-base	11857	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:518	twitch.tv##.stream-display-ad__wrapper + div > div[style^="position:"] > div[class^="Layout-sc-"]:has(video[src^="https://m.media-amazon.com"])
+ag-base	13374	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:484	myanimelist.net##div[style="padding:16px 0px 0px 0px;"]
 ag-base	13839	ubo	DUPLICATE_EXACT	kept ag-base:13084	nypost.com##.recirc--outbrain
 ag-base	15604	ubo	DUPLICATE_EXACT	kept ag-base:15601	yourlocalguardian.co.uk,alloaadvertiser.com,andoveradvertiser.co.uk,ardrossanherald.com,asianimage.co.uk,ayradvertiser.com,ayrshire-today.co.uk,barkinganddagenhampost.co.uk,barrheadnews.com,barryanddistrictnews.co.uk,basingstokegazette.co.uk,becclesandbungayjournal.co.uk,bicesteradvertiser.net,birmingham-now.co.uk,bordercountiesadvertizer.co.uk,bordertelegraph.com,borehamwoodtimes.co.uk,bournemouthecho.co.uk,bracknellnews.co.uk,braintreeandwithamtimes.co.uk,brentwoodlive.co.uk,bridgwatermercury.co.uk,bridportnews.co.uk,bromsgroveadvertiser.co.uk,bucksfreepress.co.uk,burnhamandhighbridgeweeklynews.co.uk,burymercury.co.uk,burytimes.co.uk,cambstimes.co.uk,celticway.co.uk,centralfifetimes.com,chardandilminsternews.co.uk,chelmsfordcitynews.co.uk,chelmsfordweeklynews.co.uk,cheshirelife.co.uk,chesterstandard.co.uk,clactonandfrintongazette.co.uk,clydebankpost.co.uk,cornwalllife.co.uk,cotswoldjournal.co.uk,cotswoldlife.co.uk,countypress.co.uk,countytimes.co.uk,cravenherald.co.uk,cumbrialife.co.uk,cumnockchronicle.com,dailyecho.co.uk,darlingtonandstocktontimes.co.uk,denbighshirefreepress.co.uk,derbyshirelife.co.uk,derehamtimes.co.uk,devonlife.co.uk,dissmercury.co.uk,dorsetecho.co.uk,dorsetmagazine.co.uk,dudleynews.co.uk,dumbartonreporter.co.uk,dumfriesandgallowaylife.co.uk,dunfermlinepress.com,dunmowbroadcast.co.uk,eadt.co.uk,ealingtimes.co.uk,eastlondonadvertiser.co.uk,eastlothiancourier.com,eastrennews.co.uk,echo-news.co.uk,edp24.co.uk,elystandard.co.uk,enfieldindependent.co.uk,eppingforestguardian.co.uk,essexcountynews.co.uk,essexlifemag.co.uk,eveningnews24.co.uk,eveshamjournal.co.uk,exchangeandmart.co.uk,exmouthjournal.co.uk,fakenhamtimes.co.uk,falmouthpacket.co.uk,forestryjournal.co.uk,freepressseries.co.uk,gazette-news.co.uk,gazetteandherald.co.uk,gazetteherald.co.uk,gazetteseries.co.uk,glasgowtimes.co.uk,greatbritishlife.co.uk,greatyarmouthmercury.co.uk,greenocktelegraph.co.uk,guardian-series.co.uk,hackneygazette.co.uk,halesowennews.co.uk,halsteadgazette.co.uk,hamhigh.co.uk,hampshire-life.co.uk,hampshirechronicle.co.uk,harrowtimes.co.uk,harwichandmanningtreestandard.co.uk,heartsstandard.co.uk,helensburghadvertiser.co.uk,heraldscotland.com,heraldseries.co.uk,herefordtimes.com,hertsad.co.uk,hexham-courant.co.uk,hibsobserver.co.uk,hillingdontimes.co.uk,huntspost.co.uk,ilfordrecorder.co.uk,ilkleygazette.co.uk,impartialreporter.com,in-cumbria.com,ipswichstar.co.uk,irvinetimes.com,islingtongazette.co.uk,keighleynews.co.uk,kent-life.co.uk,kidderminstershuttle.co.uk,kilburntimes.co.uk,kilmarnocktoday.co.uk,knutsfordguardian.co.uk,lancashirelife.co.uk,lancashiretelegraph.co.uk,largsandmillportnews.com,leaderlive.co.uk,ledburyreporter.co.uk,leighjournal.co.uk,living-magazines.co.uk,london-now.co.uk,lowestoftjournal.co.uk,ludlowadvertiser.co.uk,maldonandburnhamstandard.co.uk,malverngazette.co.uk,messengernewspapers.co.uk,midweekherald.co.uk,milfordmercury.co.uk,newhamrecorder.co.uk,newsandstar.co.uk,newsshopper.co.uk,norfolkmag.co.uk,northernfarmer.co.uk,northnorfolknews.co.uk,northsomersettimes.co.uk,northwaleschronicle.co.uk,northwalespioneer.co.uk,northwichguardian.co.uk,nwemail.co.uk,oxfordmail.co.uk,peeblesshirenews.com,penarthtimes.co.uk,peterboroughmatters.co.uk,pinkun.com,rangersreview.co.uk,readingchronicle.co.uk,redditchadvertiser.co.uk,redhillandreigatelife.co.uk,rhyljournal.co.uk,richmondandtwickenhamtimes.co.uk,romfordrecorder.co.uk,royston-crow.co.uk,runcornandwidnesworld.co.uk,saffronwaldenreporter.co.uk,salisburyjournal.co.uk,scotlandrugbynews.com,sidmouthherald.co.uk,sloughobserver.co.uk,somerset-life.co.uk,somersetcountygazette.co.uk,southendstandard.co.uk,southwalesargus.co.uk,southwalesguardian.co.uk,southwestfarmer.co.uk,sthelensstar.co.uk,stirlingnews.co.uk,stourbridgenews.co.uk,stowmarketmercury.co.uk,stroudnewsandjournal.co.uk,sudburymercury.co.uk,suffolkmag.co.uk,surreycomet.co.uk,sussexlife.co.uk,swindonadvertiser.co.uk,the-gazette.co.uk,theargus.co.uk,theboltonnews.co.uk,thecomet.net,thenational.scot,thenorthernecho.co.uk,theoldhamtimes.co.uk,theresident.co.uk,thescottishfarmer.co.uk,thetelegraphandargus.co.uk,theterrace.scot,thetfordandbrandontimes.co.uk,thetottenhamindependent.co.uk,thewestmorlandgazette.co.uk,thewestonmercury.co.uk,thisisoxfordshire.co.uk,thisiswiltshire.co.uk,thurrockgazette.co.uk,times-series.co.uk,timesandstar.co.uk,tivysideadvertiser.co.uk,walesfarmer.co.uk,wandsworthguardian.co.uk,warringtonguardian.co.uk,watfordobserver.co.uk,wattonandswaffhamtimes.co.uk,wearesunderland.com,wearevoice.co.uk,westerntelegraph.co.uk,wharfedaleobserver.co.uk,whitchurchherald.co.uk,whitehavennews.co.uk,whtimes.co.uk,wiltsglosstandard.co.uk,wiltshiretimes.co.uk,wimbledonguardian.co.uk,wirralglobe.co.uk,wisbechstandard.co.uk,witneygazette.co.uk,worcesternews.co.uk,wymondhamandattleboroughmercury.co.uk,yeovilexpress.co.uk,yorkpress.co.uk,yorkshirelife.co.uk,yourlocalguardian.co.uk##div[data-uses-js="dfp-top-ad-fixed"]
 ag-base	16054	ubo	DUPLICATE_EXACT	kept ag-base:11974	nine.com.au###desktop-header-ads
@@ -66700,6 +66707,7 @@ oisd-big	108998	abp	DUPLICATE_EXACT	kept ag-tracking:546042	||loadedhearts.com^
 oisd-big	108999	abp	DUPLICATE_EXACT	kept easyprivacy:6776	||loader-cdn.azureedge.net^
 oisd-big	109004	abp	DUPLICATE_EXACT	kept ubo-filters-min:10148	||loader.horairesdouverture24.fr^
 oisd-big	109010	abp	DUPLICATE_EXACT	kept ag-base:29999	||loader.netzwelt.de^
+oisd-big	109011	abp	DUPLICATE_EXACT	kept ubo-quick-fixes:301	||loader.nyitvatartas24.hu^
 oisd-big	109040	abp	DUPLICATE_SEMANTIC	kept malicious-url:1704	||loader2-4.github.io^
 oisd-big	109043	abp	DUPLICATE_SEMANTIC	kept phishing-url:15110	||loading-connection-in-action.firebaseapp.com^
 oisd-big	109044	abp	DUPLICATE_SEMANTIC	kept phishing-url:15112	||loading-connection-in-action.web.app^
@@ -71797,6 +71805,7 @@ oisd-big	120373	abp	DUPLICATE_SEMANTIC	kept phishing-url:16896	||mjkhpsk5hkuavkl
 oisd-big	120380	abp	DUPLICATE_EXACT	kept ag-base:30543	||mjmhsbnuiengm.com^
 oisd-big	120402	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:91412	||mjxads.internet.com^
 oisd-big	120404	abp	DUPLICATE_EXACT	kept ag-base:30544	||mjyxtwortecmi.website^
+oisd-big	120405	abp	DUPLICATE_EXACT	kept ubo-quick-fixes:509	||mjzeexubcswjka.com^
 oisd-big	120407	abp	DUPLICATE_SEMANTIC	kept phishing-url:16898	||mk-1400.firebaseapp.com^
 oisd-big	120408	abp	DUPLICATE_SEMANTIC	kept phishing-url:16900	||mk-1400.web.app^
 oisd-big	120420	abp	DUPLICATE_SEMANTIC	kept malicious-url:1731	||mkconstructions.net^
@@ -78440,7 +78449,6 @@ oisd-big	145527	abp	DUPLICATE_EXACT	kept ag-base:38274	||prettyroad.biz^
 oisd-big	145539	abp	DUPLICATE_SEMANTIC	kept phishing-url:20046	||preventivahealth.com^
 oisd-big	145541	abp	DUPLICATE_EXACT	kept ag-tracking:541474	||preview-collector.scopely.io^
 oisd-big	145542	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:94890	||preview.msn.com^
-oisd-big	145543	abp	DUPLICATE_SEMANTIC	kept phishing-url:20052	||preview.studio.site^
 oisd-big	145544	abp	DUPLICATE_SEMANTIC	kept phishing-url:20054	||preview.webcake.io^
 oisd-big	145545	abp	DUPLICATE_SEMANTIC	kept phishing-url:20056	||preview.webflow.com^
 oisd-big	145548	abp	DUPLICATE_SEMANTIC	kept phishing-url:20058	||previewer.adalo.com^
@@ -93244,6 +93252,7 @@ oisd-big	193093	abp	DUPLICATE_EXACT	kept easyprivacy:1169	||uidapi.com^
 oisd-big	193095	abp	DUPLICATE_EXACT	kept ag-base:35277	||uidsync.net^
 oisd-big	193097	abp	DUPLICATE_EXACT	kept ag-tracking:127430	||uie.data.cbc.ca^
 oisd-big	193103	abp	DUPLICATE_EXACT	kept ag-base:35278	||uigsdahtttukm.site^
+oisd-big	193110	abp	DUPLICATE_EXACT	kept ubo-quick-fixes:510	||uijarxbm.com^
 oisd-big	193112	abp	DUPLICATE_EXACT	kept easyprivacy:7647	||uilogging.tcdevops.com^
 oisd-big	193113	abp	DUPLICATE_EXACT	kept ag-base:35279	||uilts.com^
 oisd-big	193118	abp	DUPLICATE_EXACT	kept ag-base:35280	||uimserv.net^

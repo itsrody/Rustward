@@ -2,9 +2,9 @@
   "sources": {
     "ag-annoyances": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/0d0c4343f937c117fe8184362fb88a5ac51328e8c480373907ac793d2df936cf",
-      "sha256": "0d0c4343f937c117fe8184362fb88a5ac51328e8c480373907ac793d2df936cf",
-      "bytes": 2183735,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/a3e236bd5b15691573a3e08c96bd50c56c6943772e86bc6076ba97b206fb32e4",
+      "sha256": "a3e236bd5b15691573a3e08c96bd50c56c6943772e86bc6076ba97b206fb32e4",
+      "bytes": 2184350,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -13,14 +13,14 @@
       "trusted": false,
       "permissions": 0,
       "license": "AdGuard Annoyances; see upstream ! Title/! Description metadata",
-      "etag": "\"7054b2eee757f2833e8b0adb906f9085\"",
-      "last_modified": "Fri, 25 Dec 2026 08:50:59 GMT"
+      "etag": "\"04587068ab29868b9dbdbcb13abc8780\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:29 GMT"
     },
     "ag-base": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/93886cb5cdd7a21cc2a5c785af72afeab04c195bdb8476be976d2dec09506dd6",
-      "sha256": "93886cb5cdd7a21cc2a5c785af72afeab04c195bdb8476be976d2dec09506dd6",
-      "bytes": 2302307,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/db8abdf579c36cc561afaffcd8c64c1298d8f55f5f87f8f14a68fae956f8000d",
+      "sha256": "db8abdf579c36cc561afaffcd8c64c1298d8f55f5f87f8f14a68fae956f8000d",
+      "bytes": 2304282,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -29,14 +29,46 @@
       "trusted": false,
       "permissions": 0,
       "license": "AdGuard Base filter + EasyList (Optimized); see upstream ! Title/! Description metadata",
-      "etag": "\"daecc999b97293533880afe75a689fad\"",
-      "last_modified": "Fri, 25 Dec 2026 08:51:01 GMT"
+      "etag": "\"043c26b5aa11815e3e4ab06b8330bafc\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:30 GMT"
+    },
+    "ag-mobile-ads": {
+      "url": "https://filters.adtidy.org/extension/ublock/filters/11_optimized.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/c3242eaac2649e0fbaa71097a5529ee1d6e0f09b2ac41527a70cbc9aa7a1f8c8",
+      "sha256": "c3242eaac2649e0fbaa71097a5529ee1d6e0f09b2ac41527a70cbc9aa7a1f8c8",
+      "bytes": 485062,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 93,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "AdGuard Mobile Ads; see upstream ! Title/! Description metadata",
+      "etag": "\"9a069a36b47562167ada595876f51512\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:29 GMT"
+    },
+    "ag-social": {
+      "url": "https://filters.adtidy.org/extension/ublock/filters/4_optimized.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/94b79569614591b46250d785ccd8f51864a9a28b4d4cf88e753cd8ff81330a6f",
+      "sha256": "94b79569614591b46250d785ccd8f51864a9a28b4d4cf88e753cd8ff81330a6f",
+      "bytes": 625859,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 97,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "AdGuard Social Media; see upstream ! Title/! Description metadata",
+      "etag": "\"7f93a36a6c70df43e0eb4b06b36ce3a5\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:30 GMT"
     },
     "ag-tracking": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/4ea2e2a1e055a425b7b67b61f6fc07392607ea0264959101b0f989c860195bed",
-      "sha256": "4ea2e2a1e055a425b7b67b61f6fc07392607ea0264959101b0f989c860195bed",
-      "bytes": 18875452,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/5953ce28702363068396fea649e9864fc37dcc3b5fa12bf96cce9f52e7c7145e",
+      "sha256": "5953ce28702363068396fea649e9864fc37dcc3b5fa12bf96cce9f52e7c7145e",
+      "bytes": 18847585,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -45,8 +77,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "AdGuard Tracking Protection; see upstream ! Title/! Description metadata",
-      "etag": "\"977674a2090ccfa6346d0da542fee94b\"",
-      "last_modified": "Fri, 25 Dec 2026 08:51:09 GMT"
+      "etag": "\"0b5b3234b20a173201e7ec448768f7bc\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:38 GMT"
     },
     "ag-url-tracking": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/17_optimized.txt",
@@ -62,7 +94,7 @@
       "permissions": 0,
       "license": "AdGuard URL Tracking; see upstream ! Title/! Description metadata",
       "etag": "\"4d4ac901be0964f4038ccf50231b1e72\"",
-      "last_modified": "Fri, 25 Dec 2026 08:50:59 GMT"
+      "last_modified": "Fri, 25 Dec 2026 13:48:30 GMT"
     },
     "dan-pollock-hosts": {
       "url": "https://someonewhocares.org/hosts/hosts",
@@ -80,11 +112,27 @@
       "etag": "\"6066c-663687e2434c4\"",
       "last_modified": "Thu, 24 Dec 2026 22:11:44 GMT"
     },
+    "easylist-cookie": {
+      "url": "https://filters.adtidy.org/extension/ublock/filters/241_optimized.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/f0e304a711c981ca9ff177f6293bdedf79d28e345b1db3bfd49bc6b192774915",
+      "sha256": "f0e304a711c981ca9ff177f6293bdedf79d28e345b1db3bfd49bc6b192774915",
+      "bytes": 1224167,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 91,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "EasyList Cookie List (Optimized); see upstream ! Title/! Description metadata",
+      "etag": "\"04ae2116de108815b0ca99a4d891bfb2\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:29 GMT"
+    },
     "easyprivacy": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/6b0cebaeb53dbb507a1835b6b0bc658f98d1be9c243451f3252ecc4dffc6e3b8",
-      "sha256": "6b0cebaeb53dbb507a1835b6b0bc658f98d1be9c243451f3252ecc4dffc6e3b8",
-      "bytes": 709877,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/881ddb6fad5e95008646fef944b1328397baea24a600b032c84caf37a6390814",
+      "sha256": "881ddb6fad5e95008646fef944b1328397baea24a600b032c84caf37a6390814",
+      "bytes": 710144,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -93,14 +141,14 @@
       "trusted": false,
       "permissions": 0,
       "license": "EasyPrivacy; see upstream ! Title/! Description metadata",
-      "etag": "\"995998672ed5ae95162ee3f171d9976f\"",
-      "last_modified": "Fri, 25 Dec 2026 08:50:59 GMT"
+      "etag": "\"dfa44c9245b8c40067d38c0914040fd3\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:30 GMT"
     },
     "fanboy-annoyances": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/122_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/300886bcf5bbf87798f27da5349bc4f3bc809de7286a54f1b9c73b3d36eba1ea",
-      "sha256": "300886bcf5bbf87798f27da5349bc4f3bc809de7286a54f1b9c73b3d36eba1ea",
-      "bytes": 1057628,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/d9614f059ef6b81f0cd81d00b477b98583eb553e578c2a382f8ca4ea04833c68",
+      "sha256": "d9614f059ef6b81f0cd81d00b477b98583eb553e578c2a382f8ca4ea04833c68",
+      "bytes": 1057817,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -109,8 +157,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "Fanboy's Annoyances; see upstream ! Title/! Description metadata",
-      "etag": "\"a654e26ddafa91b9ce4b36ba4115f369\"",
-      "last_modified": "Fri, 25 Dec 2026 08:51:01 GMT"
+      "etag": "\"f97d2f857e0c471690e3a389fd51fcd0\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:31 GMT"
     },
     "malicious-url": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/208_optimized.txt",
@@ -126,13 +174,13 @@
       "permissions": 0,
       "license": "Online Malicious URL Blocklist; see upstream ! Title/! Description metadata",
       "etag": "\"ce63eeae588f1869a6ddaf9264deeda3\"",
-      "last_modified": "Fri, 25 Dec 2026 08:51:00 GMT"
+      "last_modified": "Fri, 25 Dec 2026 13:48:30 GMT"
     },
     "oisd-big": {
       "url": "https://big.oisd.nl/",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/e9a48a6a73f51ac343550972a2414b6fe1878ada6a5b221ccfcdcdaff85234b6",
-      "sha256": "e9a48a6a73f51ac343550972a2414b6fe1878ada6a5b221ccfcdcdaff85234b6",
-      "bytes": 4909330,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/744440bb09c92c512fc5d254df09921bcffaa8317c4bd019eae782796c3f3565",
+      "sha256": "744440bb09c92c512fc5d254df09921bcffaa8317c4bd019eae782796c3f3565",
+      "bytes": 4904044,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "abp",
       "format": "standard",
@@ -141,14 +189,14 @@
       "trusted": false,
       "permissions": 0,
       "license": "oisd big; GPL-3.0 (https://github.com/sjhgvr/oisd/blob/main/LICENSE)",
-      "etag": "\"6b2e409b-4ae912\"",
-      "last_modified": "Fri, 25 Dec 2026 10:08:27 GMT"
+      "etag": "\"6b2e6a8b-4ad46c\"",
+      "last_modified": "Fri, 25 Dec 2026 13:07:23 GMT"
     },
     "peter-lowe-hosts": {
       "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/1ea0f6a5dab6cbbfaa2eb0875e993326644726ff4fc67f7c27843f11b911aa13",
-      "sha256": "1ea0f6a5dab6cbbfaa2eb0875e993326644726ff4fc67f7c27843f11b911aa13",
-      "bytes": 95949,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/2474378733b729f381f33b9d13843b84eebba9b1a967ea1f22dc64d9fa6be252",
+      "sha256": "2474378733b729f381f33b9d13843b84eebba9b1a967ea1f22dc64d9fa6be252",
+      "bytes": 95709,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "hosts",
       "format": "hosts",
@@ -161,9 +209,9 @@
     },
     "phishing-url": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/255_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/651ff89fd36069ff628424cd40d21356cbc76fdc354d8e12a4655efd77ca1e0b",
-      "sha256": "651ff89fd36069ff628424cd40d21356cbc76fdc354d8e12a4655efd77ca1e0b",
-      "bytes": 2596885,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/d671c2a6cca76cf20b7458df28508ec3951811133472b336a805cf23ead04906",
+      "sha256": "d671c2a6cca76cf20b7458df28508ec3951811133472b336a805cf23ead04906",
+      "bytes": 2581795,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -172,14 +220,14 @@
       "trusted": false,
       "permissions": 0,
       "license": "Phishing URL Blocklist; see upstream ! Title/! Description metadata",
-      "etag": "\"21ef1334125068717ea9972dd3a47e7a\"",
-      "last_modified": "Fri, 25 Dec 2026 08:50:59 GMT"
+      "etag": "\"3c1780f82bc8a8ba1c21528cc927a1d0\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:29 GMT"
     },
     "scam-blocklist": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/256_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/3c115d3df4cf665af469f8c665dd22084e6fd2bd4b0206af3ce1b7a735bdde9d",
-      "sha256": "3c115d3df4cf665af469f8c665dd22084e6fd2bd4b0206af3ce1b7a735bdde9d",
-      "bytes": 39633,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/b0ddf2429fecb8c8fabdf9a8c1a326d6049c143553e71ead949565aabe70cc2e",
+      "sha256": "b0ddf2429fecb8c8fabdf9a8c1a326d6049c143553e71ead949565aabe70cc2e",
+      "bytes": 39717,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -188,8 +236,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "Scam Blocklist by DurableNapkin; see upstream ! Title/! Description metadata",
-      "etag": "\"0f9dc377379c2f9f447ba3580fa3fe07\"",
-      "last_modified": "Fri, 25 Dec 2026 08:51:00 GMT"
+      "etag": "\"dd85e8d8001a7361efc575822cecb852\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:31 GMT"
     },
     "stevenblack-fakenews-gambling": {
       "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/fakenews-gambling/hosts",
@@ -223,9 +271,9 @@
     },
     "ubo-annoyances-min": {
       "url": "https://ublockorigin.pages.dev/filters/annoyances.min.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/5129cd8c6d525dc309fbd660b5043f733a870035c91e226508bb19787b64b185",
-      "sha256": "5129cd8c6d525dc309fbd660b5043f733a870035c91e226508bb19787b64b185",
-      "bytes": 295070,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/1d01cfce6e50050b570beacc7762aa34ddc1331b470b41bc114275297f1e61d4",
+      "sha256": "1d01cfce6e50050b570beacc7762aa34ddc1331b470b41bc114275297f1e61d4",
+      "bytes": 295106,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -234,13 +282,13 @@
       "trusted": false,
       "permissions": 0,
       "license": "uBlock filters - Annoyances; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"07f690da1dec44942f767741a952dd91\""
+      "etag": "\"bcd5067411fdc94a44f04082aa1049ff\""
     },
     "ubo-badware": {
       "url": "https://filters.adtidy.org/extension/ublock/filters/257_optimized.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/3ef5125a64627972ed35c16404b5ff4df608c7c3c9856e13c5c5a0f7dee969d9",
-      "sha256": "3ef5125a64627972ed35c16404b5ff4df608c7c3c9856e13c5c5a0f7dee969d9",
-      "bytes": 248892,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/a75d92aab3ca240c52d13afecd1442921778f05f41bd7574360a8e3a4900ff9f",
+      "sha256": "a75d92aab3ca240c52d13afecd1442921778f05f41bd7574360a8e3a4900ff9f",
+      "bytes": 248936,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -249,13 +297,13 @@
       "trusted": false,
       "permissions": 0,
       "license": "uBlock Origin Badware Risks; see upstream ! Title/! Description metadata",
-      "etag": "\"66e50c4ab126d8d95ae7a18cd60c6ed4\"",
-      "last_modified": "Fri, 25 Dec 2026 08:50:59 GMT"
+      "etag": "\"59450509b666f7c882a5cba58c28f070\"",
+      "last_modified": "Fri, 25 Dec 2026 13:48:30 GMT"
     },
     "ubo-badware-min": {
       "url": "https://ublockorigin.pages.dev/filters/badware.min.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/8a22882ca10241b0515dd650ec02f563c235336a2f272fdb6d426e5a56672a72",
-      "sha256": "8a22882ca10241b0515dd650ec02f563c235336a2f272fdb6d426e5a56672a72",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/1b2b73206b1bec8eb21d19de3a2a82eceb76eea3f282edd1c289fcfe1709c5ed",
+      "sha256": "1b2b73206b1bec8eb21d19de3a2a82eceb76eea3f282edd1c289fcfe1709c5ed",
       "bytes": 160819,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
@@ -265,13 +313,13 @@
       "trusted": false,
       "permissions": 0,
       "license": "uBlock filters - Badware risks; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"78824c392f8e277e6059d5cc45853a5d\""
+      "etag": "\"17aa126d2784e84e4feb437fba2daece\""
     },
     "ubo-filters-min": {
       "url": "https://ublockorigin.pages.dev/filters/filters.min.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/d76c3f00a61d094432171a3aa81dab19cc6502bbab0dde6a78021ed151bac243",
-      "sha256": "d76c3f00a61d094432171a3aa81dab19cc6502bbab0dde6a78021ed151bac243",
-      "bytes": 1947403,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/537baec83e386a46f930f8bec25162b9d5dffec6c0019b5dd398a3b50a35cef1",
+      "sha256": "537baec83e386a46f930f8bec25162b9d5dffec6c0019b5dd398a3b50a35cef1",
+      "bytes": 1947763,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -280,13 +328,13 @@
       "trusted": false,
       "permissions": 0,
       "license": "uBlock filters; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"d46c23cb8218e7a675b82f582735564a\""
+      "etag": "\"04b6becb320e2c92e14639667a6218e1\""
     },
     "ubo-privacy-min": {
       "url": "https://ublockorigin.pages.dev/filters/privacy.min.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/710fb49320591b21a83a99a1fbb2945785ee26f0fe138ac3f2f7b8231cca1fe3",
-      "sha256": "710fb49320591b21a83a99a1fbb2945785ee26f0fe138ac3f2f7b8231cca1fe3",
-      "bytes": 141336,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/80a499a067440d1ca289edb500044e2b2702626f621a38576f365e7a37888401",
+      "sha256": "80a499a067440d1ca289edb500044e2b2702626f621a38576f365e7a37888401",
+      "bytes": 141424,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -295,7 +343,7 @@
       "trusted": false,
       "permissions": 0,
       "license": "uBlock filters - Privacy; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"7926c99893ba46a576a1ed122de0a8ce\""
+      "etag": "\"f4fc7b3ffe8c5fcf64a48eb52e310e37\""
     },
     "ubo-privacy-removeparam": {
       "url": "https://ublockorigin.github.io/uAssetsCDN/filters/privacy-removeparam.txt",
@@ -310,14 +358,14 @@
       "trusted": false,
       "permissions": 0,
       "license": "AdGuard/uBO - URL Tracking Protection; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"6b2e1796-2c945\"",
-      "last_modified": "Fri, 25 Dec 2026 07:13:26 GMT"
+      "etag": "\"6b2e5de8-2c945\"",
+      "last_modified": "Fri, 25 Dec 2026 12:13:28 GMT"
     },
     "ubo-quick-fixes": {
       "url": "https://ublockorigin.pages.dev/filters/quick-fixes.txt",
-      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/d69f8846ed888edc7cb9fd9d20787a73fd5312346459646c3fda4b8d85ecc7ac",
-      "sha256": "d69f8846ed888edc7cb9fd9d20787a73fd5312346459646c3fda4b8d85ecc7ac",
-      "bytes": 107329,
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/b55a3f7653c9bd0e1279761c402e7bf4767a494714ba74732209f3ec30b50eca",
+      "sha256": "b55a3f7653c9bd0e1279761c402e7bf4767a494714ba74732209f3ec30b50eca",
+      "bytes": 107718,
       "fetched_at": "1970-01-01T00:00:00Z",
       "dialect": "ubo",
       "format": "standard",
@@ -326,7 +374,23 @@
       "trusted": false,
       "permissions": 0,
       "license": "uBlock filters - Quick fixes; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"4fbe22912f43ba7a47d8c3b11cca8cdd\""
+      "etag": "\"0c9c7f357bc862a5732bfb5bd3ee9ce6\""
+    },
+    "ubo-resource-abuse": {
+      "url": "https://ublockorigin.github.io/uAssetsCDN/filters/resource-abuse.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/0e019a26fb36f94a617f2c6e30e671b5092face67ecc9f575beae4c6cb9cfcb1",
+      "sha256": "0e019a26fb36f94a617f2c6e30e671b5092face67ecc9f575beae4c6cb9cfcb1",
+      "bytes": 9276,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 99,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "uBlock filters - Resource abuse; GPL-3.0-or-later (uBlock Origin uAssets)",
+      "etag": "\"6b2e5de9-243c\"",
+      "last_modified": "Fri, 25 Dec 2026 12:13:29 GMT"
     },
     "ubo-unbreak": {
       "url": "https://ublockorigin.pages.dev/filters/unbreak.txt",
@@ -347,9 +411,12 @@
   "includes": {
     "ag-annoyances": {},
     "ag-base": {},
+    "ag-mobile-ads": {},
+    "ag-social": {},
     "ag-tracking": {},
     "ag-url-tracking": {},
     "dan-pollock-hosts": {},
+    "easylist-cookie": {},
     "easyprivacy": {},
     "fanboy-annoyances": {},
     "malicious-url": {},
@@ -366,6 +433,7 @@
     "ubo-privacy-min": {},
     "ubo-privacy-removeparam": {},
     "ubo-quick-fixes": {},
+    "ubo-resource-abuse": {},
     "ubo-unbreak": {}
   }
 }

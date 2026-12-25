@@ -5,17 +5,17 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 907831,
-    "network_rules_probed": 249944,
-    "rewrite_receipts_total": 64081,
-    "rewrite_receipts_exercised": 60857,
-    "cosmetic_hosts_total": 43748,
+    "network_rules_total": 909057,
+    "network_rules_probed": 249941,
+    "rewrite_receipts_total": 64970,
+    "rewrite_receipts_exercised": 61041,
+    "cosmetic_hosts_total": 62518,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 850770,
-    "single_domain": 3456,
-    "pattern_token": 846825,
+    "rules": 851618,
+    "single_domain": 3590,
+    "pattern_token": 847539,
     "remove_param": 469,
     "multi_domain": 19,
     "to_domain": 1,
@@ -24,17 +24,17 @@
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 685350,
-    "max_token_bucket": 69,
-    "buckets_size_1": 609635,
-    "buckets_size_2_4": 64060,
-    "buckets_size_5_16": 11289,
-    "buckets_size_17_plus": 366,
+    "distinct_token_buckets": 685409,
+    "max_token_bucket": 71,
+    "buckets_size_1": 609511,
+    "buckets_size_2_4": 64207,
+    "buckets_size_5_16": 11314,
+    "buckets_size_17_plus": 377,
     "fallback_samples": [],
     "top_token_buckets": [
       {
         "token_hash": 10492094168622311185,
-        "filters": 69
+        "filters": 71
       },
       {
         "token_hash": 409590361198618372,
@@ -42,7 +42,7 @@
       },
       {
         "token_hash": 15079471654539309368,
-        "filters": 46
+        "filters": 47
       },
       {
         "token_hash": 10704866345399413568,
@@ -75,13 +75,13 @@
     ]
   },
   "cosmetic": {
-    "rules": 48891,
-    "native_css": 48599,
-    "native_css_unhide": 3722,
-    "trusted_procedural": 292,
+    "rules": 84103,
+    "native_css": 83637,
+    "native_css_unhide": 4055,
+    "trusted_procedural": 466,
     "trusted_scriptlet": 0,
     "by_operator": {
-      "has-text": 292
+      "has-text": 466
     },
     "action_operators": 0,
     "untrusted_procedural": 0,

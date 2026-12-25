@@ -151,7 +151,7 @@ license = "uBlock filters - Unbreak; GPL-3.0-or-later (uBlock Origin uAssets)"
 [[source]]
 id = "ubo-quick-fixes"
 url = "https://ublockorigin.pages.dev/filters/quick-fixes.txt"
-sha256 = "d69f8846ed888edc7cb9fd9d20787a73fd5312346459646c3fda4b8d85ecc7ac"
+sha256 = "b55a3f7653c9bd0e1279761c402e7bf4767a494714ba74732209f3ec30b50eca"
 dialect = "ubo"
 format = "standard"
 priority = 101
@@ -175,7 +175,7 @@ license = "uBlock filters - Resource abuse; GPL-3.0-or-later (uBlock Origin uAss
 [[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
-sha256 = "93886cb5cdd7a21cc2a5c785af72afeab04c195bdb8476be976d2dec09506dd6"
+sha256 = "db8abdf579c36cc561afaffcd8c64c1298d8f55f5f87f8f14a68fae956f8000d"
 dialect = "ubo"
 format = "standard"
 priority = 100
@@ -227,7 +227,7 @@ license = "EasyList Cookie List (Optimized); see upstream ! Title/! Description 
 [[source]]
 id = "ag-tracking"
 url = "https://filters.adtidy.org/extension/ublock/filters/3_optimized.txt"
-sha256 = "4ea2e2a1e055a425b7b67b61f6fc07392607ea0264959101b0f989c860195bed"
+sha256 = "5953ce28702363068396fea649e9864fc37dcc3b5fa12bf96cce9f52e7c7145e"
 dialect = "ubo"
 format = "standard"
 priority = 98
@@ -240,7 +240,7 @@ license = "AdGuard Tracking Protection; see upstream ! Title/! Description metad
 [[source]]
 id = "ag-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/14_optimized.txt"
-sha256 = "0d0c4343f937c117fe8184362fb88a5ac51328e8c480373907ac793d2df936cf"
+sha256 = "a3e236bd5b15691573a3e08c96bd50c56c6943772e86bc6076ba97b206fb32e4"
 dialect = "ubo"
 format = "standard"
 priority = 96
@@ -266,7 +266,7 @@ license = "AdGuard URL Tracking; see upstream ! Title/! Description metadata"
 [[source]]
 id = "easyprivacy"
 url = "https://filters.adtidy.org/extension/ublock/filters/118_optimized.txt"
-sha256 = "6b0cebaeb53dbb507a1835b6b0bc658f98d1be9c243451f3252ecc4dffc6e3b8"
+sha256 = "881ddb6fad5e95008646fef944b1328397baea24a600b032c84caf37a6390814"
 dialect = "ubo"
 format = "standard"
 priority = 94
@@ -279,7 +279,7 @@ license = "EasyPrivacy; see upstream ! Title/! Description metadata"
 [[source]]
 id = "fanboy-annoyances"
 url = "https://filters.adtidy.org/extension/ublock/filters/122_optimized.txt"
-sha256 = "300886bcf5bbf87798f27da5349bc4f3bc809de7286a54f1b9c73b3d36eba1ea"
+sha256 = "d9614f059ef6b81f0cd81d00b477b98583eb553e578c2a382f8ca4ea04833c68"
 dialect = "ubo"
 format = "standard"
 priority = 92
@@ -305,7 +305,7 @@ license = "Online Malicious URL Blocklist; see upstream ! Title/! Description me
 [[source]]
 id = "phishing-url"
 url = "https://filters.adtidy.org/extension/ublock/filters/255_optimized.txt"
-sha256 = "651ff89fd36069ff628424cd40d21356cbc76fdc354d8e12a4655efd77ca1e0b"
+sha256 = "d671c2a6cca76cf20b7458df28508ec3951811133472b336a805cf23ead04906"
 dialect = "ubo"
 format = "standard"
 priority = 80
@@ -318,7 +318,7 @@ license = "Phishing URL Blocklist; see upstream ! Title/! Description metadata"
 [[source]]
 id = "scam-blocklist"
 url = "https://filters.adtidy.org/extension/ublock/filters/256_optimized.txt"
-sha256 = "3c115d3df4cf665af469f8c665dd22084e6fd2bd4b0206af3ce1b7a735bdde9d"
+sha256 = "b0ddf2429fecb8c8fabdf9a8c1a326d6049c143553e71ead949565aabe70cc2e"
 dialect = "ubo"
 format = "standard"
 priority = 78
@@ -331,7 +331,7 @@ license = "Scam Blocklist by DurableNapkin; see upstream ! Title/! Description m
 [[source]]
 id = "ubo-badware"
 url = "https://filters.adtidy.org/extension/ublock/filters/257_optimized.txt"
-sha256 = "3ef5125a64627972ed35c16404b5ff4df608c7c3c9856e13c5c5a0f7dee969d9"
+sha256 = "a75d92aab3ca240c52d13afecd1442921778f05f41bd7574360a8e3a4900ff9f"
 dialect = "ubo"
 format = "standard"
 priority = 76
@@ -343,7 +343,7 @@ license = "uBlock Origin Badware Risks; see upstream ! Title/! Description metad
 [[source]]
 id = "ubo-filters-min"
 url = "https://ublockorigin.pages.dev/filters/filters.min.txt"
-sha256 = "d76c3f00a61d094432171a3aa81dab19cc6502bbab0dde6a78021ed151bac243"
+sha256 = "537baec83e386a46f930f8bec25162b9d5dffec6c0019b5dd398a3b50a35cef1"
 dialect = "ubo"
 format = "standard"
 priority = 74
@@ -355,7 +355,7 @@ license = "uBlock filters; GPL-3.0-or-later (uBlock Origin uAssets)"
 [[source]]
 id = "ubo-badware-min"
 url = "https://ublockorigin.pages.dev/filters/badware.min.txt"
-sha256 = "8a22882ca10241b0515dd650ec02f563c235336a2f272fdb6d426e5a56672a72"
+sha256 = "1b2b73206b1bec8eb21d19de3a2a82eceb76eea3f282edd1c289fcfe1709c5ed"
 dialect = "ubo"
 format = "standard"
 priority = 73
@@ -367,7 +367,7 @@ license = "uBlock filters - Badware risks; GPL-3.0-or-later (uBlock Origin uAsse
 [[source]]
 id = "ubo-privacy-min"
 url = "https://ublockorigin.pages.dev/filters/privacy.min.txt"
-sha256 = "710fb49320591b21a83a99a1fbb2945785ee26f0fe138ac3f2f7b8231cca1fe3"
+sha256 = "80a499a067440d1ca289edb500044e2b2702626f621a38576f365e7a37888401"
 dialect = "ubo"
 format = "standard"
 priority = 72
@@ -379,7 +379,7 @@ license = "uBlock filters - Privacy; GPL-3.0-or-later (uBlock Origin uAssets)"
 [[source]]
 id = "ubo-annoyances-min"
 url = "https://ublockorigin.pages.dev/filters/annoyances.min.txt"
-sha256 = "5129cd8c6d525dc309fbd660b5043f733a870035c91e226508bb19787b64b185"
+sha256 = "1d01cfce6e50050b570beacc7762aa34ddc1331b470b41bc114275297f1e61d4"
 dialect = "ubo"
 format = "standard"
 priority = 71
@@ -427,7 +427,7 @@ license = "StevenBlack/hosts (fakenews + gambling extensions); MIT (license.txt)
 [[source]]
 id = "oisd-big"
 url = "https://big.oisd.nl/"
-sha256 = "e9a48a6a73f51ac343550972a2414b6fe1878ada6a5b221ccfcdcdaff85234b6"
+sha256 = "744440bb09c92c512fc5d254df09921bcffaa8317c4bd019eae782796c3f3565"
 dialect = "abp"
 format = "standard"
 priority = 67
@@ -439,7 +439,7 @@ license = "oisd big; GPL-3.0 (https://github.com/sjhgvr/oisd/blob/main/LICENSE)"
 [[source]]
 id = "peter-lowe-hosts"
 url = "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext"
-sha256 = "1ea0f6a5dab6cbbfaa2eb0875e993326644726ff4fc67f7c27843f11b911aa13"
+sha256 = "2474378733b729f381f33b9d13843b84eebba9b1a967ea1f22dc64d9fa6be252"
 dialect = "hosts"
 format = "hosts"
 priority = 66

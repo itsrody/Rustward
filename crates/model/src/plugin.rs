@@ -146,9 +146,9 @@ pub enum PluginFunction {
     /// Hashes the emitted text at stage 6 (EMIT) and compares against the
     /// build_id-derived hash to guarantee byte-identical deterministic output.
     DeterminismGuard,
-    /// Samples requests at stage 6 (VERIFY) and checks whether any admitted rule
-    /// falls into the engine's token-0 fallback bucket during matching. Reports
-    /// fallback hits so the index gate can be guarded against regressions.
+    /// Checks the emitted index coverage at stage 6 (VERIFY) and fails when any
+    /// emitted network rule falls into the engine's token-0 fallback bucket.
+    /// Guards the index gate against regressions without sampling requests.
     FallbackWatchdog,
 }
 
@@ -293,29 +293,15 @@ pub struct PluginDeterminismGuard {
 
 /// Fields for `function = "fallback_watchdog"`.
 ///
-/// Samples requests at stage 6 (VERIFY) and checks whether any admitted rule
-/// falls into the engine's token-0 fallback bucket during matching. Reports
-/// fallback hits so the index gate can be guarded against regressions.
+/// Uses the emitted index coverage computed at stage 6 (VERIFY) and fails the build
+/// when any emitted network rule lands in the engine's token-0 fallback bucket.
+/// This is a deterministic guard over every emitted rule, not a request sampler.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PluginFallbackWatchdog {
-    /// Number of requests to sample per admitted rule (default: 3).
-    #[serde(default = "default_fallback_watchdog_samples")]
-    pub samples_per_rule: usize,
-    /// Maximum total requests to sample across all rules (default: 10000).
-    #[serde(default = "default_fallback_watchdog_max_samples")]
-    pub max_samples: usize,
-    /// Fail the build when any fallback hit is found (default: false).
-    #[serde(default)]
+    /// Fail the build when any token-0 fallback rule is found (default: true).
+    #[serde(default = "default_true")]
     pub require_match: bool,
-}
-
-fn default_fallback_watchdog_samples() -> usize {
-    3
-}
-
-fn default_fallback_watchdog_max_samples() -> usize {
-    10000
 }
 
 /// Fields for `function = "exclusion"`.

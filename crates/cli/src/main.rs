@@ -720,37 +720,12 @@ impl Pipeline {
             &self.rewrite.receipts,
         )?;
 
-        // Fallback-watchdog plugin at VERIFY: guard against any admitted rule
+        // Fallback-watchdog plugin at VERIFY: guard against any emitted rule
         // falling into the engine's token-0 fallback bucket.
-        for plugin in &self.config.plugins.loaded {
-            if !plugin.enabled {
-                continue;
-            }
-            if let model::PluginFunction::FallbackWatchdog = &plugin.function {
-                if let Some(policy) = &plugin.fallback_watchdog {
-                    let fallback_count = report.index.fallback;
-                    if fallback_count > 0 {
-                        report.mismatches.push(model::Mismatch {
-                            case: Cow::Borrowed("fallback-watchdog"),
-                            detail: format!(
-                                "fallback_watchdog: {} emitted network rule(s) fall into the \
-                                 token-0 fallback bucket (no usable index token)",
-                                fallback_count
-                            ),
-                        });
-                    }
-                    if policy.require_match && fallback_count > 0 {
-                        report.mismatches.push(model::Mismatch {
-                            case: Cow::Borrowed("fallback-watchdog-require-match"),
-                            detail: format!(
-                                "fallback_watchdog require_match: {} fallback rule(s) found",
-                                fallback_count
-                            ),
-                        });
-                    }
-                }
-            }
-        }
+        report.mismatches.extend(fallback_watchdog_mismatches(
+            &self.config.plugins.loaded,
+            report.index.fallback,
+        ));
 
         Ok(report)
     }
@@ -774,6 +749,37 @@ impl Pipeline {
             &self.config,
         )
     }
+}
+
+/// Deterministic watchdog check over the emitted index coverage. `fallback` is the
+/// count of emitted network rules with no engine token; `require_match` makes that
+/// count a hard failure rather than an observational signal.
+fn fallback_watchdog_mismatches(
+    plugins: &[model::Plugin],
+    fallback: usize,
+) -> Vec<model::Mismatch> {
+    let mut mismatches = Vec::new();
+    for plugin in plugins {
+        if !plugin.enabled
+            || plugin.function != model::PluginFunction::FallbackWatchdog
+            || !plugin
+                .fallback_watchdog
+                .as_ref()
+                .is_some_and(|policy| policy.require_match)
+        {
+            continue;
+        }
+        if fallback > 0 {
+            mismatches.push(model::Mismatch {
+                case: Cow::Borrowed("fallback-watchdog"),
+                detail: format!(
+                    "fallback_watchdog: {fallback} emitted network rule(s) fall into the \
+                     token-0 fallback bucket (no usable index token)"
+                ),
+            });
+        }
+    }
+    mismatches
 }
 
 fn timing(label: &str, elapsed: std::time::Duration) {
@@ -1790,5 +1796,34 @@ mod tests {
             format!("r{MAX_REPORT_RECEIPTS}")
         );
         assert!(capped.truncated);
+    }
+
+    #[test]
+    fn fallback_watchdog_blocks_only_when_enabled_and_fallback_present() {
+        let mut plugin = model::Plugin {
+            name: "fallback-watchdog".to_string(),
+            stage: model::PipelineStage::Verify,
+            function: model::PluginFunction::FallbackWatchdog,
+            enabled: true,
+            fallback_watchdog: Some(model::PluginFallbackWatchdog {
+                require_match: true,
+            }),
+            ..Default::default()
+        };
+        assert!(fallback_watchdog_mismatches(&[plugin.clone()], 0).is_empty());
+        let mismatches = fallback_watchdog_mismatches(&[plugin.clone()], 2);
+        assert_eq!(mismatches.len(), 1);
+        assert_eq!(mismatches[0].case, "fallback-watchdog");
+
+        plugin.enabled = false;
+        assert!(fallback_watchdog_mismatches(&[plugin.clone()], 2).is_empty());
+
+        plugin.enabled = true;
+        plugin
+            .fallback_watchdog
+            .as_mut()
+            .expect("policy")
+            .require_match = false;
+        assert!(fallback_watchdog_mismatches(&[plugin], 2).is_empty());
     }
 }

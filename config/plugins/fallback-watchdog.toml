@@ -2,6 +2,4 @@ name = "fallback-watchdog"
 stage = "verify"
 function = "fallback_watchdog"
 [fallback_watchdog]
-samples_per_rule = 3
-max_samples = 10000
-require_match = false
+require_match = true

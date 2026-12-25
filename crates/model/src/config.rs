@@ -898,6 +898,38 @@ rules = "||a.example^"
     }
 
     #[test]
+    fn loads_fallback_watchdog_without_unused_sampling_knobs() {
+        let root = temp_root("fallback-watchdog");
+        write_plugin(
+            &root,
+            "fallback-watchdog.toml",
+            "name = \"fallback-watchdog\"\nstage = \"verify\"\nfunction = \"fallback_watchdog\"\n[fallback_watchdog]\nrequire_match = true\n",
+        );
+        let config = load(&root).expect("load watchdog plugin");
+        let policy = config.plugins.loaded[0]
+            .fallback_watchdog
+            .as_ref()
+            .expect("watchdog fields");
+        assert!(policy.require_match);
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
+    fn rejects_obsolete_fallback_watchdog_sampling_fields() {
+        let root = temp_root("fallback-watchdog-legacy");
+        write_plugin(
+            &root,
+            "fallback-watchdog.toml",
+            "name = \"fallback-watchdog\"\nstage = \"verify\"\nfunction = \"fallback_watchdog\"\n[fallback_watchdog]\nsamples_per_rule = 3\nmax_samples = 10000\nrequire_match = true\n",
+        );
+        assert!(
+            load(&root).is_err(),
+            "obsolete sampling knobs must not silently deserialize"
+        );
+        fs::remove_dir_all(&root).ok();
+    }
+
+    #[test]
     fn rejects_cross_plugin_overlap() {
         let root = temp_root("overlap");
         write_plugin(

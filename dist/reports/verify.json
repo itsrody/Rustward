@@ -5,17 +5,17 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 906115,
+    "network_rules_total": 906135,
     "network_rules_probed": 249945,
-    "rewrite_receipts_total": 63473,
-    "rewrite_receipts_exercised": 61023,
-    "cosmetic_hosts_total": 43665,
+    "rewrite_receipts_total": 63475,
+    "rewrite_receipts_exercised": 61022,
+    "cosmetic_hosts_total": 43667,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 848943,
+    "rules": 848963,
     "single_domain": 2683,
-    "pattern_token": 845815,
+    "pattern_token": 845835,
     "remove_param": 426,
     "multi_domain": 18,
     "to_domain": 1,
@@ -24,17 +24,59 @@
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 684920,
+    "distinct_token_buckets": 684938,
     "max_token_bucket": 69,
-    "buckets_size_1": 609355,
-    "buckets_size_2_4": 63960,
+    "buckets_size_1": 609371,
+    "buckets_size_2_4": 63962,
     "buckets_size_5_16": 11250,
     "buckets_size_17_plus": 355,
-    "fallback_samples": []
+    "fallback_samples": [],
+    "top_token_buckets": [
+      {
+        "token_hash": 10492094168622311185,
+        "filters": 69
+      },
+      {
+        "token_hash": 409590361198618372,
+        "filters": 55
+      },
+      {
+        "token_hash": 15079471654539309368,
+        "filters": 46
+      },
+      {
+        "token_hash": 10704866345399413568,
+        "filters": 44
+      },
+      {
+        "token_hash": 1297663995991446722,
+        "filters": 37
+      },
+      {
+        "token_hash": 10725157707449831131,
+        "filters": 36
+      },
+      {
+        "token_hash": 896956961223998759,
+        "filters": 35
+      },
+      {
+        "token_hash": 1008296413597696130,
+        "filters": 34
+      },
+      {
+        "token_hash": 14559643981168687497,
+        "filters": 34
+      },
+      {
+        "token_hash": 15508949361372897816,
+        "filters": 34
+      }
+    ]
   },
   "cosmetic": {
-    "rules": 48639,
-    "native_css": 48348,
+    "rules": 48641,
+    "native_css": 48350,
     "native_css_unhide": 3615,
     "trusted_procedural": 291,
     "trusted_scriptlet": 0,

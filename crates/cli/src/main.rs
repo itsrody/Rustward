@@ -1512,13 +1512,37 @@ fn build_markdown(
         verification.cosmetic.violations,
     ));
     output.push_str(&format!(
-        "- flatbuffer bytes: admitted `{}`, candidate `{}`\n",
-        bench.admitted_opt_bytes, bench.candidate_opt_bytes
+        "- flatbuffer bytes: admitted `{}`, candidate `{}` (opt delta `{:.4}%`, noopt delta `{:.4}%`)\n",
+        bench.admitted_opt_bytes,
+        bench.candidate_opt_bytes,
+        bench.opt_bytes_delta_pct,
+        bench.noopt_bytes_delta_pct
     ));
     output.push_str(&format!(
-        "- engine build ms: admitted `{}`, candidate `{}`\n",
-        bench.admitted_build_ms, bench.candidate_build_ms
+        "- engine build ms: admitted `{}`, candidate `{}` (delta `{:.4}%`)\n",
+        bench.admitted_build_ms, bench.candidate_build_ms, bench.build_ms_delta_pct
     ));
+    output.push_str(&format!(
+        "- match QPS: admitted `{:.2}`, candidate `{:.2}` (delta `{:.4}%`)\n",
+        bench.admitted_qps, bench.candidate_qps, bench.qps_delta_pct
+    ));
+    let zero_receipt: Vec<&str> = bench
+        .per_family
+        .iter()
+        .filter(|f| f.receipts == 0)
+        .map(|f| f.family.as_str())
+        .collect();
+    output.push_str(&format!(
+        "- rewrite families: `{}` total, `{}` with zero receipts\n",
+        bench.per_family.len(),
+        zero_receipt.len()
+    ));
+    if !zero_receipt.is_empty() {
+        output.push_str(&format!(
+            "- zero-receipt families: `{}`\n",
+            zero_receipt.join(", ")
+        ));
+    }
     output
 }
 

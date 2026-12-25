@@ -825,6 +825,15 @@ pub struct BenchReport {
     pub admitted_qps: f64,
     pub candidate_qps: f64,
     pub emit_order: String,
+    /// Deterministic deltas (candidate vs admitted). Negative bytes/build is better; positive QPS is better.
+    #[serde(default)]
+    pub opt_bytes_delta_pct: f64,
+    #[serde(default)]
+    pub noopt_bytes_delta_pct: f64,
+    #[serde(default)]
+    pub build_ms_delta_pct: f64,
+    #[serde(default)]
+    pub qps_delta_pct: f64,
     /// Per-rewrite-family attribution: rules removed and bytes saved by each family,
     /// computed from rewrite receipts. Explains bench deltas so a byte/QPS change can
     /// be traced to a specific family.

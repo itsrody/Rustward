@@ -249,18 +249,27 @@ pub fn bench(
     let admitted_qps = throughput(&admitted_opt, &corpus, iterations);
     let candidate_qps = throughput(&candidate_opt, &corpus, iterations);
 
-    let per_family = per_family_bench(receipts);
+    let per_family = per_family_bench(receipts, &config.rewrite.enabled);
+
+    let admitted_opt_bytes = admitted_opt.serialize().len();
+    let candidate_opt_bytes = candidate_opt.serialize().len();
+    let admitted_noopt_bytes = admitted_noopt.serialize().len();
+    let candidate_noopt_bytes = candidate_noopt.serialize().len();
 
     BenchReport {
-        admitted_opt_bytes: admitted_opt.serialize().len(),
-        candidate_opt_bytes: candidate_opt.serialize().len(),
-        admitted_noopt_bytes: admitted_noopt.serialize().len(),
-        candidate_noopt_bytes: candidate_noopt.serialize().len(),
+        admitted_opt_bytes,
+        candidate_opt_bytes,
+        admitted_noopt_bytes,
+        candidate_noopt_bytes,
         admitted_build_ms,
         candidate_build_ms,
         admitted_qps,
         candidate_qps,
         emit_order: emit_order.to_string(),
+        opt_bytes_delta_pct: pct_delta(admitted_opt_bytes as f64, candidate_opt_bytes as f64),
+        noopt_bytes_delta_pct: pct_delta(admitted_noopt_bytes as f64, candidate_noopt_bytes as f64),
+        build_ms_delta_pct: pct_delta(admitted_build_ms as f64, candidate_build_ms as f64),
+        qps_delta_pct: pct_delta(admitted_qps, candidate_qps),
         per_family,
     }
 }
@@ -268,10 +277,23 @@ pub fn bench(
 /// Computes per-rewrite-family attribution from rewrite receipts. Each receipt records
 /// `before` (rule text(s) consumed) and `after` (replacement text), so we can count
 /// rules removed and bytes saved per family. Rules are grouped deterministically by
-/// family name.
-fn per_family_bench(receipts: &[RewriteReceipt]) -> Vec<PerFamilyBench> {
+/// family name. Enabled families with no receipts are reported explicitly so "no-op"
+/// families remain auditable in bench output.
+fn per_family_bench(
+    receipts: &[RewriteReceipt],
+    enabled_families: &[String],
+) -> Vec<PerFamilyBench> {
     let mut families: std::collections::BTreeMap<String, PerFamilyBench> =
         std::collections::BTreeMap::new();
+    for family in enabled_families {
+        families.insert(
+            family.clone(),
+            PerFamilyBench {
+                family: family.clone(),
+                ..Default::default()
+            },
+        );
+    }
     for receipt in receipts {
         let entry = families
             .entry(receipt.family.clone())
@@ -291,6 +313,14 @@ fn per_family_bench(receipts: &[RewriteReceipt]) -> Vec<PerFamilyBench> {
             .saturating_add(receipt.before.len().saturating_sub(produced));
     }
     families.into_values().collect()
+}
+
+fn pct_delta(before: f64, after: f64) -> f64 {
+    if before == 0.0 {
+        0.0
+    } else {
+        ((after - before) / before) * 100.0
+    }
 }
 
 fn throughput(engine: &Engine, corpus: &[CorpusCase], iterations: usize) -> f64 {

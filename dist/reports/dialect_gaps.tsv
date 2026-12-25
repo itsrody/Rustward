@@ -1,4 +1,378 @@
 source	line	dialect	kind	class	detail
+ubo-unbreak	119	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	200	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	309	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	344	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	345	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	379	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	538	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	620	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	621	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	622	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	623	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	624	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	681	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	889	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	981	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1086	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1153	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-unbreak	1208	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1269	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1270	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1271	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1286	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1287	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1316	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1423	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1424	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1456	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1543	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1726	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	1727	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	1729	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	1805	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	1989	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	1995	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2025	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2039	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2046	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2049	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	2065	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2073	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2101	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2102	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2105	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	2106	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2107	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2129	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	2155	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2180	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2202	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2220	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2234	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2284	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2287	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2301	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2316	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	2332	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2373	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2382	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2398	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2431	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2451	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2479	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	2502	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2518	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2521	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2534	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	2540	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	2580	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2680	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2683	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2689	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2714	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2749	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2759	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2796	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2835	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	2875	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2902	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2908	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	2911	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2950	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2951	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	2965	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	2972	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	3098	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3217	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	3220	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3303	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3325	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	3339	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3368	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3369	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3382	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3424	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3471	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3501	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3510	ubo	extended-css	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	3525	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3530	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3571	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3636	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3637	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3657	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-unbreak	3673	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	3679	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3713	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	3782	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3811	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ubo-unbreak	3822	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	3869	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3887	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	3890	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3902	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3903	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	3953	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	3954	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	4000	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4056	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4077	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4081	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4090	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4091	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4126	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4127	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4149	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4165	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	4166	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	4180	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4191	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4192	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4238	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4278	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4370	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4371	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4376	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	4379	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4399	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4400	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4404	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4405	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4407	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4413	ubo	matches-path	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	4413	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4417	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4418	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4432	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4433	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4437	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	4443	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4462	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4463	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4472	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4495	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4513	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4517	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4518	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4519	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4520	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4526	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4536	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	4542	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4548	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4549	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4553	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4554	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4560	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4573	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4577	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4581	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4588	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4591	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4592	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4619	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4630	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4631	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4632	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4648	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4655	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4656	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4662	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	4678	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4679	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4693	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4694	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4725	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4727	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4729	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4739	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4740	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4777	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	4807	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4808	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4851	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4852	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4855	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4856	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4857	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4860	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4863	ubo	entity_domain	SEMANTIC_GAP	entity domains are hashed literally
+ubo-unbreak	4880	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4881	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4882	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4891	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4892	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4901	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4902	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4917	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4918	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4924	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4925	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4929	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4930	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4933	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4934	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4935	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4953	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4954	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4961	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	4971	ubo	rewrite	CANONICALIZED	rewrite alias maps to redirect
+ubo-unbreak	4972	ubo	rewrite	CANONICALIZED	rewrite alias maps to redirect
+ubo-unbreak	4991	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5011	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5012	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5031	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5032	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5035	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5038	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5071	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5072	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5079	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5080	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5084	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5088	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5089	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5092	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5094	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5097	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5098	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5099	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5100	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5103	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5104	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5116	ubo	cname	UNSUPPORTED	$cname is not engine-native
+ubo-unbreak	5123	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5124	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5139	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5148	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5160	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5161	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5164	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5172	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5178	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5179	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5205	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5216	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5232	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5233	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5234	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5237	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5258	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5273	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5274	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5293	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5301	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5307	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5308	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5309	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5312	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5313	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5330	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5331	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5334	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5344	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5357	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5358	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5375	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5379	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5383	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5384	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5392	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5393	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5394	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5404	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5405	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5432	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5435	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5446	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5466	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5467	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5474	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5478	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5483	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5501	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5507	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5508	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5552	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5554	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5564	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5565	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5575	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5614	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5632	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5641	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5642	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5645	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5646	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5654	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5655	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5671	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5675	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5684	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5692	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5693	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5712	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5713	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5723	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5729	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5737	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5738	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5757	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5758	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5764	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5776	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5777	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5783	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5784	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5792	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5793	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5796	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5808	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5809	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5824	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5825	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5858	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5862	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
+ubo-unbreak	5875	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5888	ubo	upward	SEMANTIC_GAP	procedural operator requires allowlist review
+ubo-unbreak	5898	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5899	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5903	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5920	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5921	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5922	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5928	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5929	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5946	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5961	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5964	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5965	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5966	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5967	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5980	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5981	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5982	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5985	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5994	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5995	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	5996	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6005	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6006	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6007	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6017	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6020	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6032	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6041	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6047	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6048	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6051	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6052	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6055	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6056	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6096	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-unbreak	6105	ubo	cname	UNSUPPORTED	$cname is not engine-native
 ubo-quick-fixes	25	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-quick-fixes	26	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-quick-fixes	27	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification

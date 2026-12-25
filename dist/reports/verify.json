@@ -5,17 +5,17 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 906217,
-    "network_rules_probed": 249945,
-    "rewrite_receipts_total": 63513,
-    "rewrite_receipts_exercised": 61024,
-    "cosmetic_hosts_total": 43679,
+    "network_rules_total": 907694,
+    "network_rules_probed": 249943,
+    "rewrite_receipts_total": 64020,
+    "rewrite_receipts_exercised": 60872,
+    "cosmetic_hosts_total": 43748,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 849036,
-    "single_domain": 2693,
-    "pattern_token": 845897,
+    "rules": 850638,
+    "single_domain": 3442,
+    "pattern_token": 846750,
     "remove_param": 426,
     "multi_domain": 19,
     "to_domain": 1,
@@ -24,12 +24,12 @@
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 684972,
+    "distinct_token_buckets": 685298,
     "max_token_bucket": 69,
-    "buckets_size_1": 609397,
-    "buckets_size_2_4": 63969,
-    "buckets_size_5_16": 11250,
-    "buckets_size_17_plus": 356,
+    "buckets_size_1": 609603,
+    "buckets_size_2_4": 64041,
+    "buckets_size_5_16": 11288,
+    "buckets_size_17_plus": 366,
     "fallback_samples": [],
     "top_token_buckets": [
       {
@@ -53,35 +53,35 @@
         "filters": 37
       },
       {
+        "token_hash": 5569953039464453881,
+        "filters": 36
+      },
+      {
         "token_hash": 10725157707449831131,
         "filters": 36
       },
       {
-        "token_hash": 896956961223998759,
+        "token_hash": 12991495896069176398,
+        "filters": 36
+      },
+      {
+        "token_hash": 14559643981168687497,
         "filters": 35
       },
       {
         "token_hash": 1008296413597696130,
         "filters": 34
-      },
-      {
-        "token_hash": 14559643981168687497,
-        "filters": 34
-      },
-      {
-        "token_hash": 15508949361372897816,
-        "filters": 34
       }
     ]
   },
   "cosmetic": {
-    "rules": 48714,
-    "native_css": 48423,
-    "native_css_unhide": 3621,
-    "trusted_procedural": 291,
+    "rules": 48891,
+    "native_css": 48599,
+    "native_css_unhide": 3722,
+    "trusted_procedural": 292,
     "trusted_scriptlet": 0,
     "by_operator": {
-      "has-text": 291
+      "has-text": 292
     },
     "action_operators": 0,
     "untrusted_procedural": 0,

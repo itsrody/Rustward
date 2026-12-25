@@ -294,8 +294,8 @@
       "trusted": false,
       "permissions": 0,
       "license": "AdGuard/uBO - URL Tracking Protection; GPL-3.0-or-later (uBlock Origin uAssets)",
-      "etag": "\"6b2e1794-2c945\"",
-      "last_modified": "Fri, 25 Dec 2026 07:13:24 GMT"
+      "etag": "\"6b2e1796-2c945\"",
+      "last_modified": "Fri, 25 Dec 2026 07:13:26 GMT"
     },
     "ubo-quick-fixes": {
       "url": "https://ublockorigin.pages.dev/filters/quick-fixes.txt",
@@ -311,6 +311,21 @@
       "permissions": 0,
       "license": "uBlock filters - Quick fixes; GPL-3.0-or-later (uBlock Origin uAssets)",
       "etag": "\"4fbe22912f43ba7a47d8c3b11cca8cdd\""
+    },
+    "ubo-unbreak": {
+      "url": "https://ublockorigin.pages.dev/filters/unbreak.txt",
+      "path": "/home/runner/work/Rustward/Rustward/cache/blobs/sha256/60edfa35915e7e8eb02aa51573490e542519317a905272204572a266309e3e0d",
+      "sha256": "60edfa35915e7e8eb02aa51573490e542519317a905272204572a266309e3e0d",
+      "bytes": 282377,
+      "fetched_at": "1970-01-01T00:00:00Z",
+      "dialect": "ubo",
+      "format": "standard",
+      "priority": 102,
+      "enabled": true,
+      "trusted": false,
+      "permissions": 0,
+      "license": "uBlock filters - Unbreak; GPL-3.0-or-later (uBlock Origin uAssets)",
+      "etag": "\"1089f9baa0191efa6b7ffa0a8d8c1605\""
     }
   },
   "includes": {
@@ -333,6 +348,7 @@
     "ubo-filters-min": {},
     "ubo-privacy-min": {},
     "ubo-privacy-removeparam": {},
-    "ubo-quick-fixes": {}
+    "ubo-quick-fixes": {},
+    "ubo-unbreak": {}
   }
 }

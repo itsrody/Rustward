@@ -133,12 +133,20 @@ ag-base	2272	ubo	DUPLICATE_EXACT	kept ag-base:1072	||l4s.love4porn.com^
 ag-base	2284	ubo	DUPLICATE_EXACT	kept ag-base:1552	||sponsors.salesforceben.com^
 ag-base	2291	ubo	DUPLICATE_EXACT	kept ag-base:1177	||w.love4porn.com^
 ag-base	2313	ubo	DUPLICATE_EXACT	kept ag-base:898	||ads.tvp.pl^
+ag-base	2324	ubo	DUPLICATE_EXACT	kept ubo-unbreak:202	||ads.digital.disneyadvertising.com^
 ag-base	2927	ubo	DUPLICATE_EXACT	kept ag-base:2923	masrawytrend.com#@#.ad-unit:not(.textads)
 ag-base	3495	ubo	DUPLICATE_SEMANTIC	kept ubo-quick-fixes:350	@@||pvpoke-re.com^$generichide
 ag-base	3973	ubo	DUPLICATE_EXACT	kept ag-base:2496	@@||exeygo.com^$generichide
+ag-base	4082	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4478	mytempsms.com#@##container-ad
 ag-base	4198	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:96	youtube.com#@##player-ads
 ag-base	4389	ubo	DUPLICATE_EXACT	kept ag-base:4360	@@||www.pussyspace.com/favicon.ico|
 ag-base	4394	ubo	DUPLICATE_EXACT	kept ag-base:4371	@@||www.pussyspace.net/favicon.ico|
+ag-base	7310	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4757	@@||ads.viralize.tv/t-bid-opportunity/$domain=automoto.it|moto.it
+ag-base	7311	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4758	@@||ads.viralize.tv/d-vast/$domain=automoto.it|moto.it
+ag-base	7312	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4760	@@||monetize-static.viralize.tv/prebid.min.$domain=automoto.it|moto.it
+ag-base	7328	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4580	||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=3bmeteo.com,important
+ag-base	7404	ubo	DUPLICATE_EXACT	kept ubo-unbreak:704	hdblog.it#@#a[href^="https://www.amazon."][href*="tag="]
+ag-base	7705	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4964	realmadryt.pl#@#fieldset
 ag-base	9489	ubo	DUPLICATE_EXACT	kept ag-base:9446	##.full-bns-block
 ag-base	9490	ubo	DUPLICATE_EXACT	kept ag-base:9447	##.video-brs
 ag-base	11117	ubo	DUPLICATE_EXACT	kept ubo-quick-fixes:287	||html-load.com/l/$xhr
@@ -150,6 +158,29 @@ ag-base	13839	ubo	DUPLICATE_EXACT	kept ag-base:13084	nypost.com##.recirc--outbra
 ag-base	15604	ubo	DUPLICATE_EXACT	kept ag-base:15601	yourlocalguardian.co.uk,alloaadvertiser.com,andoveradvertiser.co.uk,ardrossanherald.com,asianimage.co.uk,ayradvertiser.com,ayrshire-today.co.uk,barkinganddagenhampost.co.uk,barrheadnews.com,barryanddistrictnews.co.uk,basingstokegazette.co.uk,becclesandbungayjournal.co.uk,bicesteradvertiser.net,birmingham-now.co.uk,bordercountiesadvertizer.co.uk,bordertelegraph.com,borehamwoodtimes.co.uk,bournemouthecho.co.uk,bracknellnews.co.uk,braintreeandwithamtimes.co.uk,brentwoodlive.co.uk,bridgwatermercury.co.uk,bridportnews.co.uk,bromsgroveadvertiser.co.uk,bucksfreepress.co.uk,burnhamandhighbridgeweeklynews.co.uk,burymercury.co.uk,burytimes.co.uk,cambstimes.co.uk,celticway.co.uk,centralfifetimes.com,chardandilminsternews.co.uk,chelmsfordcitynews.co.uk,chelmsfordweeklynews.co.uk,cheshirelife.co.uk,chesterstandard.co.uk,clactonandfrintongazette.co.uk,clydebankpost.co.uk,cornwalllife.co.uk,cotswoldjournal.co.uk,cotswoldlife.co.uk,countypress.co.uk,countytimes.co.uk,cravenherald.co.uk,cumbrialife.co.uk,cumnockchronicle.com,dailyecho.co.uk,darlingtonandstocktontimes.co.uk,denbighshirefreepress.co.uk,derbyshirelife.co.uk,derehamtimes.co.uk,devonlife.co.uk,dissmercury.co.uk,dorsetecho.co.uk,dorsetmagazine.co.uk,dudleynews.co.uk,dumbartonreporter.co.uk,dumfriesandgallowaylife.co.uk,dunfermlinepress.com,dunmowbroadcast.co.uk,eadt.co.uk,ealingtimes.co.uk,eastlondonadvertiser.co.uk,eastlothiancourier.com,eastrennews.co.uk,echo-news.co.uk,edp24.co.uk,elystandard.co.uk,enfieldindependent.co.uk,eppingforestguardian.co.uk,essexcountynews.co.uk,essexlifemag.co.uk,eveningnews24.co.uk,eveshamjournal.co.uk,exchangeandmart.co.uk,exmouthjournal.co.uk,fakenhamtimes.co.uk,falmouthpacket.co.uk,forestryjournal.co.uk,freepressseries.co.uk,gazette-news.co.uk,gazetteandherald.co.uk,gazetteherald.co.uk,gazetteseries.co.uk,glasgowtimes.co.uk,greatbritishlife.co.uk,greatyarmouthmercury.co.uk,greenocktelegraph.co.uk,guardian-series.co.uk,hackneygazette.co.uk,halesowennews.co.uk,halsteadgazette.co.uk,hamhigh.co.uk,hampshire-life.co.uk,hampshirechronicle.co.uk,harrowtimes.co.uk,harwichandmanningtreestandard.co.uk,heartsstandard.co.uk,helensburghadvertiser.co.uk,heraldscotland.com,heraldseries.co.uk,herefordtimes.com,hertsad.co.uk,hexham-courant.co.uk,hibsobserver.co.uk,hillingdontimes.co.uk,huntspost.co.uk,ilfordrecorder.co.uk,ilkleygazette.co.uk,impartialreporter.com,in-cumbria.com,ipswichstar.co.uk,irvinetimes.com,islingtongazette.co.uk,keighleynews.co.uk,kent-life.co.uk,kidderminstershuttle.co.uk,kilburntimes.co.uk,kilmarnocktoday.co.uk,knutsfordguardian.co.uk,lancashirelife.co.uk,lancashiretelegraph.co.uk,largsandmillportnews.com,leaderlive.co.uk,ledburyreporter.co.uk,leighjournal.co.uk,living-magazines.co.uk,london-now.co.uk,lowestoftjournal.co.uk,ludlowadvertiser.co.uk,maldonandburnhamstandard.co.uk,malverngazette.co.uk,messengernewspapers.co.uk,midweekherald.co.uk,milfordmercury.co.uk,newhamrecorder.co.uk,newsandstar.co.uk,newsshopper.co.uk,norfolkmag.co.uk,northernfarmer.co.uk,northnorfolknews.co.uk,northsomersettimes.co.uk,northwaleschronicle.co.uk,northwalespioneer.co.uk,northwichguardian.co.uk,nwemail.co.uk,oxfordmail.co.uk,peeblesshirenews.com,penarthtimes.co.uk,peterboroughmatters.co.uk,pinkun.com,rangersreview.co.uk,readingchronicle.co.uk,redditchadvertiser.co.uk,redhillandreigatelife.co.uk,rhyljournal.co.uk,richmondandtwickenhamtimes.co.uk,romfordrecorder.co.uk,royston-crow.co.uk,runcornandwidnesworld.co.uk,saffronwaldenreporter.co.uk,salisburyjournal.co.uk,scotlandrugbynews.com,sidmouthherald.co.uk,sloughobserver.co.uk,somerset-life.co.uk,somersetcountygazette.co.uk,southendstandard.co.uk,southwalesargus.co.uk,southwalesguardian.co.uk,southwestfarmer.co.uk,sthelensstar.co.uk,stirlingnews.co.uk,stourbridgenews.co.uk,stowmarketmercury.co.uk,stroudnewsandjournal.co.uk,sudburymercury.co.uk,suffolkmag.co.uk,surreycomet.co.uk,sussexlife.co.uk,swindonadvertiser.co.uk,the-gazette.co.uk,theargus.co.uk,theboltonnews.co.uk,thecomet.net,thenational.scot,thenorthernecho.co.uk,theoldhamtimes.co.uk,theresident.co.uk,thescottishfarmer.co.uk,thetelegraphandargus.co.uk,theterrace.scot,thetfordandbrandontimes.co.uk,thetottenhamindependent.co.uk,thewestmorlandgazette.co.uk,thewestonmercury.co.uk,thisisoxfordshire.co.uk,thisiswiltshire.co.uk,thurrockgazette.co.uk,times-series.co.uk,timesandstar.co.uk,tivysideadvertiser.co.uk,walesfarmer.co.uk,wandsworthguardian.co.uk,warringtonguardian.co.uk,watfordobserver.co.uk,wattonandswaffhamtimes.co.uk,wearesunderland.com,wearevoice.co.uk,westerntelegraph.co.uk,wharfedaleobserver.co.uk,whitchurchherald.co.uk,whitehavennews.co.uk,whtimes.co.uk,wiltsglosstandard.co.uk,wiltshiretimes.co.uk,wimbledonguardian.co.uk,wirralglobe.co.uk,wisbechstandard.co.uk,witneygazette.co.uk,worcesternews.co.uk,wymondhamandattleboroughmercury.co.uk,yeovilexpress.co.uk,yorkpress.co.uk,yorkshirelife.co.uk,yourlocalguardian.co.uk##div[data-uses-js="dfp-top-ad-fixed"]
 ag-base	16054	ubo	DUPLICATE_EXACT	kept ag-base:11974	nine.com.au###desktop-header-ads
 ag-base	16072	ubo	DUPLICATE_EXACT	kept ag-base:11850	goal.com##.fco-sticky-wrapper__wrapper
+ag-base	17117	ubo	DUPLICATE_EXACT	kept ubo-unbreak:5910	winaero.com#@#.windia:not(.thank-you-adguard)
+ag-base	17126	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3540	javcrave.com#@#.widget_custom_html
+ag-base	17128	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3475	nybooks.com#@#.top-ad-wrapper
+ag-base	17332	ubo	DUPLICATE_EXACT	kept ubo-unbreak:5289	||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=typingtest.com
+ag-base	17358	ubo	DUPLICATE_SEMANTIC	kept ubo-unbreak:5068	||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=viu.com
+ag-base	17385	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1352	reuters.com#@#[class^="primary-video__container_"]
+ag-base	17449	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4106	doodle.com#@#.AdsLayout
+ag-base	17450	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4105	doodle.com#@#.AdsSlot
+ag-base	17465	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4436	indiatimes.com#@#div:has(> div[id^="div-gpt-ad-"])
+ag-base	17481	ubo	DUPLICATE_EXACT	kept ubo-unbreak:5768	hindustantimes.com#@#.rgtAdSection
+ag-base	17495	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4198	delta.com#@#.adv-container
+ag-base	17497	ubo	DUPLICATE_SEMANTIC	kept ubo-unbreak:4184	ewrc-results.com,ewrc-models.com#@#.cardAd
+ag-base	17499	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4096	@@||sf.ezoiccdn.com/ezossp/https/kosmofoto.com/_static/$script,domain=kosmofoto.com
+ag-base	17533	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4254	iphoneincanada.ca#@#a[href^="https://click.linksynergy.com/fs-bin/"]
+ag-base	17705	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2816	@@||g.doubleclick.net/pagead/images/gmob/close-circle-30x30.png$image,domain=safeframe.googlesyndication.com
+ag-base	17706	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2817	@@||gstatic.com/admanager/outstream/rewarded_web_video_$script,domain=safeframe.googlesyndication.com
+ag-base	17707	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2813	||googlevideo.com/videoplayback?$media,redirect=noop-1s.mp4,domain=safeframe.googlesyndication.com
+ag-base	17708	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2814	safeframe.googlesyndication.com##.left-container
+ag-base	17776	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2476	bing.com#@#a[href*="/aclick?ld="]
+ag-base	17777	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2477	bing.com##.ins_exp.vsp
+ag-base	17937	ubo	DUPLICATE_EXACT	kept ubo-unbreak:892	kzstock.blogspot.com#@##ad-target
+ag-base	17978	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1804	wallpaperaccess.com#@#.ads1
+ag-base	18078	ubo	DUPLICATE_EXACT	kept ubo-unbreak:700	riderplanet-usa.com#@##ad_1
 ag-base	18883	ubo	DUPLICATE_EXACT	kept ag-base:11008	/phpbb_ads/*$~xhr
 ag-base	19456	ubo	DUPLICATE_EXACT	kept ag-base:9361	###ad-after
 ag-base	19509	ubo	DUPLICATE_EXACT	kept ag-base:9163	###ad1-placeholder
@@ -327,6 +358,8 @@ ag-base	37253	ubo	DUPLICATE_EXACT	kept ag-base:17	||zripuzonhtuh.de^
 ag-base	37256	ubo	DUPLICATE_EXACT	kept ag-base:106	||zrraksfxccuop.online^
 ag-base	37498	ubo	DUPLICATE_EXACT	kept ag-base:266	||bigcrunch.com^$3p
 ag-base	37535	ubo	DUPLICATE_EXACT	kept ag-base:514	||dianomi.com^$3p
+ag-base	37620	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1547	||metaffiliation.com^$3p,domain=~netaffiliation.com
+ag-base	37747	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1798	||valuecommerce.com^$3p
 ag-base	37774	ubo	DUPLICATE_EXACT	kept ag-base:1514	||cdn.iople.com^
 ag-base	37775	ubo	DUPLICATE_EXACT	kept ag-base:1515	||cdn.jandaqwe.com^
 ag-base	37776	ubo	DUPLICATE_EXACT	kept ag-base:1516	||cdn.nuqwe.com^
@@ -490,6 +523,7 @@ ag-tracking	352	ubo	DUPLICATE_EXACT	kept ag-base:37447	||adtasukaru.com^$3p
 ag-tracking	460	ubo	DUPLICATE_EXACT	kept ag-base:35315	||umommy.cyou^
 ag-tracking	576	ubo	DUPLICATE_EXACT	kept ag-base:33492	||rumt-sg.com^
 ag-tracking	718	ubo	DUPLICATE_EXACT	kept ag-base:25042	||ck-ie.com^
+ag-tracking	756	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4350	||analytics.google.com^$3p
 ag-tracking	779	ubo	DUPLICATE_EXACT	kept ag-base:29627	||kueezrtb.com^
 ag-tracking	836	ubo	DUPLICATE_EXACT	kept ag-base:32548	||pubtrky.com^
 ag-tracking	898	ubo	DUPLICATE_EXACT	kept ag-base:37679	||rakutenadvertising.io^$3p
@@ -518,22 +552,33 @@ ag-tracking	2199	ubo	DUPLICATE_EXACT	kept ag-base:37441	||adsrvr.org^$3p
 ag-tracking	2251	ubo	DUPLICATE_EXACT	kept ag-base:37552	||exitbee.com^$3p
 ag-tracking	2367	ubo	DUPLICATE_EXACT	kept ag-base:37695	||seedtag.com^$3p
 ag-tracking	2370	ubo	DUPLICATE_EXACT	kept ag-base:39217	||deliver.ptgncdn.com^
+ag-tracking	2396	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2370	||mparticle.com^$3p
 ag-tracking	2418	ubo	DUPLICATE_EXACT	kept ag-base:37529	||dable.io^$3p
 ag-tracking	2475	ubo	DUPLICATE_EXACT	kept ag-base:37512	||cinarra.com^$3p
+ag-tracking	2559	ubo	DUPLICATE_EXACT	kept ubo-unbreak:316	||smartlook.com^$3p
 ag-tracking	2694	ubo	DUPLICATE_EXACT	kept ag-base:23121	||agkn.com^
 ag-tracking	2795	ubo	DUPLICATE_EXACT	kept ag-base:24136	||bidswitch.net^
+ag-tracking	2879	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2437	||chartbeat.com^$3p
+ag-tracking	2914	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3136	||clustrmaps.com^$3p
 ag-tracking	2921	ubo	DUPLICATE_EXACT	kept ag-base:488	||cnzz.com^$3p
+ag-tracking	2995	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1921	||crazyegg.com^$3p
 ag-tracking	3004	ubo	DUPLICATE_EXACT	kept ag-base:25520	||crwdcntrl.net^
+ag-tracking	3008	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2029	||cxense.com^$3p
 ag-tracking	3061	ubo	DUPLICATE_EXACT	kept ag-base:37539	||dotomi.com^$3p
+ag-tracking	3225	ubo	DUPLICATE_EXACT	kept ubo-unbreak:333	||fullstory.com^$3p
+ag-tracking	3302	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2515	||histats.com^$3p
 ag-tracking	3402	ubo	DUPLICATE_EXACT	kept ag-base:37596	||ip-adress.com^$3p
 ag-tracking	3480	ubo	DUPLICATE_EXACT	kept ag-base:37608	||lijit.com^$3p
+ag-tracking	3569	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3132	||mixpanel.com^$3p
 ag-tracking	3700	ubo	DUPLICATE_EXACT	kept ag-base:37644	||onetag-sys.com^$3p
+ag-tracking	3753	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3808	||permutive.com^$3p
 ag-tracking	3790	ubo	DUPLICATE_EXACT	kept ag-base:37662	||postaffiliatepro.com^$3p
 ag-tracking	3995	ubo	DUPLICATE_EXACT	kept ag-base:446	||skimresources.com^$3p
 ag-tracking	4104	ubo	DUPLICATE_EXACT	kept ag-base:37726	||tanx.com^$3p
 ag-tracking	4105	ubo	DUPLICATE_EXACT	kept ag-base:507	||tapfiliate.com^$3p
 ag-tracking	4169	ubo	DUPLICATE_EXACT	kept ag-base:37732	||trackuity.com^$3p
 ag-tracking	4173	ubo	DUPLICATE_EXACT	kept ag-base:37733	||tradedoubler.com^$3p
+ag-tracking	4181	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1775	||trafic.ro^$3p
 ag-tracking	4276	ubo	DUPLICATE_EXACT	kept ag-base:36000	||w55c.net^
 ag-tracking	14376	ubo	DUPLICATE_EXACT	kept ag-tracking:4278	||wa.and.co.uk^
 ag-tracking	23410	ubo	DUPLICATE_EXACT	kept ag-tracking:1757	||nmetrics.samsung.com^
@@ -586,6 +631,7 @@ ag-tracking	125467	ubo	DUPLICATE_EXACT	kept ag-tracking:28893	||tms-collect.sony
 ag-tracking	125468	ubo	DUPLICATE_EXACT	kept ag-tracking:28894	||tms-visitor-service.sony.jp^
 ag-tracking	125535	ubo	DUPLICATE_EXACT	kept ag-tracking:1756	||ew1.reg.bigdata.ssp.samsung.com^
 ag-tracking	125564	ubo	DUPLICATE_EXACT	kept ag-tracking:24058	||sanalytics.disneyplus.com^
+ag-tracking	125628	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4297	||webtracking.fe.union-investment.de^
 ag-tracking	125739	ubo	DUPLICATE_EXACT	kept ag-tracking:2102	||d-collector.jennifersoft.com^
 ag-tracking	125757	ubo	DUPLICATE_EXACT	kept ag-tracking:28596	||tags.chip.de^
 ag-tracking	125809	ubo	DUPLICATE_EXACT	kept ag-tracking:35584	||udgrbq.malwarebytes.com^
@@ -674,7 +720,11 @@ ag-tracking	127464	ubo	DUPLICATE_EXACT	kept ag-tracking:1610	||x.babe.today^
 ag-tracking	127473	ubo	DUPLICATE_EXACT	kept ag-tracking:43677	||yoc.younited-credit.com^
 ag-tracking	127910	ubo	DUPLICATE_EXACT	kept ag-tracking:4455	||taskapi.net^
 ag-tracking	127911	ubo	DUPLICATE_EXACT	kept ag-tracking:4454	||yourblocksite.com^
+ag-tracking	534019	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4295	/webtracking.min.js
 ag-tracking	534062	ubo	DUPLICATE_EXACT	kept ag-base:19040	/in/track?data=
+ag-tracking	537732	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4296	||qualzz.com/assets/trackingScript/webtracking.js
+ag-tracking	537902	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3858	||webd.home.news.cn/1.gif?
+ag-tracking	539309	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3854	||i.jsrdn.com/i/1.gif?
 ag-tracking	540555	ubo	DUPLICATE_EXACT	kept ag-tracking:117425	||prophet.heise.de^
 ag-tracking	540598	ubo	DUPLICATE_EXACT	kept ag-tracking:13662	||smetrics.washingtonpost.com^
 ag-tracking	540874	ubo	DUPLICATE_EXACT	kept ag-tracking:1758	||websdk.appsflyer.com^
@@ -701,9 +751,18 @@ ag-tracking	541998	ubo	DUPLICATE_EXACT	kept ag-tracking:127319	||tracker-api.my.
 ag-tracking	542022	ubo	DUPLICATE_EXACT	kept ag-tracking:125073	||logsdk.kwai-pro.com^
 ag-tracking	542493	ubo	DUPLICATE_EXACT	kept ag-base:17308	@@||analytics.analytics-egain.com/onetag/$script,domain=digikey.fr
 ag-tracking	542580	ubo	DUPLICATE_EXACT	kept ag-base:7097	@@||securepubads.g.doubleclick.net/tag/js/gpt.js$domain=mxplayer.in
+ag-tracking	542625	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4957	@@||wurfl.io/wurfl.js$domain=ramahdarom.org
+ag-tracking	542856	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4074	@@||taboola.com/magazine/$domain=taboolanews.com
+ag-tracking	542899	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3800	@@||googletagmanager.com/gtm.js$domain=pointmall.rakuten.co.jp
+ag-tracking	542921	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3741	@@||googletagmanager.com/gtm.js$domain=buhitter.com
+ag-tracking	542947	ubo	DUPLICATE_SEMANTIC	kept ubo-unbreak:2818	@@||google-analytics.com/analytics.js$domain=nehannn.com|bihann.com
+ag-tracking	543001	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3472	@@||images.taboola.com/taboola/image/fetch/$image,domain=azby.fmworld.net
+ag-tracking	543296	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2700	@@||googletagmanager.com/gtm.js$script,domain=girlsnews.tv
+ag-tracking	543327	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2616	@@||googletagmanager.com/gtm.js$script,domain=dpoint.jp
 ag-tracking	543495	ubo	DUPLICATE_EXACT	kept ag-base:17862	@@||googletagmanager.com/gtm.js$domain=redbull.com
 ag-tracking	543633	ubo	DUPLICATE_EXACT	kept ag-tracking:542082	@@||google-analytics.com/analytics.js$domain=uniqlo.com
 ag-tracking	543808	ubo	DUPLICATE_EXACT	kept ag-tracking:542092	@@||google-analytics.com/analytics.js$domain=brownbagcoffee.co.kr
+ag-tracking	543898	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2932	@@||cdn.cxense.com/cx.js$domain=itmedia.co.jp
 ag-tracking	544030	ubo	DUPLICATE_EXACT	kept ag-tracking:542103	@@||metrics.us.playstation.com/b/ss/
 ag-tracking	544045	ubo	DUPLICATE_EXACT	kept ag-tracking:542094	@@||googletagmanager.com/gtm.js$domain=society6.com
 ag-tracking	544046	ubo	DUPLICATE_EXACT	kept ag-tracking:542095	@@||google-analytics.com/analytics.js$domain=society6.com
@@ -1515,7 +1574,6 @@ dan-pollock-hosts	943	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:8
 dan-pollock-hosts	944	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:83999	||stat.yellowtracker.com^
 dan-pollock-hosts	945	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84000	||stat1.z-stat.com^
 dan-pollock-hosts	946	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84001	||stat3.cybermonitor.com^
-dan-pollock-hosts	947	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84002	||statcounter.com^
 dan-pollock-hosts	948	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:80770	||static.audienceinsights.net^
 dan-pollock-hosts	949	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84003	||static.kibboko.com^
 dan-pollock-hosts	950	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84004	||static.smni.com^
@@ -1615,7 +1673,6 @@ dan-pollock-hosts	1043	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:
 dan-pollock-hosts	1044	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84070	||tipsurf.com^
 dan-pollock-hosts	1045	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84071	||toolbarpartner.com^
 dan-pollock-hosts	1046	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84072	||tools.spylog.ru^
-dan-pollock-hosts	1047	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84073	||top.mail.ru^
 dan-pollock-hosts	1048	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84074	||topstats.com^
 dan-pollock-hosts	1049	hosts	DUPLICATE_SEMANTIC	kept stevenblack-fakenews-gambling:84075	||tour.SweetDiscreet.com^
 dan-pollock-hosts	1050	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84076	||tour.xxxblackbook.com^
@@ -1768,7 +1825,6 @@ dan-pollock-hosts	1196	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:
 dan-pollock-hosts	1197	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84207	||trax.gamespot.com^
 dan-pollock-hosts	1198	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84208	||trc.taboolasyndication.com^
 dan-pollock-hosts	1199	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84209	||trcko.com^
-dan-pollock-hosts	1200	hosts	DUPLICATE_EXACT	kept ag-tracking:127405	||treasuredata.com^
 dan-pollock-hosts	1201	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84210	||trk.cachemetracking.com^
 dan-pollock-hosts	1202	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9431	||trk.kissmetrics.com^
 dan-pollock-hosts	1203	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84211	||trk.securesmrt-dt.com^
@@ -7223,7 +7279,6 @@ dan-pollock-hosts	6721	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:
 dan-pollock-hosts	6722	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:83172	||ads.yimg.com^
 dan-pollock-hosts	6723	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89186	||ads.yimg.com.edgesuite.net^
 dan-pollock-hosts	6724	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76671	||ads.yldmgrimg.net^
-dan-pollock-hosts	6725	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14907	||ads.youtube.com^
 dan-pollock-hosts	6726	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89187	||ads.zamunda.se^
 dan-pollock-hosts	6727	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89188	||ads.zynga.com^
 dan-pollock-hosts	6728	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89189	||ads01.com^
@@ -8384,7 +8439,6 @@ dan-pollock-hosts	7882	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:
 dan-pollock-hosts	7883	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90151	||charging-technology.com^
 dan-pollock-hosts	7884	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90152	||charmflirt.com^
 dan-pollock-hosts	7885	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90153	||charmstroy.info^
-dan-pollock-hosts	7886	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90154	||chartbeat.com^
 dan-pollock-hosts	7887	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90155	||chatgpt-premium.com^
 dan-pollock-hosts	7888	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90156	||chechla.cnixon.com^
 dan-pollock-hosts	7889	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90157	||cherryhi.app.ur.gcion.com^
@@ -8676,7 +8730,6 @@ dan-pollock-hosts	8176	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:
 dan-pollock-hosts	8177	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90388	||desk.opt.fimserve.com^
 dan-pollock-hosts	8178	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90389	||dev.adforum.com^
 dan-pollock-hosts	8179	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90390	||dev.sfbg.com^
-dan-pollock-hosts	8180	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14351	||dev.visualwebsiteoptimizer.com^
 dan-pollock-hosts	8181	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90391	||devart.adbureau.net^
 dan-pollock-hosts	8182	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81876	||dg.specificclick.net^
 dan-pollock-hosts	8183	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90392	||dgm2.com^
@@ -9174,7 +9227,6 @@ dan-pollock-hosts	8679	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:
 dan-pollock-hosts	8680	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90829	||hirturi.blogspot.hu^
 dan-pollock-hosts	8681	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90830	||hirvilag.co^
 dan-pollock-hosts	8682	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90831	||hirzona24.com^
-dan-pollock-hosts	8683	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90832	||histats.com^
 dan-pollock-hosts	8684	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90833	||histock.info^
 dan-pollock-hosts	8685	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90834	||hit.8digits.com^
 dan-pollock-hosts	8686	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90835	||hit4.hotlog.ru^
@@ -10959,7 +11011,6 @@ dan-pollock-hosts	10465	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling
 dan-pollock-hosts	10466	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92383	||smaato-match.dotomi.com^
 dan-pollock-hosts	10467	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92384	||smarine.mu^
 dan-pollock-hosts	10468	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92385	||smart-scripts.com^
-dan-pollock-hosts	10469	hosts	DUPLICATE_EXACT	kept ag-base:34027	||smartadserver.com^
 dan-pollock-hosts	10470	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92387	||smartclip.com^
 dan-pollock-hosts	10471	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:12798	||smartclip.net^
 dan-pollock-hosts	10472	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92388	||smartcontext.pl^
@@ -11222,7 +11273,6 @@ dan-pollock-hosts	10728	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling
 dan-pollock-hosts	10729	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92600	||te.kontera.com^
 dan-pollock-hosts	10730	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92601	||te1.techgeetam.com^
 dan-pollock-hosts	10731	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92602	||teads-match.dotomi.com^
-dan-pollock-hosts	10732	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92603	||tealium.com^
 dan-pollock-hosts	10733	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13516	||tealiumiq.com^
 dan-pollock-hosts	10734	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92604	||techexpert.site^
 dan-pollock-hosts	10735	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92605	||techms-shop.su^
@@ -11271,7 +11321,6 @@ dan-pollock-hosts	10777	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling
 dan-pollock-hosts	10778	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92647	||tidebuy.com^
 dan-pollock-hosts	10779	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92648	||tiltott.net^
 dan-pollock-hosts	10780	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92649	||timetunnel.net^
-dan-pollock-hosts	10781	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92650	||tiqcdn.com^
 dan-pollock-hosts	10782	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92651	||titan-gel-extra.com^
 dan-pollock-hosts	10783	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92652	||titkoshirek.wordpress.com^
 dan-pollock-hosts	10784	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92653	||titokterminal.com^
@@ -14171,6 +14220,7 @@ easyprivacy	1257	ubo	DUPLICATE_EXACT	kept ag-tracking:2676	||adtarget.me^$3p
 easyprivacy	1258	ubo	DUPLICATE_EXACT	kept ag-tracking:2677	||adtelligence.de^$3p
 easyprivacy	1259	ubo	DUPLICATE_EXACT	kept ag-tracking:2680	||adultblogtoplist.com^$3p
 easyprivacy	1261	ubo	DUPLICATE_EXACT	kept ag-tracking:2681	||advanced-web-analytics.com^$3p
+easyprivacy	1263	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1442	||advertising.com^$3p
 easyprivacy	1267	ubo	DUPLICATE_EXACT	kept ag-tracking:2683	||adyapper.com^$3p
 easyprivacy	1269	ubo	DUPLICATE_EXACT	kept ag-tracking:2685	||affilae.com^$3p
 easyprivacy	1273	ubo	DUPLICATE_EXACT	kept ag-tracking:2687	||affinesystems.com^$3p
@@ -14259,7 +14309,8 @@ easyprivacy	1388	ubo	DUPLICATE_EXACT	kept ag-tracking:2278	||celebrus.com^$3p
 easyprivacy	1389	ubo	DUPLICATE_EXACT	kept ag-tracking:2329	||center.io^$3p
 easyprivacy	1390	ubo	DUPLICATE_EXACT	kept ag-tracking:2875	||cetrk.com^$3p
 easyprivacy	1391	ubo	DUPLICATE_EXACT	kept ag-tracking:2878	||chartaca.com^$3p
-easyprivacy	1392	ubo	DUPLICATE_EXACT	kept ag-tracking:2879	||chartbeat.com^$3p
+easyprivacy	1392	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2437	||chartbeat.com^$3p
+easyprivacy	1393	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2438	||chartbeat.net^$3p
 easyprivacy	1394	ubo	DUPLICATE_EXACT	kept ag-tracking:2882	||checkstat.nl^$3p
 easyprivacy	1398	ubo	DUPLICATE_EXACT	kept ag-tracking:2276	||clarivoy.com^$3p
 easyprivacy	1401	ubo	DUPLICATE_EXACT	kept ag-tracking:2888	||clevi.com^$3p
@@ -14303,9 +14354,10 @@ easyprivacy	1443	ubo	DUPLICATE_EXACT	kept ag-tracking:2969	||counterland.com^$3p
 easyprivacy	1444	ubo	DUPLICATE_EXACT	kept ag-tracking:2977	||countertracker.com^$3p
 easyprivacy	1445	ubo	DUPLICATE_EXACT	kept ag-tracking:2980	||counting4free.com^$3p
 easyprivacy	1446	ubo	DUPLICATE_EXACT	kept ag-tracking:2986	||countomat.com^$3p
+easyprivacy	1447	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2487	||cpmstar.com^$3p
 easyprivacy	1448	ubo	DUPLICATE_EXACT	kept ag-tracking:2991	||cqcounter.com^$3p
 easyprivacy	1449	ubo	DUPLICATE_EXACT	kept ag-tracking:2993	||craftkeys.com^$3p
-easyprivacy	1451	ubo	DUPLICATE_EXACT	kept ag-tracking:2995	||crazyegg.com^$3p
+easyprivacy	1451	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1921	||crazyegg.com^$3p
 easyprivacy	1452	ubo	DUPLICATE_EXACT	kept ag-tracking:2997	||criteo.com^$3p
 easyprivacy	1453	ubo	DUPLICATE_EXACT	kept ag-tracking:2998	||criteo.net^$3p
 easyprivacy	1454	ubo	DUPLICATE_EXACT	kept ag-tracking:2999	||crosspixel.net^$3p
@@ -14366,7 +14418,6 @@ easyprivacy	1523	ubo	DUPLICATE_EXACT	kept ag-tracking:42722	||ensighten.com^$3p
 easyprivacy	1524	ubo	DUPLICATE_EXACT	kept ag-tracking:3112	||epitrack.com^$3p
 easyprivacy	1525	ubo	DUPLICATE_EXACT	kept ag-tracking:3118	||esearchvision.com^$3p
 easyprivacy	1526	ubo	DUPLICATE_EXACT	kept ag-tracking:3119	||esm1.net^$3p
-easyprivacy	1527	ubo	DUPLICATE_EXACT	kept ag-annoyances:17235	||esputnik.com^$3p
 easyprivacy	1528	ubo	DUPLICATE_EXACT	kept ag-tracking:3122	||estara.com^$3p
 easyprivacy	1529	ubo	DUPLICATE_EXACT	kept ag-tracking:3123	||estat.com^$3p
 easyprivacy	1530	ubo	DUPLICATE_EXACT	kept ag-tracking:3125	||etahub.com^$3p
@@ -14404,7 +14455,6 @@ easyprivacy	1562	ubo	DUPLICATE_EXACT	kept ag-tracking:3171	||find-ip-address.org
 easyprivacy	1563	ubo	DUPLICATE_EXACT	kept ag-tracking:1819	||fireworkanalytics.com^$3p
 easyprivacy	1565	ubo	DUPLICATE_EXACT	kept ag-tracking:3176	||flagcounter.com^$3p
 easyprivacy	1566	ubo	DUPLICATE_EXACT	kept ag-tracking:3177	||flash-counter.com^$3p
-easyprivacy	1568	ubo	DUPLICATE_EXACT	kept ag-tracking:3181	||flixsyndication.net^$3p
 easyprivacy	1570	ubo	DUPLICATE_EXACT	kept ag-tracking:3182	||fluencymedia.com^$3p
 easyprivacy	1571	ubo	DUPLICATE_EXACT	kept ag-tracking:3184	||flurry.com^$3p
 easyprivacy	1572	ubo	DUPLICATE_EXACT	kept ag-tracking:3185	||flx1.com^$3p
@@ -14434,7 +14484,7 @@ easyprivacy	1600	ubo	DUPLICATE_EXACT	kept ag-tracking:2315	||freshmarketer.com^$
 easyprivacy	1601	ubo	DUPLICATE_EXACT	kept ag-tracking:2405	||friendbuy.com^$3p
 easyprivacy	1602	ubo	DUPLICATE_EXACT	kept ag-tracking:3221	||fruitflan.com^$3p
 easyprivacy	1603	ubo	DUPLICATE_EXACT	kept ag-tracking:3224	||fugetech.com^$3p
-easyprivacy	1605	ubo	DUPLICATE_EXACT	kept ag-tracking:3225	||fullstory.com^$3p
+easyprivacy	1605	ubo	DUPLICATE_EXACT	kept ubo-unbreak:333	||fullstory.com^$3p
 easyprivacy	1606	ubo	DUPLICATE_EXACT	kept ag-tracking:3228	||funstage.com^$3p
 easyprivacy	1608	ubo	DUPLICATE_EXACT	kept ag-tracking:1746	||fwpixel.com^$3p
 easyprivacy	1609	ubo	DUPLICATE_EXACT	kept ag-tracking:3231	||fyreball.com^$3p
@@ -14481,7 +14531,7 @@ easyprivacy	1668	ubo	DUPLICATE_EXACT	kept ag-tracking:3293	||heatmap.it^$3p
 easyprivacy	1669	ubo	DUPLICATE_EXACT	kept ag-tracking:2570	||hexagon-analytics.com^$3p
 easyprivacy	1670	ubo	DUPLICATE_EXACT	kept ag-tracking:3297	||hiconversion.com^$3p
 easyprivacy	1671	ubo	DUPLICATE_EXACT	kept ag-tracking:3299	||highmetrics.com^$3p
-easyprivacy	1672	ubo	DUPLICATE_EXACT	kept ag-tracking:3302	||histats.com^$3p
+easyprivacy	1672	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2515	||histats.com^$3p
 easyprivacy	1673	ubo	DUPLICATE_EXACT	kept ag-tracking:3304	||hit-counter.info^$3p
 easyprivacy	1674	ubo	DUPLICATE_EXACT	kept ag-tracking:3306	||hit2map.com^$3p
 easyprivacy	1675	ubo	DUPLICATE_EXACT	kept ag-tracking:3307	||hitbox.com^$3p
@@ -14623,7 +14673,7 @@ easyprivacy	1850	ubo	DUPLICATE_EXACT	kept ag-tracking:3566	||midas-i.com^$3p
 easyprivacy	1851	ubo	DUPLICATE_EXACT	kept ag-tracking:2168	||mieru-ca.com^$3p
 easyprivacy	1852	ubo	DUPLICATE_EXACT	kept ag-tracking:3568	||minewhat.com^$3p
 easyprivacy	1853	ubo	DUPLICATE_EXACT	kept ag-tracking:2267	||minkatu.com^$3p
-easyprivacy	1854	ubo	DUPLICATE_EXACT	kept ag-tracking:3569	||mixpanel.com^$3p
+easyprivacy	1854	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3132	||mixpanel.com^$3p
 easyprivacy	1855	ubo	DUPLICATE_EXACT	kept ag-tracking:3571	||mkt51.net^$3p
 easyprivacy	1856	ubo	DUPLICATE_EXACT	kept ag-tracking:3572	||mkt941.com^$3p
 easyprivacy	1857	ubo	DUPLICATE_EXACT	kept ag-tracking:3573	||mktoresp.com^$3p
@@ -14636,7 +14686,7 @@ easyprivacy	1866	ubo	DUPLICATE_EXACT	kept ag-tracking:2300	||mopinion.com^$3p
 easyprivacy	1867	ubo	DUPLICATE_EXACT	kept ag-tracking:3590	||mouseflow.com^$3p
 easyprivacy	1868	ubo	DUPLICATE_EXACT	kept ag-tracking:3591	||mousestats.com^$3p
 easyprivacy	1869	ubo	DUPLICATE_EXACT	kept ag-tracking:3592	||mousetrace.com^$3p
-easyprivacy	1870	ubo	DUPLICATE_EXACT	kept ag-tracking:2396	||mparticle.com^$3p
+easyprivacy	1870	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2370	||mparticle.com^$3p
 easyprivacy	1872	ubo	DUPLICATE_EXACT	kept ag-tracking:3594	||mplxtms.com^$3p
 easyprivacy	1873	ubo	DUPLICATE_EXACT	kept ag-tracking:3598	||msgapp.com^$3p
 easyprivacy	1874	ubo	DUPLICATE_EXACT	kept ag-tracking:2036	||mutinycdn.com^$3p
@@ -14704,7 +14754,7 @@ easyprivacy	1961	ubo	DUPLICATE_EXACT	kept ag-tracking:3748	||perfectaudience.com
 easyprivacy	1962	ubo	DUPLICATE_EXACT	kept ag-tracking:3749	||perfiliate.com^$3p
 easyprivacy	1964	ubo	DUPLICATE_EXACT	kept ag-tracking:3750	||performancerevenues.com^$3p
 easyprivacy	1965	ubo	DUPLICATE_EXACT	kept ag-tracking:3752	||perion.com^$3p
-easyprivacy	1966	ubo	DUPLICATE_EXACT	kept ag-tracking:3753	||permutive.com^$3p
+easyprivacy	1966	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3808	||permutive.com^$3p
 easyprivacy	1967	ubo	DUPLICATE_EXACT	kept ag-tracking:3755	||personyze.com^$3p
 easyprivacy	1969	ubo	DUPLICATE_EXACT	kept ag-tracking:1761	||pghub.io^$3p
 easyprivacy	1970	ubo	DUPLICATE_EXACT	kept ag-tracking:3757	||phonalytics.com^$3p
@@ -14843,7 +14893,7 @@ easyprivacy	2157	ubo	DUPLICATE_EXACT	kept ag-tracking:3997	||sl-ct5.com^$3p
 easyprivacy	2158	ubo	DUPLICATE_EXACT	kept ag-tracking:4000	||smart-digital-solutions.com^$3p
 easyprivacy	2160	ubo	DUPLICATE_EXACT	kept ag-tracking:4002	||smartctr.com^$3p
 easyprivacy	2161	ubo	DUPLICATE_EXACT	kept ag-tracking:4003	||smarterhq.io^$3p
-easyprivacy	2162	ubo	DUPLICATE_EXACT	kept ag-tracking:2559	||smartlook.com^$3p
+easyprivacy	2162	ubo	DUPLICATE_EXACT	kept ubo-unbreak:316	||smartlook.com^$3p
 easyprivacy	2163	ubo	DUPLICATE_EXACT	kept ag-tracking:2248	||smartocto.com^$3p
 easyprivacy	2164	ubo	DUPLICATE_EXACT	kept ag-tracking:4007	||sniperlog.ru^$3p
 easyprivacy	2165	ubo	DUPLICATE_EXACT	kept ag-tracking:4009	||snoobi.com^$3p
@@ -14875,7 +14925,6 @@ easyprivacy	2202	ubo	DUPLICATE_EXACT	kept ag-tracking:4079	||stroeerdigitalmedia
 easyprivacy	2203	ubo	DUPLICATE_EXACT	kept ag-tracking:4080	||strs.jp^$3p
 easyprivacy	2205	ubo	DUPLICATE_EXACT	kept ag-tracking:4081	||sub2tech.com^$3p
 easyprivacy	2206	ubo	DUPLICATE_EXACT	kept ag-tracking:1097	||sumatra.ai^$3p
-easyprivacy	2207	ubo	DUPLICATE_EXACT	kept ag-annoyances:33596	||sumo.com^$3p
 easyprivacy	2210	ubo	DUPLICATE_EXACT	kept ag-tracking:4085	||sundaysky.com^$3p
 easyprivacy	2212	ubo	DUPLICATE_EXACT	kept ag-tracking:4087	||supercounters.com^$3p
 easyprivacy	2213	ubo	DUPLICATE_EXACT	kept ag-tracking:4089	||superstats.com^$3p
@@ -14897,6 +14946,7 @@ easyprivacy	2232	ubo	DUPLICATE_EXACT	kept ag-tracking:2279	||techlab-cdn.com^$3p
 easyprivacy	2233	ubo	DUPLICATE_EXACT	kept ag-tracking:4115	||telize.com^$3p
 easyprivacy	2234	ubo	DUPLICATE_EXACT	kept ag-tracking:4116	||teljari.is^$3p
 easyprivacy	2235	ubo	DUPLICATE_EXACT	kept ag-tracking:4118	||tentaculos.net^$3p
+easyprivacy	2236	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2822	||tercept.com^$3p
 easyprivacy	2237	ubo	DUPLICATE_EXACT	kept ag-tracking:4121	||tetoolbox.com^$3p
 easyprivacy	2238	ubo	DUPLICATE_EXACT	kept ag-tracking:1304	||tgtag.io^$3p
 easyprivacy	2240	ubo	DUPLICATE_EXACT	kept ag-tracking:4124	||thecounter.com^$3p
@@ -14920,7 +14970,7 @@ easyprivacy	2259	ubo	DUPLICATE_EXACT	kept ag-tracking:4171	||trackword.biz^$3p
 easyprivacy	2260	ubo	DUPLICATE_EXACT	kept ag-tracking:4174	||tradelab.fr^$3p
 easyprivacy	2261	ubo	DUPLICATE_EXACT	kept ag-tracking:4177	||trafficfacts.com^$3p
 easyprivacy	2262	ubo	DUPLICATE_EXACT	kept ag-tracking:4180	||trafficregenerator.com^$3p
-easyprivacy	2263	ubo	DUPLICATE_EXACT	kept ag-tracking:4181	||trafic.ro^$3p
+easyprivacy	2263	ubo	DUPLICATE_EXACT	kept ubo-unbreak:1775	||trafic.ro^$3p
 easyprivacy	2264	ubo	DUPLICATE_EXACT	kept ag-annoyances:13152	||traq.li^$3p
 easyprivacy	2265	ubo	DUPLICATE_EXACT	kept ag-tracking:4188	||trendemon.com^$3p
 easyprivacy	2268	ubo	DUPLICATE_EXACT	kept ag-tracking:4192	||truehits.in.th^$3p
@@ -14948,7 +14998,6 @@ easyprivacy	2298	ubo	DUPLICATE_EXACT	kept ag-tracking:4219	||usuarios-online.com
 easyprivacy	2299	ubo	DUPLICATE_EXACT	kept ag-tracking:4222	||valuedopinions.co.uk^$3p
 easyprivacy	2300	ubo	DUPLICATE_EXACT	kept ag-tracking:4226	||vdna-assets.com^$3p
 easyprivacy	2301	ubo	DUPLICATE_EXACT	kept ag-tracking:4229	||veinteractive.com^$3p
-easyprivacy	2302	ubo	DUPLICATE_EXACT	kept ag-tracking:4230	||velaro.com^$3p
 easyprivacy	2303	ubo	DUPLICATE_EXACT	kept ag-tracking:2059	||vercel-insights.com^$3p
 easyprivacy	2305	ubo	DUPLICATE_EXACT	kept ag-tracking:4234	||verticalscope.com^$3p
 easyprivacy	2308	ubo	DUPLICATE_EXACT	kept ag-tracking:4243	||vinlens.com^$3p
@@ -18336,7 +18385,7 @@ easyprivacy	5967	ubo	DUPLICATE_EXACT	kept ag-tracking:126050	||analytics.edgekey
 easyprivacy	5970	ubo	DUPLICATE_EXACT	kept ag-tracking:124377	||analytics.everythingstream.com^
 easyprivacy	5974	ubo	DUPLICATE_EXACT	kept ag-tracking:1428	||analytics.foresee.com^
 easyprivacy	5976	ubo	DUPLICATE_EXACT	kept ag-tracking:1607	||analytics.formstack.com^
-easyprivacy	5981	ubo	DUPLICATE_EXACT	kept ag-tracking:756	||analytics.google.com^$3p
+easyprivacy	5981	ubo	DUPLICATE_EXACT	kept ubo-unbreak:4350	||analytics.google.com^$3p
 easyprivacy	5982	ubo	DUPLICATE_EXACT	kept ag-tracking:1315	||analytics.gooogol.com^
 easyprivacy	5984	ubo	DUPLICATE_EXACT	kept ag-tracking:1480	||analytics.growthphysics.com^
 easyprivacy	5985	ubo	DUPLICATE_EXACT	kept ag-tracking:1323	||analytics.gtflixtv.com^
@@ -35581,6 +35630,7 @@ fanboy-annoyances	473	ubo	DUPLICATE_EXACT	kept ag-annoyances:33061	||affilizz.co
 fanboy-annoyances	474	ubo	DUPLICATE_EXACT	kept ag-annoyances:33627	||apester.com^$3p
 fanboy-annoyances	479	ubo	DUPLICATE_EXACT	kept ag-tracking:535182	||assets.poool.fr/engage.min.js
 fanboy-annoyances	485	ubo	DUPLICATE_EXACT	kept ag-tracking:2806	||blockmetrics.com^$3p
+fanboy-annoyances	486	ubo	DUPLICATE_EXACT	kept ubo-unbreak:2448	||blogtopsites.com^$3p
 fanboy-annoyances	487	ubo	DUPLICATE_EXACT	kept easyprivacy:8574	||browser-updater.yandex.net^
 fanboy-annoyances	488	ubo	DUPLICATE_EXACT	kept ag-annoyances:33598	||carambo.la^$3p
 fanboy-annoyances	493	ubo	DUPLICATE_EXACT	kept ag-tracking:2938	||contentexchange.me^$3p
@@ -40514,7 +40564,7 @@ oisd-big	11326	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:79590	||ad
 oisd-big	11327	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:77753	||ads.devicebondage.com^
 oisd-big	11328	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96784	||ads.devmates.com^
 oisd-big	11333	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:88925	||ads.digital-digest.com^
-oisd-big	11334	abp	DUPLICATE_EXACT	kept ag-base:2324	||ads.digital.disneyadvertising.com^
+oisd-big	11334	abp	DUPLICATE_EXACT	kept ubo-unbreak:202	||ads.digital.disneyadvertising.com^
 oisd-big	11335	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:75554	||ads.digitalalchemy.tv^
 oisd-big	11337	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:75555	||ads.digitalpoint.com^
 oisd-big	11338	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:77633	||ads.digitalthrottle.com^
@@ -40704,7 +40754,6 @@ oisd-big	11705	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89066	||ad
 oisd-big	11706	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:22187	||ads.phunusuckhoe.vn^
 oisd-big	11707	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:22188	||ads.phunuvagiadinh.vn^
 oisd-big	11709	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:11577	||ads.pinger.com^
-oisd-big	11710	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:11589	||ads.pinterest.com^
 oisd-big	11713	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96850	||ads.planet.nl^
 oisd-big	11715	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:21116	||ads.platform.zalo.me^
 oisd-big	11716	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81184	||ads.playboy.com^
@@ -40802,7 +40851,6 @@ oisd-big	11915	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14746	||ad
 oisd-big	11917	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76300	||ads.yam.com^
 oisd-big	11919	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:83172	||ads.yimg.com^
 oisd-big	11920	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89186	||ads.yimg.com.edgesuite.net^
-oisd-big	11921	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14907	||ads.youtube.com^
 oisd-big	11923	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:21124	||ads.zalo.me^
 oisd-big	11924	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:21153	||ads.zaloapp.com^
 oisd-big	11930	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:22204	||ads.zunia.vn^
@@ -42868,7 +42916,6 @@ oisd-big	18685	abp	DUPLICATE_EXACT	kept ag-tracking:125260	||analytics.global.sk
 oisd-big	18686	abp	DUPLICATE_EXACT	kept ag-tracking:121740	||analytics.gna-tech.com^
 oisd-big	18687	abp	DUPLICATE_EXACT	kept ag-tracking:1286	||analytics.gnetworks.xyz^
 oisd-big	18688	abp	DUPLICATE_EXACT	kept ag-tracking:118217	||analytics.gongjionline.com^
-oisd-big	18689	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97079	||analytics.google.com^
 oisd-big	18691	abp	DUPLICATE_EXACT	kept ag-tracking:1315	||analytics.gooogol.com^
 oisd-big	18692	abp	DUPLICATE_EXACT	kept ag-tracking:118218	||analytics.gotly.link^
 oisd-big	18693	abp	DUPLICATE_EXACT	kept ag-tracking:125701	||analytics.grape.media^
@@ -45723,7 +45770,6 @@ oisd-big	26087	abp	DUPLICATE_EXACT	kept ag-tracking:127868	||b932.wesh.com^
 oisd-big	26088	abp	DUPLICATE_EXACT	kept ag-base:1360	||b96ad0ea97.5613ea8c7d.com^
 oisd-big	26089	abp	DUPLICATE_EXACT	kept ag-tracking:1969	||b97.yahoo.co.jp^
 oisd-big	26090	abp	DUPLICATE_EXACT	kept ag-tracking:541465	||b99.yahoo.co.jp^
-oisd-big	26097	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:95472	||ba.afl.rakuten.co.jp^
 oisd-big	26108	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:27930	||baatelheid-nl.com^
 oisd-big	26109	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:27933	||baatelheid.shop^
 oisd-big	26110	abp	DUPLICATE_SEMANTIC	kept phishing-url:4222	||baath.de^
@@ -49878,7 +49924,6 @@ oisd-big	42423	abp	DUPLICATE_EXACT	kept ag-tracking:545039	||charmingplate.com^
 oisd-big	42424	abp	DUPLICATE_EXACT	kept ag-base:24933	||charmingpoliteinjunction.com^
 oisd-big	42427	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:29612	||charms-old.surge.sh^
 oisd-big	42429	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97327	||chart.dk^
-oisd-big	42431	abp	DUPLICATE_EXACT	kept ag-tracking:2880	||chartbeat.net^
 oisd-big	42432	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97329	||chartboost.com^
 oisd-big	42433	abp	DUPLICATE_SEMANTIC	kept phishing-url:6776	||chartermailfdeagg78.weebly.com^
 oisd-big	42436	abp	DUPLICATE_SEMANTIC	kept phishing-url:6778	||chartreuse-fox-501659.framer.app^
@@ -51874,7 +51919,6 @@ oisd-big	49699	abp	DUPLICATE_EXACT	kept ag-base:25419	||cpm20.com^
 oisd-big	49701	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90277	||cpmadvisors.com^
 oisd-big	49706	abp	DUPLICATE_EXACT	kept ag-base:25420	||cpmprofitablenetwork.com^
 oisd-big	49708	abp	DUPLICATE_EXACT	kept ag-base:25421	||cpmrevenuegate.com^
-oisd-big	49713	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:6892	||cpmstar.com^
 oisd-big	49718	abp	DUPLICATE_SEMANTIC	kept phishing-url:7740	||cpnsdbcxbmyyf.firebaseapp.com^
 oisd-big	49719	abp	DUPLICATE_SEMANTIC	kept phishing-url:7742	||cpnsdbcxbmyyf.web.app^
 oisd-big	49720	abp	DUPLICATE_SEMANTIC	kept malicious-url:1545	||cpofficial.com^
@@ -51949,7 +51993,6 @@ oisd-big	49997	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:30249	||cr
 oisd-big	50001	abp	DUPLICATE_EXACT	kept ag-tracking:44716	||crayfish.fansubbing.com^
 oisd-big	50002	abp	DUPLICATE_EXACT	kept ag-tracking:44717	||crayfish.portbanecottagelochtay.co.uk^
 oisd-big	50003	abp	DUPLICATE_EXACT	kept ag-tracking:44718	||crayfish.spotlessconcepts.com^
-oisd-big	50016	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:80034	||crazyegg.com^
 oisd-big	50021	abp	DUPLICATE_EXACT	kept ag-base:25449	||crazylatchdisturbance.com^
 oisd-big	50022	abp	DUPLICATE_SEMANTIC	kept phishing-url:7776	||crazylittledudeserfr.firebaseapp.com^
 oisd-big	50023	abp	DUPLICATE_SEMANTIC	kept phishing-url:7778	||crazylittledudeserfr.web.app^
@@ -52193,7 +52236,6 @@ oisd-big	50967	abp	DUPLICATE_EXACT	kept ag-tracking:545204	||crypticgenius.com^
 oisd-big	50972	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:30378	||crypto-boursivo.pro^
 oisd-big	50975	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:30379	||crypto-engine.pl^
 oisd-big	50978	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:94857	||crypto-loot.com^
-oisd-big	50979	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97493	||crypto-loot.org^
 oisd-big	50981	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:30380	||crypto-nationapp.com^
 oisd-big	50987	abp	DUPLICATE_SEMANTIC	kept phishing-url:7900	||crypto007.sbs^
 oisd-big	50990	abp	DUPLICATE_SEMANTIC	kept phishing-url:7902	||cryptoagent.vercel.app^
@@ -53233,7 +53275,6 @@ oisd-big	54682	abp	DUPLICATE_EXACT	kept ag-tracking:533	||data.artistchai.co.kr^
 oisd-big	54683	abp	DUPLICATE_EXACT	kept ag-base:1035	||data.bangtubevideos.com^
 oisd-big	54685	abp	DUPLICATE_EXACT	kept ag-tracking:123357	||data.beenex.ai^
 oisd-big	54686	abp	DUPLICATE_EXACT	kept ag-tracking:121905	||data.bettkonzept.de^
-oisd-big	54687	abp	DUPLICATE_EXACT	kept easyprivacy:26227	||data.bilibili.com^
 oisd-big	54688	abp	DUPLICATE_EXACT	kept ag-base:1699	||data.bvsrv.com^
 oisd-big	54689	abp	DUPLICATE_EXACT	kept ag-tracking:118617	||data.casino-lamabet.cz^
 oisd-big	54690	abp	DUPLICATE_EXACT	kept ag-tracking:118618	||data.casino-winrolla.cz^
@@ -53873,7 +53914,6 @@ oisd-big	56806	abp	DUPLICATE_SEMANTIC	kept phishing-url:8604	||dev.regent-lighti
 oisd-big	56807	abp	DUPLICATE_EXACT	kept ag-base:1038	||dev.runtimeflow.net^
 oisd-big	56808	abp	DUPLICATE_SEMANTIC	kept phishing-url:8606	||dev.sbphototours.com^
 oisd-big	56809	abp	DUPLICATE_EXACT	kept ag-tracking:118641	||dev.seoash.com^
-oisd-big	56812	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14351	||dev.visualwebsiteoptimizer.com^
 oisd-big	56817	abp	DUPLICATE_EXACT	kept ag-base:25870	||devahplmilzvu.website^
 oisd-big	56823	abp	DUPLICATE_EXACT	kept ag-base:25871	||devcre.site^
 oisd-big	56828	abp	DUPLICATE_EXACT	kept ag-base:25872	||developdomicile.com^
@@ -57036,7 +57076,6 @@ oisd-big	68611	abp	DUPLICATE_EXACT	kept ag-tracking:124612	||exlogcollector.soop
 oisd-big	68618	abp	DUPLICATE_EXACT	kept ag-base:26819	||exmuinbfpvyeo.site^
 oisd-big	68620	abp	DUPLICATE_EXACT	kept ag-base:26820	||exncagcsmnsto.online^
 oisd-big	68623	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:32810	||exnessglobaltrading.pro^
-oisd-big	68628	abp	DUPLICATE_EXACT	kept ag-base:26821	||exoclick.com^
 oisd-big	68629	abp	DUPLICATE_SEMANTIC	kept phishing-url:10150	||exodsdiwllteweb.gitbook.io^
 oisd-big	68631	abp	DUPLICATE_SEMANTIC	kept phishing-url:10152	||exodulogjuiui.gitbook.io^
 oisd-big	68632	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:32811	||exodus-trading-ai.top^
@@ -59024,7 +59063,6 @@ oisd-big	76760	abp	DUPLICATE_EXACT	kept ag-tracking:545648	||fullpeek.com^
 oisd-big	76763	abp	DUPLICATE_EXACT	kept ag-tracking:545649	||fullrestore.net^
 oisd-big	76767	abp	DUPLICATE_SEMANTIC	kept phishing-url:11264	||fullstackinvestmentgroup.com^
 oisd-big	76768	abp	DUPLICATE_SEMANTIC	kept malicious-url:1627	||fullstacknir.com^
-oisd-big	76769	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97739	||fullstory.com^
 oisd-big	76772	abp	DUPLICATE_SEMANTIC	kept phishing-url:11266	||fulltermsservicefr.firebaseapp.com^
 oisd-big	76773	abp	DUPLICATE_SEMANTIC	kept phishing-url:11268	||fulltermsservicefr.web.app^
 oisd-big	76775	abp	DUPLICATE_EXACT	kept ag-base:27365	||fulltraffic.net^
@@ -60321,6 +60359,7 @@ oisd-big	82051	abp	DUPLICATE_EXACT	kept ag-annoyances:17187	||goodvibesmatterfor
 oisd-big	82063	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:83802	||googfle.com^
 oisd-big	82066	abp	DUPLICATE_EXACT	kept ag-base:27789	||googie-anaiytics.com^
 oisd-big	82070	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:21710	||google-ads.hara.vn^
+oisd-big	82072	abp	DUPLICATE_EXACT	kept ubo-unbreak:5523	||google-analyticals.com^
 oisd-big	82073	abp	DUPLICATE_EXACT	kept easyprivacy:5411	||google-analytics-cn.com^
 oisd-big	82074	abp	DUPLICATE_EXACT	kept ag-tracking:1059	||google-analytics.bi.owox.com^
 oisd-big	82078	abp	DUPLICATE_SEMANTIC	kept ubo-badware:8890	||google-google-chrome-google-com.hl.cn^
@@ -61745,7 +61784,6 @@ oisd-big	87656	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:34692	||hi
 oisd-big	87659	abp	DUPLICATE_EXACT	kept easyprivacy:1066	||hirsung.de^
 oisd-big	87668	abp	DUPLICATE_SEMANTIC	kept phishing-url:12462	||hispeedrddtc.weebly.com^
 oisd-big	87675	abp	DUPLICATE_EXACT	kept ag-tracking:323	||histat.com^
-oisd-big	87676	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90832	||histats.com^
 oisd-big	87678	abp	DUPLICATE_EXACT	kept ag-base:28276	||histi.co^
 oisd-big	87679	abp	DUPLICATE_EXACT	kept ag-base:28277	||historianoutstandingoverwhelm.com^
 oisd-big	87681	abp	DUPLICATE_EXACT	kept ag-tracking:545820	||historicalbeam.com^
@@ -73467,7 +73505,6 @@ oisd-big	126305	abp	DUPLICATE_EXACT	kept ag-base:1086	||net.sexstories69.com^
 oisd-big	126306	abp	DUPLICATE_EXACT	kept ag-tracking:45484	||net.shop.com.mm^
 oisd-big	126310	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:38323	||netactifville.shop^
 oisd-big	126312	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:91537	||netadclick.com^
-oisd-big	126313	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98243	||netaffiliation.com^
 oisd-big	126314	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98244	||netagent.cz^
 oisd-big	126315	abp	DUPLICATE_EXACT	kept ag-tracking:546255	||netandbytes.com^
 oisd-big	126317	abp	DUPLICATE_EXACT	kept ag-tracking:541346	||netapm.music.163.com^
@@ -74413,7 +74450,6 @@ oisd-big	130379	abp	DUPLICATE_EXACT	kept ag-base:31206	||ntrfr.leovegas.com^
 oisd-big	130385	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:15180	||nttcommunications.122.2o7.net^
 oisd-big	130386	abp	DUPLICATE_EXACT	kept ag-base:31208	||nttdldudg.com^
 oisd-big	130388	abp	DUPLICATE_EXACT	kept ag-base:31209	||nttdvlsuwybxo.online^
-oisd-big	130390	abp	DUPLICATE_EXACT	kept ag-base:31210	||ntv.io^
 oisd-big	130391	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:7665	||ntv.io.edgekey.net^
 oisd-big	130392	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:4942	||ntvcld-a.akamaihd.net^
 oisd-big	130393	abp	DUPLICATE_EXACT	kept ag-base:31211	||ntvk1.ru^
@@ -83998,7 +84034,6 @@ oisd-big	163981	abp	DUPLICATE_EXACT	kept ag-base:33749	||sedatingnews.com^
 oisd-big	163987	abp	DUPLICATE_SEMANTIC	kept phishing-url:23948	||sedklourtyhoiu.firebaseapp.com^
 oisd-big	163988	abp	DUPLICATE_SEMANTIC	kept phishing-url:23950	||sedklourtyhoiu.web.app^
 oisd-big	163990	abp	DUPLICATE_EXACT	kept ag-base:33750	||sedodna.com^
-oisd-big	163991	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81315	||sedoparking.com^
 oisd-big	163992	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98668	||sedotracker.com^
 oisd-big	164004	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:43675	||sedyes.com^
 oisd-big	164029	abp	DUPLICATE_EXACT	kept ag-base:33751	||seebait.com^
@@ -85293,7 +85328,6 @@ oisd-big	168912	abp	DUPLICATE_EXACT	kept ag-base:34026	||smart2cnjuh34jb.com^
 oisd-big	168913	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98720	||smart4ads.com^
 oisd-big	168916	abp	DUPLICATE_EXACT	kept ubo-privacy-min:276	||smartaccess.biz^
 oisd-big	168920	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:22116	||smartads.tech^
-oisd-big	168921	abp	DUPLICATE_EXACT	kept ag-base:34027	||smartadserver.com^
 oisd-big	168923	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44202	||smartai-capital.org^
 oisd-big	168928	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44203	||smartaitrading.digital^
 oisd-big	168934	abp	DUPLICATE_SEMANTIC	kept phishing-url:24594	||smartbio.me^
@@ -85840,7 +85874,6 @@ oisd-big	170797	abp	DUPLICATE_EXACT	kept ag-tracking:546987	||sourcecodeapp.com^
 oisd-big	170799	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44439	||sourcefondelle.store^
 oisd-big	170802	abp	DUPLICATE_EXACT	kept ag-tracking:546989	||sourceoak.com^
 oisd-big	170803	abp	DUPLICATE_SEMANTIC	kept phishing-url:24830	||sourceoflivecould.firebaseapp.com^
-oisd-big	170808	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14274	||sourcepoint.vice.com^
 oisd-big	170810	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:21507	||sourcetobin.com^
 oisd-big	170811	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44441	||sourcevanemarkets.store^
 oisd-big	170812	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44442	||sourcoireadvisory.com^
@@ -86228,7 +86261,6 @@ oisd-big	172138	abp	DUPLICATE_EXACT	kept ag-base:1549	||sponsors.inklink.news^
 oisd-big	172139	abp	DUPLICATE_EXACT	kept ag-base:1550	||sponsors.macaronikid.com^
 oisd-big	172142	abp	DUPLICATE_EXACT	kept ag-base:1551	||sponsors.orthoinfo.org^
 oisd-big	172143	abp	DUPLICATE_EXACT	kept ag-base:1552	||sponsors.salesforceben.com^
-oisd-big	172146	abp	DUPLICATE_EXACT	kept ag-base:39434	||sponsors.vuejs.org^
 oisd-big	172147	abp	DUPLICATE_EXACT	kept ag-base:1553	||sponsors.vvng.com^
 oisd-big	172159	abp	DUPLICATE_EXACT	kept ag-tracking:547016	||spookyexchange.com^
 oisd-big	172161	abp	DUPLICATE_EXACT	kept ag-tracking:547017	||spookyskate.com^
@@ -86501,7 +86533,6 @@ oisd-big	172954	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:7526	||st
 oisd-big	172959	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:25213	||st.acstnst.com^
 oisd-big	172962	abp	DUPLICATE_EXACT	kept ag-tracking:122573	||st.autohaus-golbeck.de^
 oisd-big	172963	abp	DUPLICATE_EXACT	kept easyprivacy:7238	||st.cdnco.us^
-oisd-big	172964	abp	DUPLICATE_EXACT	kept ag-tracking:127061	||st.dynamicyield.com^
 oisd-big	172965	abp	DUPLICATE_EXACT	kept ag-tracking:125718	||st.film.ru^
 oisd-big	172966	abp	DUPLICATE_EXACT	kept ag-tracking:124401	||st.freedom24.com^
 oisd-big	172968	abp	DUPLICATE_EXACT	kept ag-tracking:1734	||st.hbrd.io^
@@ -88606,7 +88637,6 @@ oisd-big	177753	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44944	||s
 oisd-big	177758	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44948	||summitvaultcapital.shop^
 oisd-big	177759	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:44950	||summitvestholm.store^
 oisd-big	177762	abp	DUPLICATE_EXACT	kept ag-base:34429	||summonteacherjunction.com^
-oisd-big	177766	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98825	||sumo.com^
 oisd-big	177767	abp	DUPLICATE_EXACT	kept ubo-filters-min:14515	||sumologic.stv.tv^
 oisd-big	177768	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13148	||sumome.com^
 oisd-big	177770	abp	DUPLICATE_SEMANTIC	kept phishing-url:25320	||sumpogaes.firebaseapp.com^
@@ -89586,7 +89616,6 @@ oisd-big	180829	abp	DUPLICATE_SEMANTIC	kept malicious-url:1884	||tanscarattorney
 oisd-big	180835	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:45290	||tantralife.ru^
 oisd-big	180850	abp	DUPLICATE_EXACT	kept ag-base:34573	||taoyinbiacid.com^
 oisd-big	180851	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:5590	||tap-nexus.appspot.com^
-oisd-big	180853	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13409	||tapad.com^
 oisd-big	180855	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13416	||tapas.net^
 oisd-big	180857	abp	DUPLICATE_EXACT	kept ag-base:34574	||tapchibitcoin.care^
 oisd-big	180861	abp	DUPLICATE_EXACT	kept ag-base:34575	||tapdb.net^
@@ -90944,7 +90973,6 @@ oisd-big	187040	abp	DUPLICATE_EXACT	kept ag-tracking:4140	||top-staging.mail.ru^
 oisd-big	187045	abp	DUPLICATE_EXACT	kept easyprivacy:8640	||top.elec.ru^
 oisd-big	187047	abp	DUPLICATE_EXACT	kept ag-tracking:127238	||top.hsdn.org^
 oisd-big	187049	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92666	||top.list.ru^
-oisd-big	187050	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84073	||top.mail.ru^
 oisd-big	187054	abp	DUPLICATE_EXACT	kept ag-tracking:127240	||top.t-sk.ru^
 oisd-big	187055	abp	DUPLICATE_EXACT	kept ag-tracking:127241	||top.topua.net^
 oisd-big	187056	abp	DUPLICATE_EXACT	kept ag-tracking:122861	||top.webpv.top^
@@ -92105,7 +92133,6 @@ oisd-big	189327	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99008	||t
 oisd-big	189329	abp	DUPLICATE_EXACT	kept ag-base:34979	||traffmgnt.name^
 oisd-big	189330	abp	DUPLICATE_EXACT	kept ag-base:34980	||traffmovie.com^
 oisd-big	189331	abp	DUPLICATE_EXACT	kept ag-base:34981	||trafforsrv.com^
-oisd-big	189334	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99009	||trafic.ro^
 oisd-big	189335	abp	DUPLICATE_EXACT	kept ag-tracking:1306	||trafico.prensaiberica.es^
 oisd-big	189336	abp	DUPLICATE_EXACT	kept easyprivacy:8723	||trafik.koopit.ist^
 oisd-big	189339	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92721	||trafmag.com^
@@ -94305,7 +94332,6 @@ oisd-big	196855	abp	DUPLICATE_EXACT	kept ag-tracking:547391	||valuebuttons.com^
 oisd-big	196856	abp	DUPLICATE_EXACT	kept ag-base:35631	||valueclick.cc^
 oisd-big	196857	abp	DUPLICATE_EXACT	kept ag-base:35632	||valueclick.com^
 oisd-big	196859	abp	DUPLICATE_EXACT	kept ag-base:35634	||valueclickmedia.com^
-oisd-big	196860	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99089	||valuecommerce.com^
 oisd-big	196862	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:47341	||valueium-ai-gb.com^
 oisd-big	196863	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:47342	||valueiumai.shop^
 oisd-big	196867	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:47344	||valuesmatter.com.au^
@@ -96260,7 +96286,7 @@ oisd-big	204403	abp	DUPLICATE_EXACT	kept ag-tracking:1320	||webtrack.chd01.com^
 oisd-big	204404	abp	DUPLICATE_EXACT	kept ag-tracking:125599	||webtrack.pospal.cn^
 oisd-big	204405	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14577	||webtracker.jp^
 oisd-big	204406	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96379	||webtrackerplus.com^
-oisd-big	204407	abp	DUPLICATE_EXACT	kept ag-tracking:125628	||webtracking.fe.union-investment.de^
+oisd-big	204407	abp	DUPLICATE_EXACT	kept ubo-unbreak:4297	||webtracking.fe.union-investment.de^
 oisd-big	204419	abp	DUPLICATE_EXACT	kept ag-tracking:1549	||webtrafficsource.com^
 oisd-big	204420	abp	DUPLICATE_SEMANTIC	kept phishing-url:27950	||webtrans.yodao.com^
 oisd-big	204421	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99143	||webtraxx.de^
@@ -96430,6 +96456,7 @@ oisd-big	205203	abp	DUPLICATE_EXACT	kept ag-base:36192	||wgjvigkxbqlimu.com^
 oisd-big	205209	abp	DUPLICATE_EXACT	kept ag-base:36193	||wglzsonocfwmh.space^
 oisd-big	205211	abp	DUPLICATE_EXACT	kept ubo-filters-min:25979	||wgmxvubzck.com^
 oisd-big	205214	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:10415	||wgo.mmstat.com^
+oisd-big	205216	abp	DUPLICATE_EXACT	kept ubo-unbreak:4156	||wgplayer.com^
 oisd-big	205217	abp	DUPLICATE_EXACT	kept ag-base:36194	||wgpmcqkzikckz.space^
 oisd-big	205218	abp	DUPLICATE_EXACT	kept ag-base:36195	||wgpuztqgtniyh.online^
 oisd-big	205219	abp	DUPLICATE_EXACT	kept ag-base:36196	||wgqloegbazxnv.site^
@@ -96678,7 +96705,6 @@ oisd-big	206583	abp	DUPLICATE_EXACT	kept ag-base:36287	||wise-belt.com^
 oisd-big	206584	abp	DUPLICATE_SEMANTIC	kept phishing-url:28114	||wise-grocery-039464.framer.app^
 oisd-big	206590	abp	DUPLICATE_EXACT	kept ag-tracking:547518	||wisedotcom.com^
 oisd-big	206598	abp	DUPLICATE_SEMANTIC	kept phishing-url:28118	||wisencode.com^
-oisd-big	206600	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99164	||wisepops.com^
 oisd-big	206609	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:88248	||wishdownget.com^
 oisd-big	206614	abp	DUPLICATE_EXACT	kept ag-base:36288	||wishjus.com^
 oisd-big	206628	abp	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:49130	||wislokalatarnia.pro^
@@ -99201,7 +99227,6 @@ peter-lowe-hosts	88	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:965
 peter-lowe-hosts	89	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96582	||acobt.tech^
 peter-lowe-hosts	90	hosts	DUPLICATE_EXACT	kept ag-tracking:544636	||acridtwist.com^
 peter-lowe-hosts	91	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:88417	||actionsplash.com^
-peter-lowe-hosts	92	hosts	DUPLICATE_EXACT	kept ag-tracking:7202	||actonsoftware.com^
 peter-lowe-hosts	93	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96585	||actualdeals.com^
 peter-lowe-hosts	94	hosts	DUPLICATE_EXACT	kept ag-tracking:544637	||actuallysheep.com^
 peter-lowe-hosts	95	hosts	DUPLICATE_EXACT	kept ag-tracking:544638	||actuallysnake.com^
@@ -99640,7 +99665,6 @@ peter-lowe-hosts	527	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:78
 peter-lowe-hosts	528	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96848	||ads.paymonex.net^
 peter-lowe-hosts	529	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96849	||ads.pexi.nl^
 peter-lowe-hosts	530	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89066	||ads.phpclasses.org^
-peter-lowe-hosts	531	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:11589	||ads.pinterest.com^
 peter-lowe-hosts	532	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96850	||ads.planet.nl^
 peter-lowe-hosts	533	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89071	||ads.pni.com^
 peter-lowe-hosts	534	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96851	||ads.printscr.com^
@@ -99675,7 +99699,6 @@ peter-lowe-hosts	562	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13
 peter-lowe-hosts	563	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96864	||ads.syscdn.de^
 peter-lowe-hosts	564	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89138	||ads.thestar.com^
 peter-lowe-hosts	565	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96865	||ads.thrillsaffiliates.com^
-peter-lowe-hosts	566	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96866	||ads.tiktok.com^
 peter-lowe-hosts	567	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89140	||ads.tmcs.net^
 peter-lowe-hosts	568	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96867	||ads.todoti.com.br^
 peter-lowe-hosts	569	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96868	||ads.toplayaffiliates.com^
@@ -99712,7 +99735,6 @@ peter-lowe-hosts	599	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89
 peter-lowe-hosts	600	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14746	||ads.yahoo.com^
 peter-lowe-hosts	601	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:83172	||ads.yimg.com^
 peter-lowe-hosts	602	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76671	||ads.yldmgrimg.net^
-peter-lowe-hosts	603	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14907	||ads.youtube.com^
 peter-lowe-hosts	604	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96890	||ads.yumenetworks.com^
 peter-lowe-hosts	605	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96891	||ads.zorvec.name^
 peter-lowe-hosts	606	hosts	DUPLICATE_EXACT	kept ag-base:22917	||ads1-adnow.com^
@@ -99820,7 +99842,6 @@ peter-lowe-hosts	707	hosts	DUPLICATE_EXACT	kept ag-base:22945	||adservrs.com^
 peter-lowe-hosts	708	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96950	||adservrs.com.edgekey.net^
 peter-lowe-hosts	709	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89520	||adsfac.eu^
 peter-lowe-hosts	710	hosts	DUPLICATE_EXACT	kept ag-base:22946	||adsfac.net^
-peter-lowe-hosts	711	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96951	||adshrink.it^
 peter-lowe-hosts	712	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96952	||adside.com^
 peter-lowe-hosts	713	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96953	||adsiduous.com^
 peter-lowe-hosts	714	hosts	DUPLICATE_EXACT	kept ag-base:22951	||adskeeper.co.uk^
@@ -99853,7 +99874,6 @@ peter-lowe-hosts	740	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96
 peter-lowe-hosts	741	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96975	||adstrategy-elb.go2cloud.org^
 peter-lowe-hosts	742	hosts	DUPLICATE_EXACT	kept ag-base:22969	||adstub.net^
 peter-lowe-hosts	743	hosts	DUPLICATE_EXACT	kept ag-base:22970	||adsupply.com^
-peter-lowe-hosts	744	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96978	||adswizz.com^
 peter-lowe-hosts	745	hosts	DUPLICATE_EXACT	kept ag-base:22975	||adsxyz.com^
 peter-lowe-hosts	746	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89569	||adsynergy.com^
 peter-lowe-hosts	747	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89570	||adsys.townnews.com^
@@ -99901,7 +99921,6 @@ peter-lowe-hosts	788	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89
 peter-lowe-hosts	789	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97007	||advertiseireland.com^
 peter-lowe-hosts	790	hosts	DUPLICATE_EXACT	kept ag-base:23004	||advertiserurl.com^
 peter-lowe-hosts	791	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97009	||advertising.amazon.de^
-peter-lowe-hosts	792	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:4646	||advertising.com^
 peter-lowe-hosts	793	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97010	||advertisingbanners.com^
 peter-lowe-hosts	794	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97011	||advertisingbox.com^
 peter-lowe-hosts	795	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97012	||advertmarket.com^
@@ -99987,7 +100006,6 @@ peter-lowe-hosts	875	hosts	DUPLICATE_EXACT	kept easyprivacy:5944	||analytics.bit
 peter-lowe-hosts	876	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97076	||analytics.cloudron.io^
 peter-lowe-hosts	877	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97077	||analytics.csasecurityapp.com^
 peter-lowe-hosts	878	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97078	||analytics.ext.go-tellm.com^
-peter-lowe-hosts	880	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97079	||analytics.google.com^
 peter-lowe-hosts	881	hosts	DUPLICATE_EXACT	kept ag-tracking:126057	||analytics.htmedia.in^
 peter-lowe-hosts	882	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:987	||analytics.inlinemanual.com^
 peter-lowe-hosts	883	hosts	DUPLICATE_EXACT	kept easyprivacy:5989	||analytics.jst.ai^
@@ -100041,7 +100059,6 @@ peter-lowe-hosts	930	hosts	DUPLICATE_EXACT	kept ag-tracking:1255	||app.pendo.io^
 peter-lowe-hosts	931	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97114	||app2.salesmanago.pl^
 peter-lowe-hosts	932	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97115	||appboycdn.com^
 peter-lowe-hosts	933	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:5454	||applovin.com^
-peter-lowe-hosts	934	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:5524	||appsflyer.com^
 peter-lowe-hosts	935	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97116	||aps.hearstnp.com^
 peter-lowe-hosts	936	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:5619	||apsalar.com^
 peter-lowe-hosts	937	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97117	||aptabase.com^
@@ -100096,7 +100113,6 @@ peter-lowe-hosts	985	hosts	DUPLICATE_EXACT	kept ag-base:23789	||ayads.co^
 peter-lowe-hosts	986	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97156	||b-s.tercept.com^
 peter-lowe-hosts	987	hosts	DUPLICATE_EXACT	kept ag-tracking:858	||b.videoamp.com^
 peter-lowe-hosts	988	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97157	||b3.videoamp.com^
-peter-lowe-hosts	989	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:95472	||ba.afl.rakuten.co.jp^
 peter-lowe-hosts	990	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97159	||backtension.com^
 peter-lowe-hosts	991	hosts	DUPLICATE_EXACT	kept ag-tracking:544763	||bagave.com^
 peter-lowe-hosts	992	hosts	DUPLICATE_EXACT	kept ag-tracking:544765	||bagsurprise.com^
@@ -100149,7 +100165,6 @@ peter-lowe-hosts	1038	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1039	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97187	||bannery.cz^
 peter-lowe-hosts	1040	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97188	||bannieres.wdmedia.net^
 peter-lowe-hosts	1041	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:17256	||bans.bride.ru^
-peter-lowe-hosts	1042	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97189	||baremetrics.com^
 peter-lowe-hosts	1043	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89869	||barnesandnoble.bfast.com^
 peter-lowe-hosts	1044	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97190	||basebanner.com^
 peter-lowe-hosts	1045	hosts	DUPLICATE_EXACT	kept ag-tracking:544787	||basketballbelieve.com^
@@ -100208,12 +100223,10 @@ peter-lowe-hosts	1097	hosts	DUPLICATE_EXACT	kept easyprivacy:978	||bkrtx.com^
 peter-lowe-hosts	1098	hosts	DUPLICATE_EXACT	kept ag-tracking:544859	||bleachbubble.com^
 peter-lowe-hosts	1099	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97232	||blingbucks.com^
 peter-lowe-hosts	1100	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97233	||blis.com^
-peter-lowe-hosts	1101	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97234	||blockadblock.com^
 peter-lowe-hosts	1102	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:89930	||blogads.com^
 peter-lowe-hosts	1103	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97235	||blogcounter.de^
 peter-lowe-hosts	1104	hosts	DUPLICATE_EXACT	kept ag-base:24265	||blogherads.com^
 peter-lowe-hosts	1105	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97237	||blogtoplist.se^
-peter-lowe-hosts	1106	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97238	||blogtopsites.com^
 peter-lowe-hosts	1107	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97239	||blueconic.com^
 peter-lowe-hosts	1108	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:5996	||blueconic.net^
 peter-lowe-hosts	1109	hosts	DUPLICATE_EXACT	kept easyprivacy:980	||bluekai.com^
@@ -100242,12 +100255,10 @@ peter-lowe-hosts	1131	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1132	hosts	DUPLICATE_EXACT	kept ag-base:24444	||brand-display.com^
 peter-lowe-hosts	1133	hosts	DUPLICATE_EXACT	kept ag-base:24446	||brandreachsys.com^
 peter-lowe-hosts	1134	hosts	DUPLICATE_EXACT	kept ag-tracking:544916	||brandybison.com^
-peter-lowe-hosts	1135	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97259	||braze.eu^
 peter-lowe-hosts	1136	hosts	DUPLICATE_EXACT	kept ag-tracking:544918	||breadbalance.com^
 peter-lowe-hosts	1137	hosts	DUPLICATE_EXACT	kept ag-tracking:544919	||breakableinsurance.com^
 peter-lowe-hosts	1138	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97262	||breaktime.com.tw^
 peter-lowe-hosts	1139	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:6158	||brealtime.com^
-peter-lowe-hosts	1140	hosts	DUPLICATE_EXACT	kept ag-base:24468	||bridgetrack.com^
 peter-lowe-hosts	1141	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97264	||brightcom.com^
 peter-lowe-hosts	1142	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97265	||brightinfo.com^
 peter-lowe-hosts	1143	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97266	||brightmountainmedia.com^
@@ -100317,7 +100328,6 @@ peter-lowe-hosts	1206	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1207	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:8539	||cdn.heapanalytics.com^
 peter-lowe-hosts	1208	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9394	||cdn.keywee.co^
 peter-lowe-hosts	1209	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97317	||cdn.mouseflow.com^
-peter-lowe-hosts	1210	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97318	||cdn.onesignal.com^
 peter-lowe-hosts	1211	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:12421	||cdn.scarabresearch.com^
 peter-lowe-hosts	1212	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:12486	||cdn.segment.com^
 peter-lowe-hosts	1213	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97319	||cdn.smalk.ai^
@@ -100332,8 +100342,6 @@ peter-lowe-hosts	1221	hosts	DUPLICATE_EXACT	kept ag-tracking:545032	||chalkdream
 peter-lowe-hosts	1222	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97325	||channelintelligence.com^
 peter-lowe-hosts	1223	hosts	DUPLICATE_EXACT	kept ag-tracking:545038	||chargecracker.com^
 peter-lowe-hosts	1224	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97327	||chart.dk^
-peter-lowe-hosts	1225	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90154	||chartbeat.com^
-peter-lowe-hosts	1226	hosts	DUPLICATE_EXACT	kept ag-tracking:2880	||chartbeat.net^
 peter-lowe-hosts	1227	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97329	||chartboost.com^
 peter-lowe-hosts	1228	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97330	||checkmyimp.com^
 peter-lowe-hosts	1229	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97331	||checkstat.nl^
@@ -100343,7 +100351,6 @@ peter-lowe-hosts	1232	hosts	DUPLICATE_EXACT	kept ag-tracking:545049	||chillingto
 peter-lowe-hosts	1233	hosts	DUPLICATE_EXACT	kept ag-tracking:545056	||chubbycreature.com^
 peter-lowe-hosts	1234	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97337	||citrusad.net^
 peter-lowe-hosts	1235	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90168	||cityads.telus.net^
-peter-lowe-hosts	1236	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97338	||cj.com^
 peter-lowe-hosts	1237	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97339	||cjbmanagement.com^
 peter-lowe-hosts	1238	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97340	||cjlog.com^
 peter-lowe-hosts	1239	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97341	||cl.turkishairlines.com^
@@ -100352,7 +100359,6 @@ peter-lowe-hosts	1241	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1242	hosts	DUPLICATE_EXACT	kept ag-base:25077	||clevernt.com^
 peter-lowe-hosts	1243	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97344	||click-v4.expclknb.com^
 peter-lowe-hosts	1244	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97345	||click.airmalta-mail.com^
-peter-lowe-hosts	1245	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97346	||click.aliexpress.com^
 peter-lowe-hosts	1246	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97347	||click.allkeyshop.com^
 peter-lowe-hosts	1247	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97348	||click.bkdpt.com^
 peter-lowe-hosts	1248	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97349	||click.cartsguru.io^
@@ -100362,7 +100368,6 @@ peter-lowe-hosts	1251	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1252	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97353	||click.comm.rcibank.co.uk^
 peter-lowe-hosts	1253	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97354	||click.crm.ba.com^
 peter-lowe-hosts	1254	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97355	||click.digital.metaquestmail.com^
-peter-lowe-hosts	1255	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97356	||click.discord.com^
 peter-lowe-hosts	1256	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97357	||click.e.bbcmail.co.uk^
 peter-lowe-hosts	1257	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97358	||click.e.progressive.com^
 peter-lowe-hosts	1258	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97359	||click.e.zoom.us^
@@ -100440,7 +100445,6 @@ peter-lowe-hosts	1329	hosts	DUPLICATE_EXACT	kept ag-base:25119	||clksite.com^
 peter-lowe-hosts	1330	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97418	||cloudflareinsights.com^
 peter-lowe-hosts	1331	hosts	DUPLICATE_EXACT	kept ag-tracking:545079	||cloudguppy.com^
 peter-lowe-hosts	1332	hosts	DUPLICATE_EXACT	kept ag-base:25143	||clrstm.com^
-peter-lowe-hosts	1333	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81569	||clustrmaps.com^
 peter-lowe-hosts	1334	hosts	DUPLICATE_EXACT	kept ag-annoyances:7081	||cmp.dmgmediaprivacy.co.uk^
 peter-lowe-hosts	1335	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97422	||cmvrclicks000.com^
 peter-lowe-hosts	1336	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:80978	||cnomy.com^
@@ -100470,12 +100474,10 @@ peter-lowe-hosts	1359	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1360	hosts	DUPLICATE_EXACT	kept ag-tracking:1071	||confiant-integrations.net^
 peter-lowe-hosts	1361	hosts	DUPLICATE_EXACT	kept ag-tracking:545130	||confidencetalks.com^
 peter-lowe-hosts	1362	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14074	||configv2.unityads.unity3d.com^
-peter-lowe-hosts	1363	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76992	||connatix.com^
 peter-lowe-hosts	1364	hosts	DUPLICATE_EXACT	kept ag-base:25289	||connectad.io^
 peter-lowe-hosts	1365	hosts	DUPLICATE_EXACT	kept ag-base:25291	||connextra.com^
 peter-lowe-hosts	1366	hosts	DUPLICATE_EXACT	kept ag-tracking:545136	||consciouscheese.com^
 peter-lowe-hosts	1367	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97449	||consensad.com^
-peter-lowe-hosts	1368	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97450	||consensu.org^
 peter-lowe-hosts	1369	hosts	DUPLICATE_EXACT	kept easyprivacy:8667	||contadores.miarroba.com^
 peter-lowe-hosts	1370	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97452	||content.acc-hd.de^
 peter-lowe-hosts	1371	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:6806	||content.ad^
@@ -100518,7 +100520,6 @@ peter-lowe-hosts	1407	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1408	hosts	DUPLICATE_EXACT	kept ag-tracking:545178	||cozyhillside.com^
 peter-lowe-hosts	1409	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81130	||cpalead.com^
 peter-lowe-hosts	1410	hosts	DUPLICATE_EXACT	kept ag-base:25414	||cpays.com^
-peter-lowe-hosts	1411	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:6892	||cpmstar.com^
 peter-lowe-hosts	1412	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97478	||cpu.samsungelectronics.com^
 peter-lowe-hosts	1413	hosts	DUPLICATE_EXACT	kept ag-tracking:2990	||cpx.to^
 peter-lowe-hosts	1414	hosts	DUPLICATE_EXACT	kept ag-base:25425	||cpxinteractive.com^
@@ -100529,7 +100530,6 @@ peter-lowe-hosts	1418	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1419	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97483	||crashlyticsreports-pa.googleapis.com^
 peter-lowe-hosts	1420	hosts	DUPLICATE_EXACT	kept ag-tracking:545186	||cratecamera.com^
 peter-lowe-hosts	1421	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97485	||crawlability.com^
-peter-lowe-hosts	1422	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:80034	||crazyegg.com^
 peter-lowe-hosts	1423	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97486	||crazypopups.com^
 peter-lowe-hosts	1424	hosts	DUPLICATE_EXACT	kept ag-base:39315	||creatives.livejasmin.com^
 peter-lowe-hosts	1425	hosts	DUPLICATE_EXACT	kept ubo-filters-min:19596	||creatopy.net^
@@ -100543,9 +100543,7 @@ peter-lowe-hosts	1432	hosts	DUPLICATE_EXACT	kept ag-base:25505	||crsspxl.com^
 peter-lowe-hosts	1433	hosts	DUPLICATE_EXACT	kept ag-tracking:126306	||crta.dailymail.co.uk^
 peter-lowe-hosts	1434	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:80809	||crtv.mate1.com^
 peter-lowe-hosts	1435	hosts	DUPLICATE_EXACT	kept ag-base:25520	||crwdcntrl.net^
-peter-lowe-hosts	1436	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97493	||crypto-loot.org^
 peter-lowe-hosts	1437	hosts	DUPLICATE_EXACT	kept ag-tracking:545205	||crystalboulevard.com^
-peter-lowe-hosts	1438	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97495	||cs.co^
 peter-lowe-hosts	1439	hosts	DUPLICATE_EXACT	kept ag-tracking:545221	||curbminers.com^
 peter-lowe-hosts	1440	hosts	DUPLICATE_EXACT	kept ag-tracking:545223	||curiousmetal.com^
 peter-lowe-hosts	1441	hosts	DUPLICATE_EXACT	kept ag-tracking:545227	||curtaincows.com^
@@ -100556,14 +100554,12 @@ peter-lowe-hosts	1445	hosts	DUPLICATE_EXACT	kept ag-base:25595	||customads.co^
 peter-lowe-hosts	1446	hosts	DUPLICATE_EXACT	kept ag-tracking:126315	||customerevents.netflix.com^
 peter-lowe-hosts	1447	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97504	||customers.kameleoon.com^
 peter-lowe-hosts	1448	hosts	DUPLICATE_EXACT	kept ag-tracking:545234	||cutechin.com^
-peter-lowe-hosts	1449	hosts	DUPLICATE_EXACT	kept easyprivacy:1010	||cxense.com^
 peter-lowe-hosts	1450	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97507	||cyberbounty.com^
 peter-lowe-hosts	1451	hosts	DUPLICATE_EXACT	kept ag-tracking:545237	||cyclinghere.com^
 peter-lowe-hosts	1452	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97509	||d-collect.jennifersoft.com^
 peter-lowe-hosts	1453	hosts	DUPLICATE_EXACT	kept ag-tracking:2102	||d-collector.jennifersoft.com^
 peter-lowe-hosts	1454	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:4249	||d.adroll.com^
 peter-lowe-hosts	1455	hosts	DUPLICATE_EXACT	kept easyprivacy:7791	||d1f0tbk1v3e25u.cloudfront.net^
-peter-lowe-hosts	1456	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:7138	||d2cmedia.ca^
 peter-lowe-hosts	1457	hosts	DUPLICATE_EXACT	kept ag-tracking:126372	||d81mfvml8p5ml.cloudfront.net^
 peter-lowe-hosts	1458	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97513	||dabiaozhi.com^
 peter-lowe-hosts	1459	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97514	||dacdn.visualwebsiteoptimizer.com^
@@ -100595,7 +100591,6 @@ peter-lowe-hosts	1484	hosts	DUPLICATE_EXACT	kept ag-tracking:545290	||desertgate
 peter-lowe-hosts	1485	hosts	DUPLICATE_EXACT	kept ag-tracking:545294	||desiredirt.com^
 peter-lowe-hosts	1486	hosts	DUPLICATE_EXACT	kept ag-tracking:545296	||detailedgovernment.com^
 peter-lowe-hosts	1487	hosts	DUPLICATE_EXACT	kept ag-tracking:545300	||detectdiscovery.com^
-peter-lowe-hosts	1488	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14351	||dev.visualwebsiteoptimizer.com^
 peter-lowe-hosts	1489	hosts	DUPLICATE_EXACT	kept ag-tracking:545303	||dewdroplagoon.com^
 peter-lowe-hosts	1490	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97541	||dianomi.com^
 peter-lowe-hosts	1491	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81405	||didtheyreadit.com^
@@ -100668,7 +100663,6 @@ peter-lowe-hosts	1557	hosts	DUPLICATE_EXACT	kept ag-tracking:545403	||elderlytow
 peter-lowe-hosts	1558	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97594	||elitedollars.com^
 peter-lowe-hosts	1559	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97595	||email-link.adtidy.info^
 peter-lowe-hosts	1560	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97596	||email-link.adtidy.net^
-peter-lowe-hosts	1561	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97597	||email-link.adtidy.org^
 peter-lowe-hosts	1562	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97598	||email-links.crowdfireapp.com^
 peter-lowe-hosts	1563	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97599	||email-open.adtidy.net^
 peter-lowe-hosts	1564	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97600	||email-open.adtidy.org^
@@ -100726,7 +100720,6 @@ peter-lowe-hosts	1616	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1617	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97646	||events.hotjar.io^
 peter-lowe-hosts	1618	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:7836	||everestads.net^
 peter-lowe-hosts	1619	hosts	DUPLICATE_EXACT	kept easyprivacy:1030	||everesttech.net^
-peter-lowe-hosts	1620	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97647	||evergage.com^
 peter-lowe-hosts	1621	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97648	||eversales.space^
 peter-lowe-hosts	1622	hosts	DUPLICATE_EXACT	kept ag-tracking:125614	||evs.sgmt.loom.com^
 peter-lowe-hosts	1623	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97650	||evyy.net^
@@ -100740,11 +100733,9 @@ peter-lowe-hosts	1630	hosts	DUPLICATE_EXACT	kept ag-tracking:545459	||exhibitsne
 peter-lowe-hosts	1631	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97658	||exit76.com^
 peter-lowe-hosts	1632	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97659	||exitexchange.com^
 peter-lowe-hosts	1633	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97660	||exitfuel.com^
-peter-lowe-hosts	1634	hosts	DUPLICATE_EXACT	kept ag-base:26821	||exoclick.com^
 peter-lowe-hosts	1635	hosts	DUPLICATE_EXACT	kept ag-base:26825	||exosrv.com^
 peter-lowe-hosts	1636	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97661	||experianmarketingservices.digital^
 peter-lowe-hosts	1637	hosts	DUPLICATE_EXACT	kept ag-base:1637	||explorads.com^
-peter-lowe-hosts	1638	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97663	||exponea.com^
 peter-lowe-hosts	1639	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90540	||exponential.com^
 peter-lowe-hosts	1640	hosts	DUPLICATE_EXACT	kept ag-tracking:545465	||exportdialog.com^
 peter-lowe-hosts	1641	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97665	||express-submit.de^
@@ -100839,7 +100830,6 @@ peter-lowe-hosts	1729	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1730	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97736	||frtyk.com^
 peter-lowe-hosts	1731	hosts	DUPLICATE_EXACT	kept ag-tracking:545644	||fudgegenie.com^
 peter-lowe-hosts	1732	hosts	DUPLICATE_EXACT	kept ag-tracking:545649	||fullrestore.net^
-peter-lowe-hosts	1733	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97739	||fullstory.com^
 peter-lowe-hosts	1734	hosts	DUPLICATE_EXACT	kept ag-tracking:545651	||functionalcrown.com^
 peter-lowe-hosts	1735	hosts	DUPLICATE_EXACT	kept ag-tracking:545652	||functionalfeather.com^
 peter-lowe-hosts	1736	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97742	||funklicks.com^
@@ -100852,7 +100842,6 @@ peter-lowe-hosts	1742	hosts	DUPLICATE_EXACT	kept ag-tracking:545663	||futuristic
 peter-lowe-hosts	1743	hosts	DUPLICATE_EXACT	kept ag-tracking:545664	||futuristicframe.com^
 peter-lowe-hosts	1744	hosts	DUPLICATE_EXACT	kept ag-tracking:545665	||fuzzybasketball.com^
 peter-lowe-hosts	1745	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97751	||fwcdn1.com^
-peter-lowe-hosts	1746	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97752	||fwcdn2.com^
 peter-lowe-hosts	1747	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97753	||fxstyle.net^
 peter-lowe-hosts	1748	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76882	||g2.gumgum.com^
 peter-lowe-hosts	1749	hosts	DUPLICATE_EXACT	kept ag-tracking:126483	||ga.clearbit.com^
@@ -100936,9 +100925,7 @@ peter-lowe-hosts	1826	hosts	DUPLICATE_EXACT	kept ag-tracking:545783	||haplesshyd
 peter-lowe-hosts	1827	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97818	||harrenmedia.com^
 peter-lowe-hosts	1828	hosts	DUPLICATE_EXACT	kept ag-base:28076	||harrenmedianetwork.com^
 peter-lowe-hosts	1829	hosts	DUPLICATE_EXACT	kept ag-tracking:545790	||hayweb.net^
-peter-lowe-hosts	1830	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97821	||hb.afl.rakuten.co.jp^
 peter-lowe-hosts	1831	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14417	||hb.vntsm.com^
-peter-lowe-hosts	1832	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:95758	||hbb.afl.rakuten.co.jp^
 peter-lowe-hosts	1833	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:11805	||hbopenbid.pubmatic.com^
 peter-lowe-hosts	1834	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97822	||heap.com^
 peter-lowe-hosts	1835	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97823	||hellobar.com^
@@ -100953,7 +100940,6 @@ peter-lowe-hosts	1843	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1844	hosts	DUPLICATE_EXACT	kept ag-tracking:545815	||highnoongear.com^
 peter-lowe-hosts	1845	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90818	||hightrafficads.com^
 peter-lowe-hosts	1846	hosts	DUPLICATE_EXACT	kept ag-tracking:545817	||hilariouszinc.com^
-peter-lowe-hosts	1847	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:90832	||histats.com^
 peter-lowe-hosts	1848	hosts	DUPLICATE_EXACT	kept ag-tracking:545822	||historytrade.com^
 peter-lowe-hosts	1849	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:77497	||hit-parade.com^
 peter-lowe-hosts	1850	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97834	||hit.ua^
@@ -101051,7 +101037,6 @@ peter-lowe-hosts	1941	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1942	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13076	||infoevent.startappservice.com^
 peter-lowe-hosts	1943	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97906	||infolinks.com^
 peter-lowe-hosts	1944	hosts	DUPLICATE_EXACT	kept easyprivacy:6690	||ingest.in.signoz.cloud^
-peter-lowe-hosts	1945	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:95824	||inmobi.com^
 peter-lowe-hosts	1946	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97908	||inner-active.com^
 peter-lowe-hosts	1947	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:8992	||inner-active.mobi^
 peter-lowe-hosts	1948	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9027	||innovid.com^
@@ -101076,7 +101061,6 @@ peter-lowe-hosts	1966	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	1967	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97924	||ioam.de^
 peter-lowe-hosts	1968	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97926	||iperceptions.com^
 peter-lowe-hosts	1969	hosts	DUPLICATE_EXACT	kept ag-base:28865	||ipredictive.com^
-peter-lowe-hosts	1970	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97928	||ipstack.com^
 peter-lowe-hosts	1971	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97929	||irchan.com^
 peter-lowe-hosts	1972	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97930	||ireklama.cz^
 peter-lowe-hosts	1973	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:5578	||is-tracking-pixel-api-prod.appspot.com^
@@ -101096,13 +101080,11 @@ peter-lowe-hosts	1986	hosts	DUPLICATE_EXACT	kept ag-base:29046	||jdoqocy.com^
 peter-lowe-hosts	1987	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97943	||jinkads.de^
 peter-lowe-hosts	1988	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97944	||joetec.net^
 peter-lowe-hosts	1989	hosts	DUPLICATE_EXACT	kept ag-tracking:545939	||joyoussurprise.com^
-peter-lowe-hosts	1990	hosts	DUPLICATE_EXACT	kept ag-tracking:126579	||js-agent.newrelic.com^
 peter-lowe-hosts	1991	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97946	||js-api.otherlevels.com^
 peter-lowe-hosts	1992	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97947	||js-tags.otherlevels.com^
 peter-lowe-hosts	1993	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97948	||js.iterable.com^
 peter-lowe-hosts	1994	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97949	||js.users.51.la^
 peter-lowe-hosts	1995	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:95889	||jsecoin.com^
-peter-lowe-hosts	1996	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97950	||jsrdn.com^
 peter-lowe-hosts	1997	hosts	DUPLICATE_EXACT	kept ag-tracking:545943	||jubilantglimmer.com^
 peter-lowe-hosts	1998	hosts	DUPLICATE_EXACT	kept ag-tracking:545951	||juiceblocks.com^
 peter-lowe-hosts	1999	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:95890	||juicyads.com^
@@ -101124,7 +101106,6 @@ peter-lowe-hosts	2014	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:8
 peter-lowe-hosts	2015	hosts	DUPLICATE_EXACT	kept ag-tracking:545973	||kittentacos.com^
 peter-lowe-hosts	2016	hosts	DUPLICATE_EXACT	kept ag-tracking:545974	||kittycatking.com^
 peter-lowe-hosts	2017	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97969	||klclick.com^
-peter-lowe-hosts	2018	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97970	||klclick1.com^
 peter-lowe-hosts	2019	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:97971	||kliks.nl^
 peter-lowe-hosts	2020	hosts	DUPLICATE_EXACT	kept ag-tracking:545978	||knitstamp.com^
 peter-lowe-hosts	2021	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9455	||knorex.com^
@@ -101217,7 +101198,6 @@ peter-lowe-hosts	2107	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2108	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98051	||linkswaper.com^
 peter-lowe-hosts	2109	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98052	||linksynergy.com^
 peter-lowe-hosts	2110	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:79504	||linktarget.com^
-peter-lowe-hosts	2111	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98053	||linkvertise.com^
 peter-lowe-hosts	2112	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:91214	||liquidad.narrowcastmedia.com^
 peter-lowe-hosts	2113	hosts	DUPLICATE_EXACT	kept ag-tracking:653	||litix.io^
 peter-lowe-hosts	2114	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98055	||live.trmzum.com^
@@ -101242,7 +101222,6 @@ peter-lowe-hosts	2132	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2133	hosts	DUPLICATE_EXACT	kept ag-tracking:126668	||logger.snackly.co^
 peter-lowe-hosts	2134	hosts	DUPLICATE_EXACT	kept ag-tracking:2423	||logs.roku.com^
 peter-lowe-hosts	2135	hosts	DUPLICATE_EXACT	kept ag-tracking:126680	||logs.spilgames.com^
-peter-lowe-hosts	2136	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98071	||logsss.com^
 peter-lowe-hosts	2137	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98072	||logua.com^
 peter-lowe-hosts	2138	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:91232	||look.djfiln.com^
 peter-lowe-hosts	2139	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:91237	||look.ufinkln.com^
@@ -101286,7 +101265,6 @@ peter-lowe-hosts	2176	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2177	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98104	||marketing.osijek031.com^
 peter-lowe-hosts	2178	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98105	||marketingcloudapis.com^
 peter-lowe-hosts	2179	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14766	||marketingsolutions.yahoo.com^
-peter-lowe-hosts	2180	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98106	||marketo.com^
 peter-lowe-hosts	2181	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98107	||marlowpillow.sjv.io^
 peter-lowe-hosts	2182	hosts	DUPLICATE_EXACT	kept ag-tracking:546114	||marriedbelief.com^
 peter-lowe-hosts	2183	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98109	||mas.sector.sk^
@@ -101341,7 +101319,6 @@ peter-lowe-hosts	2231	hosts	DUPLICATE_EXACT	kept ag-tracking:546156	||mercuryace
 peter-lowe-hosts	2232	hosts	DUPLICATE_EXACT	kept ag-tracking:546158	||merequartz.com^
 peter-lowe-hosts	2233	hosts	DUPLICATE_EXACT	kept ag-tracking:546161	||messagelists.com^
 peter-lowe-hosts	2234	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98153	||metadsp.co.uk^
-peter-lowe-hosts	2235	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98154	||metaffiliation.com^
 peter-lowe-hosts	2236	hosts	DUPLICATE_EXACT	kept ag-tracking:546165	||metajaws.com^
 peter-lowe-hosts	2237	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98156	||metanetwork.com^
 peter-lowe-hosts	2238	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98157	||methodcash.com^
@@ -101371,7 +101348,6 @@ peter-lowe-hosts	2261	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2262	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98173	||mintfunnel.co^
 peter-lowe-hosts	2263	hosts	DUPLICATE_EXACT	kept ag-tracking:546189	||mittencattle.com^
 peter-lowe-hosts	2264	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98175	||mix2ads.com^
-peter-lowe-hosts	2265	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98176	||mixpanel.com^
 peter-lowe-hosts	2266	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98177	||mkto-ab410147.com^
 peter-lowe-hosts	2267	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98178	||mktoresp.com^
 peter-lowe-hosts	2268	hosts	DUPLICATE_EXACT	kept ag-base:30557	||ml314.com^
@@ -101406,7 +101382,6 @@ peter-lowe-hosts	2297	hosts	DUPLICATE_EXACT	kept ag-base:30695	||motionspots.com
 peter-lowe-hosts	2298	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98197	||mousestats.com^
 peter-lowe-hosts	2299	hosts	DUPLICATE_EXACT	kept ag-base:30704	||movad.net^
 peter-lowe-hosts	2300	hosts	DUPLICATE_EXACT	kept ag-tracking:546214	||movemeal.com^
-peter-lowe-hosts	2301	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98200	||mparticle.com^
 peter-lowe-hosts	2302	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98201	||mpstat.us^
 peter-lowe-hosts	2303	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98202	||mr-rank.de^
 peter-lowe-hosts	2304	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98203	||mrskincash.com^
@@ -101460,7 +101435,6 @@ peter-lowe-hosts	2351	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:1
 peter-lowe-hosts	2352	hosts	DUPLICATE_EXACT	kept easyprivacy:6884	||neocounter.neoworx-blog-tools.net^
 peter-lowe-hosts	2353	hosts	DUPLICATE_EXACT	kept ag-tracking:546253	||nervoussummer.com^
 peter-lowe-hosts	2354	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98242	||net-filter.com^
-peter-lowe-hosts	2355	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98243	||netaffiliation.com^
 peter-lowe-hosts	2356	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98244	||netagent.cz^
 peter-lowe-hosts	2357	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:75892	||netclickstats.com^
 peter-lowe-hosts	2358	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98245	||netdirect.nl^
@@ -101493,7 +101467,6 @@ peter-lowe-hosts	2385	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:1
 peter-lowe-hosts	2386	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98265	||nr.mmcdn.com^
 peter-lowe-hosts	2387	hosts	DUPLICATE_EXACT	kept easyprivacy:6898	||nr.static.mmcdn.com^
 peter-lowe-hosts	2388	hosts	DUPLICATE_EXACT	kept easyprivacy:1111	||ns1p.net^
-peter-lowe-hosts	2389	hosts	DUPLICATE_EXACT	kept ag-base:31210	||ntv.io^
 peter-lowe-hosts	2390	hosts	DUPLICATE_EXACT	kept ag-base:31211	||ntvk1.ru^
 peter-lowe-hosts	2391	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98270	||nullitics.com^
 peter-lowe-hosts	2392	hosts	DUPLICATE_EXACT	kept ag-base:31238	||nuseek.com^
@@ -101563,7 +101536,6 @@ peter-lowe-hosts	2455	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2456	hosts	DUPLICATE_EXACT	kept ag-base:31572	||opoxv.com^
 peter-lowe-hosts	2457	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98322	||oppuz.com^
 peter-lowe-hosts	2458	hosts	DUPLICATE_EXACT	kept ag-tracking:546346	||optimallimit.com^
-peter-lowe-hosts	2459	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98324	||optimizely.com^
 peter-lowe-hosts	2460	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98325	||optimost.com^
 peter-lowe-hosts	2461	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98326	||optmd.com^
 peter-lowe-hosts	2462	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98327	||optmnstr.com^
@@ -101604,7 +101576,6 @@ peter-lowe-hosts	2497	hosts	DUPLICATE_EXACT	kept ag-tracking:546385	||panoramicp
 peter-lowe-hosts	2498	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98357	||parachutehome.sjv.io^
 peter-lowe-hosts	2499	hosts	DUPLICATE_EXACT	kept ag-tracking:546389	||parchedsofa.com^
 peter-lowe-hosts	2500	hosts	DUPLICATE_EXACT	kept ag-tracking:546390	||parentpicture.com^
-peter-lowe-hosts	2501	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98360	||parsely.com^
 peter-lowe-hosts	2502	hosts	DUPLICATE_EXACT	kept ag-tracking:546391	||parsimoniouspolice.com^
 peter-lowe-hosts	2503	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98362	||partner-ads.com^
 peter-lowe-hosts	2504	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98363	||partner.pelikan.cz^
@@ -101634,7 +101605,6 @@ peter-lowe-hosts	2527	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2528	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98383	||performancerevenue.com^
 peter-lowe-hosts	2529	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98384	||performancerevenues.com^
 peter-lowe-hosts	2530	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98385	||performancing.com^
-peter-lowe-hosts	2531	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:11516	||permutive.com^
 peter-lowe-hosts	2532	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98386	||personagraph.com^
 peter-lowe-hosts	2533	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98387	||pgl.example.com^
 peter-lowe-hosts	2534	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98388	||pgl.example0101^
@@ -101643,7 +101613,6 @@ peter-lowe-hosts	2536	hosts	DUPLICATE_EXACT	kept ag-base:32042	||pgpartner.com^
 peter-lowe-hosts	2537	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98391	||pheedo.com^
 peter-lowe-hosts	2538	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98392	||phoenix-adrunner.mycomputer.com^
 peter-lowe-hosts	2539	hosts	DUPLICATE_EXACT	kept easyprivacy:6976	||pi.pdfjs.express^
-peter-lowe-hosts	2540	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98394	||piano.io^
 peter-lowe-hosts	2541	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98395	||pimproll.com^
 peter-lowe-hosts	2542	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:74783	||ping.ublock.org^
 peter-lowe-hosts	2543	hosts	DUPLICATE_EXACT	kept ag-tracking:2035	||pipedream.wistia.com^
@@ -101760,7 +101729,6 @@ peter-lowe-hosts	2654	hosts	DUPLICATE_EXACT	kept ag-tracking:546541	||puffypull.
 peter-lowe-hosts	2655	hosts	DUPLICATE_EXACT	kept ag-tracking:546542	||puffypurpose.com^
 peter-lowe-hosts	2656	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98490	||pulse.genki.world^
 peter-lowe-hosts	2657	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98491	||pureclarity.net^
-peter-lowe-hosts	2658	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98492	||pushengage.com^
 peter-lowe-hosts	2659	hosts	DUPLICATE_EXACT	kept ag-base:32619	||pushno.com^
 peter-lowe-hosts	2660	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98493	||pushtrack.co^
 peter-lowe-hosts	2661	hosts	DUPLICATE_EXACT	kept ag-base:32623	||pushub.net^
@@ -101776,7 +101744,6 @@ peter-lowe-hosts	2670	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2671	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98502	||qctop.com^
 peter-lowe-hosts	2672	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98503	||ql.tc^
 peter-lowe-hosts	2673	hosts	DUPLICATE_EXACT	kept ag-base:32767	||qnsr.com^
-peter-lowe-hosts	2674	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:96117	||quantcast.com^
 peter-lowe-hosts	2675	hosts	DUPLICATE_EXACT	kept ag-tracking:2566	||quantcount.com^
 peter-lowe-hosts	2676	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:80999	||quantserve.com^
 peter-lowe-hosts	2677	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98505	||quantummetric.com^
@@ -101868,7 +101835,6 @@ peter-lowe-hosts	2762	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2763	hosts	DUPLICATE_EXACT	kept ag-tracking:546670	||restrainstorm.com^
 peter-lowe-hosts	2764	hosts	DUPLICATE_EXACT	kept ag-base:33183	||retargeter.com^
 peter-lowe-hosts	2765	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98581	||rev.iq^
-peter-lowe-hosts	2766	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98582	||revcatch.com^
 peter-lowe-hosts	2767	hosts	DUPLICATE_EXACT	kept ag-base:33191	||revcontent.com^
 peter-lowe-hosts	2768	hosts	DUPLICATE_EXACT	kept ag-tracking:126901	||reveal.clearbit.com^
 peter-lowe-hosts	2769	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98584	||revenuedirect.com^
@@ -101975,7 +101941,6 @@ peter-lowe-hosts	2871	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2872	hosts	DUPLICATE_EXACT	kept ag-tracking:124412	||securemetrics.apple.com^
 peter-lowe-hosts	2873	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98666	||securemetrics.apple.com.cn^
 peter-lowe-hosts	2874	hosts	DUPLICATE_EXACT	kept ag-tracking:546809	||securityannex.net^
-peter-lowe-hosts	2875	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:81315	||sedoparking.com^
 peter-lowe-hosts	2876	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98668	||sedotracker.com^
 peter-lowe-hosts	2877	hosts	DUPLICATE_EXACT	kept ag-tracking:126926	||segment-cdn.producthunt.com^
 peter-lowe-hosts	2878	hosts	DUPLICATE_EXACT	kept ag-tracking:546816	||selectivesummer.com^
@@ -102025,7 +101990,6 @@ peter-lowe-hosts	2922	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	2923	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98707	||sitedataprocessing.com^
 peter-lowe-hosts	2924	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:83980	||siteimproveanalytics.com^
 peter-lowe-hosts	2925	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98708	||siteimproveanalytics.io^
-peter-lowe-hosts	2926	hosts	DUPLICATE_EXACT	kept ag-tracking:1122	||siteintercept.qualtrics.com^
 peter-lowe-hosts	2927	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98709	||sitemeter.com^
 peter-lowe-hosts	2928	hosts	DUPLICATE_EXACT	kept ag-tracking:546900	||sixscissors.com^
 peter-lowe-hosts	2929	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76078	||sixsigmatraffic.com^
@@ -102038,12 +102002,9 @@ peter-lowe-hosts	2935	hosts	DUPLICATE_EXACT	kept ag-tracking:546919	||slimesuppl
 peter-lowe-hosts	2936	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98716	||slopeaota.com^
 peter-lowe-hosts	2937	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:12713	||smaato.com^
 peter-lowe-hosts	2938	hosts	DUPLICATE_EXACT	kept easyprivacy:7214	||smart-data-systems.com^
-peter-lowe-hosts	2939	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98718	||smart-traffik.com^
 peter-lowe-hosts	2940	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98719	||smart-traffik.io^
 peter-lowe-hosts	2941	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98720	||smart4ads.com^
-peter-lowe-hosts	2942	hosts	DUPLICATE_EXACT	kept ag-base:34027	||smartadserver.com^
 peter-lowe-hosts	2943	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:12798	||smartclip.net^
-peter-lowe-hosts	2944	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98721	||smartlook.com^
 peter-lowe-hosts	2945	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98722	||smartstream.tv^
 peter-lowe-hosts	2946	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98723	||smartyads.com^
 peter-lowe-hosts	2947	hosts	DUPLICATE_EXACT	kept ag-tracking:546925	||smashquartz.com^
@@ -102071,7 +102032,6 @@ peter-lowe-hosts	2968	hosts	DUPLICATE_EXACT	kept ag-tracking:546971	||sombersqui
 peter-lowe-hosts	2969	hosts	DUPLICATE_EXACT	kept ag-tracking:546973	||sombersurprise.com^
 peter-lowe-hosts	2970	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98741	||somoaudience.com^
 peter-lowe-hosts	2971	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98742	||sonobi.com^
-peter-lowe-hosts	2972	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:14274	||sourcepoint.vice.com^
 peter-lowe-hosts	2973	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98743	||sovrn.com^
 peter-lowe-hosts	2974	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98744	||sp-a-q-f.ib-game.jp^
 peter-lowe-hosts	2975	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98745	||spacash.com^
@@ -102114,7 +102074,6 @@ peter-lowe-hosts	3011	hosts	DUPLICATE_EXACT	kept ag-base:34258	||srvtrck.com^
 peter-lowe-hosts	3012	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98772	||srwww1.com^
 peter-lowe-hosts	3013	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:11821	||sshowads.pubmatic.com^
 peter-lowe-hosts	3014	hosts	DUPLICATE_EXACT	kept ag-base:34266	||sskzlabs.com^
-peter-lowe-hosts	3016	hosts	DUPLICATE_EXACT	kept ag-tracking:127061	||st.dynamicyield.com^
 peter-lowe-hosts	3017	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:2495	||st.pubmatic.com^
 peter-lowe-hosts	3018	hosts	DUPLICATE_EXACT	kept easyprivacy:1150	||stack-sonar.com^
 peter-lowe-hosts	3019	hosts	DUPLICATE_EXACT	kept ag-base:34272	||stackadapt.com^
@@ -102134,7 +102093,6 @@ peter-lowe-hosts	3032	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	3033	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98787	||stat.zenon.net^
 peter-lowe-hosts	3034	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98788	||stat24.com^
 peter-lowe-hosts	3035	hosts	DUPLICATE_EXACT	kept ag-tracking:127090	||stat24.meta.ua^
-peter-lowe-hosts	3036	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84002	||statcounter.com^
 peter-lowe-hosts	3037	hosts	DUPLICATE_EXACT	kept easyprivacy:2407	||statdynamic.com^
 peter-lowe-hosts	3038	hosts	DUPLICATE_EXACT	kept ag-tracking:1669	||static-tracking.klaviyo.com^
 peter-lowe-hosts	3039	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:76998	||static.etracker.com^
@@ -102187,7 +102145,6 @@ peter-lowe-hosts	3085	hosts	DUPLICATE_EXACT	kept ag-tracking:547133	||successbuf
 peter-lowe-hosts	3086	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84053	||sugoicounter.com^
 peter-lowe-hosts	3087	hosts	DUPLICATE_EXACT	kept ag-tracking:547137	||sulkycook.com^
 peter-lowe-hosts	3088	hosts	DUPLICATE_EXACT	kept ag-tracking:547138	||summerobject.com^
-peter-lowe-hosts	3089	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98825	||sumo.com^
 peter-lowe-hosts	3090	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13148	||sumome.com^
 peter-lowe-hosts	3091	hosts	DUPLICATE_EXACT	kept ag-tracking:547143	||sunsetcampfires.com^
 peter-lowe-hosts	3092	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98827	||superawesome.tv^
@@ -102212,7 +102169,6 @@ peter-lowe-hosts	3111	hosts	DUPLICATE_EXACT	kept ag-tracking:540870	||t.appsflye
 peter-lowe-hosts	3112	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98841	||t.bawafx.com^
 peter-lowe-hosts	3113	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98842	||t.carta.com^
 peter-lowe-hosts	3115	hosts	DUPLICATE_EXACT	kept ag-tracking:127180	||t.dtscdn.com^
-peter-lowe-hosts	3116	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98844	||t.eloqua.com^
 peter-lowe-hosts	3117	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98845	||t.email.superdrug.com^
 peter-lowe-hosts	3118	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98846	||t.en25.com^
 peter-lowe-hosts	3119	hosts	DUPLICATE_EXACT	kept ag-tracking:1732	||t.firstpromoter.com^
@@ -102238,21 +102194,18 @@ peter-lowe-hosts	3138	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	3139	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98865	||tag.mention-me.com^
 peter-lowe-hosts	3140	hosts	DUPLICATE_EXACT	kept ag-tracking:28368	||tagcommander.com^
 peter-lowe-hosts	3141	hosts	DUPLICATE_EXACT	kept ag-tracking:127206	||tagger.opecloud.com^
-peter-lowe-hosts	3142	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13652	||tags.tiqcdn.com^
 peter-lowe-hosts	3143	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98867	||tagtoo.com^
 peter-lowe-hosts	3144	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98868	||tailsweep.com^
 peter-lowe-hosts	3145	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98869	||tailsweep.se^
 peter-lowe-hosts	3146	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98871	||tamgrt.com^
 peter-lowe-hosts	3147	hosts	DUPLICATE_EXACT	kept ag-tracking:547187	||tangibleteam.com^
 peter-lowe-hosts	3148	hosts	DUPLICATE_EXACT	kept ag-tracking:547188	||tangyamount.com^
-peter-lowe-hosts	3149	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13409	||tapad.com^
 peter-lowe-hosts	3150	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98874	||tapfiliate.com^
 peter-lowe-hosts	3151	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98875	||tapinfluence.com^
 peter-lowe-hosts	3152	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98876	||tapjoy.com^
 peter-lowe-hosts	3153	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13453	||tappx.com^
 peter-lowe-hosts	3154	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98877	||targad.de^
 peter-lowe-hosts	3155	hosts	DUPLICATE_EXACT	kept ag-tracking:27711	||target.microsoft.com^
-peter-lowe-hosts	3156	hosts	DUPLICATE_EXACT	kept ag-tracking:125232	||targeting.api.drift.com^
 peter-lowe-hosts	3157	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98880	||targeting.nzme.arcpublishing.com^
 peter-lowe-hosts	3158	hosts	DUPLICATE_EXACT	kept easyprivacy:7941	||targeting.voxus.tv^
 peter-lowe-hosts	3159	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98882	||targetingnow.com^
@@ -102264,7 +102217,6 @@ peter-lowe-hosts	3164	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	3165	hosts	DUPLICATE_EXACT	kept ag-base:34637	||teads.tv^
 peter-lowe-hosts	3166	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98887	||tealeaf.com^
 peter-lowe-hosts	3167	hosts	DUPLICATE_EXACT	kept ag-tracking:125129	||tealium.cbsnews.com^
-peter-lowe-hosts	3168	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92603	||tealium.com^
 peter-lowe-hosts	3169	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:13516	||tealiumiq.com^
 peter-lowe-hosts	3170	hosts	DUPLICATE_EXACT	kept ag-tracking:547207	||tedioustooth.com^
 peter-lowe-hosts	3171	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98889	||teenrevenue.com^
@@ -102320,7 +102272,6 @@ peter-lowe-hosts	3220	hosts	DUPLICATE_EXACT	kept ag-tracking:4136	||tns-counter.
 peter-lowe-hosts	3221	hosts	DUPLICATE_EXACT	kept ag-tracking:547287	||toolforthought.com^
 peter-lowe-hosts	3222	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98934	||top-site-list.com^
 peter-lowe-hosts	3223	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:92666	||top.list.ru^
-peter-lowe-hosts	3224	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:84073	||top.mail.ru^
 peter-lowe-hosts	3225	hosts	DUPLICATE_EXACT	kept ag-tracking:127242	||top100-images.rambler.ru^
 peter-lowe-hosts	3226	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98935	||top100.mafia.ru^
 peter-lowe-hosts	3227	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:98936	||top123.ro^
@@ -102417,13 +102368,11 @@ peter-lowe-hosts	3320	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	3321	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99006	||trafficswarm.com^
 peter-lowe-hosts	3322	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99007	||trafficz.com^
 peter-lowe-hosts	3323	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99008	||traffiq.com^
-peter-lowe-hosts	3324	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99009	||trafic.ro^
 peter-lowe-hosts	3325	hosts	DUPLICATE_EXACT	kept ag-tracking:547309	||tranquilplume.com^
 peter-lowe-hosts	3326	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99011	||travis.bosscasinos.com^
 peter-lowe-hosts	3327	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99012	||trck.a8.net^
 peter-lowe-hosts	3328	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99013	||trck.mtrgt.id^
 peter-lowe-hosts	3329	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99014	||trcklion.com^
-peter-lowe-hosts	3330	hosts	DUPLICATE_EXACT	kept ag-tracking:127405	||treasuredata.com^
 peter-lowe-hosts	3331	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99015	||trekdata.com^
 peter-lowe-hosts	3332	hosts	DUPLICATE_EXACT	kept ag-tracking:547318	||tremendoustime.com^
 peter-lowe-hosts	3333	hosts	DUPLICATE_EXACT	kept ag-base:35008	||tremorhub.com^
@@ -102507,7 +102456,6 @@ peter-lowe-hosts	3416	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	3417	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99087	||valuead.com^
 peter-lowe-hosts	3418	hosts	DUPLICATE_EXACT	kept ag-base:35632	||valueclick.com^
 peter-lowe-hosts	3419	hosts	DUPLICATE_EXACT	kept ag-base:35634	||valueclickmedia.com^
-peter-lowe-hosts	3420	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99089	||valuecommerce.com^
 peter-lowe-hosts	3421	hosts	DUPLICATE_EXACT	kept ag-tracking:547392	||vanfireworks.com^
 peter-lowe-hosts	3422	hosts	DUPLICATE_EXACT	kept ag-base:35675	||vcommission.com^
 peter-lowe-hosts	3423	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99092	||veille-referencement.com^
@@ -102600,7 +102548,6 @@ peter-lowe-hosts	3509	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:9
 peter-lowe-hosts	3510	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99161	||window.nixnet.cz^
 peter-lowe-hosts	3511	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99162	||wintricksbanner.googlepages.com^
 peter-lowe-hosts	3512	hosts	DUPLICATE_EXACT	kept ag-tracking:547514	||wirecomic.com^
-peter-lowe-hosts	3513	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99164	||wisepops.com^
 peter-lowe-hosts	3514	hosts	DUPLICATE_EXACT	kept stevenblack-fakenews-gambling:99165	||witch-counter.de^
 peter-lowe-hosts	3515	hosts	DUPLICATE_EXACT	kept ag-tracking:547524	||wittypopcorn.com^
 peter-lowe-hosts	3516	hosts	DUPLICATE_EXACT	kept ag-tracking:117829	||wizaly.com^
@@ -103093,7 +103040,6 @@ stevenblack-fakenews-gambling	7511	hosts	DUPLICATE_EXACT	kept ag-tracking:541984
 stevenblack-fakenews-gambling	7516	hosts	DUPLICATE_EXACT	kept easyprivacy:6127	||async-px.dynamicyield.com^
 stevenblack-fakenews-gambling	7517	hosts	DUPLICATE_EXACT	kept ag-tracking:124478	||async-px-eu.dynamicyield.com^
 stevenblack-fakenews-gambling	7521	hosts	DUPLICATE_EXACT	kept ag-tracking:126881	||px.dynamicyield.com^
-stevenblack-fakenews-gambling	7525	hosts	DUPLICATE_EXACT	kept ag-tracking:127061	||st.dynamicyield.com^
 stevenblack-fakenews-gambling	7547	hosts	DUPLICATE_EXACT	kept ag-base:26378	||eacdn.com^
 stevenblack-fakenews-gambling	7564	hosts	DUPLICATE_EXACT	kept ag-base:26421	||ebz.io^
 stevenblack-fakenews-gambling	7570	hosts	DUPLICATE_EXACT	kept ag-tracking:126050	||analytics.edgekey.net^
@@ -103287,7 +103233,6 @@ stevenblack-fakenews-gambling	10968	hosts	DUPLICATE_EXACT	kept ag-tracking:12656
 stevenblack-fakenews-gambling	10969	hosts	DUPLICATE_EXACT	kept ag-tracking:126779	||nmtracking.netflix.com^
 stevenblack-fakenews-gambling	10970	hosts	DUPLICATE_EXACT	kept ag-tracking:126873	||presentationtracking.netflix.com^
 stevenblack-fakenews-gambling	11009	hosts	DUPLICATE_EXACT	kept ag-tracking:1462	||insights-collector.newrelic.com^
-stevenblack-fakenews-gambling	11010	hosts	DUPLICATE_EXACT	kept ag-tracking:126579	||js-agent.newrelic.com^
 stevenblack-fakenews-gambling	11011	hosts	DUPLICATE_EXACT	kept ag-tracking:541971	||mobile-collector.newrelic.com^
 stevenblack-fakenews-gambling	11018	hosts	DUPLICATE_EXACT	kept ag-tracking:1260	||us.tags.newscgp.com^
 stevenblack-fakenews-gambling	11044	hosts	DUPLICATE_EXACT	kept ag-tracking:541778	||us-tracking.nextdoor.com^
@@ -103360,7 +103305,6 @@ stevenblack-fakenews-gambling	11930	hosts	DUPLICATE_EXACT	kept easyprivacy:26286
 stevenblack-fakenews-gambling	11931	hosts	DUPLICATE_EXACT	kept ag-tracking:541979	||pingma.qq.com^
 stevenblack-fakenews-gambling	11939	hosts	DUPLICATE_EXACT	kept ag-tracking:126648	||log.tbs.qq.com^
 stevenblack-fakenews-gambling	11941	hosts	DUPLICATE_EXACT	kept ag-tracking:541703	||trace.qq.com^
-stevenblack-fakenews-gambling	11948	hosts	DUPLICATE_EXACT	kept ag-tracking:1122	||siteintercept.qualtrics.com^
 stevenblack-fakenews-gambling	11951	hosts	DUPLICATE_EXACT	kept ag-annoyances:1256	||cmp.quantcast.com^
 stevenblack-fakenews-gambling	11954	hosts	DUPLICATE_EXACT	kept ag-tracking:2566	||quantcount.com^
 stevenblack-fakenews-gambling	11965	hosts	DUPLICATE_EXACT	kept ag-tracking:126425	||edge.quantserve.com^
@@ -104455,7 +104399,6 @@ stevenblack-fakenews-gambling	78086	hosts	DUPLICATE_EXACT	kept ag-tracking:12690
 stevenblack-fakenews-gambling	78189	hosts	DUPLICATE_EXACT	kept ag-tracking:126149	||beacon.ehow.com^
 stevenblack-fakenews-gambling	78198	hosts	DUPLICATE_EXACT	kept ag-base:38767	||rotator.tradetracker.net^
 stevenblack-fakenews-gambling	78199	hosts	DUPLICATE_EXACT	kept ag-base:38798	||ti.tradetracker.net^
-stevenblack-fakenews-gambling	78423	hosts	DUPLICATE_EXACT	kept ag-tracking:127405	||treasuredata.com^
 stevenblack-fakenews-gambling	78430	hosts	DUPLICATE_EXACT	kept ag-base:31829	||paid.outbrain.com^
 stevenblack-fakenews-gambling	78431	hosts	DUPLICATE_EXACT	kept ag-tracking:126167	||beacon.wikia-services.com^
 stevenblack-fakenews-gambling	78478	hosts	DUPLICATE_EXACT	kept ag-base:2262	||29773.v.fwmrm.net^
@@ -104887,7 +104830,6 @@ stevenblack-fakenews-gambling	92057	hosts	DUPLICATE_EXACT	kept ag-base:33042	||r
 stevenblack-fakenews-gambling	92137	hosts	DUPLICATE_EXACT	kept ag-base:33426	||rqtrk.eu^
 stevenblack-fakenews-gambling	92139	hosts	DUPLICATE_EXACT	kept ag-tracking:126906	||rta.dailymail.co.uk^
 stevenblack-fakenews-gambling	92366	hosts	DUPLICATE_EXACT	kept ag-tracking:3976	||simpli.fi^
-stevenblack-fakenews-gambling	92386	hosts	DUPLICATE_EXACT	kept ag-base:34027	||smartadserver.com^
 stevenblack-fakenews-gambling	92397	hosts	DUPLICATE_EXACT	kept ag-base:34046	||snammar-jumntal.com^
 stevenblack-fakenews-gambling	92432	hosts	DUPLICATE_EXACT	kept ag-base:34180	||spendsdetachment.com^
 stevenblack-fakenews-gambling	92450	hosts	DUPLICATE_EXACT	kept easyprivacy:8242	||ssp.seznam.cz^
@@ -104943,7 +104885,6 @@ stevenblack-fakenews-gambling	95618	hosts	DUPLICATE_EXACT	kept ag-tracking:12630
 stevenblack-fakenews-gambling	95658	hosts	DUPLICATE_EXACT	kept ag-base:25967	||directrev.com^
 stevenblack-fakenews-gambling	95672	hosts	DUPLICATE_EXACT	kept ag-base:26284	||dtscout.com^
 stevenblack-fakenews-gambling	95686	hosts	DUPLICATE_EXACT	kept ag-tracking:126438	||events.popinfo.jp^
-stevenblack-fakenews-gambling	95690	hosts	DUPLICATE_EXACT	kept ag-base:26821	||exoclick.com^
 stevenblack-fakenews-gambling	95691	hosts	DUPLICATE_EXACT	kept ag-base:26825	||exosrv.com^
 stevenblack-fakenews-gambling	95692	hosts	DUPLICATE_EXACT	kept ag-base:26852	||eyeota.net^
 stevenblack-fakenews-gambling	95728	hosts	DUPLICATE_EXACT	kept ag-base:27552	||genieedmp.com^
@@ -105003,7 +104944,6 @@ stevenblack-fakenews-gambling	96576	hosts	DUPLICATE_EXACT	kept ag-tracking:54462
 stevenblack-fakenews-gambling	96579	hosts	DUPLICATE_EXACT	kept ag-tracking:544630	||accountsdoor.com^
 stevenblack-fakenews-gambling	96580	hosts	DUPLICATE_EXACT	kept ag-tracking:544633	||acebunny.com^
 stevenblack-fakenews-gambling	96583	hosts	DUPLICATE_EXACT	kept ag-tracking:544636	||acridtwist.com^
-stevenblack-fakenews-gambling	96584	hosts	DUPLICATE_EXACT	kept ag-tracking:7202	||actonsoftware.com^
 stevenblack-fakenews-gambling	96586	hosts	DUPLICATE_EXACT	kept ag-tracking:544637	||actuallysheep.com^
 stevenblack-fakenews-gambling	96587	hosts	DUPLICATE_EXACT	kept ag-tracking:544638	||actuallysnake.com^
 stevenblack-fakenews-gambling	96589	hosts	DUPLICATE_EXACT	kept ag-base:22770	||acuityplatform.com^
@@ -105123,7 +105063,6 @@ stevenblack-fakenews-gambling	97257	hosts	DUPLICATE_EXACT	kept ag-base:24446	||b
 stevenblack-fakenews-gambling	97258	hosts	DUPLICATE_EXACT	kept ag-tracking:544916	||brandybison.com^
 stevenblack-fakenews-gambling	97260	hosts	DUPLICATE_EXACT	kept ag-tracking:544918	||breadbalance.com^
 stevenblack-fakenews-gambling	97261	hosts	DUPLICATE_EXACT	kept ag-tracking:544919	||breakableinsurance.com^
-stevenblack-fakenews-gambling	97263	hosts	DUPLICATE_EXACT	kept ag-base:24468	||bridgetrack.com^
 stevenblack-fakenews-gambling	97267	hosts	DUPLICATE_EXACT	kept ag-tracking:544929	||broadcastbed.com^
 stevenblack-fakenews-gambling	97270	hosts	DUPLICATE_EXACT	kept ag-tracking:544941	||bubblyaction.com^
 stevenblack-fakenews-gambling	97271	hosts	DUPLICATE_EXACT	kept ag-tracking:544943	||buddycanvas.com^
@@ -105152,7 +105091,6 @@ stevenblack-fakenews-gambling	97320	hosts	DUPLICATE_EXACT	kept ag-base:24853	||c
 stevenblack-fakenews-gambling	97323	hosts	DUPLICATE_EXACT	kept ag-tracking:545030	||chairscrack.com^
 stevenblack-fakenews-gambling	97324	hosts	DUPLICATE_EXACT	kept ag-tracking:545032	||chalkdream.com^
 stevenblack-fakenews-gambling	97326	hosts	DUPLICATE_EXACT	kept ag-tracking:545038	||chargecracker.com^
-stevenblack-fakenews-gambling	97328	hosts	DUPLICATE_EXACT	kept ag-tracking:2880	||chartbeat.net^
 stevenblack-fakenews-gambling	97332	hosts	DUPLICATE_EXACT	kept ag-tracking:545041	||cherriescare.com^
 stevenblack-fakenews-gambling	97333	hosts	DUPLICATE_EXACT	kept ag-tracking:545046	||childlikecrowd.com^
 stevenblack-fakenews-gambling	97334	hosts	DUPLICATE_EXACT	kept ag-tracking:545049	||chillingtofu.com^
@@ -105210,7 +105148,6 @@ stevenblack-fakenews-gambling	97500	hosts	DUPLICATE_EXACT	kept ag-tracking:54523
 stevenblack-fakenews-gambling	97502	hosts	DUPLICATE_EXACT	kept ag-base:25595	||customads.co^
 stevenblack-fakenews-gambling	97503	hosts	DUPLICATE_EXACT	kept ag-tracking:126315	||customerevents.netflix.com^
 stevenblack-fakenews-gambling	97505	hosts	DUPLICATE_EXACT	kept ag-tracking:545234	||cutechin.com^
-stevenblack-fakenews-gambling	97506	hosts	DUPLICATE_EXACT	kept easyprivacy:1010	||cxense.com^
 stevenblack-fakenews-gambling	97508	hosts	DUPLICATE_EXACT	kept ag-tracking:545237	||cyclinghere.com^
 stevenblack-fakenews-gambling	97510	hosts	DUPLICATE_EXACT	kept ag-tracking:2102	||d-collector.jennifersoft.com^
 stevenblack-fakenews-gambling	97511	hosts	DUPLICATE_EXACT	kept easyprivacy:7791	||d1f0tbk1v3e25u.cloudfront.net^
@@ -105498,7 +105435,6 @@ stevenblack-fakenews-gambling	98261	hosts	DUPLICATE_EXACT	kept ag-tracking:54628
 stevenblack-fakenews-gambling	98263	hosts	DUPLICATE_EXACT	kept ag-tracking:546298	||nowaymail.com^
 stevenblack-fakenews-gambling	98266	hosts	DUPLICATE_EXACT	kept easyprivacy:6898	||nr.static.mmcdn.com^
 stevenblack-fakenews-gambling	98267	hosts	DUPLICATE_EXACT	kept easyprivacy:1111	||ns1p.net^
-stevenblack-fakenews-gambling	98268	hosts	DUPLICATE_EXACT	kept ag-base:31210	||ntv.io^
 stevenblack-fakenews-gambling	98269	hosts	DUPLICATE_EXACT	kept ag-base:31211	||ntvk1.ru^
 stevenblack-fakenews-gambling	98271	hosts	DUPLICATE_EXACT	kept ag-base:31238	||nuseek.com^
 stevenblack-fakenews-gambling	98275	hosts	DUPLICATE_EXACT	kept ag-base:512	||o333o.com^
@@ -105742,7 +105678,6 @@ stevenblack-fakenews-gambling	98866	hosts	DUPLICATE_EXACT	kept ag-tracking:28368
 stevenblack-fakenews-gambling	98872	hosts	DUPLICATE_EXACT	kept ag-tracking:547187	||tangibleteam.com^
 stevenblack-fakenews-gambling	98873	hosts	DUPLICATE_EXACT	kept ag-tracking:547188	||tangyamount.com^
 stevenblack-fakenews-gambling	98878	hosts	DUPLICATE_EXACT	kept ag-tracking:27711	||target.microsoft.com^
-stevenblack-fakenews-gambling	98879	hosts	DUPLICATE_EXACT	kept ag-tracking:125232	||targeting.api.drift.com^
 stevenblack-fakenews-gambling	98881	hosts	DUPLICATE_EXACT	kept easyprivacy:7941	||targeting.voxus.tv^
 stevenblack-fakenews-gambling	98885	hosts	DUPLICATE_EXACT	kept ag-tracking:547195	||tawdryson.com^
 stevenblack-fakenews-gambling	98888	hosts	DUPLICATE_EXACT	kept ag-tracking:547207	||tedioustooth.com^
@@ -110697,6 +110632,7 @@ ubo-privacy-removeparam	2669	ubo	DUPLICATE_EXACT	kept ubo-annoyances-min:3974	||
 ubo-privacy-removeparam	2879	ubo	DUPLICATE_EXACT	kept ubo-privacy-min:810	||facebook.com^$removeparam=rdid
 ubo-privacy-removeparam	2881	ubo	DUPLICATE_EXACT	kept ubo-privacy-min:809	||facebook.com^$removeparam=mibextid
 ubo-privacy-removeparam	3221	ubo	DUPLICATE_EXACT	kept ubo-privacy-min:183	||wuzhuiso.com^$removeparam=src
+ubo-privacy-removeparam	3227	ubo	DUPLICATE_EXACT	kept ubo-unbreak:3965	||adweek.com^$removeparam=traffic_source
 ubo-privacy-removeparam	3388	ubo	DUPLICATE_EXACT	kept ubo-privacy-min:977	||instagram.com^$removeparam=ig_rid
 ubo-privacy-removeparam	3392	ubo	DUPLICATE_EXACT	kept ubo-privacy-removeparam:632	||instagram.com^$removeparam=click_source
 ubo-privacy-removeparam	3556	ubo	DUPLICATE_EXACT	kept ubo-privacy-min:966	||www.ebay.$removeparam=ssspo

@@ -1,0 +1,61 @@
+! Title: Rustward Extra
+! Description: Extra annoyances list branched from Rustward optimized for adblock-rust.
+! Version: 1.0
+
+! === SupJav ===
+supjav.com##:is(.recommend, #mocat-4, #mocat-5, .downscase, .hr, .meta, .views, .totop, .btn-title, .footer)
+supjav.com##ul.nav > li:not(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(7), :nth-child(9))
+supjav.com##.content:nth-of-type(6)
+
+! === SexTB ===
+sextb.net##:is(.ad-card, .ad-top, .trend-bar, .msg-alert, .login-member, footer, .player-footer, .player-header, .list-vip, .button-list, .ap-side, .ap-actions, .tray-item-actions, .col-4, .col-3, .info_, .navbar-menu-user)
+sextb.net##.navbar-menu-item:is(:nth-child(1), :nth-child(8), :nth-child(9))
+sextb.net##.hidden-sm:is(.network-bar, .welcome)
+sextb.net##.tray:is(:nth-of-type(6), :nth-of-type(3))
+sextb.net##ins[class*="adsbyexoclick"]
+sextb.net##div.hidden-sm:has(script[data-idzone])
+
+! === Roshy ===
+roshy.tv##:is(.main-sidebar, .main-toolbar-more-btn, .beeteam368_color_loading_control, .btnn-primary, .site-footer)
+roshy.tv##.beeteam368-main-nav > ul > li:is(:nth-child(2), :nth-child(n+6))
+
+! === Guru ===
+jav.guru##:is(.site-footer,.sidebar,.inforight,.wp-content,.comments-area,li#dl_jav_free)
+jav.guru##.main-nav > ul > li:not(:nth-child(2), :nth-child(3), :nth-child(4), :nth-child(9))
+
+! === WatchPorn ===
+watchporn.to##:is(.fp-embed,.share-js,.wp-desc,.wp-trend,.footer,.seo-block,#list_models_top_models,#list_videos_taboo_videos,#list_videos_stepmom_videos,#list_content_sources_top_studios,#list_categories_categories_and_videos,#list_videos_videos_watched_right_now)
+
+! === 123AV ===
+123av.com##:is(.footer,.watch-side,.watch__meta,.signin,.card__save,.watch__desc)
+
+! === WeCima ===
+wecima.*##:is(.Slider--Grid,.wecima-account-button,.wecima-header-app-action,.singlecontainerleft,.AsideContext,.WecimaonSocialnetwork,.Download--Wecima--Single,.singlerelated,#my-breadcrumbs,.logotext,.GotoTop,.site-footer,.wecima-reaction-trigger,.RightUI,.wecima-mobile-filter-button)
+wecima.*##.wecima-mobile-navigation-menu.NavigationMenu > li:is(:nth-child(1),:nth-child(3),:nth-child(4))
+wecima.*##aside.wecima-ad-slot.wecima-footer-ad
+
+! === FaselHD ===
+faselhdx.life,fasel-hd.co##:is(.promoLink,.social,.breakNews,.accBtn,#footer,#pr,.mb-5,.slideMeta,.blockMovieMeta,.social-block,.singleBtns,.alert-danger,.postElse,.downloadLinks,.Teamwork,.ralatedMovies,#scroll-to-top,.posTop,.seasonMeta)
+faselhdx.life###fp-pop
+
+! === SubtitleCat ===
+subtitlecat.com##:is(.upload-intro,footer,.cant-find,.partner-ad,.upload-sub)
+
+! === anime3rb ===
+anime3rb.com##.btn-link:nth-child(2)
+anime3rb.com##.glide--carousel
+anime3rb.com##.justify-center.items-center.gap-4.flex-col.flex
+
+! === WatchSeries ===
+watchseries.cool##:is(.spare-slot,.spot,.site-bar,.player-actions.text-body-secondary)
+watchseries.cool##.btn-header.btn
+watchseries.cool##button.btn-round.btn:is(:nth-of-type(1),:nth-of-type(2),:nth-of-type(3),:nth-of-type(4))
+watchseries.cool##.player-panel:nth-of-type(3)
+
+! === Koddo ===
+koddo.to##.homeChat
+koddo.to##.footer
+koddo.to##.homeDeferredSections
+
+! === 5TV ===
+5tv.rest##:is(.ftv-desktop-vip-menu-item,.ftv-promo2-slot,.ftv-download-open,.site-footer)

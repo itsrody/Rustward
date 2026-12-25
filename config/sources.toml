@@ -161,6 +161,18 @@ permissions = 0
 license = "uBlock filters - Quick fixes; GPL-3.0-or-later (uBlock Origin uAssets)"
 
 [[source]]
+id = "ubo-resource-abuse"
+url = "https://ublockorigin.github.io/uAssetsCDN/filters/resource-abuse.txt"
+sha256 = "0e019a26fb36f94a617f2c6e30e671b5092face67ecc9f575beae4c6cb9cfcb1"
+dialect = "ubo"
+format = "standard"
+priority = 99
+enabled = true
+trusted = false
+permissions = 0
+license = "uBlock filters - Resource abuse; GPL-3.0-or-later (uBlock Origin uAssets)"
+
+[[source]]
 id = "ag-base"
 url = "https://filters.adtidy.org/extension/ublock/filters/2_optimized.txt"
 sha256 = "93886cb5cdd7a21cc2a5c785af72afeab04c195bdb8476be976d2dec09506dd6"
@@ -171,6 +183,45 @@ enabled = true
 trusted = false
 permissions = 0
 license = "AdGuard Base filter + EasyList (Optimized); see upstream ! Title/! Description metadata"
+
+
+[[source]]
+id = "ag-social"
+url = "https://filters.adtidy.org/extension/ublock/filters/4_optimized.txt"
+sha256 = "94b79569614591b46250d785ccd8f51864a9a28b4d4cf88e753cd8ff81330a6f"
+dialect = "ubo"
+format = "standard"
+priority = 97
+enabled = true
+trusted = false
+permissions = 0
+license = "AdGuard Social Media; see upstream ! Title/! Description metadata"
+
+
+[[source]]
+id = "ag-mobile-ads"
+url = "https://filters.adtidy.org/extension/ublock/filters/11_optimized.txt"
+sha256 = "c3242eaac2649e0fbaa71097a5529ee1d6e0f09b2ac41527a70cbc9aa7a1f8c8"
+dialect = "ubo"
+format = "standard"
+priority = 93
+enabled = true
+trusted = false
+permissions = 0
+license = "AdGuard Mobile Ads; see upstream ! Title/! Description metadata"
+
+
+[[source]]
+id = "easylist-cookie"
+url = "https://filters.adtidy.org/extension/ublock/filters/241_optimized.txt"
+sha256 = "f0e304a711c981ca9ff177f6293bdedf79d28e345b1db3bfd49bc6b192774915"
+dialect = "ubo"
+format = "standard"
+priority = 91
+enabled = true
+trusted = false
+permissions = 0
+license = "EasyList Cookie List (Optimized); see upstream ! Title/! Description metadata"
 
 
 [[source]]

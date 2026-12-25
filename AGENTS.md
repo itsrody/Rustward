@@ -236,7 +236,7 @@ Docs-only changes (including this file) do not need a CI dispatch; one is only n
 config, source pins, or generated output changes.
 
 Expected: `required: true`, zero mismatches and violations, `index.fallback_violations: 0`,
-`adblock_version: "=0.13.7"`, currently 22 sources. If the scheduled run publishes while you work, rebase rather than force-pushing. For a
+`adblock_version: "=0.13.7"`, currently 26 sources. If the scheduled run publishes while you work, rebase rather than force-pushing. For a
 source-pin conflict, keep the newly intended source entry and `git rebase --continue`.
 
 ## Code and documentation conventions

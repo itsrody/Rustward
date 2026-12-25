@@ -189,6 +189,7 @@ pub fn analyze(
                 );
                 census_to_options(&network.text, index_class, &mut metrics);
                 census_option_semantics(&network.text, &mut metrics);
+                census_plain_image_hosts(&network.text, &mut metrics);
             }
         }
     }
@@ -309,9 +310,31 @@ fn census_option_semantics(text: &str, metrics: &mut BTreeMap<String, usize>) {
     }
 }
 
+/// Counts the dominant incompressible rule shape: unanchored, non-regex blocking rules whose only
+/// option is `$image` and whose body is a dotted hostname-like substring. Upstream tracking lists
+/// enumerate hundreds of thousands of sibling hostnames of this form. Fusing them would require
+/// regex/wildcard widening, which is prohibited by the native/indexable rule contract, so this
+/// census makes the flatbuffer compression ceiling visible instead of hiding it.
+fn census_plain_image_hosts(text: &str, metrics: &mut BTreeMap<String, usize>) {
+    let Some(body) = text.strip_suffix("$image") else {
+        return;
+    };
+    if body.is_empty()
+        || body.starts_with('@')
+        || body.starts_with('|')
+        || body.starts_with('/')
+        || body.contains('*')
+        || body.contains('^')
+        || !body.contains('.')
+    {
+        return;
+    }
+    bump(metrics, "census_plain_image_hosts");
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{census_option_semantics, census_to_options};
+    use super::{census_option_semantics, census_plain_image_hosts, census_to_options};
     use model::util::EngineIndexClass;
     use std::collections::BTreeMap;
 
@@ -350,5 +373,19 @@ mod tests {
         assert_eq!(metrics.get("census_opt_method"), Some(&1));
         assert_eq!(metrics.get("census_opt_domain"), Some(&1));
         assert!(!metrics.contains_key("census_opt_first_party"));
+    }
+
+    #[test]
+    fn census_counts_plain_image_hosts_and_rejects_lookalikes() {
+        let mut metrics = BTreeMap::new();
+        census_plain_image_hosts(
+            "10002.connector-qa1.marketingcloudqaapis.com$image",
+            &mut metrics,
+        );
+        census_plain_image_hosts("@@||ads.example^$image", &mut metrics);
+        census_plain_image_hosts("||ads.example^$image", &mut metrics);
+        census_plain_image_hosts("/ads-.*\\.example/$image", &mut metrics);
+        census_plain_image_hosts("ads.example$image,third-party", &mut metrics);
+        assert_eq!(metrics.get("census_plain_image_hosts"), Some(&1));
     }
 }

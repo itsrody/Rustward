@@ -35,6 +35,12 @@ result against the real engine, and emits `dist/Rustward.txt`.
 | Ineligible rules that were neither rewritten to eligible nor excluded | **0** (hard gate) |
 | Reproducible provenance for every output rule | **required** |
 
+The compression targets above are design goals, not publish gates. On the current 19 pinned
+sources the achieved no-opt flatbuffer reduction is about -5.1%: roughly 404k of the 849k
+emitted network rules are plain `$image` rules enumerating sibling hostnames (`census_plain_image_hosts`
+in `analysis.json`). Collapsing them would need regex/wildcard widening, which the native/indexable
+contract forbids, so no compression CI gate is enforced (see `docs/QUALITY_BACKLOG.md` item 9).
+
 ---
 
 ## 2. What rust-adblock actually optimizes (ground truth)

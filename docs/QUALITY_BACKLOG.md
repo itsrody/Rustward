@@ -30,8 +30,17 @@ not lost.
 8. **Semantic-gap acceptance policy** — done. `admit.accepted_semantic_gaps` accepts `$all` and
    partially dropped method/scheme values; entity-domain, bare-hostname, and match-case gaps are
    excluded as `SEMANTIC_GAP_POLICY`. Reports split accepted, unresolved, and excluded gaps.
-9. **Compression targets** — add CI gates for the documented 30–60% rule-count and ≥20% no-opt
-   flatbuffer reductions, and add more union/canonicalization passes after item 1 lands.
+9. **Compression targets** — open, with a measured ceiling under the current non-negotiables.
+   Published reduction is about **-5.1%** in no-opt flatbuffer bytes versus the admitted baseline
+   (engine optimizer fuses `0` rules because every emitted network rule has a native token bucket).
+   The census explains why: `census_plain_image_hosts` counts ~404k plain blocking `$image` rules
+   whose bodies are enumerated sibling hostnames (mostly from `ag-tracking`'s Salesforce Marketing
+   Cloud QA domains), roughly 48% of all emitted network rules. Those bodies are neither
+   separator-boundary prefixes/suffixes (item 16) nor `||host^` hostname anchors (R9), so no
+   provably equivalent native subsumption or union can collapse them. Fusing them would require
+   regex/wildcard widening, which item 7 and `AGENTS.md` forbid. Adding a failing CI gate for
+   ≥20% would either block every publish or force dropping legitimate blocking; the gate stays
+   deferred until a source-side or engine-native mechanism changes the shape of that corpus.
 10. **Batch slow/complex exclusion** — done. ADMIT supports config-driven family batches, defaulting
     to `nested_procedural`, which removes slow operators adblock folds into native CSS. Literal-arg
     checking now also rejects regex literals with flags (`/ad/i`). Additional families are classified

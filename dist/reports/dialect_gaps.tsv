@@ -4702,35 +4702,35 @@ ag-base	18559	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	18560	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	18561	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-base	18566	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ag-base	42092	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42094	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42095	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42107	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42109	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42116	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42118	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42119	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42121	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42122	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42123	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42130	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42131	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42132	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42112	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42114	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42115	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42127	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42129	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	42136	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42137	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42140	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42138	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42139	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	42141	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42148	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42149	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42153	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42154	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42155	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42142	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42143	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42150	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42151	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42152	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	42156	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	42157	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42158	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42166	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
-ag-base	42167	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42160	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42161	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42168	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-base	42169	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42173	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42174	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42175	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42176	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42177	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42178	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42186	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42187	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
+ag-base	42189	ubo	ubo_cosmetic_syntax	UNSUPPORTED	procedural operator nested inside another functional pseudo-class is not engine-native
 ag-tracking	9	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	10	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ag-tracking	11	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -91687,6 +91687,7 @@ ubo-badware-min	4968	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-badware-min	4973	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-badware-min	4974	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-badware-min	4975	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
+ubo-badware-min	4976	ubo	all	SEMANTIC_GAP	$all is expanded to engine type bits
 ubo-privacy-min	39	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	40	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	52	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -91991,12 +91992,11 @@ ubo-privacy-min	2061	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualific
 ubo-privacy-min	2062	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2063	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2064	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2067	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2087	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2096	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2102	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2114	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2121	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2068	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2088	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2097	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2103	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2115	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2122	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2123	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2124	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -92004,16 +92004,16 @@ ubo-privacy-min	2125	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualific
 ubo-privacy-min	2126	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2127	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2128	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2135	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2159	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2161	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2163	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2177	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2188	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2193	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2197	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2199	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2201	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2129	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2136	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2160	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2162	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2164	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2178	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2189	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2194	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2198	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2200	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2202	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2203	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2204	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -92034,9 +92034,9 @@ ubo-privacy-min	2218	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualific
 ubo-privacy-min	2219	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2220	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2221	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2225	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2222	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2226	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
-ubo-privacy-min	2228	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2227	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2229	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2230	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2231	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
@@ -92045,6 +92045,7 @@ ubo-privacy-min	2233	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualific
 ubo-privacy-min	2234	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2235	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-privacy-min	2236	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
+ubo-privacy-min	2237	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-annoyances-min	11	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-annoyances-min	12	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification
 ubo-annoyances-min	14	ubo	scriptlet	ENGINE_NATIVE	scriptlet requires D11 qualification

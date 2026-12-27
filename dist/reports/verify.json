@@ -5,31 +5,31 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 909057,
-    "network_rules_probed": 249941,
-    "rewrite_receipts_total": 64970,
-    "rewrite_receipts_exercised": 61041,
-    "cosmetic_hosts_total": 62518,
+    "network_rules_total": 902951,
+    "network_rules_probed": 249942,
+    "rewrite_receipts_total": 61379,
+    "rewrite_receipts_exercised": 60035,
+    "cosmetic_hosts_total": 62555,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 851618,
-    "single_domain": 3590,
-    "pattern_token": 847539,
+    "rules": 849086,
+    "single_domain": 3580,
+    "pattern_token": 845016,
     "remove_param": 469,
-    "multi_domain": 19,
+    "multi_domain": 20,
     "to_domain": 1,
     "optimizer_fused": 0,
     "fallback": 0,
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 685409,
+    "distinct_token_buckets": 683324,
     "max_token_bucket": 71,
-    "buckets_size_1": 609511,
-    "buckets_size_2_4": 64207,
-    "buckets_size_5_16": 11314,
-    "buckets_size_17_plus": 377,
+    "buckets_size_1": 607609,
+    "buckets_size_2_4": 64059,
+    "buckets_size_5_16": 11280,
+    "buckets_size_17_plus": 376,
     "fallback_samples": [],
     "top_token_buckets": [
       {
@@ -53,6 +53,10 @@
         "filters": 38
       },
       {
+        "token_hash": 12991495896069176398,
+        "filters": 38
+      },
+      {
         "token_hash": 1297663995991446722,
         "filters": 37
       },
@@ -61,27 +65,23 @@
         "filters": 36
       },
       {
-        "token_hash": 12991495896069176398,
+        "token_hash": 10344145012973566029,
         "filters": 36
       },
       {
         "token_hash": 12945568846639626905,
         "filters": 35
-      },
-      {
-        "token_hash": 14559643981168687497,
-        "filters": 35
       }
     ]
   },
   "cosmetic": {
-    "rules": 84103,
-    "native_css": 83637,
-    "native_css_unhide": 4055,
-    "trusted_procedural": 466,
+    "rules": 83957,
+    "native_css": 83490,
+    "native_css_unhide": 4056,
+    "trusted_procedural": 467,
     "trusted_scriptlet": 0,
     "by_operator": {
-      "has-text": 466
+      "has-text": 467
     },
     "action_operators": 0,
     "untrusted_procedural": 0,

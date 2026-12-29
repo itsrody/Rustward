@@ -5,17 +5,17 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 902951,
-    "network_rules_probed": 249942,
-    "rewrite_receipts_total": 61379,
-    "rewrite_receipts_exercised": 60035,
-    "cosmetic_hosts_total": 62555,
+    "network_rules_total": 540466,
+    "network_rules_probed": 249938,
+    "rewrite_receipts_total": 60794,
+    "rewrite_receipts_exercised": 59798,
+    "cosmetic_hosts_total": 62608,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 849086,
-    "single_domain": 3580,
-    "pattern_token": 845016,
+    "rules": 487183,
+    "single_domain": 3576,
+    "pattern_token": 483117,
     "remove_param": 469,
     "multi_domain": 20,
     "to_domain": 1,
@@ -24,12 +24,12 @@
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 683324,
+    "distinct_token_buckets": 373252,
     "max_token_bucket": 71,
-    "buckets_size_1": 607609,
-    "buckets_size_2_4": 64059,
-    "buckets_size_5_16": 11280,
-    "buckets_size_17_plus": 376,
+    "buckets_size_1": 326925,
+    "buckets_size_2_4": 37139,
+    "buckets_size_5_16": 8907,
+    "buckets_size_17_plus": 281,
     "fallback_samples": [],
     "top_token_buckets": [
       {
@@ -42,23 +42,11 @@
       },
       {
         "token_hash": 15079471654539309368,
-        "filters": 47
-      },
-      {
-        "token_hash": 10704866345399413568,
-        "filters": 44
-      },
-      {
-        "token_hash": 10725157707449831131,
-        "filters": 38
+        "filters": 45
       },
       {
         "token_hash": 12991495896069176398,
         "filters": 38
-      },
-      {
-        "token_hash": 1297663995991446722,
-        "filters": 37
       },
       {
         "token_hash": 5569953039464453881,
@@ -69,19 +57,31 @@
         "filters": 36
       },
       {
+        "token_hash": 10725157707449831131,
+        "filters": 36
+      },
+      {
+        "token_hash": 1297663995991446722,
+        "filters": 34
+      },
+      {
+        "token_hash": 12097728291511174386,
+        "filters": 34
+      },
+      {
         "token_hash": 12945568846639626905,
-        "filters": 35
+        "filters": 34
       }
     ]
   },
   "cosmetic": {
-    "rules": 83957,
-    "native_css": 83490,
-    "native_css_unhide": 4056,
-    "trusted_procedural": 467,
+    "rules": 84060,
+    "native_css": 83595,
+    "native_css_unhide": 4059,
+    "trusted_procedural": 465,
     "trusted_scriptlet": 0,
     "by_operator": {
-      "has-text": 467
+      "has-text": 465
     },
     "action_operators": 0,
     "untrusted_procedural": 0,

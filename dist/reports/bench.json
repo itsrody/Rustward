@@ -1,21 +1,21 @@
 {
-  "admitted_opt_bytes": 52523821,
-  "candidate_opt_bytes": 50098837,
-  "admitted_noopt_bytes": 52523821,
-  "candidate_noopt_bytes": 50098837,
-  "admitted_build_ms": 713,
-  "candidate_build_ms": 696,
-  "admitted_qps": 227449.0941261954,
-  "candidate_qps": 222576.19619340278,
+  "admitted_opt_bytes": 32702789,
+  "candidate_opt_bytes": 30306445,
+  "admitted_noopt_bytes": 32702789,
+  "candidate_noopt_bytes": 30306445,
+  "admitted_build_ms": 457,
+  "candidate_build_ms": 416,
+  "admitted_qps": 457992.8846787241,
+  "candidate_qps": 471392.49937011435,
   "emit_order": "compiler-friendly-v1",
-  "opt_bytes_delta_pct": -4.616922291316163,
-  "noopt_bytes_delta_pct": -4.616922291316163,
-  "build_ms_delta_pct": -2.3842917251051894,
-  "qps_delta_pct": -2.1424125479651326,
+  "opt_bytes_delta_pct": -7.327644134572131,
+  "noopt_bytes_delta_pct": -7.327644134572131,
+  "build_ms_delta_pct": -8.971553610503284,
+  "qps_delta_pct": 2.92572551662891,
   "per_family": [
     {
       "family": "d6_literal_contains",
-      "receipts": 363,
+      "receipts": 361,
       "rules_removed": 0,
       "bytes_saved": 0
     },
@@ -27,15 +27,15 @@
     },
     {
       "family": "domain_union",
-      "receipts": 31,
-      "rules_removed": 47,
-      "bytes_saved": 1426
+      "receipts": 32,
+      "rules_removed": 48,
+      "bytes_saved": 1456
     },
     {
       "family": "exception_domain_union",
-      "receipts": 242,
-      "rules_removed": 1623,
-      "bytes_saved": 73343
+      "receipts": 241,
+      "rules_removed": 1620,
+      "bytes_saved": 73143
     },
     {
       "family": "exception_mask_subsumption",
@@ -51,9 +51,9 @@
     },
     {
       "family": "hostname_subsumption",
-      "receipts": 48032,
-      "rules_removed": 48032,
-      "bytes_saved": 1175119
+      "receipts": 47879,
+      "rules_removed": 47879,
+      "bytes_saved": 1173506
     },
     {
       "family": "index_efficiency",
@@ -63,21 +63,21 @@
     },
     {
       "family": "mask_subsumption",
-      "receipts": 1777,
-      "rules_removed": 1777,
-      "bytes_saved": 36891
+      "receipts": 1783,
+      "rules_removed": 1783,
+      "bytes_saved": 37013
     },
     {
       "family": "network_canonicalization",
-      "receipts": 9110,
+      "receipts": 9106,
       "rules_removed": 0,
       "bytes_saved": 0
     },
     {
       "family": "pattern_subsumption",
-      "receipts": 1691,
-      "rules_removed": 1691,
-      "bytes_saved": 63847
+      "receipts": 1259,
+      "rules_removed": 1259,
+      "bytes_saved": 49143
     },
     {
       "family": "to_domain_union",

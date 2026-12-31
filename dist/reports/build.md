@@ -1,14 +1,14 @@
 # Rustward build
 
-- build id: `32753c5d415436519dcd356ee7cd79c789334f92734c879ba08123f9fd1c9518`
-- emitted rules: `571243`
+- build id: `7e9774dbee4bb74790e95e4ecfb300423601aad764dcff9a60a692bb8a97142d`
+- emitted rules: `572298`
 - mismatches: `0`
-- verification cases: `500000` (network rules `249938`/`540466`, receipts `59798`/`60794`, cosmetic hosts `2048`/`62608`)
-- index buckets: `373252` distinct, largest `71`; fallback `0` (`0` allowlisted, `0` violations), optimizer-fused `0`, builder-dropped `0`
-- index census: pattern `483117`, domains `3596`, to_domains `1`, remove_param `469`, fallback risk ``; `$to=` broad-only `14`, negative-only `79`
-- cosmetic tiers: native CSS `83595` (unhide `4059`), trusted procedural `465`, scriptlets `0` (must be 0), violations `0`
-- flatbuffer bytes: admitted `32702789`, candidate `30306445` (opt delta `-7.3276%`, noopt delta `-7.3276%`)
-- engine build ms: admitted `457`, candidate `416` (delta `-8.9716%`)
-- match QPS: admitted `457992.88`, candidate `471392.50` (delta `2.9257%`)
+- verification cases: `500000` (network rules `249935`/`541168`, receipts `59693`/`60524`, cosmetic hosts `2048`/`62669`)
+- index buckets: `373983` distinct, largest `71`; fallback `0` (`0` allowlisted, `0` violations), optimizer-fused `0`, builder-dropped `0`
+- index census: pattern `484091`, domains `3593`, to_domains `1`, remove_param `469`, fallback risk ``; `$to=` broad-only `14`, negative-only `79`
+- cosmetic tiers: native CSS `83678` (unhide `4061`), trusted procedural `466`, scriptlets `0` (must be 0), violations `0`
+- flatbuffer bytes: admitted `32749325`, candidate `30363853` (opt delta `-7.2840%`, noopt delta `-7.2840%`)
+- engine build ms: admitted `362`, candidate `321` (delta `-11.3260%`)
+- match QPS: admitted `477152.81`, candidate `484559.65` (delta `1.5523%`)
 - rewrite families: `13` total, `2` with zero receipts
 - zero-receipt families: `exception_type_union, to_domain_union`

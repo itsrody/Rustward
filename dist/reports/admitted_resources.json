@@ -2783,17 +2783,6 @@
     "reason": null
   },
   {
-    "name": "noop.json",
-    "canonical_name": "noop.json",
-    "grade": "standard",
-    "digest": "dbcade873edd9cc5b6f49d554de4855bc1f6dbc9b8957d121b297440156d8520",
-    "permission": 0,
-    "source_id": "ag-base",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
     "name": "noop.txt",
     "canonical_name": "noop.txt",
     "grade": "standard",
@@ -2930,39 +2919,6 @@
     "canonical_name": "noop.js",
     "grade": "standard",
     "digest": "929e84bf81a4405a37972eed1b48c1b17d0daf791edc404b7d73f4aed0d128f2",
-    "permission": 0,
-    "source_id": "ag-base",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "noop.txt",
-    "canonical_name": "noop.txt",
-    "grade": "standard",
-    "digest": "029c58a6f8077a578789dda5c5f9c05309def9806c7329850005862fd2db424a",
-    "permission": 0,
-    "source_id": "ag-base",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "noop.txt",
-    "canonical_name": "noop.txt",
-    "grade": "standard",
-    "digest": "029c58a6f8077a578789dda5c5f9c05309def9806c7329850005862fd2db424a",
-    "permission": 0,
-    "source_id": "ag-base",
-    "source_permissions": 0,
-    "decision": "admitted",
-    "reason": null
-  },
-  {
-    "name": "noop.txt",
-    "canonical_name": "noop.txt",
-    "grade": "standard",
-    "digest": "029c58a6f8077a578789dda5c5f9c05309def9806c7329850005862fd2db424a",
     "permission": 0,
     "source_id": "ag-base",
     "source_permissions": 0,

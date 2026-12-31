@@ -1,9 +1,32 @@
 {
   "admitted_rules": 0,
-  "enabled": 17,
-  "exclusions_applied": 24,
-  "loaded": 17,
+  "enabled": 28,
+  "exclusions_applied": 35,
+  "loaded": 28,
   "plugins": [
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad-300x250",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ##.ad-300x250:not(.ads) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "##.ad-300x250"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad-300x250",
+      "path": "plugins/anti-bait-bare-rules.ad-300x250.toml",
+      "rules": 0,
+      "sha256": "ceda1cba86fda64b4b1740e56d09f0182b96df0e9dbe97304b9e87ab03eb6d19",
+      "title": "anti-bait-bare-rules.ad-300x250",
+      "version": 1
+    },
     {
       "admitted_rules": 0,
       "description": "anti-bait-bare-rules.ad-link",
@@ -75,6 +98,52 @@
     },
     {
       "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad_area",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###ad_area:not([style^=\"position: absolute; left: -5000px\"]) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###ad_area"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad_area",
+      "path": "plugins/anti-bait-bare-rules.ad_area.toml",
+      "rules": 0,
+      "sha256": "2129e296cdce4c442073891d73acc4fc287fc948ace8182b1f44a603e28db155",
+      "title": "anti-bait-bare-rules.ad_area",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ad_footer",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###ad_footer:not([style^=\"position: absolute; left: -5000px\"]) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###ad_footer"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ad_footer",
+      "path": "plugins/anti-bait-bare-rules.ad_footer.toml",
+      "rules": 0,
+      "sha256": "193f131a5fb64dcf69a2a16c7f8ad48de1ba5d40360e235cad0e10409524fd34",
+      "title": "anti-bait-bare-rules.ad_footer",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
       "description": "anti-bait-bare-rules.ad_slot",
       "enabled": true,
       "exclusions": [
@@ -117,6 +186,121 @@
       "rules": 0,
       "sha256": "98214f7d366f2a12430541715521eb0064d3ba0c689c251ae19d9e6cb0bfb4ec",
       "title": "anti-bait-bare-rules.ad_unit",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.adheader",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###adheader:not([style^=\"position: absolute; left: -5000px\"]) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###adheader"
+        }
+      ],
+      "id": "anti-bait-bare-rules.adheader",
+      "path": "plugins/anti-bait-bare-rules.adheader.toml",
+      "rules": 0,
+      "sha256": "1408cda0e749ca4d21ebbe5539aa39616242852822d5d47137b421719e4959c2",
+      "title": "anti-bait-bare-rules.adheader",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ads-1",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###ads-1:not([style^=\"position: absolute; left: -5000px\"]) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###ads-1"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ads-1",
+      "path": "plugins/anti-bait-bare-rules.ads-1.toml",
+      "rules": 0,
+      "sha256": "1e063989c3fcf66d8000628c1cc6f57697f7a1b099ffd6d3b4194ae763bb0e96",
+      "title": "anti-bait-bare-rules.ads-1",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ads-banner",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###ads-banner:not([style^=\"position: absolute; left: -5000px\"]) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###ads-banner"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ads-banner",
+      "path": "plugins/anti-bait-bare-rules.ads-banner.toml",
+      "rules": 0,
+      "sha256": "52e5c137d74281c7a6df32b1bbff4a57a2c4363d81398d7f0a2ea72044cfd3ef",
+      "title": "anti-bait-bare-rules.ads-banner",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.ads-footer",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###ads-footer:not([style^=\"position: absolute; left: -5000px\"]) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###ads-footer"
+        }
+      ],
+      "id": "anti-bait-bare-rules.ads-footer",
+      "path": "plugins/anti-bait-bare-rules.ads-footer.toml",
+      "rules": 0,
+      "sha256": "c4b111e23a1185660ea9c09614e1ce7764c335eb0c2bbb759ca189afdc7d50a1",
+      "title": "anti-bait-bare-rules.ads-footer",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.adsenbox",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream paraphraser.io##.adsenbox:not(#detect) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "paraphraser.io##.adsenbox"
+        }
+      ],
+      "id": "anti-bait-bare-rules.adsenbox",
+      "path": "plugins/anti-bait-bare-rules.adsenbox.toml",
+      "rules": 0,
+      "sha256": "e067e4ef873f860d152f4713ab6a0f62e005d32647b33473f58d2fc8cd4e13b8",
+      "title": "anti-bait-bare-rules.adsenbox",
       "version": 1
     },
     {
@@ -167,6 +351,29 @@
     },
     {
       "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.cookieinfo-container",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###cookieinfo-container:not(#style_important) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###cookieinfo-container"
+        }
+      ],
+      "id": "anti-bait-bare-rules.cookieinfo-container",
+      "path": "plugins/anti-bait-bare-rules.cookieinfo-container.toml",
+      "rules": 0,
+      "sha256": "ff6af36f39a610ddf5bc3b31c4ccb5f8e94a510eddb2423455439e83bbd47c58",
+      "title": "anti-bait-bare-rules.cookieinfo-container",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
       "description": "anti-bait-bare-rules.google-ad",
       "enabled": true,
       "exclusions": [
@@ -186,6 +393,52 @@
       "rules": 0,
       "sha256": "88ea6ad8310f6d90b15b1aeab30933c8b5ff3beefa3be4ab635ce29af3b7ef04",
       "title": "anti-bait-bare-rules.google-ad",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.join_follow",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream moneycontrol.com##.join_follow:not(#style_important) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "moneycontrol.com##.join_follow"
+        }
+      ],
+      "id": "anti-bait-bare-rules.join_follow",
+      "path": "plugins/anti-bait-bare-rules.join_follow.toml",
+      "rules": 0,
+      "sha256": "8d38cffdf078b9d9448adf71302c9b69e5861af8978fb53a9f26b32982bd8b2e",
+      "title": "anti-bait-bare-rules.join_follow",
+      "version": 1
+    },
+    {
+      "admitted_rules": 0,
+      "description": "anti-bait-bare-rules.mobile-adhesion",
+      "enabled": true,
+      "exclusions": [
+        {
+          "detectability_class": null,
+          "matched": 1,
+          "mode": "exact",
+          "reason": "bare rule defeats upstream ###mobile-adhesion:not(#style_important) anti-bait guard",
+          "require_match": true,
+          "severity": 3,
+          "sources": [],
+          "text": "###mobile-adhesion"
+        }
+      ],
+      "id": "anti-bait-bare-rules.mobile-adhesion",
+      "path": "plugins/anti-bait-bare-rules.mobile-adhesion.toml",
+      "rules": 0,
+      "sha256": "960c7b269b4689871abd5525d116feb6773f9322d018512e9c3cea13b7f824e6",
+      "title": "anti-bait-bare-rules.mobile-adhesion",
       "version": 1
     },
     {

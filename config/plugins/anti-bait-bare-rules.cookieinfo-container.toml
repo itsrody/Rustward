@@ -1,0 +1,8 @@
+name = "anti-bait-bare-rules.cookieinfo-container"
+stage = "admit"
+function = "exclusion"
+[exclusion]
+text = "###cookieinfo-container"
+mode = "exact"
+reason = "bare rule defeats upstream ###cookieinfo-container:not(#style_important) anti-bait guard"
+require_match = true

@@ -159,6 +159,8 @@ pub fn analyze(
         .iter()
         .map(String::as_str)
         .collect();
+    let mut bare_guarded: std::collections::BTreeMap<(String, &'static str, String), (bool, bool)> =
+        std::collections::BTreeMap::new();
     for rule in output_rules {
         *report
             .source_counts
@@ -175,6 +177,7 @@ pub fn analyze(
                     bump(&mut metrics, "output_vetted_scriptlet")
                 }
             }
+            census_detectability(cosmetic, &mut metrics, &mut bare_guarded);
         } else if let Rule::Network(network) = rule {
             if let Some(index_class) = engine_index_class(&network.text) {
                 if index_class == EngineIndexClass::Fallback {
@@ -191,6 +194,11 @@ pub fn analyze(
                 census_option_semantics(&network.text, &mut metrics);
                 census_plain_image_hosts(&network.text, &mut metrics);
             }
+        }
+    }
+    for (has_bare, has_guarded) in bare_guarded.values() {
+        if *has_bare && *has_guarded {
+            bump(&mut metrics, "detectability_bare_guarded_collisions");
         }
     }
     set(
@@ -332,10 +340,131 @@ fn census_plain_image_hosts(text: &str, metrics: &mut BTreeMap<String, usize>) {
     bump(metrics, "census_plain_image_hosts");
 }
 
+/// Read-only detectability census over emitted cosmetics.
+///
+/// Counts rules that are exposed to DOM-probe anti-adblock detection: generic bare
+/// selectors (matchable on any page), host-scoped bare selectors, and common bait-name
+/// shapes. It also counts bare-vs-guarded collisions so explicit Warden exclusions can
+/// target the bare rule without selector heuristics.
+fn census_detectability(
+    cosmetic: &model::CosmeticRule,
+    metrics: &mut BTreeMap<String, usize>,
+    bare_guarded: &mut BTreeMap<(String, &'static str, String), (bool, bool)>,
+) {
+    let Some((_hosts, selector)) = cosmetic.text.split_once("##") else {
+        return;
+    };
+    let selector = selector.trim();
+    let has_host = !cosmetic.hosts.is_empty() || !cosmetic.entities.is_empty();
+    let (kind, name, bare) = if is_bare_selector(selector, '.') {
+        ("class", selector[1..].to_string(), true)
+    } else if is_bare_selector(selector, '#') {
+        ("id", selector[1..].to_string(), true)
+    } else {
+        ("", String::new(), false)
+    };
+    if bare {
+        bump(metrics, "detectability_bare_selectors");
+        if has_host {
+            bump(metrics, "detectability_bare_host_scoped");
+        } else {
+            bump(metrics, "detectability_bare_generic");
+        }
+        if is_bait_name(&name) {
+            bump(metrics, "detectability_bare_bait_name");
+            if has_host {
+                bump(metrics, "detectability_bare_bait_name_host_scoped");
+            } else {
+                bump(metrics, "detectability_bare_bait_name_generic");
+            }
+        }
+    }
+
+    // Track bare-vs-guarded collisions per host scope (or generic scope).
+    let scope = if has_host {
+        cosmetic.hosts.first().cloned().unwrap_or_default()
+    } else {
+        String::new()
+    };
+    if bare {
+        let entry = bare_guarded
+            .entry((scope, kind, name.clone()))
+            .or_insert((false, false));
+        entry.0 = true;
+        return;
+    }
+    let Some((guard_kind, base)) = guarded_base(selector) else {
+        return;
+    };
+    let entry = bare_guarded
+        .entry((scope, guard_kind, base))
+        .or_insert((false, false));
+    entry.1 = true;
+}
+
+fn is_bare_selector(selector: &str, prefix: char) -> bool {
+    let mut chars = selector.chars();
+    chars.next() == Some(prefix)
+        && selector.len() > 1
+        && !selector.contains(':')
+        && !selector.contains('[')
+        && !selector.contains(' ')
+        && !selector.contains(',')
+        && (prefix != '.' || !selector.contains('#'))
+        && (prefix != '#' || !selector.contains('.'))
+}
+
+fn guarded_base(selector: &str) -> Option<(&'static str, String)> {
+    if !selector.contains(":not(") {
+        return None;
+    }
+    let (kind, rest) = if let Some(rest) = selector.strip_prefix('.') {
+        ("class", rest)
+    } else if let Some(rest) = selector.strip_prefix('#') {
+        ("id", rest)
+    } else {
+        return None;
+    };
+    let end = rest.find([':', '[', ' ', ',']).unwrap_or(rest.len());
+    let base = &rest[..end];
+    if base.is_empty() {
+        None
+    } else {
+        Some((kind, base.to_string()))
+    }
+}
+
+fn is_bait_name(name: &str) -> bool {
+    const PREFIXES: &[&str] = &[
+        "ad",
+        "ads",
+        "advert",
+        "advertisement",
+        "banner",
+        "adbox",
+        "adwrap",
+        "adunit",
+        "ad-slot",
+        "ad_slot",
+        "adslot",
+        "ad_space",
+        "adspace",
+        "google-ad",
+        "adsbygoogle",
+        "textad",
+        "textads",
+    ];
+    let lower = name.to_ascii_lowercase();
+    PREFIXES.iter().any(|prefix| lower.starts_with(prefix))
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{census_option_semantics, census_plain_image_hosts, census_to_options};
+    use super::{
+        census_detectability, census_option_semantics, census_plain_image_hosts, census_to_options,
+    };
     use model::util::EngineIndexClass;
+    use model::{CosmeticPayload, CosmeticRule};
     use std::collections::BTreeMap;
 
     #[test]
@@ -387,5 +516,71 @@ mod tests {
         census_plain_image_hosts("/ads-.*\\.example/$image", &mut metrics);
         census_plain_image_hosts("ads.example$image,third-party", &mut metrics);
         assert_eq!(metrics.get("census_plain_image_hosts"), Some(&1));
+    }
+
+    fn cosmetic(text: &str, host: Option<&str>) -> CosmeticRule {
+        CosmeticRule {
+            hosts: host.into_iter().map(str::to_string).collect(),
+            not_hosts: Vec::new(),
+            entities: Vec::new(),
+            not_entities: Vec::new(),
+            payload: CosmeticPayload::NativeCss(text.to_string()),
+            selector_ops: Vec::new(),
+            action: model::HideOrUnhide::Hide,
+            action_detail: None,
+            generic: host.is_none(),
+            script_inject: false,
+            permission: 0,
+            text: text.to_string(),
+            source_id: "s".to_string(),
+            line_no: 1,
+            dialect: model::Dialect::Ubo,
+            source_trusted: false,
+            source_permissions: 0,
+            source_priority: 0,
+            eligibility: model::Eligibility::Eligible,
+            state: model::RuleState::Active,
+            dialect_gaps: Vec::new(),
+            provenance: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn detectability_census_counts_bare_bait_and_collisions() {
+        let mut metrics = BTreeMap::new();
+        let mut collisions = std::collections::BTreeMap::new();
+        census_detectability(&cosmetic("##.ad-slot", None), &mut metrics, &mut collisions);
+        census_detectability(
+            &cosmetic("##.ad-slot:not(.adsbox)", None),
+            &mut metrics,
+            &mut collisions,
+        );
+        census_detectability(
+            &cosmetic("example.com##.banner", Some("example.com")),
+            &mut metrics,
+            &mut collisions,
+        );
+        census_detectability(&cosmetic("##.content", None), &mut metrics, &mut collisions);
+        for (has_bare, has_guarded) in collisions.values() {
+            if *has_bare && *has_guarded {
+                super::bump(&mut metrics, "detectability_bare_guarded_collisions");
+            }
+        }
+        assert_eq!(metrics.get("detectability_bare_selectors"), Some(&3));
+        assert_eq!(metrics.get("detectability_bare_generic"), Some(&2));
+        assert_eq!(metrics.get("detectability_bare_host_scoped"), Some(&1));
+        assert_eq!(metrics.get("detectability_bare_bait_name"), Some(&2));
+        assert_eq!(
+            metrics.get("detectability_bare_bait_name_generic"),
+            Some(&1)
+        );
+        assert_eq!(
+            metrics.get("detectability_bare_bait_name_host_scoped"),
+            Some(&1)
+        );
+        assert_eq!(
+            metrics.get("detectability_bare_guarded_collisions"),
+            Some(&1)
+        );
     }
 }

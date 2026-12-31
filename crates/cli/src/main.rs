@@ -2136,6 +2136,23 @@ fn health_markdown(
         out.push_str(&format!("| `{}` | `{}` |\n", source, count));
     }
 
+    out.push_str("\n## Detectability (read-only)\n\n");
+    out.push_str("| Signal | Count |\n| --- | ---: |\n");
+    for key in [
+        "detectability_bare_selectors",
+        "detectability_bare_generic",
+        "detectability_bare_host_scoped",
+        "detectability_bare_bait_name",
+        "detectability_bare_bait_name_generic",
+        "detectability_bare_bait_name_host_scoped",
+        "detectability_bare_guarded_collisions",
+    ] {
+        out.push_str(&format!("| `{}` | `{}` |\n", key, metric(key)));
+    }
+    out.push_str(
+        "\n- Read-only census over emitted cosmetics. Bare selectors are DOM-probe detectable; bare-vs-guarded collisions mean a bare rule defeats an upstream guarded anti-bait selector and should be handled with an explicit Warden exclusion plugin (no selector heuristics).\n",
+    );
+
     out.push_str("\n## Performance and compression ceiling\n\n");
     out.push_str(&format!(
         "- flatbuffer bytes: admitted `{}`, candidate `{}` (opt `{:.4}%`, noopt `{:.4}%`)\n",
@@ -2440,6 +2457,22 @@ mod tests {
             "census_plain_image_hosts".to_string(),
             serde_json::json!(404727),
         );
+        report.metrics.insert(
+            "detectability_bare_selectors".to_string(),
+            serde_json::json!(10),
+        );
+        report.metrics.insert(
+            "detectability_bare_generic".to_string(),
+            serde_json::json!(4),
+        );
+        report.metrics.insert(
+            "detectability_bare_bait_name".to_string(),
+            serde_json::json!(2),
+        );
+        report.metrics.insert(
+            "detectability_bare_guarded_collisions".to_string(),
+            serde_json::json!(1),
+        );
         let mut analysis = model::AnalysisReport::default();
         analysis
             .source_counts
@@ -2495,6 +2528,9 @@ mod tests {
         assert!(first.contains("| `EXACT_DUP` | `1` |"));
         assert!(first.contains("| `ag-tracking` | `540120` |"));
         assert!(first.contains("census: pattern ``, domains ``, to_domains ``, remove_param ``, plain `$image` host enumerations `404727`"));
+        assert!(first.contains("## Detectability (read-only)"));
+        assert!(first.contains("| `detectability_bare_selectors` | `10` |"));
+        assert!(first.contains("| `detectability_bare_guarded_collisions` | `1` |"));
         assert!(first.contains("zero-receipt families: `type_union`"));
     }
 

@@ -5,17 +5,17 @@
   "golden_rule_violations": 0,
   "emit_order_violations": 0,
   "coverage": {
-    "network_rules_total": 541168,
-    "network_rules_probed": 249935,
-    "rewrite_receipts_total": 60524,
-    "rewrite_receipts_exercised": 59693,
-    "cosmetic_hosts_total": 62669,
+    "network_rules_total": 541208,
+    "network_rules_probed": 249933,
+    "rewrite_receipts_total": 60526,
+    "rewrite_receipts_exercised": 59694,
+    "cosmetic_hosts_total": 62684,
     "cosmetic_hosts_checked": 2048
   },
   "index": {
-    "rules": 488154,
+    "rules": 488193,
     "single_domain": 3573,
-    "pattern_token": 484091,
+    "pattern_token": 484130,
     "remove_param": 469,
     "multi_domain": 20,
     "to_domain": 1,
@@ -24,11 +24,11 @@
     "fallback_allowlisted": 0,
     "fallback_violations": 0,
     "builder_dropped": 0,
-    "distinct_token_buckets": 373983,
+    "distinct_token_buckets": 374017,
     "max_token_bucket": 71,
-    "buckets_size_1": 327550,
-    "buckets_size_2_4": 37236,
-    "buckets_size_5_16": 8917,
+    "buckets_size_1": 327579,
+    "buckets_size_2_4": 37240,
+    "buckets_size_5_16": 8918,
     "buckets_size_17_plus": 280,
     "fallback_samples": [],
     "top_token_buckets": [
@@ -75,13 +75,13 @@
     ]
   },
   "cosmetic": {
-    "rules": 84144,
-    "native_css": 83678,
+    "rules": 84142,
+    "native_css": 83675,
     "native_css_unhide": 4061,
-    "trusted_procedural": 466,
+    "trusted_procedural": 467,
     "trusted_scriptlet": 0,
     "by_operator": {
-      "has-text": 466
+      "has-text": 467
     },
     "action_operators": 0,
     "untrusted_procedural": 0,

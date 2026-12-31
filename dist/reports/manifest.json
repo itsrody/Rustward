@@ -1,12 +1,12 @@
 {
-  "build_id": "7e9774dbee4bb74790e95e4ecfb300423601aad764dcff9a60a692bb8a97142d",
-  "config_hash": "b48fdb9376493936a28aad7416cfdb1d61ea2c201acc3b2b4ed9d11364d98638",
+  "build_id": "885f1d6558d37074e08353f51bd97b4d4280f2440f83401249d503eb5366a07c",
+  "config_hash": "1e6e7c9445fe69cbb8e3d60dffb25827860e94d1e6558dc5d47281e8332cffb5",
   "profile_hash": "fbceeeccfb5c9c18b108a0a44db3bb3f3845489f53cbae6364d32be19a2661b1",
-  "lists_lock_hash": "29b65a48d6c0ee3068074b9ed69ee0d7f8ecc08f2dc1cc254a0ddfc6825aa6e2",
+  "lists_lock_hash": "e2162b0075c497d45aa9c2ff43e7a9e55f97c3895c66a601933565092c22fbb0",
   "adblock_version": "=0.13.7",
   "engine_profile": "desktop",
   "emit_order": "compiler-friendly-v1",
-  "last_modified": "Thu, 31 Dec 2026 04:06:46 +0000",
+  "last_modified": "Thu, 31 Dec 2026 05:49:18 +0000",
   "sources": [
     "ubo-unbreak",
     "ubo-quick-fixes",
